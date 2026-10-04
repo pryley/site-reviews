@@ -257,45 +257,6 @@ class AdminController extends AbstractController
     }
 
     /**
-     * @action site-reviews/route/ajax/filter-assigned_post
-     */
-    public function searchAssignedPostsAjax(Request $request): void
-    {
-        $this->checkSearchPermission();
-        $search = glsr(Sanitizer::class)->sanitizeText($request->search);
-        $results = glsr(Database::class)->searchAssignedPosts($search)->results();
-        wp_send_json_success([
-            'items' => $results,
-        ]);
-    }
-
-    /**
-     * @action site-reviews/route/ajax/filter-assigned_user
-     */
-    public function searchAssignedUsersAjax(Request $request): void
-    {
-        $this->checkSearchPermission();
-        $search = glsr(Sanitizer::class)->sanitizeText($request->search);
-        $results = glsr(Database::class)->searchAssignedUsers($search)->results();
-        wp_send_json_success([
-            'items' => $this->userItems($results),
-        ]);
-    }
-
-    /**
-     * @action site-reviews/route/ajax/filter-author
-     */
-    public function searchAuthorsAjax(Request $request): void
-    {
-        $this->checkSearchPermission();
-        $search = glsr(Sanitizer::class)->sanitizeText($request->search);
-        $results = glsr(Database::class)->searchUsers($search)->results();
-        wp_send_json_success([
-            'items' => $this->userItems($results),
-        ]);
-    }
-
-    /**
      * @action site-reviews/route/ajax/search-posts
      */
     public function searchPostsAjax(Request $request): void
@@ -386,16 +347,5 @@ class AdminController extends AbstractController
         wp_send_json_error([
             'notices' => glsr(Notice::class)->get(),
         ]);
-    }
-
-    /**
-     * The ID and name of each user found by a search.
-     */
-    protected function userItems(array $users): array
-    {
-        return array_map(fn ($user) => [
-            'id' => $user->id,
-            'name' => glsr(Sanitizer::class)->sanitizeUserName($user->name, $user->nickname),
-        ], $users);
     }
 }
