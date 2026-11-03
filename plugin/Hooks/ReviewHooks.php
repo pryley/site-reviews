@@ -13,7 +13,6 @@ class ReviewHooks extends AbstractHooks
             ['filterReviewExcerpt', 'get_the_excerpt', 9, 2], // before wp_trim_excerpt at 10
             ['filterReviewPostData', 'wp_insert_post_data', 10, 2],
             ['filterReviewTemplate', 'site-reviews/rendered/template/review', 10, 2],
-            ['filterReviewTemplateTagsRemoved', 'site-reviews/build/template/review', 99, 2], // run last
             ['filterSqlClauseOperator', 'site-reviews/query/sql/clause/operator', 1],
             ['filterTemplateTags', 'site-reviews/review/build/after', 10, 3],
             ['onAfterChangeAssignedTerms', 'set_object_terms', 10, 6],
