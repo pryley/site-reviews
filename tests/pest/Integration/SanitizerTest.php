@@ -6,6 +6,7 @@ use function GeminiLabs\SiteReviews\Tests\createPosts;
 use function GeminiLabs\SiteReviews\Tests\createTerms;
 use function GeminiLabs\SiteReviews\Tests\createUserAndGet;
 use function GeminiLabs\SiteReviews\Tests\createUsers;
+use function GeminiLabs\SiteReviews\Tests\rewritePostContentLinks;
 
 uses()->group('plugin');
 
@@ -1278,6 +1279,76 @@ test('sanitize text post', function () {
         '<img src>',
         '',
     ]);
+});
+
+test('sanitize text template', function () {
+    $sanitized = sanitizeValues('text-template');
+    expect($sanitized)->toBe([
+        '',
+        'abc',
+        '1',
+        '',
+        '13',
+        '0',
+        '13',
+        '',
+        '1',
+        '',
+        'var x = 23;',
+        "<h3>This is a\n title!</h3>",
+        ";(nslookup hit-gx_wgukmocpc5c8dddd.com||perl -e gethostbyname('hissstgxwgukmocpc5c80.me'))",
+        'June 13, 1989',
+        '03-12-2020',
+        '0-0-2020',
+        '2020',
+        '李祖阳 xx xx',
+        '#ax+dex(tomorrow) $200 200% @peter',
+        'this is true',
+        'single-review full-width" onmouseover="alert(69)',
+        'matt@wordpress.org',
+        'https//wordpress.org',
+        'wordpress.org',
+        'www.wordpress.org',
+        'https://wordpress.org',
+        '-1',
+        '<div><span><a id="xxx" href="https://apple.com" title="hello" target="_blank"><span>Hello</span></a> this is <em>a link</em> and a <strong>link</strong></span></div><ul><li></li></ul>',
+        '&lt;img sr<img src="x">c=x onerror=alert(55)&gt;',
+        '&lt;script sr<img src="x">c=https://attackersite.com/test.js&gt;',
+        '&lt;img src=x alert(55)&gt;',
+        '&amp;lt;script src=https://attackersite.com/test.js&amp;gt;',
+        '&amp;lt;iframe src=javascript:alert(1)&amp;gt;',
+        ' &amp;lt;p title=" &lt;/noscript&gt;&lt;style onload= alert(document.domain)//&quot;&gt; *{/*all*/color/*all*/:/*all*/#f78fb3/*all*/;} &lt;/style&gt;',
+        '&amp;amp;amp;amp;amp;amp;amp;amp;lt;img src ooooonerror=nerror=nerror=nerror=nerror=alert(/XSS-Img/)&amp;amp;amp;amp;amp;amp;amp;amp;gt;',
+        '&amp;amp;amp;amp;amp;amp;amp;amp;lt;iframe src=javascript:alert(/XSS-iFrame)&amp;amp;amp;amp;amp;amp;amp;amp;gt;',
+    ]);
+});
+
+test('sanitize text template keeps a template tag in a link', function () {
+    // sanitize_url() drops the braces of a tag and adds a scheme.
+    rewritePostContentLinks();
+    $template = '<a href="{verify_url}">Verify</a> <a href="{{ site_url }}/reviews/?id={review_id}">Read</a>';
+
+    expect(glsr(Sanitizer::class)->sanitizeTextPost($template))->toContain('http://verify_url');
+    expect(glsr(Sanitizer::class)->sanitizeTextTemplate($template))->toBe($template);
+});
+
+test('sanitize text template leaves an entity, a block and a backslash as they were written', function () {
+    // Markup an author wrote in an editor is not a visitor's text: an entity is what the author
+    // meant, and decoding it would turn the text of a tag into the tag.
+    $markup = implode("\n", [
+        '<!-- wp:paragraph {"align":"center"} -->',
+        '<p class="has-text-align-center">Type &lt;b&gt; for bold, 5 &lt; 6 &amp; Tom\'s "C:\path\0001"</p>',
+        '<!-- /wp:paragraph -->',
+    ]);
+
+    expect(glsr(Sanitizer::class)->sanitizeTextTemplate($markup))->toBe($markup);
+});
+
+test('sanitize text template removes what a post may not hold', function () {
+    expect(glsr(Sanitizer::class)->sanitizeTextTemplate('5 < 6 <script>x()</script><p onclick="x()">p</p>'))
+        ->toBe('5 &lt; 6 x()<p>p</p>');
+    expect(glsr(Sanitizer::class)->sanitizeTextTemplate('<scr<script>ipt>x()</scr</script>ipt>'))
+        ->toBe('&lt;script&gt;x()&lt;/script&gt;');
 });
 
 test('sanitize url', function () {

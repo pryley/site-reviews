@@ -12,6 +12,7 @@ use function GeminiLabs\SiteReviews\Tests\createReview;
 use function GeminiLabs\SiteReviews\Tests\createUser;
 use function GeminiLabs\SiteReviews\Tests\emptyMailbox;
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;
+use function GeminiLabs\SiteReviews\Tests\rewritePostContentLinks;
 use function GeminiLabs\SiteReviews\Tests\sentMail;
 use function GeminiLabs\SiteReviews\Tests\sentTo;
 
@@ -294,6 +295,47 @@ test('the template tags are replaced in the message, and in whatever wraps it', 
         ->toContain('A review by Jane.')
         ->toContain('Rated 4.')
         ->not->toContain('{review_author}');
+});
+
+test('a template tag in a link is replaced on a site that rewrites the links of post content', function () {
+    // sanitize_url() makes href="{verify_url}" into href="http://verify_url", which is no tag to
+    // replace: the reviewer is sent a link to nowhere.
+    rewritePostContentLinks();
+
+    sendEmail([
+        'to' => 'a@example.org',
+        'subject' => 's',
+        'before' => '<a href="{site_url}">{site_title}</a>',
+        'message' => '<a href="{verify_url}">Verify</a> <a href="{{ verify_url }}">Verify</a>',
+        'after' => '<a href="{site_url}/reviews/?id={review_id}">Read</a>',
+        'template-tags' => [
+            'review_id' => '13',
+            'site_title' => 'Example',
+            'site_url' => 'https://example.org',
+            'verify_url' => 'https://example.org?glsr_=token',
+        ],
+    ]);
+
+    $message = sentMail()[0]['message'];
+    expect($message)
+        ->toContain('<a href="https://example.org">Example</a>')
+        ->toContain('<a href="https://example.org/reviews/?id=13">Read</a>');
+    expect(substr_count($message, '<a href="https://example.org?glsr_=token">Verify</a>'))->toBe(2);
+});
+
+test('a backslash in the template or in a review is still there in the email', function () {
+    sendEmail([
+        'to' => 'a@example.org',
+        'subject' => 's',
+        'message' => 'Saved to D:\reviews. {review_content}',
+        'template-tags' => [
+            'review_content' => 'Found it in C:\Users\jane.',
+        ],
+    ]);
+
+    expect(sentMail()[0]['message'])
+        ->toContain('Saved to D:\reviews.')
+        ->toContain('Found it in C:\Users\jane.');
 });
 
 test('a shortcode in a review does not run in the email', function () {

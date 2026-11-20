@@ -153,7 +153,7 @@ class Email implements EmailContract
         $message = $this->template()->build("templates/emails/{$this->email['template']}", [
             'context' => $context,
         ]);
-        return $this->app()->filterString('email/message', stripslashes($message), 'html', $this);
+        return $this->app()->filterString('email/message', $message, 'html', $this);
     }
 
     protected function buildMessage(): string
