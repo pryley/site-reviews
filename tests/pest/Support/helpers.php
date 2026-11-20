@@ -725,6 +725,19 @@ function restoreHooks(): void
     Pest\restoreHooks();
 }
 
+/**
+ * Rewrite the links of content that kses is told is a post's, for the rest of the test.
+ * Avada Builder does it for a user without unfiltered_html.
+ */
+function rewritePostContentLinks(): void
+{
+    add_filter('pre_kses', fn ($html, $allowedHtml) => 'post' !== $allowedHtml ? $html : preg_replace_callback(
+        '/\\b(link|link_url|href|url)=(["\'])(.*?)\\2/',
+        fn ($matches) => str_replace($matches[3], sanitize_url($matches[3]), $matches[0]),
+        $html
+    ), 10, 2);
+}
+
 function sentJson(\ArrayObject $requests, int $index = 0): array
 {
     return Pest\sentJson($requests, $index);
