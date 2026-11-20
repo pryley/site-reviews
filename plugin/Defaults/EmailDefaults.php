@@ -20,10 +20,10 @@ class EmailDefaults extends DefaultsAbstract
      * This is done after $casts and before $enums.
      */
     public array $sanitize = [
-        'after' => 'text-post',
+        'after' => 'text-template',
         'attachments' => 'array-consolidate',
-        'before' => 'text-post',
-        'message' => 'text-post',
+        'before' => 'text-template',
+        'message' => 'text-template',
         'recipients' => 'array-string',
         'subject' => 'text',
         'template' => 'slug',
