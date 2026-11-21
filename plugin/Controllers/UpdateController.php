@@ -214,7 +214,7 @@ class UpdateController extends AbstractController
                 sprintf(_x('Updates are turned off for %s because its folder is a git repository.', 'admin-text', 'site-reviews'), $pluginData['Name'] ?? dirname($file)),
                 [
                     'type' => 'error',
-                    'additional_classes' => ['notice-alt', 'inline', 'update-message'],
+                    'additional_classes' => ['inline', 'notice-alt', 'update-message'],
                 ]
             )
         );

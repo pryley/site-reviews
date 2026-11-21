@@ -30,7 +30,7 @@ msgstr[1] "%s stars or less"
 #: plugin/Integrations/ProfilePress/Controllers/ProfileController.php:83
 #: plugin/Integrations/UltimateMember/Controllers/AccountController.php:54
 #: plugin/Integrations/UltimateMember/Controllers/ProfileController.php:65
-#: plugin/Modules/Html/ReviewsHtml.php:113
+#: plugin/Modules/Html/ReviewsHtml.php:110
 msgid "There are no reviews yet. Be the first one to write one."
 msgstr "There are no reviews yet. Be the first one to write one."
 
@@ -2938,13 +2938,6 @@ msgstr "The <code>%s</code> table was either not found in the database, or does 
 msgctxt "admin-text"
 msgid "The <code>%s</code> table could not be converted to InnoDB."
 msgstr "The <code>%s</code> table could not be converted to InnoDB."
-
-#. translators: %s: database table name
-#: plugin/Commands/ConvertTableEngine.php:48
-#, php-format
-msgctxt "admin-text"
-msgid "The <code>%s</code> table was successly converted to InnoDB."
-msgstr "The <code>%s</code> table was successly converted to InnoDB."
 
 #. translators: %s: link to the FAQ page
 #: plugin/Commands/DetectIpAddress.php:18
@@ -9510,4 +9503,11 @@ msgstr ""
 #: config/settings.php:1207
 msgctxt "admin-text"
 msgid "Enable this setting to keep code working that was written for earlier versions of Site Reviews. Turn it off if your site no longer needs it."
+msgstr ""
+
+#. translators: %s: database table name
+#: plugin/Commands/ConvertTableEngine.php:48
+#, php-format
+msgctxt "admin-text"
+msgid "The <code>%s</code> table was successfully converted to InnoDB."
 msgstr ""

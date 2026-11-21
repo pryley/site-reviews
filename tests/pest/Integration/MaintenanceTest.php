@@ -121,7 +121,7 @@ test('a MyISAM table converts with a success notice, and a failed ALTER with an 
         $success = new ConvertTableEngine(new Request(['table' => 'posts']));
         $success->handle();
         expect($success->successful())->toBeTrue();
-        expect($success->response()['notices'])->toContain('successly converted to InnoDB');
+        expect($success->response()['notices'])->toContain('successfully converted to InnoDB');
 
         glsr(Notice::class)->clear();
         glsr()->alias(GeminiLabs\SiteReviews\Database::class, $makeDatabase(false));
