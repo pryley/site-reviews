@@ -45,7 +45,7 @@ class ConvertTableEngine extends AbstractCommand
         if (1 === $result) {
             glsr(Notice::class)->addSuccess(
                 /* translators: %s: database table name */
-                sprintf(_x('The <code>%s</code> table was successly converted to InnoDB.', 'admin-text', 'site-reviews'), $this->table)
+                sprintf(_x('The <code>%s</code> table was successfully converted to InnoDB.', 'admin-text', 'site-reviews'), $this->table)
             );
         }
     }

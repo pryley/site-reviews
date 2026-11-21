@@ -89,9 +89,8 @@ class Builder implements BuilderContract
     }
 
     /**
-     * This uses the existing Builder instance to build an element
-     * and overwrites existing tag and arguments
-     * with the passed arguments.
+     * This uses the existing Builder instance to build an element and
+     * overwrites existing tag and arguments with the passed arguments.
      */
     public function build(string $tag, array $args = []): string
     {
