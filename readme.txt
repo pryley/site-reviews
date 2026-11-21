@@ -243,6 +243,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed a template tag that has no value being printed as text in a custom template
 - Fixed cached API responses adding to a list in the database that is never cleaned up
 - Fixed colors saved as rgb, rgba or hsl being removed from a shortcode's style
+- Fixed duplicate custom field values not being removed when the migrations are run with the SQLite Database Integration plugin
 - Fixed MultilingualPress copying review images outside of the "site-reviews" uploads folder
 - Fixed MultilingualPress leaving out the categories of a review submitted by a visitor when it is copied to the review's translations
 - Fixed the block editor leaving out the assignments, hidden fields and schema setting of a block saved before version 8.0
@@ -254,6 +255,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed the location shown on Console entries logged from a hook callback
 - Fixed the next page of reviews and the response to a submitted review being in the site's default language on a Polylang page
 - Fixed the plugin requirement notice not finding a plugin whose folder was renamed
+- Fixed the Repair Review Relations tool, the Remove button of the Geolocate Reviews tool and the Migrate Product Ratings tool not removing anything with the SQLite Database Integration plugin
 - Fixed the schema setting of a Latest Reviews or Rating Summary block saved before version 8.0 being ignored
 - Fixed the search fields of the blocks not searching for an ID that is a single digit
 - Fixed the search fields of the blocks opening their results whenever they took the focus, and the results pushing the settings below them down

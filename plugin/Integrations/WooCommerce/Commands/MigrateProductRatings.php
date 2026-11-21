@@ -5,6 +5,7 @@ namespace GeminiLabs\SiteReviews\Integrations\WooCommerce\Commands;
 use GeminiLabs\SiteReviews\Commands\AbstractCommand;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Query;
+use GeminiLabs\SiteReviews\Database\Tables;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Modules\Notice;
@@ -62,14 +63,27 @@ class MigrateProductRatings extends AbstractCommand
     {
         $ttids = array_values($ttids);
         $query = glsr(Query::class);
-        $sql = $query->sql("
-            DELETE tr
-            FROM table|term_relationships AS tr
-            INNER JOIN table|posts AS p ON (p.ID = tr.object_id)
-            WHERE 1=1
-            AND p.post_type = 'product'
-            AND tr.term_taxonomy_id IN ({$query->placeholders($ttids, '%d')})
-        ", ...$ttids);
+        if (glsr(Tables::class)->isSqlite()) { // the SQLite plugin can't run the joined DELETE
+            $table = glsr(Tables::class)->table('term_relationships');
+            $sql = $query->sql("
+                DELETE FROM %i
+                WHERE EXISTS (
+                    SELECT 1
+                    FROM table|posts AS p
+                    WHERE p.ID = %i.object_id AND p.post_type = 'product'
+                )
+                AND term_taxonomy_id IN ({$query->placeholders($ttids, '%d')})
+            ", $table, $table, ...$ttids);
+        } else {
+            $sql = $query->sql("
+                DELETE tr
+                FROM table|term_relationships AS tr
+                INNER JOIN table|posts AS p ON (p.ID = tr.object_id)
+                WHERE 1=1
+                AND p.post_type = 'product'
+                AND tr.term_taxonomy_id IN ({$query->placeholders($ttids, '%d')})
+            ", ...$ttids);
+        }
         $results = glsr(Database::class)->dbQuery($sql);
         return Cast::toInt($results);
     }
