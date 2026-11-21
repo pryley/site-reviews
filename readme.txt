@@ -232,6 +232,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Added the `site-reviews/router/admin/capabilities` filter hook to name the capability of an admin route added by custom code; a route that names none is not run
 - Changed the browser console: a request the server declines is logged as a warning and a fault as an error
 - Changed the Contact Form 7 style's field template to use the `{{ field_id }}` and `{{ field_label }}` template tags instead of PHP
+- Changed the HTML builder to keep the attributes of the current HTML standard (for example `popover`, `popovertarget` and `inert`) and to print the value of attributes such as `spellcheck` and `draggable`; `contextmenu`, `dropzone` and a form's `accept` are no longer printed
 - Changed the Licenses tab: a license key that has been disabled is reported as disabled, with a link to support, instead of as invalid
 - Changed the Licenses tab: it is shown only while a standalone addon is active
 - Changed the names of the Javascript events, the previous names keep working while Compatibility Mode is enabled
@@ -241,6 +242,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Changed Compatibility Mode to no longer keep the Javascript names that only the add-ons of earlier versions used (`GLSR.addons`, `GLSR.forms`, `GLSR.pagination`), since those add-ons do not run on this version
 - Changed the website address sent to the license server by a sub-site of a network with its own domain: it is now the sub-site's address instead of the network's, and its saved licenses are activated for it once
 - Fixed a license with unlimited site activations being refused when it was not yet activated for the website
+- Fixed a relative `src` address being given a `http://` scheme by the HTML builder
 - Fixed a template tag that has no value being printed as text in a custom template
 - Fixed cached API responses adding to a list in the database that is never cleaned up
 - Fixed colors saved as rgb, rgba or hsl being removed from a shortcode's style
