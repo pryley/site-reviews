@@ -90,9 +90,12 @@ test('the compat hooks are registered apart from those of plugin/Hooks, and poin
     $GLOBALS['wp_filter'] = [];
 
     glsr(GeminiLabs\SiteReviews\Hooks::class)->runCompat();
+    expect(array_column(registeredHooks(), 0))->toContain('deprecated_hook_run', 'plugins_loaded')
+        ->not->toContain('site-reviews/route/ajax/submit-review');
+    do_action('plugins_loaded'); // the old hooks of each version are registered here
 
     $registered = registeredHooks();
-    expect(array_column($registered, 0))->toContain('site-reviews/route/ajax/submit-review');
+    expect(array_column($registered, 0))->toContain('site-reviews/review-form/fields/order', 'site-reviews/route/ajax/submit-review');
     foreach ($registered as [$hookName, $callback, $priority]) {
         if (is_array($callback)) {
             expect(method_exists($callback[0], $callback[1]))->toBeTrue();

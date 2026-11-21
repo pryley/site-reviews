@@ -2,59 +2,48 @@
 
 namespace GeminiLabs\SiteReviews\Compat\Controllers;
 
-use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
-use GeminiLabs\SiteReviews\Modules\Assets\CompatScript;
 
 class Controller extends AbstractController
 {
     /**
-     * @action enqueue_block_assets
+     * @action admin_footer
+     * @action wp_footer
      */
-    public function enqueueCanvasScript(): void
+    public function logNotices(): void
     {
-        if (!is_admin()) {
+        $notices = glsr()->retrieveAs('array', 'deprecated', []);
+        $notices = array_keys(array_flip(array_filter($notices)));
+        natsort($notices);
+        array_walk($notices, fn ($notice) => glsr_log()->notice($notice));
+    }
+
+    /**
+     * @action deprecated_function_run
+     */
+    public function storeFunctionNotice(string $function, string $replacement, string $version): void
+    {
+        if (!str_starts_with($function, glsr()->prefix)) {
             return;
         }
-        $handle = glsr(CompatScript::class)->scriptHandle('public');
-        if (wp_script_is($handle, 'registered')) {
-            wp_enqueue_script($handle);
-        }
-        glsr(CompatScript::class)->addToDependents();
+        $format = '' === $replacement
+            ? 'Function %1$s is <strong>deprecated</strong> since version %2$s with no alternative available.'
+            : 'Function %1$s is <strong>deprecated</strong> since version %2$s! Use %3$s instead.';
+        glsr()->append('deprecated', sprintf($format, $function, $version, $replacement));
     }
 
     /**
-     * Read the assignments of a block from the attributes that 8.0 replaced.
-     *
-     * @filter site-reviews/shortcode/args
+     * @action deprecated_hook_run
      */
-    public function filterBlockAssignments(array $args, ShortcodeContract $shortcode): array
+    public function storeHookNotice(string $hook, string $replacement, string $version, string $message): void
     {
-        if ('block' !== $shortcode->from) {
-            return $args;
+        if (!str_starts_with($hook, glsr()->id)) {
+            return;
         }
-        $replaced = [
-            'assign_to' => 'assigned_posts',
-            'assigned_to' => 'assigned_posts',
-            'category' => 'assigned_terms',
-            'user' => 'assigned_users',
-        ];
-        foreach ($replaced as $old => $new) {
-            if (empty($args[$new]) && !empty($args[$old])) {
-                $args[$new] = $args[$old];
-            }
-            unset($args[$old]);
-        }
-        return $args;
-    }
-
-    /**
-     * @action admin_print_footer_scripts
-     * @action wp_print_footer_scripts
-     * @action wp_print_scripts
-     */
-    public function requireCompatScript(): void
-    {
-        glsr(CompatScript::class)->addToDependents();
+        $format = '' === $replacement
+            ? 'Hook %1$s is <strong>deprecated</strong> since version %2$s with no alternative available.'
+            : 'Hook %1$s is <strong>deprecated</strong> since version %2$s! Use %3$s instead.';
+        $notice = sprintf($format, $hook, $version, $replacement);
+        glsr()->append('deprecated', trim($notice.' '.$message));
     }
 }
