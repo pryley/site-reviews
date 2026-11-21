@@ -274,6 +274,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Removed the `site-reviews/pagination/popstate` Javascript event, use the `popstate` event of the browser instead
 - Removed the unused `escFieldsForInsert` and `escValuesForInsert` methods of the `Database\Query` class
 - Removed the unused `join` method of the `Helpers\Str` class
+- Removed the unused `{{ assigned_to }}`, `{{ category }}` and `{{ id }}` template tags of the reviews template
 - Removed the tippy.js library from the admin script: the tooltips use the Popover API of the browser, and `GLSR.Tippy` has no replacement
 - Renamed the `Compatibility` PHP class to `Helpers\Hook`
 

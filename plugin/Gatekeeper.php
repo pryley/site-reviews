@@ -16,8 +16,7 @@ class Gatekeeper
     public const ERROR_NOT_TESTED = 'not_tested';
 
     /**
-     * The error grades that refuse a request to enable an integration.
-     * ERROR_NOT_TESTED is deliberately absent: an untested version is a
+     * ERROR_NOT_TESTED is absent because an untested version is a
      * warning, not an enforcement (see allowsEnabling).
      */
     public const BLOCKING_ERRORS = [
@@ -32,11 +31,6 @@ class Gatekeeper
         $this->parseDependencies($dependencies);
     }
 
-    /**
-     * Checks if all dependencies meet activation criteria.
-     *
-     * @return bool true if all dependencies are satisfied, false otherwise
-     */
     public function allows(): bool
     {
         foreach ($this->dependencies as $plugin => $data) {
@@ -58,10 +52,6 @@ class Gatekeeper
         return true;
     }
 
-    /**
-     * Every failed check still stores its notice, but only a blocking-grade
-     * error refuses enabling — an untested version warns without refusing.
-     */
     public function allowsEnabling(): bool
     {
         if ($this->allows()) {
@@ -142,7 +132,7 @@ class Gatekeeper
                 'textdomain' => '',
             ]);
             if ($headers = $this->pluginHeaders($plugin)) {
-                $data = wp_parse_args($headers, $results[$plugin]); // header values take precedence
+                $data = wp_parse_args($headers, $results[$plugin]); // headers take precedence
                 $data['is_installed'] = true;
                 $results[$plugin] = $data;
             }
@@ -150,16 +140,12 @@ class Gatekeeper
         $this->dependencies = $results;
     }
 
-    /**
-     * Find the plugin under a renamed folder when the dependency's path is missing.
-     */
     protected function pluginFile(string $plugin, string $name): string
     {
         if (0 !== validate_file($plugin) || file_exists(\WP_PLUGIN_DIR.'/'.$plugin)) {
             return $plugin;
         }
         $filename = basename($plugin);
-        // An active plugin is found without reading the headers of every installed plugin.
         foreach ($this->activePlugins() as $file) {
             if ($filename === basename($file) && $name === ($this->pluginHeaders($file)['name'] ?? '')) {
                 return $file;
