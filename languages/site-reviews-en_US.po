@@ -3318,7 +3318,7 @@ msgctxt "admin-text"
 msgid "Empty or invalid rating"
 msgstr "Empty or invalid rating"
 
-#: plugin/Commands/RemoveLocationData.php:26
+#: plugin/Commands/RemoveLocationData.php:18
 msgctxt "admin-text"
 msgid "Successfully removed the geolocation data from all reviews."
 msgstr "Successfully removed the geolocation data from all reviews."
@@ -6172,17 +6172,17 @@ msgctxt "admin-text"
 msgid "Site Reviews: Lowest rated first"
 msgstr "Site Reviews: Lowest rated first"
 
-#: plugin/Integrations/WooCommerce/Commands/MigrateProductRatings.php:30
+#: plugin/Integrations/WooCommerce/Commands/MigrateProductRatings.php:31
 msgctxt "admin-text"
 msgid "Skipped migrating of WooCommerce product ratings because the integration is disabled."
 msgstr "Skipped migrating of WooCommerce product ratings because the integration is disabled."
 
-#: plugin/Integrations/WooCommerce/Commands/MigrateProductRatings.php:46
+#: plugin/Integrations/WooCommerce/Commands/MigrateProductRatings.php:47
 msgctxt "admin-text"
 msgid "Reverted the WooCommerce product ratings."
 msgstr "Reverted the WooCommerce product ratings."
 
-#: plugin/Integrations/WooCommerce/Commands/MigrateProductRatings.php:47
+#: plugin/Integrations/WooCommerce/Commands/MigrateProductRatings.php:48
 msgctxt "admin-text"
 msgid "Migrated the product ratings."
 msgstr "Migrated the product ratings."
