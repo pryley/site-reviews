@@ -34,17 +34,12 @@ trait Sql
         return $values;
     }
 
-    public function escFieldsForInsert(array $fields): string
+    /**
+     * A placeholder for each value, separated by commas.
+     */
+    public function placeholders(array $values, string $placeholder = '%s'): string
     {
-        return sprintf('(`%s`)', implode('`,`', $fields));
-    }
-
-    public function escValuesForInsert(array $values): string
-    {
-        $values = array_values(
-            array_map('\GeminiLabs\SiteReviews\Helpers\Cast::toString', array_map('esc_sql', $values))
-        );
-        return sprintf("('%s')", implode("','", $values));
+        return implode(',', array_fill(0, count($values), $placeholder));
     }
 
     /**
@@ -72,6 +67,17 @@ trait Sql
         glsr()->action("database/sql/{$handle}", $statement);
         glsr()->action('database/sql', $statement, $handle);
         return $statement;
+    }
+
+    /**
+     * Pass a statement that has run to the hooks of sql().
+     */
+    public function sqlExecuted(string $statement): void
+    {
+        $handle = $this->sqlHandle();
+        $statement = glsr()->filterString("database/sql/{$handle}", $statement);
+        glsr()->action("database/sql/{$handle}", $statement);
+        glsr()->action('database/sql', $statement, $handle);
     }
 
     public function sqlJoin(array $additional = []): string

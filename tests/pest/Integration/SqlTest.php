@@ -1,27 +1,17 @@
 <?php
 
 use GeminiLabs\SiteReviews\Database\Query;
-use GeminiLabs\SiteReviews\Database\Sql;
 use GeminiLabs\SiteReviews\Defaults\ReviewsDefaults;
 
 use function GeminiLabs\SiteReviews\Tests\createPost;
 use function GeminiLabs\SiteReviews\Tests\createTerm;
 use function GeminiLabs\SiteReviews\Tests\createUser;
 
-// uses() puts the Sql trait on the test case, to reach escFieldsForInsert() and
-// escValuesForInsert().
-uses(Sql::class);
-
-test('esc fields for insert', function () {
-    $fields = ['field1', 'field2', 'field3'];
-    $result = $this->escFieldsForInsert($fields);
-    expect($result)->toBe("(`field1`,`field2`,`field3`)");
-});
-
-test('esc values for insert', function () {
-    $values = ['value1', 'value2', "value'3"];
-    $result = $this->escValuesForInsert($values);
-    expect($result)->toBe("('value1','value2','value\\'3')");
+test('there is a placeholder for each value, separated by commas', function () {
+    expect(glsr(Query::class)->placeholders(['one', 'two', 'three']))->toBe('%s,%s,%s')
+        ->and(glsr(Query::class)->placeholders([4, 5], '%d'))->toBe('%d,%d')
+        ->and(glsr(Query::class)->placeholders(['name' => 'x', 'rating' => 5], '%i'))->toBe('%i,%i')
+        ->and(glsr(Query::class)->placeholders([]))->toBe('');
 });
 
 test('sql join', function () {

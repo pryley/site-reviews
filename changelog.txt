@@ -58,6 +58,8 @@
 - Removed the names that version 5.0 replaced from the shortcode options, the review form fields and the arguments of the helper functions: `assign_to`, `assigned_to`, `category` and `user`; use `assigned_posts`, `assigned_terms` and `assigned_users`
 - Removed the `glsr_calculate_ratings` and `glsr_get_rating` helper functions that version 5.0 deprecated; use `glsr_get_ratings` in place of `glsr_get_rating`
 - Removed the `site-reviews/pagination/popstate` Javascript event, use the `popstate` event of the browser instead
+- Removed the unused `escFieldsForInsert` and `escValuesForInsert` methods of the `Database\Query` class
+- Removed the unused `join` method of the `Helpers\Str` class
 - Removed the tippy.js library from the admin script: the tooltips use the Popover API of the browser, and `GLSR.Tippy` has no replacement
 - Renamed the `Compatibility` PHP class to `Helpers\Hook`
 

@@ -82,13 +82,6 @@ class Str
         return substr(wp_hash($value, 'nonce'), 0, max(8, $maxLength));
     }
 
-    public static function join(array $values, bool $quoted = false): string
-    {
-        return $quoted
-            ? "'".implode("','", $values)."'"
-            : implode(', ', $values);
-    }
-
     public static function mask(string $string, int $preserveStart = 0, int $preserveEnd = 0, int $maxLength = 13): string
     {
         $encoding = 'UTF-8';

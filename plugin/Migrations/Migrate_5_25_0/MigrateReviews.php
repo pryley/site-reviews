@@ -150,6 +150,7 @@ class MigrateReviews implements MigrateContract
     {
         glsr(Database::class)->beginTransaction('ratings');
         $offset = 0;
+        $query = glsr(Query::class);
         while (true) {
             $postIdSql = "
                 SELECT ID
@@ -159,23 +160,22 @@ class MigrateReviews implements MigrateContract
                 LIMIT %d, %d
             ";
             $postIds = glsr(Database::class)->dbGetCol(
-                glsr(Query::class)->sql($postIdSql, glsr()->post_type, $offset, $this->limit),
+                $query->sql($postIdSql, glsr()->post_type, $offset, $this->limit),
             );
             if (empty($postIds)) {
                 break;
             }
-            $postIds = implode(',', $postIds);
-            $sql = glsr(Query::class)->sql("
+            $sql = $query->sql("
                 SELECT p.ID, m.meta_key AS mk, m.meta_value AS mv, CAST(IF(p.post_status = 'publish', 1, 0) AS UNSIGNED) AS is_approved
                 FROM table|posts AS p
                 LEFT JOIN table|postmeta AS m ON (m.post_id = p.ID)
-                WHERE p.ID IN ({$postIds})
+                WHERE p.ID IN ({$query->placeholders($postIds, '%d')})
                 AND NOT EXISTS (
                     SELECT r.review_id
                     FROM table|ratings AS r
                     WHERE r.review_id = p.ID
                 )
-            ");
+            ", ...array_values($postIds));
             $results = glsr(Database::class)->dbGetResults($sql, \OBJECT);
             if (!empty($results)) {
                 $values = $this->parseRatings($results);
