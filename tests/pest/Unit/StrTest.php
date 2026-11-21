@@ -80,13 +80,6 @@ test('hash', function () {
     expect(Str::hash('123', 12))->toEqual(substr($hash, 0, 12));
 });
 
-test('join', function () {
-    expect(Str::join(['1']))->toEqual('1');
-    expect(Str::join(['1'], true))->toEqual("'1'");
-    expect(Str::join(['1', '2']))->toEqual('1, 2');
-    expect(Str::join(['1', '2'], true))->toEqual("'1','2'");
-});
-
 test('mask', function () {
     $string = 'abcdefghijklmnopqrstuvwxyz';
     expect(Str::mask($string))->toEqual('*************');

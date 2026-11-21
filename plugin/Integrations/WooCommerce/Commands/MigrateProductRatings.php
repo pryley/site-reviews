@@ -60,15 +60,16 @@ class MigrateProductRatings extends AbstractCommand
      */
     protected function deleteTerms(array $ttids): int
     {
-        $in = implode(',', $ttids);
-        $sql = glsr(Query::class)->sql("
+        $ttids = array_values($ttids);
+        $query = glsr(Query::class);
+        $sql = $query->sql("
             DELETE tr
             FROM table|term_relationships AS tr
             INNER JOIN table|posts AS p ON (p.ID = tr.object_id)
             WHERE 1=1
             AND p.post_type = 'product'
-            AND tr.term_taxonomy_id IN ({$in})
-        ");
+            AND tr.term_taxonomy_id IN ({$query->placeholders($ttids, '%d')})
+        ", ...$ttids);
         $results = glsr(Database::class)->dbQuery($sql);
         return Cast::toInt($results);
     }

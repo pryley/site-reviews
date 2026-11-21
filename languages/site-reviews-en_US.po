@@ -209,7 +209,7 @@ msgstr "This field requires a valid website URL (make sure it starts with http o
 msgid "The review could not be submitted because this browser is too old. Please try again with a modern browser."
 msgstr "The review could not be submitted because this browser is too old. Please try again with a modern browser."
 
-#: plugin/Helpers/Str.php:111
+#: plugin/Helpers/Str.php:104
 msgid "and"
 msgstr "and"
 
@@ -2424,8 +2424,8 @@ msgid "Enabling this option will persist field values entered into the review fo
 msgstr "Enabling this option will persist field values entered into the review form until either the review is submitted or the browser tab or window is closed."
 
 #: plugin/Controllers/Api/Version1/RestSearchController.php:97
-#: plugin/Database.php:229
-#: plugin/Database/Search/SearchPosts.php:24
+#: plugin/Database.php:247
+#: plugin/Database/Search/SearchPosts.php:23
 msgctxt "admin-text"
 msgid "(no title)"
 msgstr "(no title)"
@@ -8516,7 +8516,7 @@ msgstr ""
 
 #. translators: %1$d: number of reviews processed, %2$d: total number of reviews
 #: plugin/Commands/ImportReviews.php:32
-#: plugin/Integrations/WooCommerce/Commands/ImportProductReviews.php:65
+#: plugin/Integrations/WooCommerce/Commands/ImportProductReviews.php:64
 #, php-format
 msgctxt "admin-text"
 msgid "Processed %1$d of %2$d reviews"

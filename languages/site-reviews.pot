@@ -3006,7 +3006,7 @@ msgstr ""
 
 #. translators: %1$d: number of reviews processed, %2$d: total number of reviews
 #: plugin/Commands/ImportReviews.php:32
-#: plugin/Integrations/WooCommerce/Commands/ImportProductReviews.php:65
+#: plugin/Integrations/WooCommerce/Commands/ImportProductReviews.php:64
 #, php-format
 msgctxt "admin-text"
 msgid "Processed %1$d of %2$d reviews"
@@ -3684,8 +3684,8 @@ msgid "The status could not be changed."
 msgstr ""
 
 #: plugin/Controllers/Api/Version1/RestSearchController.php:97
-#: plugin/Database.php:229
-#: plugin/Database/Search/SearchPosts.php:24
+#: plugin/Database.php:247
+#: plugin/Database/Search/SearchPosts.php:23
 msgctxt "admin-text"
 msgid "(no title)"
 msgstr ""
@@ -5116,7 +5116,7 @@ msgstr ""
 msgid "The review could not be submitted because this browser is too old. Please try again with a modern browser."
 msgstr ""
 
-#: plugin/Helpers/Str.php:111
+#: plugin/Helpers/Str.php:104
 msgid "and"
 msgstr ""
 

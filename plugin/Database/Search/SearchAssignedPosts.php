@@ -4,7 +4,6 @@ namespace GeminiLabs\SiteReviews\Database\Search;
 
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Query;
-use GeminiLabs\SiteReviews\Helpers\Str;
 
 class SearchAssignedPosts extends AbstractSearch
 {
@@ -17,7 +16,10 @@ class SearchAssignedPosts extends AbstractSearch
         return $posts;
     }
 
-    protected function postStatuses(): string
+    /**
+     * @return string[]
+     */
+    protected function postStatuses(): array
     {
         $statuses = array_keys(get_post_stati([
             'protected' => true,
@@ -25,42 +27,50 @@ class SearchAssignedPosts extends AbstractSearch
         ]));
         $statuses[] = 'private';
         $statuses[] = 'publish';
-        $statuses = glsr()->filterArray('search/posts/post_status', $statuses, 'assigned_posts');
-        return Str::join($statuses, true);
+        return glsr()->filterArrayUniqueString('search/posts/post_status', $statuses, 'assigned_posts');
     }
 
     protected function searchById(int $searchId): array
     {
-        $sql = "
-            SELECT p.ID as id, p.post_title as name
-            FROM table|posts AS p
-            INNER JOIN table|assigned_posts AS ap ON (ap.post_id = p.ID)
-            WHERE 1=1
-            AND ap.post_id = %d
-            AND p.post_status IN ({$this->postStatuses()})
-            GROUP BY p.ID
-        ";
+        $statuses = $this->postStatuses();
+        if (empty($statuses)) {
+            return []; // needs at least one post status
+        }
+        $query = glsr(Query::class);
         return (array) glsr(Database::class)->dbGetResults(
-            glsr(Query::class)->sql($sql, $searchId)
+            $query->sql("
+                SELECT p.ID as id, p.post_title as name
+                FROM table|posts AS p
+                INNER JOIN table|assigned_posts AS ap ON (ap.post_id = p.ID)
+                WHERE 1=1
+                AND ap.post_id = %d
+                AND p.post_status IN ({$query->placeholders($statuses)})
+                GROUP BY p.ID
+            ", $searchId, ...$statuses)
         );
     }
 
     protected function searchByTerm(string $searchTerm): array
     {
+        $statuses = $this->postStatuses();
+        if (empty($statuses)) {
+            return []; // needs at least one post status
+        }
+        $query = glsr(Query::class);
         $like = '%'.$this->db->esc_like($searchTerm).'%';
-        $sql = "
-            SELECT p.ID as id, p.post_title as name
-            FROM table|posts AS p
-            INNER JOIN table|assigned_posts AS ap ON (ap.post_id = p.ID)
-            WHERE 1=1
-            AND p.post_title LIKE %s
-            AND p.post_status IN ({$this->postStatuses()})
-            GROUP BY p.ID
-            ORDER BY p.post_title LIKE %s DESC, p.post_date DESC
-            LIMIT 20
-        ";
+        $args = [$like, ...$statuses, $like]; // order is intentional
         return (array) glsr(Database::class)->dbGetResults(
-            glsr(Query::class)->sql($sql, $like, $like)
+            $query->sql("
+                SELECT p.ID as id, p.post_title as name
+                FROM table|posts AS p
+                INNER JOIN table|assigned_posts AS ap ON (ap.post_id = p.ID)
+                WHERE 1=1
+                AND p.post_title LIKE %s
+                AND p.post_status IN ({$query->placeholders($statuses)})
+                GROUP BY p.ID
+                ORDER BY p.post_title LIKE %s DESC, p.post_date DESC
+                LIMIT 20
+            ", ...$args)
         );
     }
 }
