@@ -214,7 +214,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 = 9.0.0 (unreleased) =
 
 - Added a [CODE SNIPPET] label to Console entries caused by custom code in the theme or a code snippet plugin
-- Added a "Compatibility Mode" setting that keeps add-ons and code snippets written for earlier versions of Site Reviews working (enabled by default)
+- Added a "Compatibility Mode" setting that keeps add-ons and code snippets written for earlier versions of Site Reviews working, and blocks saved before version 8.0 (enabled by default)
 - Added a confirmation popup to the Rollback Plugin tool
 - Added a "Debug Mode" setting that writes information about Site Reviews to the browser console, and warns when custom code uses an older Javascript name
 - Added a Javascript API for developers (the `GLSR` object), see the Upgrade Guide for what has changed
@@ -245,6 +245,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed colors saved as rgb, rgba or hsl being removed from a shortcode's style
 - Fixed MultilingualPress copying review images outside of the "site-reviews" uploads folder
 - Fixed MultilingualPress leaving out the categories of a review submitted by a visitor when it is copied to the review's translations
+- Fixed the block editor leaving out the assignments, hidden fields and schema setting of a block saved before version 8.0
 - Fixed the Contact Form 7 style's inputs missing the classes Contact Form 7 gives each input type
 - Fixed the default settings of an addon not applying until its settings are saved
 - Fixed the "Enable Session Storage" setting being applied to the Review Form block's preview in the block editor
@@ -253,6 +254,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed the location shown on Console entries logged from a hook callback
 - Fixed the next page of reviews and the response to a submitted review being in the site's default language on a Polylang page
 - Fixed the plugin requirement notice not finding a plugin whose folder was renamed
+- Fixed the schema setting of a Latest Reviews or Rating Summary block saved before version 8.0 being ignored
 - Fixed the search fields of the blocks not searching for an ID that is a single digit
 - Fixed the search fields of the blocks opening their results whenever they took the focus, and the results pushing the settings below them down
 - Fixed the search in a block's assignment fields being ignored when it was typed before the field had finished loading
@@ -263,6 +265,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Removed the option to combine the plugin's stylesheets and scripts with its addons' into one file; the `site-reviews/optimize/css` and `site-reviews/optimize/js` filter hooks are deprecated and do nothing
 - Removed the fallbacks for the hook names and template tags that version 5.0 replaced: `site-reviews/review/response`, `site-reviews/reviews/reviews-wrapper`, `site-reviews/review-table/filter`, `site-reviews/config/forms/submission-form`, `site-reviews/submission-form/order`, `{{ review_id }}` and `{{ assigned_to }}`, and the `site-reviews/support/deprecated/v5` filter hook
 - Removed the names that version 5.0 replaced from the shortcode options, the review form fields and the arguments of the helper functions: `assign_to`, `assigned_to`, `category` and `user`; use `assigned_posts`, `assigned_terms` and `assigned_users`
+- Removed the `glsr_calculate_ratings` and `glsr_get_rating` helper functions that version 5.0 deprecated; use `glsr_get_ratings` in place of `glsr_get_rating`
 - Removed the `site-reviews/pagination/popstate` Javascript event, use the `popstate` event of the browser instead
 - Removed the tippy.js library from the admin script: the tooltips use the Popover API of the browser, and `GLSR.Tippy` has no replacement
 - Renamed the `Compatibility` PHP class to `Helpers\Hook`
