@@ -10,7 +10,7 @@ class Router implements ControllerContract
     use HookProxy;
 
     /**
-     * A routed admin GET request will look like this: /wp-admin/?glsr_=.
+     * @example /wp-admin/?glsr_=
      *
      * @action admin_init
      */
@@ -31,7 +31,7 @@ class Router implements ControllerContract
         if (!$this->isValidRequest($request)) {
             return;
         }
-        check_admin_referer($request->_action); // die() called if nonce is invalid, assumes _wpnonce
+        check_admin_referer($request->_action); // dies if the _wpnonce field is invalid
         if (!$this->lockRequest($request)) {
             return;
         }
@@ -53,7 +53,7 @@ class Router implements ControllerContract
     }
 
     /**
-     * A routed public GET request will look like this: ?glsr_=.
+     * @example /?glsr_=
      *
      * @action parse_request
      */
@@ -74,7 +74,7 @@ class Router implements ControllerContract
             return;
         }
         if ($this->isRestRequest()) {
-            return; // Api\Version1 owns REST submissions; see isRestRequest()
+            return; // the REST API handles the submission
         }
         $request = Request::inputPost();
         if (!$this->isValidRequest($request)) {
@@ -122,19 +122,49 @@ class Router implements ControllerContract
     protected function get(string $type, Request $request): void
     {
         $hook = "route/get/{$type}/{$request->action}";
-        glsr()->action('route/request', $request, $hook);
+        glsr()->action('route/request', $request, $hook); // do this before isRouted()
         if (!$this->isRouted($hook)) {
             glsr_log()->warning("Unknown {$type} router GET request: {$request->action}");
+            return;
+        }
+        if ('admin' === $type && !$this->isPermitted($hook)) {
             return;
         }
         glsr()->action($hook, $request);
     }
 
     /**
-     * Whether anything is listening on a route.
-     *
-     * It is asked AFTER the route/request action has fired, so that an addon which
-     * registers its own route from there still counts as a listener.
+     * If the user has the capability that the admin route asks for.
+     */
+    protected function isPermitted(string $hook): bool
+    {
+        $capabilities = glsr()->filterArray('router/admin/capabilities', [
+            'route/admin/clear-console' => glsr()->getPermission('tools', 'console'),
+            'route/admin/console-level' => glsr()->getPermission('tools', 'console'),
+            'route/admin/convert-table-engine' => glsr()->getPermission('settings'),
+            'route/admin/download-console' => glsr()->getPermission('tools', 'console'),
+            'route/admin/download-csv-template' => glsr()->getPermission('tools', 'general'),
+            'route/admin/download-system-info' => glsr()->getPermission('tools', 'system-info'),
+            'route/admin/export-reviews' => glsr()->getPermission('tools', 'general'),
+            'route/admin/export-settings' => glsr()->getPermission('settings'),
+            'route/admin/import-settings' => glsr()->getPermission('settings'),
+            'route/admin/ip-address-detection' => glsr()->getPermission('settings'),
+            'route/admin/migrate-plugin' => glsr()->getPermission('settings'),
+            'route/admin/repair-permissions' => 'edit_users',
+            'route/admin/repair-review-relations' => glsr()->getPermission('settings'),
+            'route/admin/reset-assigned-meta' => glsr()->getPermission('settings'),
+            'route/get/admin/approve' => glsr(Role::class)->capability('publish_posts'),
+        ]);
+        $capability = $capabilities[$hook] ?? '';
+        if (!is_string($capability) || '' === $capability) {
+            glsr_log()->warning("The admin route [{$hook}] has no capability set.");
+            return false;
+        }
+        return glsr()->can($capability);
+    }
+
+    /**
+     * If anything is listening on the route.
      */
     protected function isRouted(string $hook): bool
     {
@@ -142,25 +172,22 @@ class Router implements ControllerContract
     }
 
     /**
-     * Whether the request targets the REST API. This route runs on `init`, which fires
-     * before `parse_request` defines REST_REQUEST, so wp_is_serving_rest_request() cannot
-     * answer yet. A REST review submission carries the form's own _action field; without
-     * this check the no-JS fallback route would consume it before the REST server dispatches.
+     * If the request is for the REST API.
      */
     protected function isRestRequest(): bool
     {
+        // We can't use wp_is_serving_rest_request() here because REST_REQUEST
+        // is not defined before parse_request and the route runs on init.
         if (!empty(filter_input(\INPUT_GET, 'rest_route'))) {
-            return true; // plain permalinks
+            return true; // the REST URL of plain permalinks
         }
-        // Plain permalinks: the REST API is only addressable with ?rest_route=,
-        // and rest_url() is home_url('index.php?rest_route=/') — its path would
-        // classify every /index.php request as REST.
+        // plain permalinks give rest_url() the /index.php path
         if (!get_option('permalink_structure')) {
             return false;
         }
         $restPath = (string) parse_url(rest_url(), \PHP_URL_PATH);
         if (in_array($restPath, ['', '/'])) {
-            return false; // a filtered rest_url with no path: only ?rest_route= reaches the REST API
+            return false; // a filter left rest_url() without a path
         }
         // wp_fix_server_vars() corrects $_SERVER only
         $requestPath = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), \PHP_URL_PATH);
@@ -174,8 +201,7 @@ class Router implements ControllerContract
 
     protected function isValidPublicNonce(Request $request): bool
     {
-        // only require a nonce for public requests if user is logged in, this avoids
-        // potential caching issues since unauthenticated requests should nenever be destructive.
+        // only a logged in user needs a nonce
         if (is_user_logged_in() && !wp_verify_nonce($request->_nonce, $request->_action)) {
             glsr_log()->warning('nonce check failed for public request')->debug($request);
             return false;
@@ -194,9 +220,12 @@ class Router implements ControllerContract
     protected function post(string $type, Request $request): void
     {
         $hook = "route/{$type}/{$request->_action}";
-        glsr()->action('route/request', $request, $hook);
+        glsr()->action('route/request', $request, $hook); // do this before isRouted()
         if (!$this->isRouted($hook)) {
             glsr_log()->warning("Unknown {$type} router POST request: {$request->_action}");
+            return;
+        }
+        if ('admin' === $type && !$this->isPermitted($hook)) {
             return;
         }
         glsr()->action($hook, $request);
