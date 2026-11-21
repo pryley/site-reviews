@@ -272,18 +272,17 @@ class GeolocateReviews extends AbstractCommand
     protected function resultsGenerator(array $ipAddresses): \Generator
     {
         $ipChunks = array_chunk($ipAddresses, static::BATCH_SIZE);
+        $query = glsr(Query::class);
         foreach ($ipChunks as $chunk) {
             $offset = 0;
-            $placeholders = implode(',', array_fill(0, count($chunk), '%s'));
             do {
-                $sql = "
+                $sql = $query->sql("
                     SELECT ip_address, ID AS rating_id, review_id
                     FROM table|ratings
-                    WHERE ip_address IN ($placeholders)
+                    WHERE ip_address IN ({$query->placeholders($chunk)})
                     LIMIT %d OFFSET %d
-                ";
-                $query = glsr(Query::class)->sql($sql, array_merge($chunk, [static::ROW_BATCH_SIZE, $offset]));
-                $results = glsr(Database::class)->dbGetResults($query, \ARRAY_A);
+                ", array_merge($chunk, [static::ROW_BATCH_SIZE, $offset]));
+                $results = glsr(Database::class)->dbGetResults($sql, \ARRAY_A);
                 foreach ($results as $row) {
                     yield $row;
                 }

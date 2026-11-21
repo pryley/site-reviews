@@ -5,7 +5,6 @@ namespace GeminiLabs\SiteReviews\Database\Search;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Helper;
-use GeminiLabs\SiteReviews\Helpers\Str;
 
 class SearchPosts extends AbstractSearch
 {
@@ -30,14 +29,19 @@ class SearchPosts extends AbstractSearch
         }, '');
     }
 
-    protected function postStatuses(): string
+    /**
+     * @return string[]
+     */
+    protected function postStatuses(): array
     {
         $statuses = ['publish'];
-        $statuses = glsr()->filterArray('search/posts/post_status', $statuses, 'posts');
-        return Str::join($statuses, true);
+        return glsr()->filterArrayUniqueString('search/posts/post_status', $statuses, 'posts');
     }
 
-    protected function postTypes(): string
+    /**
+     * @return string[]
+     */
+    protected function postTypes(): array
     {
         $types = array_keys(get_post_types([
             '_builtin' => false,
@@ -45,40 +49,56 @@ class SearchPosts extends AbstractSearch
         ]));
         $types[] = 'post';
         $types[] = 'page';
-        $types = glsr()->filterArray('search/posts/post_type', $types);
-        return Str::join($types, true);
+        return glsr()->filterArrayUniqueString('search/posts/post_type', $types);
     }
 
     protected function searchById(int $searchId): array
     {
-        $sql = "
-            SELECT p.ID AS id, p.post_title AS name
-            FROM table|posts AS p
-            WHERE 1=1
-            AND p.ID = %d
-            AND p.post_type IN ({$this->postTypes()})
-            AND p.post_status IN ({$this->postStatuses()})
-        ";
+        $statuses = $this->postStatuses();
+        if (empty($statuses)) {
+            return []; // needs at least one post status
+        }
+        $types = $this->postTypes();
+        if (empty($types)) {
+            return []; // needs at least one post type
+        }
+        $query = glsr(Query::class);
         return (array) glsr(Database::class)->dbGetResults(
-            glsr(Query::class)->sql($sql, $searchId)
+            $query->sql("
+                SELECT p.ID AS id, p.post_title AS name
+                FROM table|posts AS p
+                WHERE 1=1
+                AND p.ID = %d
+                AND p.post_type IN ({$query->placeholders($types)})
+                AND p.post_status IN ({$query->placeholders($statuses)})
+            ", $searchId, ...$types, ...$statuses)
         );
     }
 
     protected function searchByTerm(string $searchTerm): array
     {
+        $statuses = $this->postStatuses();
+        if (empty($statuses)) {
+            return []; // needs at least one post status
+        }
+        $types = $this->postTypes();
+        if (empty($types)) {
+            return []; // needs at least one post type
+        }
         $like = '%'.$this->db->esc_like($searchTerm).'%';
-        $sql = "
-            SELECT p.ID AS id, p.post_title AS name
-            FROM table|posts AS p
-            WHERE 1=1
-            AND p.post_title LIKE %s
-            AND p.post_type IN ({$this->postTypes()})
-            AND p.post_status IN ({$this->postStatuses()})
-            ORDER BY p.post_title LIKE %s DESC, p.post_date DESC
-            LIMIT 0, 20
-        ";
+        $query = glsr(Query::class);
+        $args = [$like, ...$types, ...$statuses, $like]; // order is intentional
         return (array) glsr(Database::class)->dbGetResults(
-            glsr(Query::class)->sql($sql, $like, $like)
+            $query->sql("
+                SELECT p.ID AS id, p.post_title AS name
+                FROM table|posts AS p
+                WHERE 1=1
+                AND p.post_title LIKE %s
+                AND p.post_type IN ({$query->placeholders($types)})
+                AND p.post_status IN ({$query->placeholders($statuses)})
+                ORDER BY p.post_title LIKE %s DESC, p.post_date DESC
+                LIMIT 0, 20
+            ", ...$args)
         );
     }
 }

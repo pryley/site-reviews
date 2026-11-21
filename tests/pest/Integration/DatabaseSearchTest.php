@@ -19,6 +19,8 @@ use function GeminiLabs\SiteReviews\Tests\resetPluginState;
  *   SearchAssignedPosts / SearchAssignedUsers   only among posts/users a review is ALREADY assigned
  *                                               to — finding the thing reviewed or the reviewer, not
  *                                               browsing the whole site.
+ *   SearchPosts                                 any post of a searchable type, in the statuses and
+ *                                               types its two filters give.
  *   SearchUsers                                 any user, for the "assign to user" box.
  */
 
@@ -57,6 +59,49 @@ test('a post with no review assigned to it is not offered', function () {
     createPost(['post_title' => 'The Grand Hotel']); // exists, but nobody reviewed it
 
     expect(glsr(Database::class)->searchAssignedPosts('Grand')->posts())->toBe([]);
+});
+
+test('the assigned post search follows the post statuses of its filter', function () {
+    $postId = createPost(['post_title' => 'The Grand Hotel']);
+    createReview(['assigned_posts' => $postId]);
+    expect(glsr(Database::class)->searchAssignedPosts('Grand')->posts())->toHaveCount(1);
+
+    add_filter('site-reviews/search/posts/post_status', fn ($statuses, $search) => 'assigned_posts' === $search ? ['draft'] : $statuses, 10, 2);
+    expect(glsr(Database::class)->searchAssignedPosts('Grand')->posts())->toBe([])
+        ->and(glsr(Database::class)->searchAssignedPosts((string) $postId)->posts())->toBe([]);
+
+    add_filter('site-reviews/search/posts/post_status', '__return_empty_array', 20);
+    expect(glsr(Database::class)->searchAssignedPosts('Grand')->posts())->toBe([]); // no status is no post, not a failed statement
+});
+
+/*
+ * Posts.
+ */
+
+test('the post search finds a published post by name and by its id, and no draft', function () {
+    $postId = createPost(['post_title' => 'The Grand Hotel']);
+    createPost(['post_status' => 'draft', 'post_title' => 'The Grand Opening']);
+
+    $byName = glsr(Database::class)->searchPosts('Grand')->posts();
+    $byId = glsr(Database::class)->searchPosts((string) $postId)->posts();
+
+    expect($byName)->toHaveCount(1)
+        ->and($byName[0]->ID)->toBe($postId)
+        ->and($byId)->toHaveCount(1)
+        ->and($byId[0]->ID)->toBe($postId);
+});
+
+test('a post status and a post type that a filter adds are values of the statement, never a part of it', function () {
+    $draftId = createPost(['post_status' => 'draft', 'post_title' => 'The Grand Hotel']);
+    $value = "x') OR ('1'='1"; // written into the statement, this matches every post
+    add_filter('site-reviews/search/posts/post_status', fn ($statuses) => array_merge($statuses, [$value]));
+    add_filter('site-reviews/search/posts/post_type', fn ($types) => array_merge($types, [$value]));
+
+    expect(glsr(Database::class)->searchPosts('Grand')->posts())->toBe([])
+        ->and(glsr(Database::class)->searchPosts((string) $draftId)->posts())->toBe([]);
+
+    add_filter('site-reviews/search/posts/post_status', fn ($statuses) => array_merge($statuses, ['draft']));
+    expect(glsr(Database::class)->searchPosts('Grand')->posts())->toHaveCount(1); // a status the filter adds is searched
 });
 
 /*
