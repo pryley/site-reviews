@@ -12,6 +12,8 @@ use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 abstract class AbstractFieldElement implements FieldElementContract
 {
+    public const MAX_LENGTH = 250; // the most characters a value of the element may hold, 0 when it isn't limited
+
     protected FieldContract $field;
 
     public function __construct(FieldContract $field)
@@ -32,6 +34,11 @@ abstract class AbstractFieldElement implements FieldElementContract
     public function defaults(): array
     {
         return [];
+    }
+
+    public function maxLength(): int
+    {
+        return static::MAX_LENGTH;
     }
 
     public function merge(): void

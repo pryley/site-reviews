@@ -367,6 +367,128 @@ test('a forged proxy header does not get a blacklisted visitor past the ip black
         ->and($response->data->message)->toEqual($this->messageFailedBlacklist);
 });
 
+/*
+ * The length a visitor may type: 250 characters in a text field and 10,000 in a textarea.
+ */
+
+test('the review form allows 250 characters in a text field and 10,000 in the review', function () {
+    $form = do_shortcode('[site_reviews_form]');
+    expect($form)->toMatch('~<input[^>]*name="site-reviews&#091;title&#093;"[^>]*maxlength="250"~')
+        ->and($form)->toMatch('~<input[^>]*name="site-reviews&#091;name&#093;"[^>]*maxlength="250"~')
+        ->and($form)->toMatch('~<input[^>]*name="site-reviews&#091;email&#093;"[^>]*maxlength="100"~')
+        ->and($form)->toMatch('~<textarea[^>]*name="site-reviews&#091;content&#093;"[^>]*maxlength="10000"~');
+
+    $refused = $this->submitValues(['content' => str_repeat('x', 10001), 'title' => str_repeat('t', 251)]);
+    expect($refused->success)->toBeFalse()
+        ->and($refused->data->errors->content[0])->toBe('This field allows a maximum of 10000 characters.')
+        ->and($refused->data->errors->title[0])->toBe('This field allows a maximum of 250 characters.');
+    expect($this->submitValues(['content' => str_repeat('x', 10000), 'title' => str_repeat('t', 250)])->success)->toBeTrue();
+});
+
+test('the name, email and url of a review are limited to their columns', function () {
+    expect($this->submitValues(['name' => str_repeat('n', 251)])->data->errors->name[0])->toBe('This field allows a maximum of 250 characters.')
+        ->and($this->submitValues(['email' => str_repeat('e', 90).'@example.org'])->data->errors->email[0])->toBe('This field allows a maximum of 100 characters.')
+        ->and($this->submitValues(['name' => str_repeat('n', 250)])->success)->toBeTrue();
+});
+
+test('a custom field is limited by its type, in the form and in the submission', function () {
+    add_filter('site-reviews/config/forms/review-form', fn (array $config) => $config + [
+        'opinion' => ['label' => 'Opinion', 'type' => 'textarea'],
+        'website' => ['label' => 'Website', 'type' => 'url'],
+        'work_email' => ['label' => 'Work email', 'type' => 'email'],
+    ]);
+    $form = do_shortcode('[site_reviews_form]');
+    expect($form)->toMatch('~<textarea[^>]*name="site-reviews&#091;opinion&#093;"[^>]*maxlength="10000"~')
+        ->and($form)->toMatch('~<input[^>]*name="site-reviews&#091;website&#093;"[^>]*maxlength="250"~')
+        ->and($form)->toMatch('~<input[^>]*name="site-reviews&#091;work_email&#093;"[^>]*maxlength="100"~');
+
+    $accepted = $this->submitValues(['opinion' => str_repeat('o', 10000), 'website' => 'https://example.org/'.str_repeat('w', 230)]);
+    expect($accepted->success)->toBeTrue()
+        ->and(mb_strlen(glsr_get_review($accepted->data->review->ID)->custom()->opinion))->toBe(10000);
+
+    $refused = $this->submitValues(['email' => 'second@example.org', 'opinion' => str_repeat('o', 10001), 'website' => 'https://example.org/'.str_repeat('w', 231), 'work_email' => str_repeat('e', 90).'@example.org']);
+    expect($refused->data->errors->opinion[0])->toBe('This field allows a maximum of 10000 characters.')
+        ->and($refused->data->errors->website[0])->toBe('This field allows a maximum of 250 characters.')
+        ->and($refused->data->errors->work_email[0])->toBe('This field allows a maximum of 100 characters.');
+});
+
+test('a field the form hides is still limited when it is posted anyway', function () {
+    // excluded is what the form prints for its hidden fields; a visitor can post one of their own
+    $refused = $this->submitValues(['excluded' => 'title', 'title' => str_repeat('t', 251)]);
+
+    expect($refused->success)->toBeFalse()
+        ->and($refused->data->errors->title[0])->toBe('This field allows a maximum of 250 characters.');
+});
+
+test('a value the form has no field for is not saved', function () {
+    $accepted = $this->submitValues(['_junk' => 'underscored', 'junk' => str_repeat('j', 1024 * 1024), 'custom_more' => 'more']);
+
+    expect($accepted->success)->toBeTrue();
+    $review = glsr_get_review($accepted->data->review->ID);
+    expect($review->custom()->toArray())->toBe([])
+        ->and(get_post_meta($review->ID, '_custom_junk', true))->toBe('')
+        ->and(get_post_meta($review->ID, '_custom__junk', true))->toBe('')
+        ->and(get_post_meta($review->ID, '_submitted', true))->not->toHaveKeys(['_junk', 'junk', 'custom_more'])
+        ->and(get_post_meta($review->ID, '_submitted', true))->toHaveKeys(['content', 'title']);
+});
+
+test('a list is allowed only where the field takes one, with at most one item per option', function () {
+    add_filter('site-reviews/config/forms/review-form', fn (array $config) => $config + [
+        'topics' => ['label' => 'Topics', 'options' => ['price' => 'Price', 'service' => 'Service', 'staff' => 'Staff'], 'type' => 'checkbox'],
+    ]);
+
+    $accepted = $this->submitValues(['topics' => ['price', 'staff']]);
+    expect($accepted->success)->toBeTrue()
+        ->and(glsr_get_review($accepted->data->review->ID)->custom()->topics)->toBe('price, staff'); // a custom field is stored as text
+
+    expect($this->submitValues(['email' => 'two@example.org', 'topics' => ['a', 'b', 'c', 'd']])->data->errors->topics[0])->toBe('Maximum value for this field is 3.')
+        ->and($this->submitValues(['email' => 'three@example.org', 'topics' => [str_repeat('x', 251)]])->data->errors->topics[0])->toBe('This field allows a maximum of 250 characters.')
+        ->and($this->submitValues(['email' => 'four@example.org', 'title' => ['a', 'b']])->data->errors->title[0])->toBe('This field allows a maximum of 250 characters.');
+});
+
+test('a text field holding a JSON list is measured as text', function () {
+    $json = wp_json_encode(array_fill(0, 100, str_repeat('x', 20))); // 2,300 characters, 100 items
+
+    expect($this->submitValues(['title' => $json])->data->errors->title[0])->toBe('This field allows a maximum of 250 characters.');
+});
+
+test('a field of a type that core has no element for is left to the feature that adds it', function () {
+    add_filter('site-reviews/config/forms/review-form', fn (array $config) => $config + [
+        'attachments' => ['label' => 'Attachments', 'type' => 'images'],
+    ]);
+
+    expect($this->submitValues(['attachments' => str_repeat('1,', 600)])->success)->toBeTrue();
+});
+
+test('a review created in code or over the REST API is not limited and keeps every custom field', function () {
+    wp_set_current_user(GeminiLabs\SiteReviews\Tests\createUser(['role' => 'administrator']));
+    $content = str_repeat('word ', 2400);
+
+    $review = glsr_create_review(['content' => $content, 'email' => 'code@example.org', 'junk' => 'kept', 'name' => str_repeat('n', 300), 'rating' => 4, 'title' => 'Long']);
+    $created = GeminiLabs\SiteReviews\Tests\restRequest('POST', '/site-reviews/v1/reviews', ['content' => $content, 'email' => 'rest@example.org', 'name' => 'Rest', 'rating' => 4, 'title' => 'Long too']);
+
+    expect(mb_strlen($review->content))->toBe(11999) // trimmed
+        ->and($review->custom()->junk)->toBe('kept')
+        ->and($created->get_status())->toBe(201);
+});
+
+test('the form limit counts a line break once, keeps a lower rule of the field and leaves a number alone', function () {
+    $lines = implode("\r\n", array_fill(0, 10, str_repeat('x', 999))); // 9,999 characters as the browser counts them
+    expect($this->submitValues(['content' => $lines, 'title' => 'Line breaks'])->success)->toBeTrue();
+
+    $lower = fn (array $config) => array_replace_recursive($config, ['title' => ['validation' => 'max:100']]);
+    add_filter('site-reviews/review-form/config', $lower);
+    $refused = $this->submitValues(['content' => 'The content of a review with a long title.', 'email' => 'two@example.org', 'title' => str_repeat('t', 150)]);
+    remove_filter('site-reviews/review-form/config', $lower);
+    expect($refused->success)->toBeFalse()
+        ->and($refused->data->errors->title[0])->toBe('This field allows a maximum of 100 characters.');
+
+    $number = fn (array $config) => array_replace_recursive($config, ['title' => ['validation' => 'number']]);
+    add_filter('site-reviews/review-form/config', $number);
+    $accepted = $this->submitValues(['content' => 'The content of a review with a number for a title.', 'email' => 'three@example.org', 'title' => '12345678']);
+    remove_filter('site-reviews/review-form/config', $number);
+    expect($accepted->success)->toBeTrue();
+});
 
 test('a review created in code inside another, or after one that failed, is created', function () {
     $long = fn (string $email) => ['content' => str_repeat('word ', 2400), 'email' => $email, 'name' => 'Code', 'rating' => 4, 'title' => 'Long'];

@@ -86,17 +86,17 @@ msgstr "Tell us your email"
 msgid "This review is based on my own experience and is my genuine opinion."
 msgstr "This review is based on my own experience and is my genuine opinion."
 
-#: plugin/Commands/CreateReview.php:221
+#: plugin/Commands/CreateReview.php:226
 #: views/pages/documentation/support/common-problems-and-solutions.php:94
 msgid "Your review could not be submitted and the error has been logged. Please notify the site administrator."
 msgstr "Your review could not be submitted and the error has been logged. Please notify the site administrator."
 
-#: plugin/Commands/CreateReview.php:225
+#: plugin/Commands/CreateReview.php:230
 #: plugin/Controllers/PublicController.php:82
 msgid "Your review has been submitted!"
 msgstr "Your review has been submitted!"
 
-#: plugin/Commands/CreateReview.php:226
+#: plugin/Commands/CreateReview.php:231
 #: plugin/Controllers/PublicController.php:83
 msgid "Your review has been submitted and is pending approval."
 msgstr "Your review has been submitted and is pending approval."
@@ -460,6 +460,7 @@ msgid "The review submission failed. Please notify the site administrator."
 msgstr "The review submission failed. Please notify the site administrator."
 
 #: plugin/Modules/Validator/DefaultValidator.php:28
+#: plugin/Modules/Validator/LengthValidator.php:38
 msgid "Please fix the form errors."
 msgstr "Please fix the form errors."
 
@@ -6197,8 +6198,8 @@ msgctxt "admin-text"
 msgid "Hide value"
 msgstr "Hide value"
 
-#: plugin/Modules/Html/FieldElements/Textarea.php:69
-#: plugin/Modules/Html/FieldElements/Textarea.php:75
+#: plugin/Modules/Html/FieldElements/Textarea.php:71
+#: plugin/Modules/Html/FieldElements/Textarea.php:77
 msgctxt "admin-text"
 msgid "Reset value to default"
 msgstr "Reset value to default"
@@ -9482,8 +9483,8 @@ msgctxt "admin-text"
 msgid "You do not have permission to change the IP address detection."
 msgstr ""
 
-#: plugin/Modules/Html/FieldElements/Textarea.php:86
 #: plugin/Modules/Html/FieldElements/Textarea.php:88
+#: plugin/Modules/Html/FieldElements/Textarea.php:90
 msgctxt "admin-text"
 msgid "Insert a tag"
 msgstr ""

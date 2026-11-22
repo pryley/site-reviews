@@ -7,6 +7,8 @@ use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 class Email extends Text
 {
+    public const MAX_LENGTH = 100; // the email column of the ratings table
+
     public function required(): array
     {
         return [

@@ -36,10 +36,8 @@ class DefaultValidator extends ValidatorAbstract
 
     public function rules(): array
     {
-        $form = new ReviewForm([], $this->request->toArray());
-        // skip fields which are conditionally hidden
-        $fields = array_filter($form->visible(), fn ($field) => !$field->is_hidden);
-        $rules = array_filter(wp_list_pluck($fields, 'validation', 'original_name'));
+        $form = $this->form ?? new ReviewForm([], $this->request->toArray());
+        $rules = $form->validationRules();
         // exclude fields omitted with the hide option
         $excluded = Arr::convertFromString($this->request->cast('excluded', 'string'));
         $rules = array_diff_key($rules, array_flip($excluded));

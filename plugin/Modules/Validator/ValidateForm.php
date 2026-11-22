@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Modules\Validator;
 
 use GeminiLabs\SiteReviews\Arguments;
+use GeminiLabs\SiteReviews\Contracts\FormContract;
 use GeminiLabs\SiteReviews\Contracts\ValidatorContract;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Request;
@@ -41,14 +42,22 @@ class ValidateForm
     }
 
     /**
+     * @param FormContract|null $form the form the request was submitted from, none for a review created in code
+     *
      * @return static
      */
-    public function validate(Request $request, array $validatorClasses = [])
+    public function validate(Request $request, array $validatorClasses = [], ?FormContract $form = null)
     {
         $this->request = $request;
         $validators = $this->validators($validatorClasses);
+        if ($form instanceof FormContract) {
+            array_unshift($validators, LengthValidator::class); // the length of every submitted value, before anything else reads them
+        }
         foreach ($validators as $validatorClass) {
-            $validator = glsr($validatorClass, ['request' => $this->request])->validate();
+            $validator = glsr($validatorClass, [
+                'form' => $form,
+                'request' => $this->request,
+            ])->validate();
             $this->request = $validator->request();
         }
         return $this;

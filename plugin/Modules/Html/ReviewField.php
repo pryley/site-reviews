@@ -160,6 +160,7 @@ class ReviewField extends Field
     {
         parent::normalize();
         $this->normalizeDataConditions();
+        $this->normalizeMaxLength();
         $this->normalizeRequired(); // do this before normalizing validation
         $this->normalizeValidation();
     }
@@ -177,6 +178,13 @@ class ReviewField extends Field
             return;
         }
         $this['data-conditions'] = wp_json_encode($conditions);
+    }
+
+    protected function normalizeMaxLength(): void
+    {
+        if ($this->maxLength() > 0) {
+            $this->maxlength = $this->maxLength(); // Attributes drops it where HTML has no maxlength
+        }
     }
 
     protected function normalizeRequired(): void
