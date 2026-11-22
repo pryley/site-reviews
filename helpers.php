@@ -153,16 +153,12 @@ function glsr_admin_link(string $path = '', $attrs = [], string $expand = ''): s
  */
 function glsr_create_review(array $values = [])
 {
-    $values = Arr::removeEmptyValues($values);
-    $request = new Request($values);
-    $review = false;
-    glsr()->store('glsr_create_review', true);
-    $command = new CreateReview($request);
-    if ($command->isRequestValid()) {
-        $review = glsr(ReviewManager::class)->create($command);
+    $request = new Request(Arr::removeEmptyValues($values));
+    $command = new CreateReview($request, false); // not a form submission
+    if ($command->validateRequest()) {
+        return glsr(ReviewManager::class)->create($command);
     }
-    glsr()->discard('glsr_create_review');
-    return $review;
+    return false;
 }
 
 /**

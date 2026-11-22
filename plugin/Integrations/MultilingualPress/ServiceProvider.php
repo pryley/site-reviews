@@ -42,7 +42,7 @@ class ServiceProvider implements ModuleServiceProvider
         glsr(Hooks::class)->hook(RelationController::class, [
             ['filterSyncedMetaKeys', 'multilingualpress.sync_post_meta_keys', 10, 2],
             ['onBulkEditReviews', 'bulk_edit_posts', 10, 2],
-            ['onFrontendCreated', 'site-reviews/review/created', 20],
+            ['onFrontendCreated', 'site-reviews/review/created', 20, 2],
             ['onFrontendTransitioned', 'site-reviews/review/transitioned', 10, 3],
             ['onFrontendUpdated', 'site-reviews/review/updated', 20],
             ['onGeolocated', 'site-reviews/review/geolocated', 10, 2],

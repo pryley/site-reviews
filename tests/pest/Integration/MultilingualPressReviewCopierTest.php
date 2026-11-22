@@ -1,8 +1,11 @@
 <?php
 
+use GeminiLabs\SiteReviews\Commands\CreateReview;
 use GeminiLabs\SiteReviews\Defaults\CustomFieldsDefaults;
+use GeminiLabs\SiteReviews\Integrations\MultilingualPress\Controllers\RelationController;
 use GeminiLabs\SiteReviews\Integrations\MultilingualPress\RelationSaveHelper;
 use GeminiLabs\SiteReviews\Integrations\MultilingualPress\ReviewCopier;
+use GeminiLabs\SiteReviews\Request;
 use Inpsyde\MultilingualPress\TranslationUi\Post\RelationshipContext;
 
 use function GeminiLabs\SiteReviews\Tests\createPost;
@@ -151,4 +154,18 @@ test('a listener on the sync-review filter can release a custom field value from
     remove_filter('site-reviews/defaults/sync-review', $listener, 10);
     expect($data['pick'])->toBe('yes')
         ->and($data)->not->toHaveKey('note');
+});
+
+test('a review submitted from a form is copied to its translations, and one created in code is not', function () {
+    // copy() cannot finish here (a stub of MultilingualPress has no body), so reaching it is what is read
+    $created = createReview();
+    $submitted = createReview();
+    $values = ['content' => 'A review.', 'email' => 'jane@example.org', 'name' => 'Jane', 'rating' => 5, 'title' => 'Title'];
+
+    glsr(RelationController::class)->onFrontendCreated($created, new CreateReview(new Request($values), false));
+    expect(get_post_meta($created->ID, '_trash_the_other_posts', true))->toBe('');
+
+    expect(fn () => glsr(RelationController::class)->onFrontendCreated($submitted, new CreateReview(new Request($values))))
+        ->toThrow(TypeError::class);
+    expect(get_post_meta($submitted->ID, '_trash_the_other_posts', true))->toBe('1');
 });

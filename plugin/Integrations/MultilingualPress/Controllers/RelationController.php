@@ -2,6 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\MultilingualPress\Controllers;
 
+use GeminiLabs\SiteReviews\Commands\CreateReview;
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
 use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Defaults\AdditionalFieldsDefaults;
@@ -77,12 +78,12 @@ class RelationController extends AbstractController
     /**
      * @action site-reviews/review/created
      */
-    public function onFrontendCreated(Review $review): void
+    public function onFrontendCreated(Review $review, CreateReview $command): void
     {
         if ($this->isReviewEditor()) {
             return; // review was created on the wp_admin side
         }
-        if (glsr()->retrieve('glsr_create_review', false)) {
+        if (!$command->isFormSubmission()) {
             return; // review was created with the helper function
         }
         update_post_meta($review->ID, '_trash_the_other_posts', 1); // enable synced review deletion
