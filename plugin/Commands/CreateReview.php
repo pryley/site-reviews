@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Commands;
 
 use GeminiLabs\SiteReviews\Arguments;
+use GeminiLabs\SiteReviews\Contracts\FormContract;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Defaults\AdditionalFieldsDefaults;
 use GeminiLabs\SiteReviews\Defaults\CreateReviewDefaults;
@@ -13,6 +14,7 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Helpers\Url;
 use GeminiLabs\SiteReviews\Modules\Avatar;
+use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
 use GeminiLabs\SiteReviews\Modules\Validator\CustomValidator;
 use GeminiLabs\SiteReviews\Modules\Validator\DefaultValidator;
 use GeminiLabs\SiteReviews\Modules\Validator\DuplicateValidator;
@@ -54,6 +56,7 @@ class CreateReview extends AbstractCommand
 
     protected bool $isFormSubmission;
     protected Review $review;
+    protected ?FormContract $form = null; // the form the review was submitted from
     protected Arguments $validation;
 
     public function __construct(Request $request, bool $isFormSubmission = true)
@@ -179,7 +182,8 @@ class CreateReview extends AbstractCommand
 
     public function validateForm(): bool
     {
-        $validator = glsr(ValidateForm::class)->validate($this->request);
+        $this->form = new ReviewForm([], $this->request->toArray());
+        $validator = glsr(ValidateForm::class)->validate($this->request, [], $this->form);
         $this->validation = $validator->result();
         return $validator->isValid();
     }
@@ -200,7 +204,7 @@ class CreateReview extends AbstractCommand
             DuplicateValidator::class,
             CustomValidator::class,
         ]);
-        $validator = glsr(ValidateForm::class)->validate($request, $validators);
+        $validator = glsr(ValidateForm::class)->validate($request, $validators); // no form passed
         if ($validator->isValid()) {
             return true;
         }
@@ -218,6 +222,7 @@ class CreateReview extends AbstractCommand
 
     protected function create(): void
     {
+        $this->removeUnknownFields();
         $message = __('Your review could not be submitted and the error has been logged. Please notify the site administrator.', 'site-reviews');
         if ($review = glsr(ReviewManager::class)->create($this)) {
             $this->review = $review; // overwrite the dummy review with the submitted review
@@ -272,6 +277,29 @@ class CreateReview extends AbstractCommand
             $redirect = $fallback;
         }
         return sanitize_text_field($redirect);
+    }
+
+    /**
+     * Remove the submitted values that are not fields of the form or of the review.
+     */
+    protected function removeUnknownFields(): void
+    {
+        if (!$this->form instanceof FormContract) {
+            return; // the review was not submitted from a form
+        }
+        $allowed = array_merge(
+            array_keys($this->form->configKeyedByName()),
+            array_keys(glsr(CreateReviewDefaults::class)->defaults()),
+            array_keys(glsr(CreateReviewDefaults::class)->property('mapped')),
+            glsr(SubmittedFieldsDefaults::class)->property('guarded'),
+        );
+        $values = array_filter($this->request->toArray(),
+            fn ($key) => in_array(Str::removePrefix((string) $key, 'custom_'), $allowed, true),
+            \ARRAY_FILTER_USE_KEY
+        );
+        $this->request = new Request($values);
+        $this->custom = $this->custom();
+        $this->review = new Review($this->toArray(), false); // don't init
     }
 
     protected function setProperties(): void

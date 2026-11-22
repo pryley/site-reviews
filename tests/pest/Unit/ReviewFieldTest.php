@@ -126,7 +126,7 @@ test('build email', function () {
             '<label class="glsr-label" for="site-reviews-foobar">'.
                 '<span>Foobar</span>'.
             '</label>'.
-            '<input type="email" class="glsr-input glsr-input-email" id="site-reviews-foobar" name="site-reviews[foobar]" value="" />'.
+            '<input type="email" class="glsr-input glsr-input-email" id="site-reviews-foobar" name="site-reviews[foobar]" maxlength="100" value="" />'.
             '<div class="glsr-field-error"></div>'.
         '</div>');
 });
@@ -165,7 +165,7 @@ test('build password', function () {
             '<label class="glsr-label" for="site-reviews-foobar">'.
                 '<span>Foobar</span>'.
             '</label>'.
-            '<input type="password" class="glsr-input glsr-input-password" id="site-reviews-foobar" spellcheck="false" name="site-reviews[foobar]" autocomplete="off" value="" />'.
+            '<input type="password" class="glsr-input glsr-input-password" id="site-reviews-foobar" spellcheck="false" name="site-reviews[foobar]" autocomplete="off" maxlength="250" value="" />'.
             '<div class="glsr-field-error"></div>'.
         '</div>');
 });
@@ -360,7 +360,7 @@ test('build text', function () {
             '<label class="glsr-label" for="site-reviews-foobar">'.
                 '<span>Foobar</span>'.
             '</label>'.
-            '<input type="text" class="glsr-input glsr-input-text" id="site-reviews-foobar" name="site-reviews[foobar]" value="" />'.
+            '<input type="text" class="glsr-input glsr-input-text" id="site-reviews-foobar" name="site-reviews[foobar]" maxlength="250" value="" />'.
             '<div class="glsr-field-error"></div>'.
         '</div>');
 });
@@ -375,7 +375,7 @@ test('build textarea', function () {
             '<label class="glsr-label" for="site-reviews-foobar">'.
                 '<span>Foobar</span>'.
             '</label>'.
-            '<textarea class="glsr-textarea" id="site-reviews-foobar" name="site-reviews[foobar]" placeholder="Foobar..."></textarea>'.
+            '<textarea class="glsr-textarea" id="site-reviews-foobar" name="site-reviews[foobar]" placeholder="Foobar..." maxlength="10000"></textarea>'.
             '<div class="glsr-field-error"></div>'.
         '</div>');
 });
@@ -452,7 +452,7 @@ test('build url', function () {
             '<label class="glsr-label" for="site-reviews-foobar">'.
                 '<span>Foobar</span>'.
             '</label>'.
-            '<input type="url" class="glsr-input glsr-input-url" id="site-reviews-foobar" name="site-reviews[foobar]" value="" />'.
+            '<input type="url" class="glsr-input glsr-input-url" id="site-reviews-foobar" name="site-reviews[foobar]" maxlength="250" value="" />'.
             '<div class="glsr-field-error"></div>'.
         '</div>');
 });

@@ -27,6 +27,7 @@
 - Changed the names of the Javascript events, the previous names keep working while Compatibility Mode is enabled
 - Changed the plugin script into a small loader: a page only loads the parts it uses (the review lists, the form, the captcha, the modal), when it uses them, and a page without reviews loads none of them
 - Changed the search fields of the blocks: a multi-select field shows the selected items above its search, the arrow keys move between them and the Backspace or Delete key removes one; a single-select field is a button that opens its search and results
+- Changed the review form to allow at most 250 characters in a text field, 10,000 in a textarea, 100 in an email field and 250 in a URL field, and to save only the fields of the form
 - Changed how the plugin stylesheet loads: each reviews list, form and summary loads the styles it uses beside itself, once per page, and a page without reviews loads none; the `site-reviews` stylesheet handle is gone and the `site-reviews/assets/css` filter hook turns the stylesheets off
 - Changed Compatibility Mode to no longer keep the Javascript names that only the add-ons of earlier versions used (`GLSR.addons`, `GLSR.forms`, `GLSR.pagination`), since those add-ons do not run on this version
 - Changed the website address sent to the license server by a sub-site of a network with its own domain: it is now the sub-site's address instead of the network's, and its saved licenses are activated for it once

@@ -8,11 +8,11 @@
         </button>
     </h3>
     <div id="faq-limit-review-length" class="inside">
-        <p>To limit the allowed length of submitted reviews, use the following filter hooks in your theme's <code>functions.php</code> file:</p>
+        <p>To restrict the review to a specific number of characters, use the following filter hooks in your theme's <code>functions.php</code> file.</p>
+        <p>This example changes the maximum review length to 100 characters.</p>
         <pre><code class="language-php">/**
- * Set the "maxlength" HTML attribute to limit review length to 100 characters
- * Simply change the number to your desired length.
- * Paste this in your active theme's functions.php file.
+ * Limit review length to 100 characters in the review form.
+ *
  * @param array $config
  * @return array
  */
@@ -24,9 +24,8 @@ add_filter('site-reviews/config/forms/review-form', function ($config) {
 });
 
 /**
- * Limit review length to 100 characters in the form validation
- * Simply change the number to your desired length.
- * Paste this in your active theme's functions.php file.
+ * Set the review length validation to 100 characters.
+ *
  * @param array $rules
  * @return array
  */

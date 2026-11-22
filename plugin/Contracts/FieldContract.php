@@ -67,6 +67,8 @@ interface FieldContract
 
     public function location(): string;
 
+    public function maxLength(): int;
+
     public function namePrefix(): string;
 
     public function render(): void;

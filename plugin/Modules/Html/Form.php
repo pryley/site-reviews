@@ -77,6 +77,18 @@ class Form extends \ArrayObject implements FormContract
         return [];
     }
 
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function configKeyedByName(): array
+    {
+        $fields = [];
+        foreach ($this->config as $key => $args) {
+            $fields[(string) ($args['name'] ?? $key)] = $args;
+        }
+        return $fields;
+    }
+
     public function field(string $name, array $args): FieldContract
     {
         $className = $this->fieldClass();
@@ -157,6 +169,17 @@ class Form extends \ArrayObject implements FormContract
     public function session(): Arguments
     {
         return $this->session;
+    }
+
+    /**
+     * The validation rules of the visible fields, keyed by the field name.
+     *
+     * @return array<string, string>
+     */
+    public function validationRules(): array
+    {
+        $fields = array_filter($this->visible(), fn ($field) => !$field->is_hidden); // field conditions may have hidden it
+        return array_filter(wp_list_pluck($fields, 'validation', 'original_name'));
     }
 
     /**

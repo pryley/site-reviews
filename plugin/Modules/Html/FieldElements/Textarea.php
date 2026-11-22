@@ -8,6 +8,8 @@ use GeminiLabs\SiteReviews\Modules\Html\Tooltip;
 
 class Textarea extends AbstractFieldElement
 {
+    public const MAX_LENGTH = 10000;
+
     public function defaults(): array
     {
         $locations = [
