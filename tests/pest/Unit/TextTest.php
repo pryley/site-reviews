@@ -30,6 +30,7 @@ test('escapeShortcodes encodes everything outside a complete script element', fu
 });
 
 test('escapeShortcodes encodes braces', function () {
+    // Bricks reads a brace pair in rendered output as a dynamic data tag of its own.
     expect(Text::escapeShortcodes('<p>{probe} and {probe:x}</p>'))->toBe('<p>&#123;probe&#125; and &#123;probe:x&#125;</p>');
     expect(Text::escapeShortcodes('<div data-c=\'{"a":1}\'>d</div>'))->toBe('<div data-c=\'&#123;"a":1&#125;\'>d</div>');
     $once = Text::escapeShortcodes('<a title="{b}">{c} &#123;d&#125;</a>');

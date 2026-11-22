@@ -5120,11 +5120,11 @@ msgstr ""
 msgid "and"
 msgstr ""
 
-#: plugin/Helpers/Text.php:222
+#: plugin/Helpers/Text.php:224
 msgid "Show less"
 msgstr ""
 
-#: plugin/Helpers/Text.php:223
+#: plugin/Helpers/Text.php:225
 msgid "Show more"
 msgstr ""
 

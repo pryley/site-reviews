@@ -498,6 +498,7 @@ test('a shortcode can be asked to explain itself', function () {
 });
 
 test('a brace typed in a review is printed as an entity', function () {
+    // Bricks reads a brace pair in rendered output as a dynamic data tag of its own.
     createReview(['content' => 'It cost {probe} in total', 'title' => 'A {probe} title']);
 
     $html = do_shortcode('[site_reviews]');
