@@ -200,7 +200,7 @@ class ProductController implements ControllerContract
      */
     public function filterReviewCallbackHasProductOwner(Review $review): bool
     {
-        $verified = glsr(PostMeta::class)->get($review->ID, 'sc_verified');
+        $verified = glsr(PostMeta::class)->get($review->ID, '_sc_verified');
         if ('' !== $verified) {
             return (bool) $verified;
         }
@@ -212,7 +212,7 @@ class ProductController implements ControllerContract
                 break; // only check the first product
             }
         }
-        glsr(PostMeta::class)->set($review->ID, 'sc_verified', (int) $verified);
+        glsr(PostMeta::class)->set($review->ID, '_sc_verified', (int) $verified);
         return $verified;
     }
 

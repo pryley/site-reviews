@@ -2,6 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Notices;
 
+use GeminiLabs\SiteReviews\Database\UserMeta;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Svg;
 
@@ -12,7 +13,7 @@ class WriteReviewNotice extends AbstractNotice
 
     protected function canRender(): bool
     {
-        $dismissed = Arr::consolidate(get_user_meta(get_current_user_id(), static::USER_META_KEY, true));
+        $dismissed = Arr::consolidate(glsr(UserMeta::class)->get(get_current_user_id(), static::USER_META_KEY));
         if (empty($dismissed[$this->key])) {
             // Delay the popup for a week if it hasn't been dismissed before.
             // The deferInterval is 1 month so we will subtract that (minus 1 week)

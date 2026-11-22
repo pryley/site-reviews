@@ -23,9 +23,9 @@ class SanitizeTextHtml extends StringSanitizer
         $allowedHtml = $this->allowedHtml();
         $value = $this->kses($this->value());
         $value = html_entity_decode($value, \ENT_QUOTES, 'UTF-8'); // &amp;lt => &lt;
-        $value = addslashes(wp_kses(stripslashes($value), $allowedHtml));
+        $value = wp_kses($value, $allowedHtml);
         $value = wp_specialchars_decode($value); // &lt; => <
-        $value = wp_kses(stripslashes($value), $allowedHtml); // do this a final time to catch tags inside <script> tag
+        $value = wp_kses($value, $allowedHtml); // do this a final time to catch tags inside <script> tag
         return $value;
     }
 }

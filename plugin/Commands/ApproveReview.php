@@ -2,6 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Commands;
 
+use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Modules\Notice;
 use GeminiLabs\SiteReviews\Review;
 
@@ -35,13 +36,7 @@ class ApproveReview extends AbstractCommand
             $this->fail();
             return;
         }
-        $args = [
-            'ID' => $this->review->ID,
-            'post_status' => 'publish',
-        ];
-        $postId = wp_update_post($args, true);
-        if (is_wp_error($postId)) {
-            glsr_log()->error($postId->get_error_message());
+        if (!glsr(Post::class)->update($this->review->ID, ['post_status' => 'publish'])) {
             $this->fail();
             return;
         }

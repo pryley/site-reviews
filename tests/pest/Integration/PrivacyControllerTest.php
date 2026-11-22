@@ -181,7 +181,7 @@ test('by default the reviews are deleted, and everything in them with them', fun
         'ip_address' => '203.0.113.9',
         'name' => 'Jane Doe',
     ]);
-    glsr(PostMeta::class)->set($review->ID, 'geolocation', ['country' => 'CA']);
+    glsr(PostMeta::class)->set($review->ID, '_geolocation', ['country' => 'CA']);
 
     $result = eraserFor('jane@example.org');
 
@@ -227,9 +227,9 @@ test('a site that keeps its reviews forgets the person instead', function () {
         'name' => 'Jane Doe',
         'rating' => 5,
     ]);
-    glsr(PostMeta::class)->set($review->ID, 'geolocation', ['country' => 'CA']);
-    glsr(PostMeta::class)->set($review->ID, 'submitted', ['form' => 'data']);
-    glsr(PostMeta::class)->set($review->ID, 'submitted_hash', 'a-hash');
+    glsr(PostMeta::class)->set($review->ID, '_geolocation', ['country' => 'CA']);
+    glsr(PostMeta::class)->set($review->ID, '_submitted', ['form' => 'data']);
+    glsr(PostMeta::class)->set($review->ID, '_submitted_hash', 'a-hash');
 
     $result = eraserFor('jane@example.org', $eraseAll = false);
 
@@ -250,9 +250,9 @@ test('a site that keeps its reviews forgets the person instead', function () {
 
     // nor is the trail of her that was kept beside it: where she was, what she submitted,
     // and the hash that could be matched back against a submission
-    expect(glsr(PostMeta::class)->get($review->ID, 'geolocation'))->toBeEmpty()
-        ->and(glsr(PostMeta::class)->get($review->ID, 'submitted'))->toBeEmpty()
-        ->and(glsr(PostMeta::class)->get($review->ID, 'submitted_hash'))->toBeEmpty();
+    expect(glsr(PostMeta::class)->get($review->ID, '_geolocation'))->toBeEmpty()
+        ->and(glsr(PostMeta::class)->get($review->ID, '_submitted'))->toBeEmpty()
+        ->and(glsr(PostMeta::class)->get($review->ID, '_submitted_hash'))->toBeEmpty();
 
     expect($result['items_removed'])->toBeTrue()
         ->and($result['items_retained'])->toBeTrue()

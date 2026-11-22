@@ -434,7 +434,7 @@ test('a verification request can be sent again, with the link it is given', func
 
     // and the review remembers that it was asked, so the button can say "Resend" rather
     // than offering to send it again as though it never had
-    expect(glsr(PostMeta::class)->get($review->ID, 'verified_requested'))->toBe('1');
+    expect(glsr(PostMeta::class)->get($review->ID, '_verified_requested'))->toBe('1');
 });
 
 test('a verification request is not sent by a site that does not ask for verification', function () {

@@ -104,8 +104,8 @@ test('a review by a customer who bought the product is verified; anyone else is 
     expect($verified->hasVerifiedOwner())->toBeTrue()
         ->and($unverified->hasVerifiedOwner())->toBeFalse();
     // Answered once, on creation, and remembered on the review.
-    expect(glsr(PostMeta::class)->get($verified->ID, 'verified'))->toBe('1')
-        ->and(glsr(PostMeta::class)->get($unverified->ID, 'verified'))->toBe('0');
+    expect(glsr(PostMeta::class)->get($verified->ID, '_verified'))->toBe('1')
+        ->and(glsr(PostMeta::class)->get($unverified->ID, '_verified'))->toBe('0');
 });
 
 test('comments_template is overridden for a product where the theme declares woocommerce support', function () {

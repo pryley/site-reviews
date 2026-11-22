@@ -80,8 +80,7 @@ class ProductController implements ControllerContract
      */
     public function filterProductAverageRating($value, $product): float
     {
-        // return glsr_get_ratings(['assigned_posts' => $product->get_id()])->average;
-        return Cast::toFloat(get_post_meta($product->get_id(), CountManager::META_AVERAGE, true));
+        return glsr(CountManager::class)->postsAverage($product->get_id());
     }
 
     /**
@@ -162,8 +161,7 @@ class ProductController implements ControllerContract
      */
     public function filterProductReviewCount($value, $product): int
     {
-        // return glsr_get_ratings(['assigned_posts' => $product->get_id()])->reviews;
-        return Cast::toInt(get_post_meta($product->get_id(), CountManager::META_REVIEWS, true));
+        return glsr(CountManager::class)->postsReviews($product->get_id());
     }
 
     /**
@@ -413,7 +411,7 @@ class ProductController implements ControllerContract
 
     /**
      * @callback filterProductTabs
-     * 
+     *
      * @action site-reviews/woocommerce/render/single-product-reviews
      */
     public function renderSingleProductReviews(): void

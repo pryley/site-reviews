@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Migrations\Migrate_8_0_0;
 
 use GeminiLabs\SiteReviews\Contracts\MigrateContract;
 use GeminiLabs\SiteReviews\Database;
+use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\Query;
 
 class MigrateAvadaBuilder implements MigrateContract
@@ -47,15 +48,11 @@ class MigrateAvadaBuilder implements MigrateContract
             $count = 0;
             $content = preg_replace_callback($pattern, $replace, $post->post_content, -1, $count);
             if ($count > 0) {
-                $result = wp_update_post([
-                    'ID' => $post->ID,
-                    'post_content' => $content,
-                ], true);
-                if (is_wp_error($result)) {
-                    glsr_log()->error("Failed to migrate Fusion Builder Post {$post->ID}: {$result->get_error_message()}");
-                } else {
+                if (glsr(Post::class)->update($post->ID, ['post_content' => $content])) {
                     $updated = true;
+                    continue;
                 }
+                glsr_log()->error("Failed to migrate Fusion Builder Post: {$post->ID}");
             }
         }
         return $updated;

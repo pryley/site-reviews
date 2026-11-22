@@ -96,7 +96,7 @@ test('a copied review remembers what it was copied from', function () {
 
     do_action('duplicate_post_post_copy', $copyId, get_post($review->ID));
 
-    expect(glsr(PostMeta::class)->get($copyId, 'duplicated_from'))->toBe((string) $review->ID);
+    expect(glsr(PostMeta::class)->get($copyId, '_duplicated_from'))->toBe((string) $review->ID);
 });
 
 test('a copied review is not a submission', function () {
@@ -105,13 +105,13 @@ test('a copied review is not a submission', function () {
     // duplicate look like something a visitor sent.
     $review = createReview();
     $copyId = copiedReviewPost($review->ID);
-    glsr(PostMeta::class)->set($copyId, 'submitted', ['some' => 'data']);
-    glsr(PostMeta::class)->set($copyId, 'submitted_hash', 'abc123');
+    glsr(PostMeta::class)->set($copyId, '_submitted', ['some' => 'data']);
+    glsr(PostMeta::class)->set($copyId, '_submitted_hash', 'abc123');
 
     do_action('duplicate_post_post_copy', $copyId, get_post($review->ID));
 
-    expect(glsr(PostMeta::class)->exists($copyId, 'submitted'))->toBeFalse()
-        ->and(glsr(PostMeta::class)->exists($copyId, 'submitted_hash'))->toBeFalse();
+    expect(glsr(PostMeta::class)->exists($copyId, '_submitted'))->toBeFalse()
+        ->and(glsr(PostMeta::class)->exists($copyId, '_submitted_hash'))->toBeFalse();
 });
 
 test('an ordinary post being copied is left alone', function () {
@@ -121,7 +121,7 @@ test('an ordinary post being copied is left alone', function () {
     do_action('duplicate_post_post_copy', $copyId, get_post($postId));
 
     expect(glsr_get_review($copyId)->isValid())->toBeFalse()
-        ->and(glsr(PostMeta::class)->exists($copyId, 'duplicated_from'))->toBeFalse();
+        ->and(glsr(PostMeta::class)->exists($copyId, '_duplicated_from'))->toBeFalse();
 });
 
 test('a failed copy creates nothing', function () {

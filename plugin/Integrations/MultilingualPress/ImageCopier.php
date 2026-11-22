@@ -3,6 +3,8 @@
 namespace GeminiLabs\SiteReviews\Integrations\MultilingualPress;
 
 use GeminiLabs\SiteReviews\Database;
+use GeminiLabs\SiteReviews\Database\Post;
+use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
@@ -80,8 +82,8 @@ class ImageCopier
      */
     protected function attachmentMeta(\WP_Post $attachment): array
     {
-        $altMeta = (string) get_post_meta($attachment->ID, '_wp_attachment_image_alt', true);
-        $sourceUrl = (string) get_post_meta($attachment->ID, '_source_url', true);
+        $altMeta = glsr(PostMeta::class)->get($attachment->ID, '_wp_attachment_image_alt', 'string');
+        $sourceUrl = glsr(PostMeta::class)->get($attachment->ID, '_source_url', 'string');
         return array_filter([
             '_source_url' => sanitize_url($sourceUrl), // this will exist if the image was imported from a CSV file
             '_wp_attachment_image_alt' => sanitize_text_field($altMeta),
@@ -101,7 +103,7 @@ class ImageCopier
     {
         $attachmentIds = [];
         $reviewAttachmentIds = array_filter($sourceAttachmentIds,
-            fn ($attachmentId) => str_starts_with((string) get_post_meta($attachmentId, '_wp_attached_file', true), glsr()->id.'/')
+            fn ($attachmentId) => str_starts_with(glsr(PostMeta::class)->get($attachmentId, '_wp_attached_file', 'string'), glsr()->id.'/')
         );
         if (!empty($reviewAttachmentIds)) {
             add_filter('upload_dir', [$this, 'filterUploadDir']);
@@ -126,7 +128,7 @@ class ImageCopier
         int $remoteAttachmentId
     ): void {
         foreach ($sourceAttachmentData->meta() as $attachmentKey => $sourceAttachmentMeta) {
-            update_post_meta($remoteAttachmentId, $attachmentKey, $sourceAttachmentMeta);
+            glsr(PostMeta::class)->set($remoteAttachmentId, $attachmentKey, $sourceAttachmentMeta);
         }
     }
 
@@ -230,31 +232,28 @@ class ImageCopier
         $filetype = wp_check_filetype($remoteAttachmentRealPath);
         $sourceAttachment = $sourceAttachmentData->post();
         $remoteAttachmentData = [
+            'file' => $remoteAttachmentRealPath,
             'guid' => $remoteAttachmentUrl,
             'menu_order' => $sourceAttachment->menu_order,
             'post_author' => get_current_user_id(),
             'post_content' => $sourceAttachment->post_content,
             'post_excerpt' => $sourceAttachment->post_excerpt,
             'post_mime_type' => $filetype['type'] ?? '',
+            'post_parent' => $this->context->remotePostId(), // attach to the remote post
             'post_title' => $sourceAttachment->post_title,
+            'post_type' => 'attachment',
         ];
         $this->requireAttachmentFunctions();
-        $remoteAttachmentId = wp_insert_attachment(
-            $remoteAttachmentData,
-            $remoteAttachmentRealPath,
-            $this->context->remotePostId(), // attach to the remote post
-        );
-        if ($remoteAttachmentId instanceof \WP_Error) {
-            return 0;
+        if ($remoteAttachmentId = glsr(Post::class)->create($remoteAttachmentData)) {
+            $this->copyMetaFromSourceAttachment(
+                $sourceAttachmentData,
+                $remoteAttachmentId
+            );
+            $this->copySizesFromSourceAttachment(
+                $sourceAttachmentData,
+                $remoteAttachmentId
+            );
         }
-        $this->copyMetaFromSourceAttachment(
-            $sourceAttachmentData,
-            $remoteAttachmentId
-        );
-        $this->copySizesFromSourceAttachment(
-            $sourceAttachmentData,
-            $remoteAttachmentId
-        );
         return $remoteAttachmentId;
     }
 
@@ -318,8 +317,8 @@ class ImageCopier
     {
         $sourceAttachments = [];
         foreach ($attachmentIds as $attachmentId) {
-            $attachment = get_post($attachmentId);
-            if (!$attachment instanceof \WP_Post || !$this->isLocalAttachment($attachment)) {
+            $attachment = glsr(Post::class)->get($attachmentId);
+            if (!$attachment || !$this->isLocalAttachment($attachment)) {
                 continue;
             }
             $attachmentPath = get_attached_file($attachmentId, true); // unfiltered
@@ -348,24 +347,22 @@ class ImageCopier
         int $remoteAttachmentId
     ): int {
         $data = $sourceAttachmentData->post()->to_array();
-        $data['ID'] = $remoteAttachmentId;
         $data['post_parent'] = $this->context->remotePostId(); // attach to the remote post
-        $attachmentId = wp_update_post($data, true);
-        if (is_wp_error($attachmentId)) {
-            $this->existingAttachmentsNotice->addAttachment(
-                $sourceAttachmentData->post()->ID,
-                $this->context->remoteSiteId()
+        if ($attachmentId = glsr(Post::class)->update($remoteAttachmentId, $data)) {
+            $this->copyMetaFromSourceAttachment(
+                $sourceAttachmentData,
+                $remoteAttachmentId
             );
-            return 0;
+            $this->copySizesFromSourceAttachment(
+                $sourceAttachmentData,
+                $remoteAttachmentId
+            );
+            return $attachmentId;
         }
-        $this->copyMetaFromSourceAttachment(
-            $sourceAttachmentData,
-            $remoteAttachmentId
+        $this->existingAttachmentsNotice->addAttachment(
+            $sourceAttachmentData->post()->ID,
+            $this->context->remoteSiteId()
         );
-        $this->copySizesFromSourceAttachment(
-            $sourceAttachmentData,
-            $remoteAttachmentId
-        );
-        return $attachmentId;
+        return 0;
     }
 }

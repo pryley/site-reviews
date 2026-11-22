@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Notices;
 
 use GeminiLabs\SiteReviews\Contracts\PluginContract;
+use GeminiLabs\SiteReviews\Database\UserMeta;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Str;
@@ -48,12 +49,12 @@ abstract class AbstractNotice
             return; // only track notices that are monitored
         }
         $userId = get_current_user_id();
-        $dismissed = Arr::consolidate(get_user_meta($userId, static::USER_META_KEY, true));
+        $dismissed = Arr::consolidate(glsr(UserMeta::class)->get($userId, static::USER_META_KEY));
         $dismissed[$this->key] = wp_parse_args($args, [
             'timestamp' => current_time('timestamp'),
             'version' => $this->deferVersion(),
         ]);
-        update_user_meta($userId, static::USER_META_KEY, $dismissed);
+        glsr(UserMeta::class)->set($userId, static::USER_META_KEY, $dismissed);
     }
 
     /**
@@ -183,7 +184,7 @@ abstract class AbstractNotice
         if (!$this->isMonitored()) {
             return false;
         }
-        $dismissed = Arr::consolidate(get_user_meta(get_current_user_id(), static::USER_META_KEY, true));
+        $dismissed = Arr::consolidate(glsr(UserMeta::class)->get(get_current_user_id(), static::USER_META_KEY));
         if (empty($dismissed[$this->key])) {
             return false;
         }

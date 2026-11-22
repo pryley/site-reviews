@@ -1197,6 +1197,11 @@ test('sanitize text html', function () {
     expect($sanitized[29])->toBe('&lt;script sr<img src="x">c=https://attackersite.com/test.js&gt;');
 });
 
+test('sanitize text html keeps a backslash as it was written', function () {
+    $text = 'See C:\\Users\\me and a\\\\b, it\\\'s <em>fine</em>';
+    expect(glsr(Sanitizer::class)->sanitizeTextHtml($text))->toBe($text);
+});
+
 test('sanitize text multiline', function () {
     $sanitized = sanitizeValues('text-multiline');
     expect($sanitized)->toBe([
