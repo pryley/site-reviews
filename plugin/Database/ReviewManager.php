@@ -175,7 +175,7 @@ class ReviewManager
         if (empty($data['terms'])) {
             // A (bool) false value survives into the request that glsr_create_review() validates
             // (see Helper::isEmpty) where the form's "accepted" rule rejects it and the duplicate
-            // is refused. Removing the key puts it in CreateReview::isRequestValid()'s excluded
+            // is refused. Removing the key puts it in CreateReview::validateRequest()'s excluded
             // list which drops the rule.
             unset($data['terms']);
         }
@@ -412,7 +412,7 @@ class ReviewManager
     protected function postStatus(CreateReview $command): string
     {
         $isApproved = $command->is_approved;
-        $isFormSubmission = !defined('WP_IMPORTING') && !glsr()->retrieve('glsr_create_review', false);
+        $isFormSubmission = !defined('WP_IMPORTING') && $command->isFormSubmission();
         if ($isFormSubmission) {
             $requireApproval = glsr(OptionManager::class)->getBool('settings.general.require.approval');
             $requireApprovalForRating = glsr(OptionManager::class)->getInt('settings.general.require.approval_for', 5);
