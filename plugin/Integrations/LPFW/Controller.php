@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Integrations\LPFW;
 
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
+use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Review;
@@ -73,13 +74,15 @@ class Controller extends AbstractController
     protected function earnPoints(int $reviewId, int $userId): void
     {
         if (!\LPFW()->Earn_Points->should_customer_earn_points($userId)
-            || get_post_meta($reviewId, \LPFW()->Plugin_Constants->COMMENT_ENTRY_ID_META, true)) {
+            || glsr(PostMeta::class)->get($reviewId, \LPFW()->Plugin_Constants->COMMENT_ENTRY_ID_META)) {
             return;
         }
         $points = (int) \LPFW()->Helper_Functions->get_option(\LPFW()->Plugin_Constants->EARN_POINTS_PRODUCT_REVIEW);
         if ($points) {
             $entryId = \LPFW()->Entries->increase_points($userId, $points, 'product_review', $reviewId);
-            update_post_meta($reviewId, \LPFW()->Plugin_Constants->COMMENT_ENTRY_ID_META, $entryId);
+            if (is_int($entryId)) { // a WP_Error on failure
+                glsr(PostMeta::class)->set($reviewId, \LPFW()->Plugin_Constants->COMMENT_ENTRY_ID_META, $entryId);
+            }
         }
     }
 

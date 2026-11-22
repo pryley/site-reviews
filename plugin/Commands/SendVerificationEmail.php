@@ -58,7 +58,7 @@ class SendVerificationEmail extends AbstractCommand
             $this->fail();
             return;
         }
-        glsr(PostMeta::class)->set($this->review->ID, 'verified_requested', 1);
+        glsr(PostMeta::class)->set($this->review->ID, '_verified_requested', 1);
         glsr(Notice::class)->addSuccess(
             _x('The verification request email was sent.', 'admin-text', 'site-reviews')
         );

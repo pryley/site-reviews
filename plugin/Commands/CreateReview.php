@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Commands;
 
 use GeminiLabs\SiteReviews\Arguments;
 use GeminiLabs\SiteReviews\Contracts\FormContract;
+use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Defaults\AdditionalFieldsDefaults;
 use GeminiLabs\SiteReviews\Defaults\CreateReviewDefaults;
@@ -271,8 +272,8 @@ class CreateReview extends AbstractCommand
 
     protected function redirect(string $fallback = ''): string
     {
-        $redirect = trim(strval(get_post_meta($this->post_id, 'redirect_to', true)));
-        $redirect = glsr()->filterString('review/redirect', $redirect, $this, $this->review);
+        $redirect = glsr(PostMeta::class)->get($this->post_id, 'redirect_to', 'string');
+        $redirect = trim(glsr()->filterString('review/redirect', $redirect, $this, $this->review));
         if (empty($redirect)) {
             $redirect = $fallback;
         }

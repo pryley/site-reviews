@@ -28,9 +28,9 @@ class Controller extends AbstractController
         $review = glsr_get_review($post->ID);
         if ($review->isValid()) {
             glsr(ReviewManager::class)->createFromPost((int) $newPostId, $review->toArray());
-            glsr(PostMeta::class)->delete($newPostId, 'submitted');
-            glsr(PostMeta::class)->delete($newPostId, 'submitted_hash');
-            glsr(PostMeta::class)->set($newPostId, 'duplicated_from', $post->ID);
+            glsr(PostMeta::class)->delete($newPostId, '_submitted');
+            glsr(PostMeta::class)->delete($newPostId, '_submitted_hash');
+            glsr(PostMeta::class)->set($newPostId, '_duplicated_from', $post->ID);
         }
     }
 

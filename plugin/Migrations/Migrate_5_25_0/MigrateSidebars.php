@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Migrations\Migrate_5_25_0;
 
 use GeminiLabs\SiteReviews\Contracts\MigrateContract;
+use GeminiLabs\SiteReviews\Database\UserMeta;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Str;
 
@@ -109,7 +110,7 @@ class MigrateSidebars implements MigrateContract
             'meta_key' => $metaKey,
         ]);
         foreach ($userIds as $userId) {
-            update_user_meta($userId, $metaKey, $metaOrder);
+            glsr(UserMeta::class)->set($userId, $metaKey, $metaOrder);
         }
     }
 

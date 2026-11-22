@@ -511,10 +511,10 @@ test('a review update that wordpress refuses is an error, not a lie', function (
 test('geolocation is retried only when the ip actually changed, and only when wanted', function () {
     $options = glsr(OptionManager::class);
     $review = createTestReview(); // its ip_address is 127.0.0.1 (protected)
-    glsr(GeminiLabs\SiteReviews\Database\PostMeta::class)->set($review->ID, 'geolocation', ['lat' => 1]);
+    glsr(GeminiLabs\SiteReviews\Database\PostMeta::class)->set($review->ID, '_geolocation', ['lat' => 1]);
 
     $manager = glsr(ReviewManager::class);
-    $geodata = fn () => glsr(GeminiLabs\SiteReviews\Database\PostMeta::class)->get($review->ID, 'geolocation');
+    $geodata = fn () => glsr(GeminiLabs\SiteReviews\Database\PostMeta::class)->get($review->ID, '_geolocation');
 
     $manager->updateGeolocation($review->ID, []); // no ip in the update: not our business
     $manager->updateGeolocation($review->ID, ['ip_address' => '127.0.0.1']); // unchanged: nothing to do
@@ -613,4 +613,22 @@ test('an update names the responder when it carries response_by', function () {
 
     glsr(ReviewManager::class)->update($review->ID, ['response' => 'Nobody', 'response_by' => 0]);
     expect(get_post_meta($review->ID, '_response_by', true))->toBe((string) $moderator);
+});
+
+test('a review keeps its backslashes when it is created, updated and duplicated', function () {
+    $review = GeminiLabs\SiteReviews\Tests\createReview(['content' => 'C:\\Users\\me and \\o/', 'note' => 'F:\\files', 'response' => 'See C:\\docs', 'title' => 'Back\\slash']);
+    expect(get_post($review->ID)->post_content)->toBe('C:\\Users\\me and \\o/')
+        ->and(get_post($review->ID)->post_title)->toBe('Back\\slash')
+        ->and(get_post_meta($review->ID, '_custom_note', true))->toBe('F:\\files')
+        ->and(get_post_meta($review->ID, '_response', true))->toBe('See C:\\docs');
+
+    glsr_update_review($review->ID, ['content' => 'D:\\data', 'response' => 'E:\\y', 'title' => 'Up\\date']);
+    expect(get_post($review->ID)->post_content)->toBe('D:\\data')
+        ->and(get_post($review->ID)->post_title)->toBe('Up\\date')
+        ->and(get_post_meta($review->ID, '_response', true))->toBe('E:\\y');
+
+    $duplicate = glsr(GeminiLabs\SiteReviews\Database\ReviewManager::class)->duplicate($review->ID);
+    expect(get_post($duplicate->ID)->post_content)->toBe('D:\\data')
+        ->and(get_post_meta($duplicate->ID, '_custom_note', true))->toBe('F:\\files')
+        ->and(get_post_meta($duplicate->ID, '_response', true))->toBe('E:\\y');
 });

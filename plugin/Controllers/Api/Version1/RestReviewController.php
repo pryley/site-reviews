@@ -9,6 +9,7 @@ use GeminiLabs\SiteReviews\Controllers\Api\Version1\Response\PrepareReviewData;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\Response\PrepareReviewLinks;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\Response\PrepareReviewsResponse;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\Schema\ReviewSchema;
+use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Review;
 use GeminiLabs\SiteReviews\Reviews;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsShortcode;
@@ -60,8 +61,7 @@ class RestReviewController extends \WP_REST_Controller
         $review = glsr_get_review($request['id']);
         if ((bool) $request['force']) {
             $previous = $this->prepare_item_for_response($review, $request);
-            $result = wp_delete_post($review->ID, true);
-            if (false === $result) {
+            if (!glsr(Post::class)->delete($review->ID)) {
                 $error = _x('The review cannot be deleted.', 'admin-text', 'site-reviews');
                 return new \WP_Error('rest_cannot_delete', $error, ['status' => 500]);
             }
@@ -79,7 +79,7 @@ class RestReviewController extends \WP_REST_Controller
             $error = _x('The review has already been deleted.', 'admin-text', 'site-reviews');
             return new \WP_Error('rest_already_trashed', $error, ['status' => 410]);
         }
-        if (!wp_trash_post($review->ID)) {
+        if (!glsr(Post::class)->trash($review->ID)) {
             $error = _x('The review cannot be deleted.', 'admin-text', 'site-reviews');
             return new \WP_Error('rest_cannot_delete', $error, ['status' => 500]);
         }

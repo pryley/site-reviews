@@ -194,7 +194,7 @@ test('the editor offers to send a verification request, and then to send it agai
     glsr(VerificationController::class)->renderVerifyAction(get_post($review->ID));
     $before = (string) ob_get_clean();
 
-    glsr(PostMeta::class)->set($review->ID, 'verified_requested', true);
+    glsr(PostMeta::class)->set($review->ID, '_verified_requested', true);
 
     ob_start();
     glsr(VerificationController::class)->renderVerifyAction(get_post($review->ID));

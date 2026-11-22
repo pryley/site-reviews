@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\RestApi;
 
 use Automattic\WooCommerce\StoreApi\Utilities\Pagination;
+use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Review;
@@ -75,12 +76,13 @@ class ProductReviewsController extends \WC_REST_Product_Reviews_Controller
         $supportsTrash = apply_filters('woocommerce_rest_product_review_trashable', \EMPTY_TRASH_DAYS > 0, $review);
         $request->set_param('context', 'edit');
         if ($force) {
-            $previous = $this->prepare_item_for_response($review, $request);
-            $result = wp_delete_post($review->ID, $force);
+            if (!glsr(Post::class)->delete($review->ID)) {
+                return new \WP_Error('woocommerce_rest_cannot_delete', 'The object cannot be deleted.', ['status' => 500]);
+            }
             $response = new \WP_REST_Response();
             $response->set_data([
                 'deleted' => true,
-                'previous' => $previous->get_data(),
+                'previous' => $this->prepare_item_for_response($review, $request)->get_data(),
             ]);
         } else {
             if (!$supportsTrash) {
@@ -89,12 +91,10 @@ class ProductReviewsController extends \WC_REST_Product_Reviews_Controller
             if ('trash' === $review->status) {
                 return new \WP_Error('woocommerce_rest_already_trashed', 'The object has already been trashed.', ['status' => 410]);
             }
-            $result = wp_trash_post($review->ID);
-            $review->refresh(); // refresh the review!
-            $response = $this->prepare_item_for_response($review, $request);
-        }
-        if (!$result) {
-            return new \WP_Error('woocommerce_rest_cannot_delete', 'The object cannot be deleted.', ['status' => 500]);
+            if (!glsr(Post::class)->trash($review->ID)) {
+                return new \WP_Error('woocommerce_rest_cannot_delete', 'The object cannot be deleted.', ['status' => 500]);
+            }
+            $response = $this->prepare_item_for_response($review->refresh(), $request);
         }
         glsr()->action('woocommerce/rest-api/delete_review', $review, $response, $request);
         return $response;
@@ -223,10 +223,7 @@ class ProductReviewsController extends \WC_REST_Product_Reviews_Controller
             return $review;
         }
         // update review post
-        $postArgs = $this->prepare_item_for_update($request);
-        $postArgs['ID'] = $review->ID;
-        $updatePost = wp_update_post($postArgs, true); // return a WP_Error on failure
-        if (is_wp_error($updatePost)) {
+        if (!glsr(Post::class)->update($review->ID, $this->prepare_item_for_update($request))) {
             return new \WP_Error('woocommerce_rest_comment_failed_edit', 'Updating review failed.', ['status' => 500]);
         }
         // update rating entry

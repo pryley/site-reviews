@@ -58,7 +58,7 @@ class GeolocateReview extends AbstractCommand
             'rating_id' => $this->review->rating_id,
         ]);
         glsr(Database::class)->insert('stats', $this->location);
-        glsr(PostMeta::class)->set($this->review->ID, 'geolocation',
+        glsr(PostMeta::class)->set($this->review->ID, '_geolocation',
             array_diff_key($this->location, ['rating_id' => 0])
         );
         glsr()->action('cache/flush', "review_{$this->review->ID}_geolocated", $this->review);

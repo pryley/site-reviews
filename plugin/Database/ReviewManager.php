@@ -133,13 +133,11 @@ class ReviewManager
             'post_type' => glsr()->post_type,
         ];
         $values = glsr()->filterArray('review/create/post_data', $values, $command);
-        $postId = wp_insert_post($values, true);
-        if (is_wp_error($postId)) {
-            glsr_log()->error($postId->get_error_message())->debug($values);
-            return false;
+        if ($postId = glsr(Post::class)->create($values)) {
+            glsr()->action('review/create', $postId, $command);
+            return $postId;
         }
-        glsr()->action('review/create', $postId, $command);
-        return $postId;
+        return false;
     }
 
     public function deleteRating(int $reviewId): bool
@@ -184,10 +182,10 @@ class ReviewManager
         }
         foreach ($review->meta() as $key => $value) {
             if (!str_starts_with($key, '_submitted')) {
-                update_post_meta($duplicate->ID, $key, $value);
+                glsr(PostMeta::class)->set($duplicate->ID, $key, $value);
             }
         }
-        glsr(PostMeta::class)->set($duplicate->ID, 'duplicated_from', $review->ID);
+        glsr(PostMeta::class)->set($duplicate->ID, '_duplicated_from', $review->ID);
         return $duplicate;
     }
 
@@ -276,7 +274,7 @@ class ReviewManager
         }
         if (isset($data['assigned_terms'])) {
             $assignedTerms = glsr(Sanitizer::class)->sanitizeTermIds($data['assigned_terms']);
-            wp_set_object_terms($reviewId, $assignedTerms, glsr()->taxonomy); // triggers a recount of assigned_terms
+            glsr(Post::class)->relate($reviewId, $assignedTerms); // triggers a recount of assigned_terms
         }
         if (isset($data['assigned_users'])) {
             $assignedUsers = glsr(Sanitizer::class)->sanitizeUserIds($data['assigned_users']);
@@ -301,7 +299,7 @@ class ReviewManager
         $data = glsr(CustomFieldsDefaults::class)->merge($values);
         $data = Arr::prefixKeys($data, 'custom_');
         foreach ($data as $metaKey => $metaValue) {
-            glsr(PostMeta::class)->set($reviewId, $metaKey, $metaValue);
+            glsr(PostMeta::class)->setPrefixed($reviewId, $metaKey, $metaValue);
         }
     }
 
@@ -317,7 +315,7 @@ class ReviewManager
         glsr(Database::class)->delete('stats', [
             'rating_id' => $review->rating_id,
         ]);
-        glsr(PostMeta::class)->delete($review->ID, 'geolocation');
+        glsr(PostMeta::class)->delete($review->ID, '_geolocation');
         glsr()->action('cache/flush', "review_{$review->ID}_geolocated", $review);
         if (!glsr_get_option('reviews.geolocation', false, 'bool')) {
             return;
@@ -365,11 +363,11 @@ class ReviewManager
         if ($responder < 1) {
             $responder = get_current_user_id();
         }
-        glsr(PostMeta::class)->set($review->ID, 'response', $response); // prefixed metakey
+        glsr(PostMeta::class)->set($review->ID, '_response', $response);
         // This should run immediately after saving the response
         // but before adding the "response_by" meta_value!
         glsr()->action('review/responded', $review, $response);
-        glsr(PostMeta::class)->set($review->ID, 'response_by', $responder); // prefixed metakey
+        glsr(PostMeta::class)->set($review->ID, '_response_by', $responder);
         glsr(Cache::class)->delete($review->ID, 'reviews');
         return 1;
     }
@@ -394,13 +392,10 @@ class ReviewManager
         if (empty($data)) {
             return 0;
         }
-        $data = wp_parse_args(['ID' => $reviewId], $data);
-        $result = wp_update_post($data, true);
-        if (is_wp_error($result)) {
-            glsr_log()->error($result->get_error_message())->debug($data);
-            return -1;
+        if (!glsr(Post::class)->update($reviewId, $data)) {
+            return -1; // errored
         }
-        return Cast::toInt($result);
+        return $reviewId;
     }
 
     protected function isPublishedPost(int $postId): bool

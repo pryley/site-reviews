@@ -152,7 +152,7 @@ class MainController extends AbstractController
      */
     public function filterReviewCallbackHasVerifiedOwner(Review $review): bool
     {
-        $verified = glsr(PostMeta::class)->get($review->ID, 'verified');
+        $verified = glsr(PostMeta::class)->get($review->ID, '_verified');
         if ('' !== $verified) {
             return (bool) $verified;
         }
@@ -164,7 +164,7 @@ class MainController extends AbstractController
                 break; // only check the first product
             }
         }
-        glsr(PostMeta::class)->set($review->ID, 'verified', (int) $verified);
+        glsr(PostMeta::class)->set($review->ID, '_verified', (int) $verified);
         return $verified;
     }
 

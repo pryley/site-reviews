@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Integrations\MultilingualPress;
 
 use GeminiLabs\SiteReviews\Database;
+use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Defaults\RatingDefaults;
@@ -19,7 +20,6 @@ use Inpsyde\MultilingualPress\Framework\SwitchSiteTrait;
 use Inpsyde\MultilingualPress\TranslationUi\MetaboxFieldsHelper;
 use Inpsyde\MultilingualPress\TranslationUi\Post\PostRelationSaveHelper;
 use Inpsyde\MultilingualPress\TranslationUi\Post\RelationshipContext;
-
 use function Inpsyde\MultilingualPress\resolve;
 use function Inpsyde\MultilingualPress\translationIds;
 
@@ -94,7 +94,7 @@ class RelationSaveHelper
         }
         $termIds = $this->remoteAssignedTerms();
         $originalSiteId = $this->maybeSwitchSite($this->context->remoteSiteId());
-        wp_set_object_terms($this->context->remotePostId(), $termIds, glsr()->taxonomy);
+        glsr(Post::class)->relate($this->context->remotePostId(), $termIds);
         $this->maybeRestoreSite($originalSiteId);
     }
 
@@ -160,7 +160,7 @@ class RelationSaveHelper
         ]);
         if (false !== glsr(Database::class)->insert('stats', $data)) {
             unset($data['rating_id']);
-            glsr(PostMeta::class)->set($review->ID, 'geolocation', $data);
+            glsr(PostMeta::class)->set($review->ID, '_geolocation', $data);
         } else {
             glsr_log()->error('MLP: insert geolocation failed on remote site')
                       ->debug($data)
@@ -220,8 +220,8 @@ class RelationSaveHelper
         }
         $originalSiteId = $this->maybeSwitchSite($this->context->remoteSiteId());
         if (empty($review->response)) {
-            glsr(PostMeta::class)->set($review->ID, 'response', $response);
-            glsr(PostMeta::class)->set($review->ID, 'response_by', get_current_user_id());
+            glsr(PostMeta::class)->set($review->ID, '_response', $response);
+            glsr(PostMeta::class)->set($review->ID, '_response_by', get_current_user_id());
         }
         $this->maybeRestoreSite($originalSiteId);
     }
@@ -270,7 +270,7 @@ class RelationSaveHelper
             'is_verified' => true,
         ]);
         if ($result > 0) {
-            glsr(PostMeta::class)->set($review->ID, 'verified_on', $timestamp);
+            glsr(PostMeta::class)->set($review->ID, '_verified_on', $timestamp);
         } else {
             glsr_log()->error('MLP: sync review verification failed on remote site')
                 ->debug(compact('timestamp'))

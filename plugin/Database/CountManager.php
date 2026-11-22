@@ -4,7 +4,6 @@ namespace GeminiLabs\SiteReviews\Database;
 
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Helpers\Arr;
-use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Modules\Rating;
 
@@ -17,25 +16,25 @@ class CountManager
     public function posts(int $postId): void
     {
         $counts = glsr_get_ratings(['assigned_posts' => $postId]);
-        update_post_meta($postId, static::META_AVERAGE, $counts->average);
-        update_post_meta($postId, static::META_RANKING, $counts->ranking);
-        update_post_meta($postId, static::META_REVIEWS, $counts->reviews);
+        glsr(PostMeta::class)->set($postId, static::META_AVERAGE, $counts->average);
+        glsr(PostMeta::class)->set($postId, static::META_RANKING, $counts->ranking);
+        glsr(PostMeta::class)->set($postId, static::META_REVIEWS, $counts->reviews);
         glsr()->action('ratings/count/post', $postId, $counts);
     }
 
     public function postsAverage(int $postId): float
     {
-        return Cast::toFloat(get_post_meta($postId, static::META_AVERAGE, true));
+        return glsr(PostMeta::class)->get($postId, static::META_AVERAGE, 'float');
     }
 
     public function postsRanking(int $postId): float
     {
-        return Cast::toFloat(get_post_meta($postId, static::META_RANKING, true));
+        return glsr(PostMeta::class)->get($postId, static::META_RANKING, 'float');
     }
 
     public function postsReviews(int $postId): int
     {
-        return Cast::toInt(get_post_meta($postId, static::META_REVIEWS, true));
+        return glsr(PostMeta::class)->get($postId, static::META_REVIEWS, 'int');
     }
 
     public function recalculate(): void
@@ -68,49 +67,49 @@ class CountManager
     public function terms(int $termId): void
     {
         $counts = glsr_get_ratings(['assigned_terms' => $termId]);
-        update_term_meta($termId, static::META_AVERAGE, $counts->average);
-        update_term_meta($termId, static::META_RANKING, $counts->ranking);
-        update_term_meta($termId, static::META_REVIEWS, $counts->reviews);
+        glsr(TermMeta::class)->set($termId, static::META_AVERAGE, $counts->average);
+        glsr(TermMeta::class)->set($termId, static::META_RANKING, $counts->ranking);
+        glsr(TermMeta::class)->set($termId, static::META_REVIEWS, $counts->reviews);
         glsr()->action('ratings/count/term', $termId, $counts);
     }
 
     public function termsAverage(int $termId): float
     {
-        return Cast::toFloat(get_term_meta($termId, static::META_AVERAGE, true));
+        return glsr(TermMeta::class)->get($termId, static::META_AVERAGE, 'float');
     }
 
     public function termsRanking(int $termId): float
     {
-        return Cast::toFloat(get_term_meta($termId, static::META_RANKING, true));
+        return glsr(TermMeta::class)->get($termId, static::META_RANKING, 'float');
     }
 
     public function termsReviews(int $termId): int
     {
-        return Cast::toInt(get_term_meta($termId, static::META_REVIEWS, true));
+        return glsr(TermMeta::class)->get($termId, static::META_REVIEWS, 'int');
     }
 
     public function users(int $userId): void
     {
         $counts = glsr_get_ratings(['assigned_users' => $userId]);
-        update_user_meta($userId, static::META_AVERAGE, $counts->average);
-        update_user_meta($userId, static::META_RANKING, $counts->ranking);
-        update_user_meta($userId, static::META_REVIEWS, $counts->reviews);
+        glsr(UserMeta::class)->set($userId, static::META_AVERAGE, $counts->average);
+        glsr(UserMeta::class)->set($userId, static::META_RANKING, $counts->ranking);
+        glsr(UserMeta::class)->set($userId, static::META_REVIEWS, $counts->reviews);
         glsr()->action('ratings/count/user', $userId, $counts);
     }
 
     public function usersAverage(int $userId): float
     {
-        return Cast::toFloat(get_user_meta($userId, static::META_AVERAGE, true));
+        return glsr(UserMeta::class)->get($userId, static::META_AVERAGE, 'float');
     }
 
     public function usersRanking(int $userId): float
     {
-        return Cast::toFloat(get_user_meta($userId, static::META_RANKING, true));
+        return glsr(UserMeta::class)->get($userId, static::META_RANKING, 'float');
     }
 
     public function usersReviews(int $userId): int
     {
-        return Cast::toInt(get_user_meta($userId, static::META_REVIEWS, true));
+        return glsr(UserMeta::class)->get($userId, static::META_REVIEWS, 'int');
     }
 
     /**

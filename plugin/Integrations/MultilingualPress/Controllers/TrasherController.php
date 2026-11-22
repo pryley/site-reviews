@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Integrations\MultilingualPress\Controllers;
 
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
+use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Helpers\Hook;
 use GeminiLabs\SiteReviews\Integrations\MultilingualPress\ReviewCopier;
 use Inpsyde\MultilingualPress\Framework\Api\ContentRelations;
@@ -28,7 +29,7 @@ class TrasherController extends AbstractController
         $syncingRelatedPosts = true;
         $copier = new ReviewCopier($postId, get_current_blog_id());
         $copier->run(static function ($context) {
-            wp_delete_post($context->remotePostId(), true);
+            glsr(Post::class)->delete($context->remotePostId());
         });
         $syncingRelatedPosts = false;
     }

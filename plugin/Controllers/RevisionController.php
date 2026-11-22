@@ -30,7 +30,7 @@ class RevisionController extends AbstractController
             return $hasChanged;
         }
         $review = glsr(ReviewManager::class)->get($post->ID, true); // bypass the cache
-        $revision = glsr(PostMeta::class)->get($lastRevision->ID, 'review');
+        $revision = glsr(PostMeta::class)->get($lastRevision->ID, '_review');
         foreach ($revision as $key => $value) {
             if ((string) $review->$key !== (string) $value) {
                 return true;
@@ -84,7 +84,7 @@ class RevisionController extends AbstractController
         if (!Review::isReview($reviewId)) {
             return;
         }
-        $revision = glsr(PostMeta::class)->get($revisionId, 'review');
+        $revision = glsr(PostMeta::class)->get($revisionId, '_review');
         if (is_array($revision)) {
             $review = glsr_get_review($reviewId);
             glsr(ReviewManager::class)->updateRating($reviewId, $revision);
@@ -104,7 +104,7 @@ class RevisionController extends AbstractController
             foreach ($revision as $field => &$value) {
                 $value = $review->$field;
             }
-            glsr(PostMeta::class)->set($revisionId, 'review', $revision);
+            glsr(PostMeta::class)->set($revisionId, '_review', $revision);
         }
     }
 
@@ -129,7 +129,7 @@ class RevisionController extends AbstractController
         }
         if (wp_is_post_revision($post->ID)) {
             return new Review(
-                glsr(PostMeta::class)->get($post->ID, 'review')
+                glsr(PostMeta::class)->get($post->ID, '_review')
             );
         }
         return glsr(ReviewManager::class)->get($post->ID);

@@ -2,16 +2,18 @@
 
 namespace GeminiLabs\SiteReviews\Commands;
 
+use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Defaults\ToggleStatusDefaults;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Request;
+use GeminiLabs\SiteReviews\Review;
 
 class ToggleStatus extends AbstractCommand
 {
-    public $postId;
-    public $prevStatus;
-    public $review;
-    public $status;
+    public int $postId;
+    public string $prevStatus;
+    public Review $review;
+    public string $status;
 
     public function __construct(Request $request)
     {
@@ -35,13 +37,7 @@ class ToggleStatus extends AbstractCommand
             $this->fail();
             return;
         }
-        $args = [
-            'ID' => $this->postId,
-            'post_status' => $this->status,
-        ];
-        $postId = wp_update_post($args, true); // triggers cache flush
-        if (is_wp_error($postId)) {
-            glsr_log()->error($postId->get_error_message());
+        if (!glsr(Post::class)->update($this->postId, ['post_status' => $this->status])) { // triggers cache flush
             $this->fail();
         }
     }

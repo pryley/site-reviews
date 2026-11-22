@@ -4,6 +4,14 @@ rules:
   - GeminiLabs\SiteReviews\PhpStan\PublicRouteRule
   - GeminiLabs\SiteReviews\PhpStan\QuerySqlRule
   - GeminiLabs\SiteReviews\PhpStan\RestPermissionRule
+  - GeminiLabs\SiteReviews\PhpStan\SlashedWriteRule
+services:
+  -
+    class: GeminiLabs\SiteReviews\PhpStan\ArrGetAsReturnTypeExtension
+    tags: [phpstan.broker.dynamicStaticMethodReturnTypeExtension]
+  -
+    class: GeminiLabs\SiteReviews\PhpStan\CastReturnTypeExtension
+    tags: [phpstan.broker.dynamicStaticMethodReturnTypeExtension]
 parameters:
   bootstrapFiles:
     - tests/phpstan/bootstrap.php

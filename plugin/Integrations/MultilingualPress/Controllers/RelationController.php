@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Integrations\MultilingualPress\Controllers;
 
 use GeminiLabs\SiteReviews\Commands\CreateReview;
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
+use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Defaults\AdditionalFieldsDefaults;
 use GeminiLabs\SiteReviews\Defaults\StatDefaults;
@@ -41,7 +42,7 @@ class RelationController extends AbstractController
             '_submitted_hash', // used to prevent duplicates when importing reviews
         ];
         foreach ($metaKeys as $key) {
-            if (metadata_exists('post', $sourcePostId, $key)) {
+            if (glsr(PostMeta::class)->exists($sourcePostId, $key)) {
                 $keys[] = $key;
             }
         }
@@ -86,7 +87,7 @@ class RelationController extends AbstractController
         if (!$command->isFormSubmission()) {
             return; // review was created with the helper function
         }
-        update_post_meta($review->ID, '_trash_the_other_posts', 1); // enable synced review deletion
+        glsr(PostMeta::class)->set($review->ID, '_trash_the_other_posts', 1); // enable synced review deletion
         $copier = new ReviewCopier($review->ID, get_current_blog_id());
         $copier->copy();
     }
@@ -107,10 +108,7 @@ class RelationController extends AbstractController
             if ($prevStatus !== get_post_status($context->remotePostId())) {
                 return; // only sync the status if it was previously in sync
             }
-            wp_update_post([
-                'ID' => $context->remotePostId(),
-                'post_status' => $status,
-            ]);
+            glsr(Post::class)->update($context->remotePostId(), ['post_status' => $status]);
         });
     }
 
@@ -217,7 +215,7 @@ class RelationController extends AbstractController
      */
     public function onVerified(Review $review): void
     {
-        $timestamp = glsr(PostMeta::class)->get($review->ID, 'verified_on', 'int');
+        $timestamp = glsr(PostMeta::class)->get($review->ID, '_verified_on', 'int');
         $copier = new ReviewCopier($review->ID, get_current_blog_id());
         $copier->run(function ($context) use ($timestamp) {
             $helper = new RelationSaveHelper($context);

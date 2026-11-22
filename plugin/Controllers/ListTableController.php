@@ -2,8 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Controllers;
 
-use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Database\ListTableClauses;
+use GeminiLabs\SiteReviews\Database\ReviewManager;
+use GeminiLabs\SiteReviews\Database\UserMeta;
 use GeminiLabs\SiteReviews\Defaults\ListtableFiltersDefaults;
 use GeminiLabs\SiteReviews\Defaults\SqlClauseDefaults;
 use GeminiLabs\SiteReviews\Helper;
@@ -206,10 +207,10 @@ class ListTableController extends AbstractController
             $filters = array_map(fn ($value) => glsr($value)->title(), $filters);
             ksort($filters);
             $setting = 'edit_'.glsr()->post_type.'_filters';
-            $enabled = get_user_meta($userId, $setting, true);
+            $enabled = glsr(UserMeta::class)->get($userId, $setting);
             if (!is_array($enabled)) {
                 $enabled = ['rating']; // the default enabled filters
-                update_user_meta($userId, $setting, $enabled);
+                glsr(UserMeta::class)->set($userId, $setting, $enabled);
             }
             $settings .= glsr()->build('partials/screen/filters', [
                 'enabled' => $enabled,
@@ -297,7 +298,7 @@ class ListTableController extends AbstractController
         if (glsr()->post_type === $postType) {
             $filters = glsr(ListtableFiltersDefaults::class)->defaults();
             $enabledFilters = Arr::consolidate(
-                get_user_meta(get_current_user_id(), 'edit_'.glsr()->post_type.'_filters', true)
+                glsr(UserMeta::class)->get(get_current_user_id(), 'edit_'.glsr()->post_type.'_filters')
             );
             foreach ($filters as $filter) {
                 echo Cast::toString(glsr()->runIf($filter, $enabledFilters));

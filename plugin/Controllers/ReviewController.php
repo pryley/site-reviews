@@ -15,6 +15,7 @@ use GeminiLabs\SiteReviews\Commands\UpdateReview;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Cache;
 use GeminiLabs\SiteReviews\Database\CountManager;
+use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
@@ -276,16 +277,13 @@ class ReviewController extends AbstractController
                 \PHP_EOL.'4. If the problem persists, please use the "Contact Support" section on the Help page.'
             );
             glsr_log()->debug($data);
-            wp_delete_post($postId, true); // remove post as review was not created
+            glsr(Post::class)->delete($postId); // remove post as review was not created
             return;
         }
-        $termIds = wp_set_object_terms($postId, $values->assigned_terms, glsr()->taxonomy);
-        if (is_wp_error($termIds)) {
-            glsr_log()->error($termIds->get_error_message());
-        }
+        glsr(Post::class)->relate($postId, $values->assigned_terms);
         $excluded = Cast::toArray($command->request()->excluded);
         if (!empty($excluded)) { // save the fields hidden in the review form
-            glsr(PostMeta::class)->set($postId, 'excluded', $excluded);
+            glsr(PostMeta::class)->set($postId, '_excluded', $excluded);
         }
     }
 
