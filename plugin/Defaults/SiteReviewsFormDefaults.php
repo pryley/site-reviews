@@ -40,7 +40,7 @@ class SiteReviewsFormDefaults extends DefaultsAbstract
         'hide' => 'array-string',
         'id' => 'id-unique',
         'reviews_id' => 'id',
-        'summary_id' => '',
+        'summary_id' => 'id',
     ];
 
     protected function defaults(): array
