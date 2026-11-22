@@ -152,32 +152,50 @@ test('the database version is recorded, so that the migrations know where to sta
 
 /*
  * Deactivating.
+ *
+ * deactivate() deletes the activation flag, which a site has once its admin has been opened, and
+ * the DDL beside it commits the delete. Each test that deactivates puts the flag back, so that it
+ * leaves the options as it found them.
  */
+
+function reactivate($activated): void
+{
+    glsr(Install::class)->run();
+    if (!empty($activated)) {
+        update_option(glsr()->prefix.'activated', $activated);
+    }
+}
 
 test('deactivating drops the foreign constraints, and keeps the data', function () {
     // The constraints are dropped so that WordPress can delete posts without the plugin's tables
     // refusing — but a deactivation is not an uninstall, and somebody who deactivates the plugin
     // to test a theme conflict expects their reviews to be there when they turn it back on.
     $review = createReview();
+    $activated = get_option(glsr()->prefix.'activated');
 
     glsr(Install::class)->deactivate(false);
 
-    expect(get_option(glsr()->prefix.'activated'))->toBeFalse();
-    expect(glsr(Tables::class)->tablesExist())->toBeTrue();
-    expect(glsr_get_review($review->ID)->isValid())->toBeTrue();
-
-    glsr(Install::class)->run(); // and reactivating puts the constraints back
+    try {
+        expect(get_option(glsr()->prefix.'activated'))->toBeFalse();
+        expect(glsr(Tables::class)->tablesExist())->toBeTrue();
+        expect(glsr_get_review($review->ID)->isValid())->toBeTrue();
+    } finally {
+        reactivate($activated); // and reactivating puts the constraints back
+    }
 });
 
 test('deactivating tells anybody who was listening', function () {
     $fired = new ArrayObject();
     add_action('site-reviews/deactivated', fn () => $fired->append(true));
+    $activated = get_option(glsr()->prefix.'activated');
 
     glsr(Install::class)->deactivate(false);
 
-    expect($fired)->toHaveCount(1);
-
-    glsr(Install::class)->run();
+    try {
+        expect($fired)->toHaveCount(1);
+    } finally {
+        reactivate($activated);
+    }
 });
 
 /*
@@ -196,6 +214,7 @@ test('dropping the tables really drops them, and the plugin can rebuild from not
     // rebuild is in a finally and runs whether the assertions pass or not.
     expect(glsr(Tables::class)->tablesExist())->toBeTrue();
     $before = tableSchemas();
+    $activated = get_option(glsr()->prefix.'activated');
 
     try {
         glsr(Install::class)->deactivate(false); // WordPress deactivates before it uninstalls
@@ -204,7 +223,7 @@ test('dropping the tables really drops them, and the plugin can rebuild from not
         expect(glsr(Tables::class)->tablesExist())->toBeFalse();
         expect(get_option(glsr()->prefix.'db_version'))->toBeFalse();
     } finally {
-        glsr(Install::class)->run();
+        reactivate($activated);
     }
 
     // THE ASSERTION THIS FILE TURNED OUT TO NEED. A fresh install builds its tables from
