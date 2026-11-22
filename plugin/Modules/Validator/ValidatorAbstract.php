@@ -2,16 +2,22 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Validator;
 
+use GeminiLabs\SiteReviews\Contracts\FormContract;
 use GeminiLabs\SiteReviews\Contracts\ValidatorContract;
 use GeminiLabs\SiteReviews\Request;
 
 abstract class ValidatorAbstract implements ValidatorContract
 {
     protected array $errors = [];
+    protected ?FormContract $form;
     protected Request $request;
 
-    public function __construct(Request $request)
+    /**
+     * @param FormContract|null $form the form the request was submitted from, none for a review created in code
+     */
+    public function __construct(Request $request, ?FormContract $form = null)
     {
+        $this->form = $form;
         $this->request = $request;
     }
 

@@ -17,6 +17,8 @@ interface FormContract
 
     public function config(): array;
 
+    public function configKeyedByName(): array;
+
     public function field(string $name, array $args): FieldContract;
 
     /**

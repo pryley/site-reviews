@@ -5,6 +5,7 @@ namespace GeminiLabs\SiteReviews\Tests;
 use Faker\Factory;
 use Faker\Generator;
 use GeminiLabs\SiteReviews\Helper;
+use GeminiLabs\SiteReviews\Modules\Honeypot;
 use GeminiLabs\SiteReviews\Request;
 
 /*
@@ -128,5 +129,23 @@ trait SubmitsReviews
     protected function request(array $mergeWith = []): array
     {
         return array_replace($this->submission->toArray(), $mergeWith);
+    }
+
+    /**
+     * Submit the default review with these values over it, as a visitor with no custom form.
+     */
+    protected function submitValues(array $values): object
+    {
+        $request = $this->request(array_replace([
+            'content' => 'A normal review of the product.',
+            'email' => 'visitor@example.org',
+            'name' => 'Visitor',
+            'rating' => 5,
+            'terms' => 1,
+            'title' => 'A title',
+        ], $values));
+        unset($request['form_id']);
+        $request[glsr(Honeypot::class)->hash('')] = '';
+        return $this->performAjaxRequest($request);
     }
 }

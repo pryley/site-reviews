@@ -8,6 +8,8 @@ interface FieldElementContract
 
     public function defaults(): array;
 
+    public function maxLength(): int;
+
     public function merge(): void;
 
     public function required(): array;

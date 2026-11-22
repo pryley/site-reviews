@@ -183,7 +183,7 @@ class Validator
         if (is_array($json = json_decode($value))) {
             return count($json);
         }
-        return mb_strlen((string) $value);
+        return mb_strlen(str_replace("\r\n", "\n", (string) $value)); // a line break is one character, as the browser counts it
     }
 
     /**

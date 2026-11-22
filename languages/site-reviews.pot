@@ -2667,17 +2667,17 @@ msgctxt "admin-text"
 msgid "The <code>%s</code> table was successfully converted to InnoDB."
 msgstr ""
 
-#: plugin/Commands/CreateReview.php:221
+#: plugin/Commands/CreateReview.php:226
 #: views/pages/documentation/support/common-problems-and-solutions.php:94
 msgid "Your review could not be submitted and the error has been logged. Please notify the site administrator."
 msgstr ""
 
-#: plugin/Commands/CreateReview.php:225
+#: plugin/Commands/CreateReview.php:230
 #: plugin/Controllers/PublicController.php:82
 msgid "Your review has been submitted!"
 msgstr ""
 
-#: plugin/Commands/CreateReview.php:226
+#: plugin/Commands/CreateReview.php:231
 #: plugin/Controllers/PublicController.php:83
 msgid "Your review has been submitted and is pending approval."
 msgstr ""
@@ -6734,14 +6734,14 @@ msgctxt "admin-text"
 msgid "Hide value"
 msgstr ""
 
-#: plugin/Modules/Html/FieldElements/Textarea.php:69
-#: plugin/Modules/Html/FieldElements/Textarea.php:75
+#: plugin/Modules/Html/FieldElements/Textarea.php:71
+#: plugin/Modules/Html/FieldElements/Textarea.php:77
 msgctxt "admin-text"
 msgid "Reset value to default"
 msgstr ""
 
-#: plugin/Modules/Html/FieldElements/Textarea.php:86
 #: plugin/Modules/Html/FieldElements/Textarea.php:88
+#: plugin/Modules/Html/FieldElements/Textarea.php:90
 msgctxt "admin-text"
 msgid "Insert a tag"
 msgstr ""
@@ -6915,6 +6915,7 @@ msgid "The review submission failed. Please notify the site administrator."
 msgstr ""
 
 #: plugin/Modules/Validator/DefaultValidator.php:28
+#: plugin/Modules/Validator/LengthValidator.php:38
 msgid "Please fix the form errors."
 msgstr ""
 

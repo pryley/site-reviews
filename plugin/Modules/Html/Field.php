@@ -58,8 +58,8 @@ class Field extends \ArrayObject implements FieldContract
             'errors' => [],
             'is_custom' => false, // is this a custom field?
             'is_hidden' => false, // is this visibly hidden based on field conditions?
-            'is_raw' => false, // Only build the field element, and use the builder instance..
-            'is_valid' => false, // Does the field include required parameters (i.e. name, type)?
+            'is_raw' => false, // only build the field element?
+            'is_valid' => false, // does it have a field name and type?
             'original_name' => $field['name'],
             'original_type' => $field['type'],
         ]);
@@ -98,7 +98,7 @@ class Field extends \ArrayObject implements FieldContract
     public function buildFieldElement(): string
     {
         return $this->fieldElement()->build([
-            'label' => '', // prevent the field label from being built
+            'label' => '', // don't build the field label here
         ]);
     }
 
@@ -116,9 +116,6 @@ class Field extends \ArrayObject implements FieldContract
     public function conditions(): array
     {
         if (is_array($this->conditions)) {
-            // The structured shape stored since the pipe format was
-            // retired; the string branch below reads fields saved
-            // before that (and the legacy addon's meta storage).
             $criteria = Cast::toString($this->conditions['criteria'] ?? 'always');
             $conditions = 'always' === $criteria
                 ? []
@@ -164,7 +161,7 @@ class Field extends \ArrayObject implements FieldContract
     public function isMultiField(): bool
     {
         if ($this->multiple && in_array($this->type, ['email', 'file', 'select'])) {
-            return true; // email and file inputs do not need [] after the name to allow multiple selection
+            return true; // these field types don't need [] after the name for multi selection
         }
         if ('checkbox' === $this->type && count($this->options) > 1) {
             return true;
@@ -180,6 +177,18 @@ class Field extends \ArrayObject implements FieldContract
     public function location(): string
     {
         return '';
+    }
+
+    /**
+     * The max number of characters allowed by the field.
+     */
+    public function maxLength(): int
+    {
+        $limit = $this->fieldElement()->maxLength();
+        if ($limit < 1) {
+            return 0; // the field doesn't restrict character length
+        }
+        return min(array_filter([$limit, (int) $this->maxlength]));
     }
 
     public function namePrefix(): string
@@ -228,8 +237,7 @@ class Field extends \ArrayObject implements FieldContract
         if (!$this->validate()) {
             return;
         }
-        // The field tag is set here.
-        // The field type may also be modified here.
+        // The field tag and type may be modified here
         $this->fieldElement()->merge();
         glsr()->action("field/{$this->original_type}", $this);
     }
