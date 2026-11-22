@@ -341,3 +341,15 @@ test('the text fields of a submission are read as text by its checks', function 
         ->and($values['name'])->toBe('Jane')
         ->and($values['title'])->toBe('');
 });
+
+test('a setting or a shortcode option with a number or an id is sanitized as one', function () {
+    $settings = glsr()->settings();
+    $sanitize = fn (string $path, $value) => (new GeminiLabs\SiteReviews\Modules\Sanitizer(['v' => $value], ['v' => $settings[$path]['sanitizer']]))->run()['v'];
+
+    expect($sanitize('settings.reviews.excerpts_length', 'abc 12'))->toBe(0)
+        ->and($sanitize('settings.reviews.excerpts_length', ''))->toBe(0) // no limit, as an empty value was before
+        ->and($sanitize('settings.reviews.excerpts_length', '55'))->toBe(55)
+        ->and($sanitize('settings.forms.recaptcha_v3.threshold', '0.5'))->toBe('0.5')
+        ->and($sanitize('settings.forms.recaptcha_v3.threshold', '1.5x'))->toBe('')
+        ->and(glsr(GeminiLabs\SiteReviews\Defaults\SiteReviewsFormDefaults::class)->restrict(['summary_id' => 'my summary <b>id</b>!'])['summary_id'])->toBe('mysummaryid');
+});

@@ -230,7 +230,7 @@ test('the invisible parts of the message do not become visible in the plain text
     // javascript in the message as text, which is what the reader would see.
     //
     // (This cannot be reached through `message`: EmailDefaults sanitizes that with
-    // `text-post`, which is wp_kses_post, and kses removes the tags but keeps what is
+    // `text-template`, which runs kses with the post tags, and kses removes the tags but keeps what is
     // between them — so by then it is already just text.)
     $email = glsr(Email::class)->compose([
         'to' => 'a@example.org', 'subject' => 's', 'message' => 'm',
