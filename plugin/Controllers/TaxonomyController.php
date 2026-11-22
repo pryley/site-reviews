@@ -4,8 +4,8 @@ namespace GeminiLabs\SiteReviews\Controllers;
 
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Query;
+use GeminiLabs\SiteReviews\Database\TermMeta;
 use GeminiLabs\SiteReviews\Helpers\Arr;
-use GeminiLabs\SiteReviews\Helpers\Cast;
 
 class TaxonomyController extends AbstractController
 {
@@ -120,7 +120,7 @@ class TaxonomyController extends AbstractController
         }
         $value = Arr::getAs('int', $args, static::PRIORITY_META_KEY);
         if (0 !== $value) {
-            update_term_meta($termId, static::PRIORITY_META_KEY, $value); // transient deleted with "added_term_meta" hook
+            glsr(TermMeta::class)->set($termId, static::PRIORITY_META_KEY, $value); // transient deleted with "added_term_meta" hook
         }
     }
 
@@ -153,9 +153,9 @@ class TaxonomyController extends AbstractController
         }
         $value = Arr::getAs('int', $args, static::PRIORITY_META_KEY);
         if (0 === $value) {
-            delete_term_meta($termId, static::PRIORITY_META_KEY); // transient deleted with "deleted_term_meta" hook
+            glsr(TermMeta::class)->delete($termId, static::PRIORITY_META_KEY); // transient deleted with "deleted_term_meta" hook
         } else {
-            update_term_meta($termId, static::PRIORITY_META_KEY, $value); // transient deleted with "added_term_meta"/"updated_term_meta" hook
+            glsr(TermMeta::class)->set($termId, static::PRIORITY_META_KEY, $value); // transient deleted with "added_term_meta"/"updated_term_meta" hook
         }
     }
 
@@ -212,7 +212,7 @@ class TaxonomyController extends AbstractController
 
     protected function termPriority(int $termId): int
     {
-        return Cast::toInt(get_term_meta($termId, static::PRIORITY_META_KEY, true));
+        return glsr(TermMeta::class)->get($termId, static::PRIORITY_META_KEY, 'int');
     }
 
     protected function termPriorityEnabled(): bool

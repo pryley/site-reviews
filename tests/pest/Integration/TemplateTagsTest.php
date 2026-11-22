@@ -47,7 +47,7 @@ test('the verified date is only a date for a review that was verified', function
 
     expect($tags->tagVerifiedDate($review))->toBe(''); // never verified
 
-    glsr(PostMeta::class)->set($review->ID, 'verified_on', time());
+    glsr(PostMeta::class)->set($review->ID, '_verified_on', time());
     // a FRESH instance: the cached review above already memoized its (empty) meta
     $verified = new \GeminiLabs\SiteReviews\Review(get_post($review->ID));
     expect($tags->tagVerifiedDate($verified))->not->toBe('');

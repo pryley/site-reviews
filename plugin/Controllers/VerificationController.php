@@ -29,7 +29,7 @@ class VerificationController extends AbstractController
         if (!$review->isValid()) {
             return;
         }
-        $text = glsr(PostMeta::class)->get($review->ID, 'verified_requested', 'bool')
+        $text = glsr(PostMeta::class)->get($review->ID, '_verified_requested', 'bool')
             ? esc_html_x('Resend Verification Request', 'admin-text', 'site-reviews')
             : esc_html_x('Send Verification Request', 'admin-text', 'site-reviews');
         glsr(Template::class)->render('partials/editor/verified', [

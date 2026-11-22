@@ -66,7 +66,7 @@ test('a post that cannot be saved is logged and the rest carry on', function () 
 
     expect(glsr(MigrateAvadaBuilder::class)->run())->toBeFalse();
 
-    expect(glsr(Console::class)->get())->toContain("Failed to migrate Fusion Builder Post {$post}");
+    expect(glsr(Console::class)->get())->toContain("Failed to migrate Fusion Builder Post: {$post}");
 });
 
 test('a site without avada is not migrated', function () {

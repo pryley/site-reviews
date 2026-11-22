@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Modules;
 
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\RatingManager;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
@@ -230,8 +231,9 @@ class Schema
     protected function getSchemaOption(string $option, string $fallback): string
     {
         $option = strtolower($option);
-        if ($schemaOption = trim((string) get_post_meta(intval(get_the_ID()), "schema_{$option}", true))) {
-            return $schemaOption;
+        $metaValue = glsr(PostMeta::class)->get(get_the_ID(), "schema_{$option}", 'string');
+        if (!empty($metaValue)) {
+            return $metaValue;
         }
         $setting = glsr(OptionManager::class)->get("settings.schema.{$option}");
         if (is_array($setting)) {

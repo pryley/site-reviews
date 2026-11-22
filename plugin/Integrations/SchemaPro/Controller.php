@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Integrations\SchemaPro;
 
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
+use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Modules\Schema;
 use GeminiLabs\SiteReviews\Review;
@@ -45,7 +46,7 @@ class Controller extends AbstractController
     public function onReviewCreated(Review $review): void
     {
         foreach ($review->assigned_posts as $postId) {
-            delete_post_meta($postId, \BSF_AIOSRS_PRO_CACHE_KEY);
+            glsr(PostMeta::class)->delete($postId, \BSF_AIOSRS_PRO_CACHE_KEY);
         }
     }
 

@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Integrations\DuplicatePage;
 
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
+use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Str;
@@ -31,8 +32,7 @@ class Controller extends AbstractController
         }
         $options = get_option('duplicate_page_options');
         if (!empty($options['duplicate_post_suffix'])) {
-            wp_update_post([
-                'ID' => $review->ID,
+            glsr(Post::class)->update($review->ID, [
                 'post_title' => Str::suffix($review->title, ' -- '.$options['duplicate_post_suffix']),
             ]);
         }

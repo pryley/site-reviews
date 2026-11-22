@@ -224,7 +224,7 @@ class Review extends Arguments
     public function location(): array
     {
         return glsr(StatDefaults::class)->restrict(
-            glsr(PostMeta::class)->get($this->ID, 'geolocation')
+            glsr(PostMeta::class)->get($this->ID, '_geolocation')
         );
     }
 
@@ -386,7 +386,7 @@ class Review extends Arguments
 
     protected function metaValues(): array
     {
-        $meta = Arr::consolidate(get_post_meta($this->ID));
+        $meta = glsr(PostMeta::class)->all($this->ID);
         $meta = array_map(fn ($item) => array_shift($item), array_filter($meta));
         $meta = array_filter($meta, '\GeminiLabs\SiteReviews\Helper::isNotEmpty');
         return array_map('maybe_unserialize', $meta);

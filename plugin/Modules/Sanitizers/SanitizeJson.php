@@ -35,6 +35,6 @@ class SanitizeJson extends ArraySanitizer
                 $result = [];
             }
         }
-        return wp_unslash(Arr::consolidate($result));
+        return Arr::consolidate($result);
     }
 }

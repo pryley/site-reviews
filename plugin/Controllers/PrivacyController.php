@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Controllers;
 
 use GeminiLabs\SiteReviews\Database;
+use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
@@ -94,7 +95,7 @@ class PrivacyController extends AbstractController
     {
         glsr()->action('personal-data/erase', $review, $this->itemsRetained);
         if (!$this->itemsRetained) {
-            $isErased = !empty(wp_delete_post($review->ID, true));
+            $isErased = glsr(Post::class)->delete($review->ID);
         } else {
             glsr(ReviewManager::class)->deleteRevisions($review->ID);
             $isErased = 0 < glsr(ReviewManager::class)->updateRating($review->ID, [
@@ -102,9 +103,9 @@ class PrivacyController extends AbstractController
                 'ip_address' => '',
                 'name' => '',
             ]);
-            glsr(PostMeta::class)->delete($review->ID, 'geolocation');
-            glsr(PostMeta::class)->delete($review->ID, 'submitted');
-            glsr(PostMeta::class)->delete($review->ID, 'submitted_hash');
+            glsr(PostMeta::class)->delete($review->ID, '_geolocation');
+            glsr(PostMeta::class)->delete($review->ID, '_submitted');
+            glsr(PostMeta::class)->delete($review->ID, '_submitted_hash');
             glsr(Database::class)->delete('stats', [
                 'rating_id' => $review->rating_id,
             ]);

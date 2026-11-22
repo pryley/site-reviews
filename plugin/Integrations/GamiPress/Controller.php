@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Integrations\GamiPress;
 
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
+use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
@@ -171,11 +172,11 @@ class Controller extends AbstractController
         if (!$this->isGamiPressTrigger($trigger)) {
             return $requirement;
         }
-        $requirement[$this->requirementKey('rating')] = get_post_meta($requirementId, $this->metaKey('rating'), true);
-        $requirement[$this->requirementKey('rating_condition')] = get_post_meta($requirementId, $this->metaKey('rating_condition'), true);
+        $requirement[$this->requirementKey('rating')] = glsr(PostMeta::class)->get($requirementId, $this->metaKey('rating'));
+        $requirement[$this->requirementKey('rating_condition')] = glsr(PostMeta::class)->get($requirementId, $this->metaKey('rating_condition'));
         foreach (['post_id', 'post_type', 'user_id', 'user_role'] as $key) {
             if (str_contains($trigger, "/{$key}")) {
-                $requirement[$this->requirementKey($key)] = get_post_meta($requirementId, $this->metaKey($key), true);
+                $requirement[$this->requirementKey($key)] = glsr(PostMeta::class)->get($requirementId, $this->metaKey($key));
             }
         }
         return $requirement;
@@ -229,12 +230,12 @@ class Controller extends AbstractController
             return $result;
         }
         $requirements = glsr()->args([
-            'post_id' => (int) get_post_meta($requirementId, $this->metaKey('post_id'), true),
-            'post_type' => get_post_meta($requirementId, $this->metaKey('post_type'), true),
-            'rating' => (int) get_post_meta($requirementId, $this->metaKey('rating'), true),
-            'rating_condition' => get_post_meta($requirementId, $this->metaKey('rating_condition'), true),
-            'user_id' => (int) get_post_meta($requirementId, $this->metaKey('user_id'), true),
-            'user_role' => get_post_meta($requirementId, $this->metaKey('user_role'), true),
+            'post_id' => glsr(PostMeta::class)->get($requirementId, $this->metaKey('post_id'), 'int'),
+            'post_type' => glsr(PostMeta::class)->get($requirementId, $this->metaKey('post_type'), 'string'),
+            'rating' => glsr(PostMeta::class)->get($requirementId, $this->metaKey('rating'), 'int'),
+            'rating_condition' => glsr(PostMeta::class)->get($requirementId, $this->metaKey('rating_condition'), 'string'),
+            'user_id' => glsr(PostMeta::class)->get($requirementId, $this->metaKey('user_id'), 'int'),
+            'user_role' => glsr(PostMeta::class)->get($requirementId, $this->metaKey('user_role'), 'string'),
         ]);
         $command = $this->execute(new AwardAchievement(
             Cast::toString($trigger),
@@ -281,8 +282,8 @@ class Controller extends AbstractController
     public function renderRequirementFields($requirementId, $postId): void
     {
         $options = [];
-        $userId = Cast::toInt(get_post_meta($requirementId, $this->metaKey('user_id'), true));
-        $rating = Cast::toInt(get_post_meta($requirementId, $this->metaKey('rating'), true));
+        $userId = glsr(PostMeta::class)->get($requirementId, $this->metaKey('user_id'), 'int');
+        $rating = glsr(PostMeta::class)->get($requirementId, $this->metaKey('rating'), 'int');
         if ($user = get_user_by('id', $userId)) {
             $name = glsr(Sanitizer::class)->sanitizeUserName($user);
             $options[$user->ID] = sprintf('%s (#%d)', $name, $user->ID);
@@ -299,7 +300,7 @@ class Controller extends AbstractController
                 'exact' => _x('Exact rating of', 'admin-text', 'site-reviews'),
                 'minimum' => _x('Minimum rating of', 'admin-text', 'site-reviews'),
             ],
-            'value' => get_post_meta($requirementId, $this->metaKey('rating_condition'), true),
+            'value' => glsr(PostMeta::class)->get($requirementId, $this->metaKey('rating_condition')),
         ]);
         echo \PHP_EOL.glsr(Builder::class)->input([
             'class' => $this->requirementKey('rating'),
@@ -327,11 +328,32 @@ class Controller extends AbstractController
         if (!$this->isGamiPressTrigger($trigger)) {
             return;
         }
-        update_post_meta($requirementId, $this->metaKey('rating'), Arr::get($requirement, $this->requirementKey('rating')));
-        update_post_meta($requirementId, $this->metaKey('rating_condition'), Arr::get($requirement, $this->requirementKey('rating_condition')));
-        foreach (['post_id', 'post_type', 'user_id', 'user_role'] as $key) {
+        glsr(PostMeta::class)->set(
+            $requirementId,
+            $this->metaKey('rating'),
+            Arr::getAs('int', $requirement, $this->requirementKey('rating'))
+        );
+        glsr(PostMeta::class)->set(
+            $requirementId,
+            $this->metaKey('rating_condition'),
+            Arr::get($requirement, $this->requirementKey('rating_condition'))
+        );
+        foreach (['post_id', 'user_id'] as $key) {
             if (str_contains($trigger, "/{$key}")) {
-                update_post_meta($requirementId, $this->metaKey($key), Arr::get($requirement, $this->requirementKey($key)));
+                glsr(PostMeta::class)->set(
+                    $requirementId,
+                    $this->metaKey($key),
+                    Arr::getAs('int', $requirement, $this->requirementKey($key))
+                );
+            }
+        }
+        foreach (['post_type', 'user_role'] as $key) {
+            if (str_contains($trigger, "/{$key}")) {
+                glsr(PostMeta::class)->set(
+                    $requirementId,
+                    $this->metaKey($key),
+                    Arr::get($requirement, $this->requirementKey($key))
+                );
             }
         }
     }

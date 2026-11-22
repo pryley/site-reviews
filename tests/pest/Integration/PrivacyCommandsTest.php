@@ -57,7 +57,7 @@ function statsFor(int $ratingId): int
 function locationOf(int $reviewId): array
 {
     wp_cache_delete($reviewId, 'post_meta'); // written with a raw INSERT, so the meta cache is stale
-    $value = glsr(PostMeta::class)->get($reviewId, 'geolocation');
+    $value = glsr(PostMeta::class)->get($reviewId, '_geolocation');
 
     return is_array($value) ? $value : [];
 }
@@ -141,7 +141,7 @@ test('verifying a review records that it was verified, and when', function () {
 
     $verified = glsr_get_review($review->ID);
     expect($verified->is_verified)->toBeTrue();
-    expect(glsr(PostMeta::class)->get($review->ID, 'verified_on', 'int'))->toBeGreaterThan(0);
+    expect(glsr(PostMeta::class)->get($review->ID, '_verified_on', 'int'))->toBeGreaterThan(0);
 });
 
 test('a review that is already verified is not verified twice', function () {
@@ -150,13 +150,13 @@ test('a review that is already verified is not verified twice', function () {
     // of when they confirmed becomes the record of when somebody last ran a command.
     $review = createReview();
     (new VerifyReview(glsr_get_review($review->ID)))->handle();
-    $verifiedOn = glsr(PostMeta::class)->get($review->ID, 'verified_on', 'int');
+    $verifiedOn = glsr(PostMeta::class)->get($review->ID, '_verified_on', 'int');
 
     $command = new VerifyReview(glsr_get_review($review->ID));
     $command->handle();
 
     expect($command->successful())->toBeFalse() // it says so, rather than pretending
-        ->and(glsr(PostMeta::class)->get($review->ID, 'verified_on', 'int'))->toBe($verifiedOn);
+        ->and(glsr(PostMeta::class)->get($review->ID, '_verified_on', 'int'))->toBe($verifiedOn);
 });
 
 test('verifying fires the action a site can hang its own behaviour on', function () {
@@ -165,7 +165,7 @@ test('verifying fires the action a site can hang its own behaviour on', function
     $review = createReview();
     $fired = new ArrayObject();
     add_action('site-reviews/review/verified', function ($review) use ($fired) {
-        $fired->append(glsr(PostMeta::class)->get($review->ID, 'verified_on', 'int'));
+        $fired->append(glsr(PostMeta::class)->get($review->ID, '_verified_on', 'int'));
     });
 
     (new VerifyReview(glsr_get_review($review->ID)))->handle();
@@ -207,13 +207,13 @@ test('removing the location data leaves everything that is not a location alone'
     // every review with it.
     commitsTransaction(); // TableStats::empty() TRUNCATEs — see above
     $review = createReview(['ip_address' => '203.0.113.9']);
-    glsr(PostMeta::class)->set($review->ID, 'response', 'Thank you for the review!');
+    glsr(PostMeta::class)->set($review->ID, '_response', 'Thank you for the review!');
     interceptHttp(geolocationReplyFor('203.0.113.9'));
     geolocateReview($review->ID)->handle();
 
     (new RemoveLocationData())->handle();
 
-    expect(glsr(PostMeta::class)->get($review->ID, 'response'))->toBe('Thank you for the review!');
+    expect(glsr(PostMeta::class)->get($review->ID, '_response'))->toBe('Thank you for the review!');
     expect(glsr_get_review($review->ID)->isValid())->toBeTrue(); // and the review is still there
 });
 
@@ -231,7 +231,7 @@ test('the location data of reviews, and only of reviews, is removed with a join 
     $pageLocation = fn () => $wpdb->get_var($wpdb->prepare(
         "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE post_id = %d AND meta_key = '_geolocation'", $page
     ));
-    glsr(PostMeta::class)->set($review->ID, 'response', 'Thank you for the review!');
+    glsr(PostMeta::class)->set($review->ID, '_response', 'Thank you for the review!');
 
     try {
         $addLocations();
@@ -239,7 +239,7 @@ test('the location data of reviews, and only of reviews, is removed with a join 
 
         expect(locationOf($review->ID))->toBeEmpty()
             ->and($pageLocation())->toBe('1')
-            ->and(glsr(PostMeta::class)->get($review->ID, 'response'))->toBe('Thank you for the review!')
+            ->and(glsr(PostMeta::class)->get($review->ID, '_response'))->toBe('Thank you for the review!')
             ->and(implode(' ', $statements))->toContain('INNER JOIN');
 
         $addLocations();
@@ -247,7 +247,7 @@ test('the location data of reviews, and only of reviews, is removed with a join 
 
         expect(locationOf($review->ID))->toBeEmpty()
             ->and($pageLocation())->toBe('1')
-            ->and(glsr(PostMeta::class)->get($review->ID, 'response'))->toBe('Thank you for the review!')
+            ->and(glsr(PostMeta::class)->get($review->ID, '_response'))->toBe('Thank you for the review!')
             ->and(implode(' ', $statements))->toContain('DELETE FROM')
             ->and(implode(' ', $statements))->not->toContain('JOIN');
     } finally {

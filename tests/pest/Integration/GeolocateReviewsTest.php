@@ -51,7 +51,7 @@ function storedGeolocation(int $reviewId): array
 {
     wp_cache_delete($reviewId, 'post_meta');
 
-    return (array) glsr(PostMeta::class)->get($reviewId, 'geolocation');
+    return (array) glsr(PostMeta::class)->get($reviewId, '_geolocation');
 }
 
 function geolocate(): GeolocateReviews

@@ -48,7 +48,7 @@ function revisionOf(int $reviewId): int
  */
 function revisionMeta(int $revisionId): array
 {
-    $meta = glsr(PostMeta::class)->get($revisionId, 'review');
+    $meta = glsr(PostMeta::class)->get($revisionId, '_review');
 
     return is_array($meta) ? $meta : [];
 }

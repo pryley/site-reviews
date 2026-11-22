@@ -99,7 +99,7 @@ class ReviewsListTable extends \WP_Posts_List_Table
      */
     protected function renderInlineData(\WP_Post $post)
     {
-        $response = glsr(PostMeta::class)->get($post->ID, 'response', 'string');
+        $response = glsr(PostMeta::class)->get($post->ID, '_response', 'string');
         glsr()->render('partials/screen/inline-data', [
             'content' => esc_textarea(trim($post->post_content)),
             'postId' => $post->ID,

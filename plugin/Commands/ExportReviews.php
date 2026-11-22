@@ -7,6 +7,7 @@ use GeminiLabs\League\Csv\EscapeFormula;
 use GeminiLabs\League\Csv\Writer;
 use GeminiLabs\SiteReviews\Arguments;
 use GeminiLabs\SiteReviews\Database\ExportManager;
+use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Defaults\AdditionalFieldsDefaults;
 use GeminiLabs\SiteReviews\Defaults\StatDefaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
@@ -104,10 +105,7 @@ class ExportReviews extends AbstractCommand
 
     protected function postMeta(int $postId): array
     {
-        $meta = get_post_meta($postId);
-        if (!is_array($meta)) {
-            return [];
-        }
+        $meta = glsr(PostMeta::class)->all($postId);
         $additionalKeys = array_keys(glsr(AdditionalFieldsDefaults::class)->defaults());
         $additionalKeys = array_map(fn ($key) => Str::prefix($key, '_'), $additionalKeys);
         $meta = array_map(fn ($val) => $val[0] ?? '', $meta);

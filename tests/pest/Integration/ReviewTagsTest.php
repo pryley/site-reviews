@@ -37,7 +37,7 @@ beforeEach(function () {
 function reviewFromLocation(array $location): Review
 {
     $review = createReview();
-    glsr(PostMeta::class)->set($review->ID, 'geolocation', $location);
+    glsr(PostMeta::class)->set($review->ID, '_geolocation', $location);
 
     return glsr_get_review($review->ID);
 }
