@@ -367,3 +367,21 @@ test('a forged proxy header does not get a blacklisted visitor past the ip black
         ->and($response->data->message)->toEqual($this->messageFailedBlacklist);
 });
 
+
+test('a review created in code inside another, or after one that failed, is created', function () {
+    $long = fn (string $email) => ['content' => str_repeat('word ', 2400), 'email' => $email, 'name' => 'Code', 'rating' => 4, 'title' => 'Long'];
+    $inner = function () use (&$inner) {
+        remove_action('site-reviews/review/request', $inner);
+        glsr_create_review(['content' => 'Created while another review is.', 'email' => 'inner@example.org', 'name' => 'Inner', 'rating' => 5, 'title' => 'Inner']);
+    };
+    add_action('site-reviews/review/request', $inner);
+    expect(glsr_create_review($long('outer@example.org')))->not->toBeFalse();
+
+    $thrower = function () use (&$thrower) {
+        remove_action('site-reviews/review/request', $thrower);
+        throw new RuntimeException('stopped');
+    };
+    add_action('site-reviews/review/request', $thrower);
+    expect(fn () => glsr_create_review($long('thrower@example.org')))->toThrow(RuntimeException::class);
+    expect(glsr_create_review($long('after@example.org')))->not->toBeFalse();
+});

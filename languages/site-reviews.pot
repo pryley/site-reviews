@@ -2436,54 +2436,54 @@ msgctxt "admin-text"
 msgid "All Reviews"
 msgstr ""
 
-#: helpers.php:273
+#: helpers.php:269
 msgctxt "admin-text"
 msgid "License Keys"
 msgstr ""
 
-#: helpers.php:274
+#: helpers.php:270
 msgctxt "admin-text"
 msgid "Review Actions"
 msgstr ""
 
-#: helpers.php:275
+#: helpers.php:271
 msgctxt "admin-text"
 msgid "Review Alerts"
 msgstr ""
 
-#: helpers.php:276
+#: helpers.php:272
 msgctxt "admin-text"
 msgid "Review Authors"
 msgstr ""
 
-#: helpers.php:277
+#: helpers.php:273
 msgctxt "admin-text"
 msgid "Review Filters"
 msgstr ""
 
-#: helpers.php:278
+#: helpers.php:274
 msgctxt "admin-text"
 msgid "Review Forms"
 msgstr ""
 
-#: helpers.php:279
+#: helpers.php:275
 msgctxt "admin-text"
 msgid "Review Images"
 msgstr ""
 
-#: helpers.php:280
+#: helpers.php:276
 msgctxt "admin-text"
 msgid "Review Notifications"
 msgstr ""
 
-#: helpers.php:281
+#: helpers.php:277
 #: plugin/Licensing/LicenseRow.php:161
 #: views/partials/settings/premium-license.php:4
 msgctxt "admin-text"
 msgid "Site Reviews Premium"
 msgstr ""
 
-#: helpers.php:282
+#: helpers.php:278
 msgctxt "admin-text"
 msgid "Review Themes"
 msgstr ""
@@ -2667,17 +2667,17 @@ msgctxt "admin-text"
 msgid "The <code>%s</code> table was successfully converted to InnoDB."
 msgstr ""
 
-#: plugin/Commands/CreateReview.php:208
+#: plugin/Commands/CreateReview.php:221
 #: views/pages/documentation/support/common-problems-and-solutions.php:94
 msgid "Your review could not be submitted and the error has been logged. Please notify the site administrator."
 msgstr ""
 
-#: plugin/Commands/CreateReview.php:212
+#: plugin/Commands/CreateReview.php:225
 #: plugin/Controllers/PublicController.php:82
 msgid "Your review has been submitted!"
 msgstr ""
 
-#: plugin/Commands/CreateReview.php:213
+#: plugin/Commands/CreateReview.php:226
 #: plugin/Controllers/PublicController.php:83
 msgid "Your review has been submitted and is pending approval."
 msgstr ""

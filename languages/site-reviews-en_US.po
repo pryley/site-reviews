@@ -86,17 +86,17 @@ msgstr "Tell us your email"
 msgid "This review is based on my own experience and is my genuine opinion."
 msgstr "This review is based on my own experience and is my genuine opinion."
 
-#: plugin/Commands/CreateReview.php:208
+#: plugin/Commands/CreateReview.php:221
 #: views/pages/documentation/support/common-problems-and-solutions.php:94
 msgid "Your review could not be submitted and the error has been logged. Please notify the site administrator."
 msgstr "Your review could not be submitted and the error has been logged. Please notify the site administrator."
 
-#: plugin/Commands/CreateReview.php:212
+#: plugin/Commands/CreateReview.php:225
 #: plugin/Controllers/PublicController.php:82
 msgid "Your review has been submitted!"
 msgstr "Your review has been submitted!"
 
-#: plugin/Commands/CreateReview.php:213
+#: plugin/Commands/CreateReview.php:226
 #: plugin/Controllers/PublicController.php:83
 msgid "Your review has been submitted and is pending approval."
 msgstr "Your review has been submitted and is pending approval."
@@ -871,49 +871,49 @@ msgctxt "admin-text"
 msgid "All Reviews"
 msgstr "All Reviews"
 
-#: helpers.php:273
+#: helpers.php:269
 msgctxt "admin-text"
 msgid "License Keys"
 msgstr "License Keys"
 
-#: helpers.php:274
+#: helpers.php:270
 msgctxt "admin-text"
 msgid "Review Actions"
 msgstr "Review Actions"
 
-#: helpers.php:276
+#: helpers.php:272
 msgctxt "admin-text"
 msgid "Review Authors"
 msgstr "Review Authors"
 
-#: helpers.php:277
+#: helpers.php:273
 msgctxt "admin-text"
 msgid "Review Filters"
 msgstr "Review Filters"
 
-#: helpers.php:278
+#: helpers.php:274
 msgctxt "admin-text"
 msgid "Review Forms"
 msgstr "Review Forms"
 
-#: helpers.php:279
+#: helpers.php:275
 msgctxt "admin-text"
 msgid "Review Images"
 msgstr "Review Images"
 
-#: helpers.php:280
+#: helpers.php:276
 msgctxt "admin-text"
 msgid "Review Notifications"
 msgstr "Review Notifications"
 
-#: helpers.php:281
+#: helpers.php:277
 #: plugin/Licensing/LicenseRow.php:161
 #: views/partials/settings/premium-license.php:4
 msgctxt "admin-text"
 msgid "Site Reviews Premium"
 msgstr "Site Reviews Premium"
 
-#: helpers.php:282
+#: helpers.php:278
 msgctxt "admin-text"
 msgid "Review Themes"
 msgstr "Review Themes"
@@ -7905,7 +7905,7 @@ msgstr ""
 msgid "https://site-reviews.com"
 msgstr ""
 
-#: helpers.php:275
+#: helpers.php:271
 msgctxt "admin-text"
 msgid "Review Alerts"
 msgstr ""

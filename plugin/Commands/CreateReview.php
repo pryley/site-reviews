@@ -52,11 +52,13 @@ class CreateReview extends AbstractCommand
     public $type;
     public $url;
 
+    protected bool $isFormSubmission;
     protected Review $review;
     protected Arguments $validation;
 
-    public function __construct(Request $request)
+    public function __construct(Request $request, bool $isFormSubmission = true)
     {
+        $this->isFormSubmission = $isFormSubmission; // do this before normalizing the request
         $this->request = $this->normalize($request); // IP address is set here
         $this->setProperties(); // do this after setting the request
         $this->review = new Review($this->toArray(), false); // don't init
@@ -68,7 +70,7 @@ class CreateReview extends AbstractCommand
 
     public function handle(): void
     {
-        if ($this->validate()) {
+        if ($this->validateForm()) {
             $this->create(); // public form submission
         }
     }
@@ -79,28 +81,11 @@ class CreateReview extends AbstractCommand
     }
 
     /**
-     * This method is used to validate the request instead of the "validate" method
-     * when creating a review with the "glsr_create_review" function.
+     * If the review comes from an actual review form.
      */
-    public function isRequestValid(): bool
+    public function isFormSubmission(): bool
     {
-        $request = clone $this->request;
-        $excluded = array_keys(array_diff_key(
-            Arr::consolidate(glsr()->settings('settings.forms.required.options')),
-            $this->request->toArray(),
-        ));
-        $request->merge(compact('excluded'));
-        $validators = glsr()->filterArray('validators', [ // order is intentional
-            DefaultValidator::class,
-            DuplicateValidator::class,
-            CustomValidator::class,
-        ]);
-        $validator = glsr(ValidateForm::class)->validate($request, $validators);
-        if ($validator->isValid()) {
-            return true;
-        }
-        glsr_log()->warning($validator->result()->errors);
-        return false;
+        return $this->isFormSubmission;
     }
 
     public function meta(): array
@@ -183,16 +168,44 @@ class CreateReview extends AbstractCommand
 
     public function toArray(): array
     {
-        $values = get_object_vars($this);
+        $properties = (new \ReflectionClass($this))->getProperties(\ReflectionProperty::IS_PUBLIC);
+        $values = [];
+        foreach ($properties as $property) {
+            $values[$property->getName()] = $property->getValue($this);
+        }
         $values = glsr()->filterArray('create/review-values', $values, $this);
         return glsr(CreateReviewDefaults::class)->merge($values); // don't restrict values
     }
 
-    public function validate(): bool
+    public function validateForm(): bool
     {
         $validator = glsr(ValidateForm::class)->validate($this->request);
         $this->validation = $validator->result();
         return $validator->isValid();
+    }
+
+    /**
+     * Validate a request that was not submitted from a form, as glsr_create_review() does.
+     */
+    public function validateRequest(): bool
+    {
+        $request = clone $this->request;
+        $excluded = array_keys(array_diff_key(
+            Arr::consolidate(glsr()->settings('settings.forms.required.options')),
+            $this->request->toArray(),
+        ));
+        $request->merge(compact('excluded'));
+        $validators = glsr()->filterArray('validators', [ // order is intentional
+            DefaultValidator::class,
+            DuplicateValidator::class,
+            CustomValidator::class,
+        ]);
+        $validator = glsr(ValidateForm::class)->validate($request, $validators);
+        if ($validator->isValid()) {
+            return true;
+        }
+        glsr_log()->warning($validator->result()->errors);
+        return false;
     }
 
     protected function avatar(): string
@@ -227,8 +240,7 @@ class CreateReview extends AbstractCommand
 
     protected function normalize(Request $request): Request
     {
-        $isFormSubmission = !defined('WP_IMPORTING')
-            && !glsr()->retrieve('glsr_create_review', false);
+        $isFormSubmission = !defined('WP_IMPORTING') && $this->isFormSubmission;
         if ($isFormSubmission || empty($request->ip_address)) {
             $request->set('ip_address', Helper::clientIp()); // required for Akismet and Blacklist validation
         }

@@ -20,14 +20,14 @@ beforeEach(function () {
     wp_set_current_user(createUser(['role' => 'administrator']));
 });
 
-test('isRequestValid rejects a submission that fails validation', function () {
-    // glsr_create_review validates through isRequestValid() rather than validate(); an empty
+test('validateRequest rejects a submission that fails validation', function () {
+    // glsr_create_review validates through validateRequest() rather than validateForm(); an empty
     // submission fails its required fields and is logged and refused.
     $command = new CreateReview(new Request([
         'content' => '', 'email' => '', 'name' => '', 'rating' => '', 'title' => '', 'form_id' => 'test-form',
     ]));
 
-    expect($command->isRequestValid())->toBeFalse();
+    expect($command->validateRequest())->toBeFalse();
 });
 
 test('the referer falls back to the site home when the form carried none', function () {
