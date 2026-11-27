@@ -22,9 +22,9 @@ class UpgradedNotice extends AbstractNotice
     protected function data(): array
     {
         return [
-            'icon' => glsr(Svg::class)->get('assets/images/menu-icon.svg', [
+            'icon' => glsr(Svg::class)->get(glsr()->id.'/menu-icon', [
                 'fill' => '#fff',
-                'width' => 26,
+                'size' => 26,
             ]),
         ];
     }

@@ -12,4 +12,4 @@ Site Reviews is the best free reviews plugin. It integrates with WooCommerce and
 ### Minimum plugin requirements
 
 - PHP 8.1.2
-- WordPress 6.8
+- WordPress 7.1

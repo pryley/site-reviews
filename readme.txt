@@ -149,7 +149,7 @@ Site Reviews is officially compatible with the following plugins:
 
 - MySQL 5.6 or greater
 - PHP 8.1.2 or greater
-- WordPress 6.8 or greater
+- WordPress 7.1 or greater
 
 = Automatic installation =
 
@@ -235,6 +235,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Changed the HTML builder to keep the attributes of the current HTML standard (for example `popover`, `popovertarget` and `inert`) and to print the value of attributes such as `spellcheck` and `draggable`; `contextmenu`, `dropzone` and a form's `accept` are no longer printed
 - Changed the Licenses tab: a license key that has been disabled is reported as disabled, with a link to support, instead of as invalid
 - Changed the Licenses tab: it is shown only while a standalone addon is active
+- Changed the minimum required WordPress version to 7.1
 - Changed the names of the Javascript events, the previous names keep working while Compatibility Mode is enabled
 - Changed the plugin script into a small loader: a page only loads the parts it uses (the review lists, the form, the captcha, the modal), when it uses them, and a page without reviews loads none of them
 - Changed the search fields of the blocks: a multi-select field shows the selected items above its search, the arrow keys move between them and the Backspace or Delete key removes one; a single-select field is a button that opens its search and results

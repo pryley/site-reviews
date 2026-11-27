@@ -6,25 +6,29 @@ class Svg
 {
     public static function contents(string $path): string
     {
+        $icon = \WP_Icons_Registry::get_instance()->get_registered_icon($path);
+        $content = $icon['content'] ?? null;
+        if (!is_null($content)) {
+            return $content;
+        }
         $filename = static::filePath($path);
         if (empty($filename)) {
             glsr_log()->error("Invalid SVG path: $path");
             return '';
         }
-        $contents = (string) file_get_contents($filename);
-        $contents = preg_replace('/\s+/', ' ', $contents);
-        $contents = trim($contents);
-        return $contents;
+        $content = (string) file_get_contents($filename);
+        $content = preg_replace('/\s+/', ' ', $content);
+        $content = trim($content);
+        return $content;
     }
 
-    public static function encoded(string $path): string
+    public static function encoded(string $path, array $attributes = []): string
     {
-        $contents = static::contents($path);
-        if (empty($contents)) {
+        $svg = static::get($path, $attributes);
+        if (empty($svg)) {
             return '';
         }
-        // $contents = str_replace('"', "'", $contents);
-        return 'data:image/svg+xml;base64,'.base64_encode($contents);
+        return 'data:image/svg+xml;base64,'.base64_encode($svg);
     }
 
     public static function exists(string $path): bool
@@ -55,11 +59,11 @@ class Svg
 
     public static function get(string $path, array $attributes = []): string
     {
-        $contents = static::contents($path);
-        if (empty($contents)) {
+        $content = static::contents($path);
+        if (empty($content)) {
             return '';
         }
-        $processor = new \WP_HTML_Tag_Processor($contents);
+        $processor = new \WP_HTML_Tag_Processor($content);
         $processor->next_tag(['tag_name' => 'svg']);
         $style = $processor->get_attribute('style');
         $value = empty($style) ? 'pointer-events: none;' : $style.'; pointer-events: none;';
@@ -68,6 +72,12 @@ class Svg
             foreach ($attributes as $attribute => $value) {
                 if ('class' === $attribute) {
                     $processor->add_class($value);
+                    continue;
+                }
+                if ('size' === $attribute && is_numeric($value)) {
+                    $size = absint($value);
+                    $processor->set_attribute('height', (string) $size);
+                    $processor->set_attribute('width', (string) $size);
                     continue;
                 }
                 if ('style' === $attribute) {
