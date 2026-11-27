@@ -20,7 +20,7 @@ class PostTypeDefaults extends DefaultsAbstract
             'has_archive' => false,
             'hierarchical' => false,
             'labels' => [],
-            'menu_icon' => Svg::encoded('assets/images/menu-icon.svg'),
+            'menu_icon' => 'site-reviews/menu-icon',
             'menu_position' => 25,
             'map_meta_cap' => true,
             'public' => false,
@@ -35,5 +35,18 @@ class PostTypeDefaults extends DefaultsAbstract
             'supports' => ['author', 'title', 'editor', 'revisions'],
             'taxonomies' => [],
         ];
+    }
+
+    /**
+     * Finalize provided values, this always runs last.
+     */
+    protected function finalize(array $values = []): array
+    {
+        if (!function_exists('wp_is_valid_icon_name')) { // @compat WP v7.1
+            $values['menu_icon'] = Svg::encoded('assets/images/menu-icon.svg', [
+                'fill' => 'rgba(240,246,252,.6)',
+            ]);
+        }
+        return $values;
     }
 }

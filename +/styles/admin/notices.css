@@ -254,7 +254,6 @@ body:has(#glsr-flyout) .glsr-notice-popup > div {
 .glsr-notice-popup h3 svg {
   left: 12px;
   position: absolute;
-  width: 26px;
 }
 
 .glsr-notice-popup p {
