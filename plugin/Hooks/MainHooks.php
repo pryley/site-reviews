@@ -19,6 +19,7 @@ class MainHooks extends AbstractHooks
             ['parseAssignedPostTypesInQuery', 'parse_query'],
             ['registerAddons', 'plugins_loaded', -50], // Ensure this is loaded before any deferred hooks
             ['registerLanguages', 'after_setup_theme'],
+            ['registerIcons', 'init'],
             ['registerPostMeta', 'init'],
             ['registerPostType', 'init'],
             ['registerReviewTypes', 'init', 5],

@@ -141,6 +141,21 @@ class MainController extends AbstractController
     }
 
     /**
+     * @action init
+     */
+    public function registerIcons(): void
+    {
+        wp_register_icon_collection(glsr()->id, [
+            'label' => _x('Site Reviews Icons', 'admin-text', 'site-reviews'),
+            'description' => _x('Icons provided by Site Reviews.',  'admin-text', 'site-reviews'),
+        ]);
+        wp_register_icon('site-reviews/menu-icon', [
+            'file_path' => glsr()->path('assets/images/menu-icon.svg'),
+            'label' => glsr()->name,
+        ]);
+    }
+
+    /**
      * Languages are loaded before "init" because the setting config uses translated strings.
      *
      * @action after_setup_theme

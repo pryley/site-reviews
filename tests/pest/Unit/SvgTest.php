@@ -16,8 +16,10 @@ test('encoded', function () {
     expect(Svg::encoded('xxx'))->toEqual('');
     expect(Svg::encoded('tests/assets/test.svg.txt'))->toEqual('');
     expect(Svg::encoded(glsr()->path('tests/assets/test.svg.txt')))->toEqual('');
-    expect(Svg::encoded(glsr()->path('tests/assets/test.svg')))->toEqual('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==');
-    expect(Svg::encoded('tests/assets/test.svg'))->toEqual('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==');
+    // the svg with its pointer-events style, as get() returns it
+    $encoded = 'data:image/svg+xml;base64,PHN2ZyBzdHlsZT0icG9pbnRlci1ldmVudHM6IG5vbmU7IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==';
+    expect(Svg::encoded(glsr()->path('tests/assets/test.svg')))->toEqual($encoded);
+    expect(Svg::encoded('tests/assets/test.svg'))->toEqual($encoded);
 });
 
 test('file path', function () {

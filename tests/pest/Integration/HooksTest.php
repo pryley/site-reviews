@@ -132,9 +132,9 @@ test('the review post type is registered on init, and the public routes on the a
     glsr(GeminiLabs\SiteReviews\Hooks\MainHooks::class)->run();
 
     $init = array_filter(registeredHooks(), fn ($hook) => 'init' === $hook[0]);
-    // onInit, registerPostMeta, registerPostType, registerReviewTypes,
+    // onInit, registerIcons, registerPostMeta, registerPostType, registerReviewTypes,
     // registerShortcodes, registerTaxonomy, registerUserMeta
-    expect($init)->toHaveCount(7);
+    expect($init)->toHaveCount(8);
 
     $GLOBALS['wp_filter'] = [];
     glsr()->singleton(GeminiLabs\SiteReviews\Hooks\RouterHooks::class);
