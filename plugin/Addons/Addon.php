@@ -38,7 +38,9 @@ abstract class Addon implements PluginContract
     public const NAME = '';
     public const POST_TYPE = '';
     public const REPLACES = []; // the ids of the addons this one replaces
+    public const SHORTCODES = []; // the shortcodes registered by the addon
     public const SLUG = '';
+    public const STYLESHEETS = []; // the stylesheet components the addon owns
 
     protected ?PluginContract $host = null;
     protected bool $isHost = false;
