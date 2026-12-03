@@ -51,6 +51,7 @@
 - Fixed the Contact Form 7 style's inputs missing the classes Contact Form 7 gives each input type
 - Fixed the default settings of an addon not applying until its settings are saved
 - Fixed the "Enable Session Storage" setting being applied to the Review Form block's preview in the block editor
+- Fixed the Hide option of the Site Reviews elements showing Yes and No instead of a list in the Avada Builder backend editor
 - Fixed the license key of a deactivated addon being removed when the settings are saved
 - Fixed the MultilingualPress integration so that a review's metadata is also copied to the review's translations
 - Fixed the location shown on Console entries logged from a hook callback
@@ -61,6 +62,7 @@
 - Fixed the search fields of the blocks not searching for an ID that is a single digit
 - Fixed the search fields of the blocks opening their results whenever they took the focus, and the results pushing the settings below them down
 - Fixed the search in a block's assignment fields being ignored when it was typed before the field had finished loading
+- Fixed the sliders of the Site Reviews elements not saving their value in the Avada Builder backend editor
 - Fixed the submit and load more button block styles
 - Improved the searchable dropdowns in the admin, they now search using the REST API
 - Improved the tabs on the settings pages, they are shown as buttons when they do not fit on one line
