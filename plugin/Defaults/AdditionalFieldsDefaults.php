@@ -21,7 +21,7 @@ class AdditionalFieldsDefaults extends DefaultsAbstract
      */
     public array $sanitize = [
         'geolocation' => 'array-consolidate',
-        'response' => 'text-html',
+        'response' => 'text-html:a',
         'response_by' => 'user-id',
         'verified_on' => 'timestamp',
     ];

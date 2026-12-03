@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Helpers;
 
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeTextHtml;
+use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeTextPlain;
 
 class Text
 {
@@ -33,9 +34,12 @@ class Text
         return $result;
     }
 
-    public static function excerpt(?string $text, int $limit = 55, bool $splitWords = true): string
+    /**
+     * @param string[] $allowedTags
+     */
+    public static function excerpt(?string $text, int $limit = 55, bool $splitWords = true, array $allowedTags = []): string
     {
-        [$text, $map] = static::replaceTags(static::normalize($text));
+        [$text, $map] = static::replaceTags(static::normalize($text, $allowedTags));
         $excerptLength = $limit;
         if ($splitWords) {
             $excerpt = static::words(static::decode($text), $limit);
@@ -88,9 +92,12 @@ class Text
         return trim((string) Arr::get($nameFormats, $nameFormat, $name));
     }
 
-    public static function normalize(?string $text): string
+    /**
+     * @param string[] $allowedTags
+     */
+    public static function normalize(?string $text, array $allowedTags = []): string
     {
-        $sanitizer = new SanitizeTextHtml($text);
+        $sanitizer = empty($allowedTags) ? new SanitizeTextPlain($text, ['multiline']) : new SanitizeTextHtml($text, $allowedTags);
         $text = $sanitizer->run();
         $text = strip_shortcodes($text);
         $text = excerpt_remove_blocks($text); // just in case...
@@ -107,9 +114,12 @@ class Text
         return $text;
     }
 
-    public static function text(?string $text): string
+    /**
+     * @param string[] $allowedTags
+     */
+    public static function text(?string $text, array $allowedTags = []): string
     {
-        $text = static::normalize($text);
+        $text = static::normalize($text, $allowedTags);
         if ($paragraphs = preg_split('/\R+/um', $text)) { // split text by line-breaks
             $paragraphs = array_map('trim', $paragraphs); // trim paragraphs
             $text = implode(\PHP_EOL.\PHP_EOL, $paragraphs);

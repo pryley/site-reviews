@@ -84,7 +84,7 @@ class CustomFieldsDefaults extends DefaultsAbstract
             $geolocationKeys,
         );
         $this->guarded = array_values(array_filter(array_unique($guarded)));
-        $this->sanitize = array_fill_keys(array_keys($this->guard($values)), 'text');
+        $this->sanitize = array_fill_keys(array_keys($this->guard($values)), 'text-plain:multiline');
         return $values;
     }
 }

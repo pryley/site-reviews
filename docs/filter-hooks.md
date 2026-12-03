@@ -211,7 +211,7 @@ site-reviews/router/admin/capabilities                      (array $capabilities
 site-reviews/router/mutex/actions                           (array $mutexActions): array
 site-reviews/router/mutex/expiration                        (int $seconds, string $ipAddress): int
 site-reviews/router/public/unguarded-actions                (array $unguardedActions): array
-site-reviews/sanitize/allowed-html                          (array $allowedHtml, Modules\Sanitizer $sanitizer): array
+site-reviews/sanitize/allowed-html                          (array $allowedHtml): array
 site-reviews/sanitizer/<name>                               (string $className): string
 site-reviews/scheduler/per-page                             (int $perPage): int
 site-reviews/schema/<schema_type>                           (array $schema, array $args): array

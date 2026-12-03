@@ -193,14 +193,14 @@ test('an entity does not count as a word', function () {
 test('html tags do not count against the limit, and survive the excerpt', function () {
     // Tags are swapped out for a placeholder before measuring and restored afterwards, so
     // a link mid-review is neither truncated in half nor counted as words.
-    $excerpt = Text::excerpt('Great <a href="https://x.com">product</a> here and more words', 4);
+    $excerpt = Text::excerpt('Great <a href="https://x.com">product</a> here and more words', 4, true, ['a']);
 
     expect($excerpt)->toContain('<a href="https://x.com">product</a>')
         ->toContain('<span class="glsr-hidden"> words</span>');
 });
 
 test('a ⍈ typed in the text stays where it was typed', function () {
-    expect(Text::excerpt('Five ⍈ stars and <strong>bold</strong> words'))
+    expect(Text::excerpt('Five ⍈ stars and <strong>bold</strong> words', 55, true, ['strong']))
         ->toBe('<p>Five &#x2348; stars and <strong>bold</strong> words</p>');
 });
 

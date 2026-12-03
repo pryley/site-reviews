@@ -55,7 +55,7 @@ class SiteReviewsDefaults extends DefaultsAbstract
         'author' => 'user-id',
         'class' => 'attr-class',
         'display' => 'min:1',
-        'fallback' => 'text-post',
+        'fallback' => 'text-html:a,br',
         'hide' => 'array-string',
         'id' => 'id-unique',
         'offset' => 'min:0',
