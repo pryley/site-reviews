@@ -27,6 +27,15 @@ test('to array', function () {
     expect(Cast::toArray((object) ['a' => 123]))->toEqual(['a' => 123]);
 });
 
+test('to array string', function () {
+    expect(Cast::toArrayString(''))->toBe([]);
+    expect(Cast::toArrayString('a,b,c'))->toBe(['a', 'b', 'c']);
+    expect(Cast::toArrayString('a,b,c', false))->toBe(['a,b,c']);
+    expect(Cast::toArrayString([1, 2.5, true, null, 'x']))->toBe(['1', '2.5', '1', '', 'x']);
+    expect(Cast::toArrayString(['a' => 1, 'b' => ['x', 'y'], 'c' => ['k' => 'v']]))->toBe(['a' => '1', 'b' => 'x, y', 'c' => '']);
+    expect(Cast::to('array-string', [1, 2]))->toBe(['1', '2']);
+});
+
 test('to bool', function () {
     expect(Cast::toBool(''))->toBeFalse();
     expect(Cast::toBool(0))->toBeFalse();

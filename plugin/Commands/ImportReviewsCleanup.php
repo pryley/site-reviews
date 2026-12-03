@@ -22,7 +22,7 @@ class ImportReviewsCleanup extends AbstractCommand
     public function __construct(Request $request)
     {
         $this->duplicates = $request->cast('duplicates', 'int');
-        $this->errors = $request->cast('errors', 'array');
+        $this->errors = $request->cast('errors', 'array-string');
         $this->failed = $request->cast('failed', 'int');
         $this->imported = $request->cast('imported', 'int');
         $this->skipped = $request->cast('skipped', 'int');

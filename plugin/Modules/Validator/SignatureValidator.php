@@ -43,7 +43,7 @@ class SignatureValidator extends ValidatorAbstract
         if (!Arr::isIndexedAndFlat($requestValue)) {
             return true;
         }
-        $requestValue = array_map([Cast::class, 'toString'], $requestValue);
+        $requestValue = Cast::toArrayString($requestValue);
         foreach (Arr::consolidate($signedValue['hidden'] ?? []) as $hidden) {
             $index = array_search(Cast::toString($hidden), $requestValue, true);
             if (false === $index) {
