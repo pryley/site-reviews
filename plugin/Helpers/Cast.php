@@ -62,6 +62,16 @@ class Cast
 
     /**
      * @param mixed $value
+     *
+     * @return string[]
+     */
+    public static function toArrayString($value, bool $explode = true): array
+    {
+        return array_map([static::class, 'toString'], static::toArray($value, $explode));
+    }
+
+    /**
+     * @param mixed $value
      */
     public static function toBool($value): bool
     {
