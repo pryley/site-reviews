@@ -50,7 +50,7 @@ class ExportReviews extends AbstractCommand
             glsr_exit();
         } catch (CannotInsertRecord $e) {
             $this->fail();
-            glsr(Notice::class)->addError($e->getMessage());
+            glsr(Notice::class)->addError(esc_html($e->getMessage()));
             glsr_log()
                 ->warning('Unable to insert row into CSV export file')
                 ->debug($e->getRecord());

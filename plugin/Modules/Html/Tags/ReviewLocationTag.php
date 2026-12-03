@@ -23,15 +23,15 @@ class ReviewLocationTag extends ReviewTag
             $location['region'] = '';
         }
         $parts = array_filter([
-            trim($location['city']),
-            trim($location['region']),
+            esc_html(trim($location['city'])), // a looked-up value, encoded at the print
+            esc_html(trim($location['region'])),
         ]);
         return implode(', ', $parts);
     }
 
     protected function formattedCountry(array $location): string
     {
-        return trim($location['country']);
+        return esc_html(trim($location['country']));
     }
 
     protected function formattedFlag(array $location): string

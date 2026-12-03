@@ -255,7 +255,7 @@ class Builder implements BuilderContract
 
     protected function buildFieldTextareaElement(): string
     {
-        $text = esc_html($this->args()->cast('value', 'string'));
+        $text = esc_textarea($this->args()->cast('value', 'string'));
         $textarea = $this->buildTagStart().$text.$this->buildTagEnd();
         return $this->buildFieldLabel().$textarea;
     }

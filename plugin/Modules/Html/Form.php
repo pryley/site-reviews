@@ -268,7 +268,8 @@ class Form extends \ArrayObject implements FormContract
         $rendered = glsr(Template::class)->build('templates/form/submit-button', [
             'context' => [
                 'class' => $this->classAttrSubmitButton(),
-                'loading_text' => $this->args->button_text_loading,
+                // Custom Text allows a link or a span
+                'loading_text' => esc_attr(wp_strip_all_tags($this->args->button_text_loading)),
                 'text' => $this->args->button_text,
             ],
             'form' => $this,

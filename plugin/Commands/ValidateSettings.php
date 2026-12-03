@@ -127,7 +127,7 @@ class ValidateSettings extends AbstractCommand
             glsr(Notice::class)->addError(
                 /* translators: %s: the missing placeholder tag */
                 sprintf(_x('You forgot to include the %s placeholder tags in your Custom Text.', 'admin-text', 'site-reviews'), "<code>{$needle}</code>"),
-                $values
+                array_map('esc_html', $values) // the typed strings, as text
             );
         }
         $this->options['settings']['strings'] = $sanitized;

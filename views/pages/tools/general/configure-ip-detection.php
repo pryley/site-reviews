@@ -57,7 +57,7 @@ $trustedProxies = implode("\n", $trustedProxies);
                     <label for="trusted_proxies">
                         <?php echo _x('Trusted Proxies', 'admin-text', 'site-reviews'); ?>
                     </label>
-                    <textarea id="trusted_proxies" name="{{ id }}[trusted_proxies]" class="code" rows="5"><?php echo $trustedProxies; ?></textarea>
+                    <textarea id="trusted_proxies" name="{{ id }}[trusted_proxies]" class="code" rows="5"><?php echo esc_textarea($trustedProxies); ?></textarea>
                     <span class="description"><?php echo _x('Enter the IP addresses (or CIDR ranges) of your proxy servers, one per line. The proxy HTTP header is only used when a request comes from one of these addresses.', 'admin-text', 'site-reviews'); ?></span>
                 </div>
             </fieldset>
