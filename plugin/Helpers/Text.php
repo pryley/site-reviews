@@ -9,6 +9,43 @@ use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeTextPlain;
 class Text
 {
     /**
+     * The value of an attribute of the first $tag in the HTML, empty when there is none.
+     */
+    public static function attribute(string $html, string $tag, string $name): string
+    {
+        $processor = new \WP_HTML_Tag_Processor($html);
+        $value = $processor->next_tag($tag) ? $processor->get_attribute($name) : '';
+        return is_string($value) ? $value : '';
+    }
+
+    /**
+     * Convert the text smilies to emoji.
+     */
+    public static function convertEmoji(string $text): string
+    {
+        global $wpsmiliestrans;
+        $smilies = $wpsmiliestrans;
+        foreach ((array) $wpsmiliestrans as $smiley => $value) {
+            if (1 !== preg_match('/^[^\x00-\x7F]+$/', (string) $value)) { // an emoji has no ASCII character
+                $wpsmiliestrans[$smiley] = $smiley;
+            }
+        }
+        $text = convert_smilies($text);
+        $wpsmiliestrans = $smilies;
+        return $text;
+    }
+
+    /**
+     * The text with its character references decoded.
+     */
+    public static function decode(?string $text): string
+    {
+        $text = convert_invalid_entities((string) $text); // the Windows codes such as &#150;
+        $text = html_entity_decode($text, \ENT_QUOTES | \ENT_HTML5, 'UTF-8');
+        return wp_kses_no_null($text, ['slash_zero' => 'keep']); // keep a typed \0
+    }
+
+    /**
      * Encode the square brackets and the braces of rendered HTML.
      */
     public static function escapeShortcodes(string $html): string
@@ -18,7 +55,7 @@ class Text
             '&#93;' => '&#093;',
             '[' => '&#091;',
             ']' => '&#093;',
-            '{' => '&#123;', // Bricks reads a brace pair as a dynamic data tag
+            '{' => '&#123;',
             '}' => '&#125;',
         ];
         // skip script and style elements because browsers don't decode entities in them
@@ -52,7 +89,7 @@ class Text
 
     public static function initials(?string $name, string $initialPunctuation = ''): string
     {
-        preg_match_all('/(?<=\s|\b)\p{L}/u', (string) $name, $matches); // match the first letter of each word in the name
+        preg_match_all('/(?<=\s|\b)\p{L}/u', (string) $name, $matches); // match first letter of each word
         $result = (string) array_reduce($matches[0], function ($carry, $word) use ($initialPunctuation) {
             $initial = mb_substr($word, 0, 1, 'UTF-8');
             $initial = mb_strtoupper($initial, 'UTF-8');
@@ -102,13 +139,13 @@ class Text
         $text = strip_shortcodes($text);
         $text = excerpt_remove_blocks($text); // just in case...
         $text = str_replace(']]>', ']]&gt;', $text);
-        $text = normalize_whitespace($text); // normalize EOL characters and strip duplicate whitespace.
+        $text = normalize_whitespace($text); // also strips duplicate whitespace
         $text = preg_replace('/\R{1,}/u', \PHP_EOL.\PHP_EOL, $text); // replace all line-breaks with a double line break
-        $text = wptexturize($text); // replace common plain text characters with formatted entities.
-        $text = ent2ncr($text); // convert named entities into numbered entities.
-        $text = convert_chars($text); // converts lone & characters into &#038;
-        $text = convert_invalid_entities($text); // convert invalid Unicode references range to valid range.
-        $text = convert_smilies($text); // convert text smilies to emojis.
+        $text = wptexturize($text); // straight quotes to curly quotes, etc.
+        $text = ent2ncr($text); // named entities to numbered entities
+        $text = convert_chars($text); // lone & characters to &#038;
+        $text = convert_invalid_entities($text);
+        $text = static::convertEmoji($text);
         $text = wp_specialchars_decode($text);
         $text = wp_kses($text, $sanitizer->allowedHtml()); // strip any tag the trailing decode re-formed past the sanitizer.
         return $text;
@@ -121,7 +158,7 @@ class Text
     {
         $text = static::normalize($text, $allowedTags);
         if ($paragraphs = preg_split('/\R+/um', $text)) { // split text by line-breaks
-            $paragraphs = array_map('trim', $paragraphs); // trim paragraphs
+            $paragraphs = array_map('trim', $paragraphs);
             $text = implode(\PHP_EOL.\PHP_EOL, $paragraphs);
         }
         return wpautop($text);
@@ -147,15 +184,6 @@ class Text
     {
         $stringLength = static::excerptIntlSplit((string) $text, $limit);
         return mb_substr((string) $text, 0, $stringLength);
-    }
-
-    /**
-     * The text as a reader sees it: normalize() leaves the texturized
-     * punctuation as numeric entities, which are one character each.
-     */
-    protected static function decode(string $text): string
-    {
-        return html_entity_decode($text, \ENT_QUOTES | \ENT_HTML5, 'UTF-8');
     }
 
     /**

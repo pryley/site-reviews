@@ -1,9 +1,11 @@
+const labels = new WeakMap(); // a busy button's own nodes, by button
+
 export default (el) => {
     const loaded = () => {
         if ('true' === el.getAttribute('aria-busy')) {
-            el.innerHTML = el.dataset.text;
+            el.replaceChildren(...(labels.get(el) || []));
+            labels.delete(el);
             el.setAttribute('aria-busy', false);
-            el.removeAttribute('data-text');
             el.removeAttribute('disabled');
         }
     }
@@ -11,8 +13,10 @@ export default (el) => {
         if ('false' === el.getAttribute('aria-busy')) {
             el.setAttribute('aria-busy', true);
             el.setAttribute('disabled', '');
-            el.dataset.text = el.innerText;
-            el.innerHTML = '<span class="glsr-loading"></span>' + (el.dataset.loading || el.dataset.text);
+            labels.set(el, [...el.childNodes]);
+            const spinner = document.createElement('span');
+            spinner.className = 'glsr-loading';
+            el.replaceChildren(spinner, el.dataset.loading || el.textContent); // a string becomes a text node, never markup
         }
     }
     return { el, loading, loaded };

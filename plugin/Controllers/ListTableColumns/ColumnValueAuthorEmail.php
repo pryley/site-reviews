@@ -9,6 +9,6 @@ class ColumnValueAuthorEmail implements ColumnValueContract
 {
     public function handle(Review $review): string
     {
-        return $review->email;
+        return esc_html($review->email);
     }
 }
