@@ -6,6 +6,18 @@ use GeminiLabs\SiteReviews\Modules\Console;
 
 uses()->group('plugin');
 
+test('decode reads each character reference once', function () {
+    expect(Text::decode('caf&eacute; &#8217; &#x1F600; &lt;b&gt; &amp; &quot;q&quot;'))->toBe("caf\u{E9} \u{2019} \u{1F600} <b> & \"q\"")
+        ->and(Text::decode('&amp;lt;b&amp;gt;'))->toBe('&lt;b&gt;') // one layer
+        ->and(Text::decode('?a=1&region=us&param=2&copy 2020'))->toBe('?a=1&region=us&param=2&copy 2020') // no semicolon, no reference
+        ->and(Text::decode("a\x02b\tc"))->toBe("ab\tc")
+        ->and(Text::decode(null))->toBe('');
+});
+
+test('decode reads the Windows codes of an old export', function () {
+    expect(Text::decode('It&#146;s great &#150; costs &#128;5'))->toBe("It\u{2019}s great \u{2013} costs \u{20AC}5");
+});
+
 test('escapeShortcodes encodes square brackets', function () {
     expect(Text::escapeShortcodes('<h4>[probe x=1]</h4>'))->toBe('<h4>&#091;probe x=1&#093;</h4>');
     expect(Text::escapeShortcodes('<a href="/?a=[b]" data-c=\'[1,2]\'>d</a>'))->toBe('<a href="/?a=&#091;b&#093;" data-c=\'&#091;1,2&#093;\'>d</a>');

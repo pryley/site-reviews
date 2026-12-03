@@ -18,7 +18,7 @@ class ColumnValueAssignedPosts implements ColumnValueContract
             $title = $title ?: $post->post_name ?: $post->ID;
             $links[$post->ID] = glsr(Builder::class)->a([
                 'href' => (string) get_the_permalink($post->ID),
-                'text' => $title,
+                'text' => esc_html($title), // as _draft_or_post_title() prints a title
             ]);
         }
         return Str::naturalJoin($links);

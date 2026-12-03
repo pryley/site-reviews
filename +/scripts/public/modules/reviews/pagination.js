@@ -10,22 +10,6 @@ const scroll = {
     time: 468,
 }
 
-const loader = (el) => {
-    const loadingText = el.dataset.loading;
-    const text = el.innerText;
-    const insert = () => {
-        el.setAttribute('aria-busy', false);
-        el.removeAttribute('disabled');
-        el.innerHTML = text;
-    }
-    const remove = () => {
-        el.setAttribute('aria-busy', true);
-        el.setAttribute('disabled', '');
-        el.innerHTML = '<span class="glsr-loading"></span>' + loadingText || text;
-    }
-    return { el, loading, loaded };
-}
-
 const selectors = {
     button: 'button.glsr-button-loadmore',
     link: '.glsr-pagination a[data-page]',

@@ -14,11 +14,11 @@ trait Upload
         try {
             $file = $this->file();
         } catch (FileNotFoundException $e) {
-            glsr(Notice::class)->addError($e->getMessage());
+            glsr(Notice::class)->addError(esc_html($e->getMessage()));
             return null;
         }
         if (!$file->isValid()) {
-            glsr(Notice::class)->addError($file->getErrorMessage());
+            glsr(Notice::class)->addError(esc_html($file->getErrorMessage()));
             return null;
         }
         if (!$file->hasMimeType($expectedMimeType)) {
@@ -39,7 +39,7 @@ trait Upload
             $data = json_decode($file->getContent(), true);
             $data = Arr::consolidate($data);
         } catch (FileException $e) {
-            glsr(Notice::class)->addError($e->getMessage());
+            glsr(Notice::class)->addError(esc_html($e->getMessage()));
             return [];
         }
         if (empty($data)) {

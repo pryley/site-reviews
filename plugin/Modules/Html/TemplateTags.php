@@ -15,6 +15,24 @@ use GeminiLabs\SiteReviews\Review;
 
 class TemplateTags
 {
+    /**
+     * The title and the address of each post the review is assigned to, keyed by post id.
+     *
+     * @return array<int, array{title: string, url: string}>
+     */
+    public function assignedLinks(Review $review): array
+    {
+        $links = [];
+        foreach ($review->assignedPosts() as $post) {
+            $title = trim(get_the_title($post->ID));
+            $links[$post->ID] = [
+                'title' => (string) ($title ?: $post->post_name ?: $post->ID),
+                'url' => (string) get_the_permalink($post->ID),
+            ];
+        }
+        return $links;
+    }
+
     public function filteredTags(array $args = []): array
     {
         $exclude = Arr::consolidate(Arr::get($args, 'exclude'));
@@ -60,12 +78,10 @@ class TemplateTags
 
     public function tagReviewAssignedLinks(Review $review, string $format = '<a href="%s">%s</a>'): string
     {
+        $isHtml = '<a href="%s">%s</a>' === $format; // a chat format passes the address as text
         $links = [];
-        $posts = $review->assignedPosts();
-        foreach ($posts as $post) {
-            $title = trim(get_the_title($post->ID));
-            $title = $title ?: $post->post_name ?: $post->ID;
-            $links[$post->ID] = sprintf($format, (string) get_the_permalink($post->ID), $title);
+        foreach ($this->assignedLinks($review) as $postId => $link) {
+            $links[$postId] = sprintf($format, $isHtml ? esc_url($link['url']) : $link['url'], $link['title']);
         }
         return Str::naturalJoin($links);
     }
@@ -178,7 +194,7 @@ class TemplateTags
 
     public function tagSiteTitle(): string
     {
-        return wp_specialchars_decode(Cast::toString(get_bloginfo('name')), \ENT_QUOTES);
+        return esc_html(Cast::toString(get_bloginfo('name'))); // the name is stored encoded; esc_html() doesn't encode an entity again
     }
 
     public function tagSiteUrl(): string

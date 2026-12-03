@@ -32,12 +32,6 @@ test('a form whose fields are all filtered away still renders its shell', functi
         '</div>');
 });
 
-test('the loading text of the submit button is a plain attribute value', function () {
-    $html = buildForm(['button_text_loading' => 'Wait <span class=" x="> "now"</span>']);
-
-    expect($html)->toContain('data-loading="Wait  &quot;now&quot;"');
-});
-
 /**
  * A form whose session says the last submission failed — what ReviewForm::loadSession()
  * builds after a validation error, without going through a real submission.

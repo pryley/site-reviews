@@ -46,7 +46,7 @@ class DownloadCsvTemplate extends AbstractCommand
             glsr_exit();
         } catch (CannotInsertRecord $e) {
             $this->fail();
-            glsr(Notice::class)->addError($e->getMessage());
+            glsr(Notice::class)->addError(esc_html($e->getMessage()));
             glsr_log()
                 ->warning('Unable to insert row into CSV template file')
                 ->debug($e->getRecord());

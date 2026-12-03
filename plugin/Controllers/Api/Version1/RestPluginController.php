@@ -342,7 +342,7 @@ class RestPluginController extends AbstractRestController
         $command->handle();
         if ($command->successful()) {
             $reloadLink = glsr(Builder::class)->a([
-                'href' => 'javascript:window.location.reload(1)',
+                'href' => esc_url(glsr_admin_url('tools', 'general')),
                 'text' => _x('reload the page', 'admin-text', 'site-reviews'),
             ]);
             glsr(Notice::class)->clear()->addSuccess(

@@ -38,7 +38,7 @@ class Pagination implements PartialContract
                 // Custom Text allows a link or a span
                 'loading_text' => esc_attr(wp_strip_all_tags(__('Loading, please wait...', 'site-reviews'))),
                 'page' => $this->args['current'] + 1,
-                'screen_reader_text' => _x('Load more reviews', 'screen reader text', 'site-reviews'),
+                'screen_reader_text' => esc_attr_x('Load more reviews', 'screen reader text', 'site-reviews'),
                 'text' => __('Load more', 'site-reviews'),
             ],
         ]);
@@ -49,7 +49,7 @@ class Pagination implements PartialContract
         return glsr(Template::class)->build('templates/pagination', [
             'context' => [
                 'links' => glsr()->filterString('paginate_links', $this->paginatedLinks(), $this->args),
-                'screen_reader_text' => _x('Site Reviews navigation', 'screen reader text', 'site-reviews'),
+                'screen_reader_text' => esc_attr_x('Site Reviews navigation', 'screen reader text', 'site-reviews'),
             ],
         ]);
     }

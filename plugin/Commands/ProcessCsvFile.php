@@ -69,7 +69,7 @@ class ProcessCsvFile extends AbstractCommand
         try {
             $file = $this->file();
         } catch (FileNotFoundException $e) {
-            glsr(Notice::class)->addError($e->getMessage());
+            glsr(Notice::class)->addError(esc_html($e->getMessage()));
             $this->fail();
             return;
         }
@@ -158,10 +158,10 @@ class ProcessCsvFile extends AbstractCommand
             return true;
         } catch (CannotInsertRecord $e) {
             glsr(Notice::class)->addError(_x('Unable to process a row in the CSV document:', 'admin-text', 'site-reviews'), [
-                glsr(Dump::class)->dump($e->getRecord()),
+                esc_html(glsr(Dump::class)->dump($e->getRecord())), // the record is the file's text
             ]);
         } catch (Exception $e) {
-            glsr(Notice::class)->addError($e->getMessage(), [
+            glsr(Notice::class)->addError(esc_html($e->getMessage()), [
                 '👉🏼 '._x('Does the CSV file include all required columns?', 'admin-text', 'site-reviews'),
                 '👉🏼 '._x('Have you named all of the columns in the CSV file?', 'admin-text', 'site-reviews'),
                 '👉🏼 '._x('Have you removed all empty columns from the CSV file?', 'admin-text', 'site-reviews'),
@@ -169,7 +169,7 @@ class ProcessCsvFile extends AbstractCommand
                 '👉🏼 '._x('Is the CSV file encoded as UTF-8?', 'admin-text', 'site-reviews'),
             ]);
         } catch (\OutOfRangeException|\Exception|\TypeError $e) {
-            glsr(Notice::class)->addError($e->getMessage());
+            glsr(Notice::class)->addError(esc_html($e->getMessage()));
         }
         glsr(ImportManager::class)->unlinkTempFile();
         return false;
@@ -219,14 +219,14 @@ class ProcessCsvFile extends AbstractCommand
     protected function validateFile(UploadedFile $file): bool
     {
         if (!$file->isValid()) {
-            glsr(Notice::class)->addError($file->getErrorMessage());
+            glsr(Notice::class)->addError(esc_html($file->getErrorMessage()));
             return false;
         }
         if (!$file->hasMimeType('text/csv')) {
             glsr(Notice::class)->addError(sprintf(
                 /* translators: %s: detected mime type */
                 _x('The import file does not look like a valid CSV file (detected: %s). If this is incorrect, make sure that your server is configured to detect mime types.', 'admin-text', 'site-reviews'),
-                $file->getMimeType()
+                esc_html($file->getMimeType())
             ));
             return false;
         }

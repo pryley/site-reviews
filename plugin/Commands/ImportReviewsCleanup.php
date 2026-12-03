@@ -107,7 +107,7 @@ class ImportReviewsCleanup extends AbstractCommand
             natsort($this->errors);
             /* translators: %s: list of warning messages */
             $errorDetail = _x('One or more warnings were triggered during import: %s', 'admin-text', 'site-reviews');
-            $errors = array_map(fn ($error) => "<mark>{$error}</mark>", $this->errors);
+            $errors = array_map(fn ($error) => '<mark>'.esc_html($error).'</mark>', $this->errors);
             $errors = sprintf($errorDetail, Str::naturalJoin($errors));
             glsr_log()->warning($this->errors);
             $details[] = $errors;

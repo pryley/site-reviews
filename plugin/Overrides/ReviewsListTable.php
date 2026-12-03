@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Overrides;
 
 use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Notice;
 
@@ -19,8 +20,10 @@ class ReviewsListTable extends \WP_Posts_List_Table
         if (glsr()->can('respond_to_post', $post->ID)) {
             $this->renderInlineData($post);
         }
+        $copy = clone $post;
+        $copy->post_title = Text::decode($post->post_title); // only get_inline_data() reads the copy: Quick Edit shows the title as typed
         ob_start();
-        parent::column_title($post);
+        parent::column_title($copy);
         $value = ob_get_clean();
         $value = str_replace(
             ['<strong>', '</strong>'],
@@ -101,7 +104,7 @@ class ReviewsListTable extends \WP_Posts_List_Table
     {
         $response = glsr(PostMeta::class)->get($post->ID, '_response', 'string');
         glsr()->render('partials/screen/inline-data', [
-            'content' => esc_textarea(trim($post->post_content)),
+            'content' => esc_textarea(Text::decode(trim($post->post_content))),
             'postId' => $post->ID,
             'response' => esc_textarea(trim($response)),
         ]);
