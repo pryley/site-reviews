@@ -53,7 +53,7 @@ class VersionDefaults extends DefaultsAbstract
         'stable_tag' => 'version',
         'stable_version' => 'version',
         'tested' => 'version',
-        'upgrade_notice' => 'text-html',
+        'upgrade_notice' => 'text-html:a',
         'url' => 'url',
         'version' => 'version',
     ];

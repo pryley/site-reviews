@@ -12,8 +12,7 @@ class SanitizeUserName extends StringSanitizer
 
     public function __construct($value, array $args = [], array $values = [])
     {
-        $args = array_pad($args, 2, ''); // minimum of 2 args
-        $this->args = $args;
+        $this->args = array_pad($args, 2, ''); // minimum of 2 args
         $this->value = $this->userValue($value);
         $this->values = $values;
     }
@@ -34,29 +33,13 @@ class SanitizeUserName extends StringSanitizer
         return $this->sanitizeValue($fallback);
     }
 
-    /**
-     * \p{L} = any kind of letter from any language.
-     * \p{M} = any character intended to be combined with another character (e.g. accents, umlauts, enclosing boxes, etc.).
-     * \p{N} = any kind of numeric character in any script.
-     * \p{Pf} = any kind of closing quote.
-     *
-     * @see https://www.regular-expressions.info/unicode.html
-     */
     protected function sanitizeValue(string $value): string
     {
-        if ('' === $value) {
-            return $value;
-        }
-        $name = strstr($value, '@', true) ?: $value; // prevent exposing user email
-        $name = $this->kses($name);
-        $name = html_entity_decode($name, \ENT_QUOTES, 'UTF-8'); // &amp;lt => &lt;
-        $name = wp_specialchars_decode($name); // &lt; => <
-        $name = wp_strip_all_tags($name);
-        $name = preg_replace('/%([a-fA-F0-9][a-fA-F0-9])/', '', $name); // Remove percent-encoded characters.
-        $name = preg_replace('/&.+?;/', '', $name); // Remove HTML entities.
-        $name = preg_replace('/[^\p{L}\p{M}\p{N}\p{Pf}\'\.\,\- ]/u', '', $name);
-        $name = sanitize_text_field($name); // Remove extra whitespace.
-        return $name;
+        $name = wp_specialchars_decode((new SanitizeText($value))->run(), \ENT_QUOTES); // decoded with no tags
+        $name = explode('@', ltrim($name, '@ '))[0]; // prevent exposing user email
+        $name = str_replace(['"', '<', '=', '>', '[', '\\', ']', '`', '{', '}'], ' ', $name);
+        $name = sanitize_text_field($name); // percent-encoded octets and extra spaces
+        return htmlspecialchars($name, \ENT_NOQUOTES, 'UTF-8'); // only & is left to encode
     }
 
     /**

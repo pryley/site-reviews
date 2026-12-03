@@ -45,7 +45,7 @@ class ClientIp
     public function hasUnverifiedProxies(): bool
     {
         $setting = $this->setting();
-        if (empty($this->lines($setting->sanitize('trusted_proxies', 'text-multiline')))) {
+        if (empty($this->lines($setting->sanitize('trusted_proxies', 'text-raw')))) {
             return false;
         }
         return empty($setting->sanitize('version', 'version'));
@@ -231,7 +231,7 @@ class ClientIp
      */
     protected function trustedProxies(): array
     {
-        $ranges = $this->ranges($this->setting()->sanitize('trusted_proxies', 'text-multiline'));
+        $ranges = $this->ranges($this->setting()->sanitize('trusted_proxies', 'text-raw'));
         $whitelist = glsr()->filterArray('whip/whitelist', [
             Whip::CUSTOM_HEADERS => $this->groupRanges($ranges),
         ]);

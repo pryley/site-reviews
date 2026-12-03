@@ -360,10 +360,11 @@ class Review extends Arguments
 
     protected function dateFormat(): string
     {
+        $default = glsr(OptionManager::class)->wp('date_format', 'M j, Y');
         return match (glsr_get_option('reviews.date.format', 'default')) {
             'relative' => 'relative',
-            'custom' => glsr_get_option('reviews.date.custom', 'M j, Y'),
-            default => glsr(OptionManager::class)->wp('date_format', 'F j, Y'),
+            'custom' => glsr(Sanitizer::class)->sanitizeDateFormat(glsr_get_option('reviews.date.custom')) ?: $default,
+            default => $default,
         };
     }
 

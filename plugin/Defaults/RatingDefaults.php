@@ -34,7 +34,7 @@ class RatingDefaults extends DefaultsAbstract
         'avatar' => 'url',
         'email' => 'email',
         'ip_address' => 'ip-address',
-        'name' => 'text',
+        'name' => 'user-name',
         'rating' => 'rating',
         'score' => 'min:0',
         'type' => 'slug',

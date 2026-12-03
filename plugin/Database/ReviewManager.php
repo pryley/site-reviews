@@ -354,7 +354,7 @@ class ReviewManager
             return 0;
         }
         $response = Arr::getAs('string', $values, 'response');
-        $response = glsr(Sanitizer::class)->sanitizeTextHtml($response);
+        $response = glsr(Sanitizer::class)->sanitizeTextHtml($response, 'a');
         $review = glsr_get_review($reviewId);
         if (empty($response) && empty($review->response)) {
             return 0;

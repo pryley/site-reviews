@@ -476,7 +476,7 @@ class ProductController implements ControllerContract
         ];
         foreach ($shortcodes as $shortcode) {
             $value = trim(filter_input(\INPUT_POST, $shortcode));
-            $value = glsr(Sanitizer::class)->sanitizeTextHtml($value);
+            $value = glsr(Sanitizer::class)->sanitizeTextPost($value);
             if (empty($value)) {
                 $product->delete_meta_data($shortcode);
                 continue;
@@ -517,7 +517,7 @@ class ProductController implements ControllerContract
             return '';
         }
         if ($override = $product->get_meta($shortcodes[$key])) {
-            return $override;
+            return glsr(Sanitizer::class)->sanitizeTextPost($override); // WooCommerce's REST API stores any HTML
         }
         return glsr_get_option("integrations.woocommerce.{$key}");
     }
