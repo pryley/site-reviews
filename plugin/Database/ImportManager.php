@@ -100,7 +100,7 @@ class ImportManager
             AND pm.meta_key = '_submitted_hash'
             AND pm.meta_value IN ({$query->placeholders($submittedHashes)})
             GROUP BY pm.meta_value
-        ", glsr()->post_type, ...array_map([Cast::class, 'toString'], array_values($submittedHashes)));
+        ", glsr()->post_type, ...Cast::toArrayString(array_values($submittedHashes)));
         $results = glsr(Database::class)->dbGetResults($sql, \ARRAY_A);
         return array_column(Arr::consolidate($results), 'review_id', 'submitted_hash');
     }

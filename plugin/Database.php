@@ -127,7 +127,7 @@ class Database
         $query = glsr(Query::class);
         $sql = $query->sql("DELETE FROM %i WHERE meta_key IN ({$query->placeholders($keys)})",
             glsr(Tables::class)->table($table),
-            ...array_map([Cast::class, 'toString'], array_values($keys))
+            ...Cast::toArrayString(array_values($keys))
         );
         return $this->dbQuery($sql);
     }
@@ -161,7 +161,7 @@ class Database
         $args = [ // order is intentional
             glsr(Tables::class)->table($table),
             ...array_keys($data),
-            ...array_map([Cast::class, 'toString'], array_values($data)),
+            ...Cast::toArrayString(array_values($data)),
         ];
         if (glsr(Tables::class)->isSqliteLegacy()) {
             $sql = $query->sql("INSERT OR IGNORE INTO %i ({$query->placeholders($data, '%i')}) VALUES ({$query->placeholders($data)})", ...$args);
@@ -188,7 +188,7 @@ class Database
             $value = array_intersect_key($value, array_flip($fields)); // only keep field values
             if (count($value) === count($fields)) {
                 $value = array_merge(array_flip($fields), $value); // make sure the order is correct
-                array_push($args, ...array_map([Cast::class, 'toString'], array_values($value)));
+                array_push($args, ...Cast::toArrayString(array_values($value)));
                 ++$count;
             }
         }
