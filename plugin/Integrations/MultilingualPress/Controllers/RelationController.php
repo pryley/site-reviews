@@ -159,7 +159,7 @@ class RelationController extends AbstractController
      */
     public function onResponded(Review $review, string $response): void
     {
-        $response = glsr(Sanitizer::class)->sanitizeTextHtml($response);
+        $response = glsr(Sanitizer::class)->sanitizeTextHtml($response, 'a');
         $copier = new ReviewCopier($review->ID, get_current_blog_id());
         $copier->run(function ($context) use ($response) {
             $helper = new RelationSaveHelper($context);

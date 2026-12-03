@@ -28,7 +28,7 @@ class ResponseMetabox implements MetaboxContract
     {
         wp_nonce_field('response', '_nonce-response', false);
         $response = glsr(PostMeta::class)->get($post->ID, '_response', 'string');
-        $response = glsr(Sanitizer::class)->sanitizeTextHtml($response);
+        $response = glsr(Sanitizer::class)->sanitizeTextHtml($response, 'a');
         glsr()->render('partials/editor/metabox-response', compact('response'));
     }
 

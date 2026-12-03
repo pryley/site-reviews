@@ -17,7 +17,7 @@ class FeatureDefaults extends DefaultsAbstract
      * This is done after $casts and before $enums.
      */
     public array $sanitize = [
-        'feature' => 'text',
+        'feature' => 'text-plain',
         'tooltip' => 'text',
     ];
 

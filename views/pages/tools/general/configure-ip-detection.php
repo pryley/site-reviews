@@ -6,7 +6,7 @@ $proxyHeader = $clientIp->proxyHeader();
 $proxyHeaders = $clientIp->headers();
 // A saved header that is not in the list was entered as a custom header.
 $isCustomHeader = !empty($proxyHeader) && !array_key_exists($proxyHeader, $proxyHeaders);
-$trustedProxies = $setting->sanitize('trusted_proxies', 'text-multiline');
+$trustedProxies = $setting->sanitize('trusted_proxies', 'text-raw');
 $trustedProxies = $clientIp->ranges($trustedProxies);
 $trustedProxies = implode("\n", $trustedProxies);
 

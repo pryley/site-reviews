@@ -19,7 +19,7 @@ class ConfigureIpAddressProxy extends AbstractCommand
                 $request->sanitize('custom_http_header', 'text')
             );
         }
-        $this->trustedProxies = $request->sanitize('trusted_proxies', 'text-multiline');
+        $this->trustedProxies = $request->sanitize('trusted_proxies', 'text-raw');
     }
 
     public function handle(): void

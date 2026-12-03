@@ -4,6 +4,11 @@ namespace GeminiLabs\SiteReviews\Modules\Html\Tags;
 
 class ReviewResponseTag extends ReviewContentTag
 {
+    protected function allowedTags(): array
+    {
+        return ['a'];
+    }
+
     protected function label(): string
     {
         $responseBy = glsr()->filterString('review/build/tag/response/by',

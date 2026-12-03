@@ -28,10 +28,10 @@ class UpdateReviewDefaults extends DefaultsAbstract
      * This is done after $casts and before $enums.
      */
     public array $sanitize = [
-        'content' => 'text-multiline',
+        'content' => 'text-plain:multiline',
         'date' => 'date',
         'date_gmt' => 'date',
-        'title' => 'text',
+        'title' => 'text-plain',
     ];
 
     protected function defaults(): array

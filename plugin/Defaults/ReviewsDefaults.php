@@ -63,7 +63,7 @@ class ReviewsDefaults extends DefaultsAbstract
         'assigned_posts_types' => 'array-string',
         'assigned_terms' => 'term-ids',
         'assigned_users' => 'user-ids',
-        'content' => 'text-multiline',
+        'content' => 'text-plain:multiline',
         'email' => 'email',
         'integration' => 'slug',
         'ip_address' => 'ip-address',

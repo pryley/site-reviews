@@ -51,7 +51,7 @@ class SiteReviewsSummaryDefaults extends DefaultsAbstract
         'class' => 'attr-class',
         'hide' => 'array-string',
         'id' => 'id-unique',
-        'labels' => 'text',
+        'labels' => 'text-plain',
         'rating' => 'rating',
         'rating_field' => 'name',
         'text' => 'text-html:a',
