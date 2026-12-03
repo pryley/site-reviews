@@ -102,8 +102,15 @@ test('avada turns a select with options into a value list with a placeholder fir
     ]);
 });
 
-test('avada turns a number into a range', function () {
-    expect(avadaControl('display')['type'])->toBe('range');
+test('avada turns a number into a range that starts at its default', function () {
+    // Avada Builder in wp-admin keeps a range that has a default in a hidden input, and only
+    // updates that input through the reset link Avada adds to its own elements. A moved slider
+    // would save the default, so the default is the range's starting value instead.
+    $control = avadaControl('display');
+
+    expect($control['type'])->toBe('range')
+        ->and($control['value'])->toBe(shortcodeControl('display')['default'])
+        ->and($control)->not->toHaveKey('default');
 });
 
 test('avada turns a checkbox with options into a multiple select', function () {
