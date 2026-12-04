@@ -62,7 +62,7 @@ class TableRatings extends AbstractTable
                 is_verified tinyint(1) NOT NULL DEFAULT '0',
                 name varchar(250) DEFAULT NULL,
                 email varchar(100) DEFAULT NULL,
-                avatar varchar(200) DEFAULT NULL,
+                avatar varchar(250) DEFAULT NULL,
                 ip_address varchar(100) DEFAULT NULL,
                 url varchar(250) DEFAULT NULL,
                 terms tinyint(1) NOT NULL DEFAULT '1',
