@@ -3,6 +3,9 @@
 namespace GeminiLabs\SiteReviews\Migrations;
 
 use GeminiLabs\SiteReviews\Contracts\MigrateContract;
+use GeminiLabs\SiteReviews\Database;
+use GeminiLabs\SiteReviews\Database\Query;
+use GeminiLabs\SiteReviews\Database\Tables;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Helpers\Url;
@@ -17,7 +20,8 @@ class Migrate_9_0_0 implements MigrateContract
         $this->deleteApiIndex();
         $this->deleteLastAnswers();
         $this->moveConsoleOffDebugLevel();
-        return $this->activateLicensesForMappedSite();
+        $isMigrated = $this->migrateDatabaseSchema();
+        return $this->activateLicensesForMappedSite() && $isMigrated;
     }
 
     public function activateLicensesForMappedSite(): bool
@@ -61,6 +65,26 @@ class Migrate_9_0_0 implements MigrateContract
         foreach ($options as $option) {
             delete_option($option); // through the options cache, which a raw delete leaves stale
         }
+    }
+
+    /**
+     * Widen the avatar column of the ratings table to the width of the url column.
+     */
+    public function migrateDatabaseSchema(): bool
+    {
+        $column = Arr::consolidate(glsr(Database::class)->dbGetRow(
+            glsr(Query::class)->sql("SHOW COLUMNS FROM table|ratings LIKE 'avatar'"), 'ARRAY_A'
+        ));
+        $isNarrow = 'varchar(200)' === Arr::get($column, 'Type');
+        if ($isNarrow && !glsr(Tables::class)->isSqlite()) { // SQLite doesn't enforce a width
+            $sql = glsr(Query::class)->sql("ALTER TABLE table|ratings MODIFY avatar varchar(250) DEFAULT NULL");
+            if (false === glsr(Database::class)->dbQuery($sql)) {
+                glsr_log()->error('The ratings table could not be altered, the [avatar] column was not widened.');
+                return false;
+            }
+        }
+        update_option(glsr()->prefix.'db_version', '1.6');
+        return true;
     }
 
     /**
