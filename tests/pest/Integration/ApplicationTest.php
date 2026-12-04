@@ -48,6 +48,14 @@ beforeEach(function () {
 });
 
 /**
+ * The settings of the licence key fields, by their key.
+ */
+function licenseSettings(): array
+{
+    return array_filter(glsr()->settings(), fn (string $key) => str_starts_with($key, 'settings.licenses.'), \ARRAY_FILTER_USE_KEY);
+}
+
+/**
  * Register the addons the way plugins do: each hooked to the register action at its priority, then
  * the action fired and the queue started, as MainController does on plugins_loaded.
  *
@@ -237,22 +245,22 @@ test('a licensed addon puts its own licence key field on the settings page', fun
     // own name, when the settings are first built.
     glsr()->license(TestAddon::class);
 
-    $licenses = glsr()->settings('settings.licenses');
+    $license = glsr()->settings('settings.licenses.'.TestAddon::ID);
 
-    expect($licenses)->toHaveKey(TestAddon::ID)
-        ->and($licenses[TestAddon::ID]['label'])->toBe(TestAddon::NAME)
-        ->and($licenses[TestAddon::ID]['type'])->toBe('secret'); // never rendered back as plain text
+    expect($license)->toBeArray()
+        ->and($license['label'])->toBe(TestAddon::NAME)
+        ->and($license['type'])->toBe('secret'); // never rendered back as plain text
 });
 
 test('an addon that needs no licence adds no licence field', function () {
     // Not every addon is paid for. A free addon that grew an empty "Licence Key" box on the
     // settings page would be asking people to buy something that does not exist.
     glsr()->license(AddonWithNoPluginFile::class); // LICENSED, but…
-    $before = glsr()->settings('settings.licenses');
+    $before = licenseSettings();
 
     glsr()->license(SiteReviewsShortcode::class); // …this one has no ID/NAME/LICENSED at all
 
-    expect(glsr()->settings('settings.licenses'))->toBe($before);
+    expect(licenseSettings())->toBe($before);
 });
 
 test('a class that does not exist does not take the settings page down with it', function () {
@@ -262,7 +270,7 @@ test('a class that does not exist does not take the settings page down with it',
     glsr()->license('Some\Addon\That\Was\Deleted');
 
     expect(glsr()->settings())->not->toBeEmpty();          // the settings still built…
-    expect(glsr()->settings('settings.licenses'))->toBe(''); // …and grew no licence field
+    expect(licenseSettings())->toBe([]); // …and grew no licence field
 });
 
 /*
