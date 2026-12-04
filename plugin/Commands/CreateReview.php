@@ -196,7 +196,7 @@ class CreateReview extends AbstractCommand
     {
         $request = clone $this->request;
         $excluded = array_keys(array_diff_key(
-            Arr::consolidate(glsr()->settings('settings.forms.required.options')),
+            Arr::consolidate(glsr()->settings('settings.forms.required')['options'] ?? []),
             $this->request->toArray(),
         ));
         $request->merge(compact('excluded'));

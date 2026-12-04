@@ -227,8 +227,7 @@ final class Application extends Container implements PluginContract
         if (empty($path)) {
             return $this->settings;
         }
-        $settings = Arr::unflatten($this->settings);
-        return Arr::get($settings, $path);
+        return $this->settings[$path] ?? '';
     }
 
     public function shortcode(?string $shortcode): ?ShortcodeContract
