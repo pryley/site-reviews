@@ -50,9 +50,6 @@ class ValidateForm
     {
         $this->request = $request;
         $validators = $this->validators($validatorClasses);
-        if ($form instanceof FormContract) {
-            array_unshift($validators, LengthValidator::class); // the length of every submitted value, before anything else reads them
-        }
         foreach ($validators as $validatorClass) {
             $validator = glsr($validatorClass, [
                 'form' => $form,
@@ -66,6 +63,7 @@ class ValidateForm
     public function validators(array $validatorClasses = []): array
     {
         $defaults = [ // order is intentional
+            LengthValidator::class,
             DefaultValidator::class,
             CustomValidator::class,
             SignatureValidator::class,

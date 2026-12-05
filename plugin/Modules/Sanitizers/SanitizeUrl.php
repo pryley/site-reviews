@@ -3,9 +3,12 @@
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Limits;
 
 class SanitizeUrl extends StringSanitizer
 {
+    public const MAX_LENGTH = Limits::SANITIZER_URL;
+
     public function run(): string
     {
         $value = $this->value();

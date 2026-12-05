@@ -2,11 +2,23 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
+use GeminiLabs\SiteReviews\Limits;
+
 /**
- * Strips all HTML from string.
+ * Text with no tags, can be single or multiline.
  */
 class SanitizeText extends StringSanitizer
 {
+    public const MAX_LENGTH = Limits::SANITIZER_TEXT;
+    public const MAX_LENGTH_MULTILINE = Limits::SANITIZER_TEXT_MULTILINE;
+
+    public function maxLength(): int
+    {
+        return 'multiline' === $this->args[0]
+            ? static::MAX_LENGTH_MULTILINE
+            : static::MAX_LENGTH;
+    }
+
     public function run(): string
     {
         $value = $this->kses($this->value());

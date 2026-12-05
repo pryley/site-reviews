@@ -2,6 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1\Parameters;
 
+use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Rating;
 
 class SummaryParameters
@@ -12,62 +13,75 @@ class SummaryParameters
             'after' => [
                 'description' => _x('Limit result set to reviews published after a given ISO8601 compliant date.', 'admin-text', 'site-reviews'),
                 'format' => 'date-time',
+                'maxLength' => Limits::DATE,
                 'type' => 'string',
             ],
             'assigned_posts' => [
                 'default' => [],
                 'description' => _x('Limit result set to reviews assigned to specific posts of any public post type.', 'admin-text', 'site-reviews'),
                 'items' => [
+                    'maxLength' => Limits::SLUG,
                     'type' => ['integer', 'string'],
                 ],
+                'maxItems' => Limits::ITEMS,
                 'type' => 'array',
             ],
             'assigned_terms' => [
                 'default' => [],
                 'description' => sprintf(_x('Limit result set to reviews assigned to specific terms in the %s taxonomy.', 'admin-text', 'site-reviews'), glsr()->taxonomy),
                 'items' => [
+                    'maxLength' => Limits::SLUG,
                     'type' => ['integer', 'string'],
                 ],
+                'maxItems' => Limits::ITEMS,
                 'type' => 'array',
             ],
             'assigned_users' => [
                 'default' => [],
                 'description' => _x('Limit result set to reviews assigned to specific users.', 'admin-text', 'site-reviews'),
                 'items' => [
+                    'maxLength' => Limits::SLUG,
                     'type' => ['integer', 'string'],
                 ],
+                'maxItems' => Limits::ITEMS,
                 'type' => 'array',
             ],
             'before' => [
                 'description' => _x('Limit result set to reviews published before a given ISO8601 compliant date.', 'admin-text', 'site-reviews'),
                 'format' => 'date-time',
+                'maxLength' => Limits::DATE,
                 'type' => 'string',
             ],
             'date' => [
                 'description' => _x('Limit result set to reviews published on a given ISO8601 compliant date.', 'admin-text', 'site-reviews'),
                 'format' => 'date-time',
+                'maxLength' => Limits::DATE,
                 'type' => 'string',
             ],
             'email' => [
                 'description' => _x('Limit result set to reviews containing a given email address.', 'admin-text', 'site-reviews'),
                 'format' => 'email',
+                'maxLength' => Limits::EMAIL,
                 'type' => 'string',
             ],
             'exclude' => [
                 'default' => [],
                 'description' => _x('Ensure result set excludes specific review IDs.', 'admin-text', 'site-reviews'),
                 'items' => ['type' => 'integer'],
+                'maxItems' => Limits::ITEMS,
                 'type' => 'array',
             ],
             'include' => [
                 'default' => [],
                 'description' => _x('Limit result set to specific review IDs.', 'admin-text', 'site-reviews'),
                 'items' => ['type' => 'integer'],
+                'maxItems' => Limits::ITEMS,
                 'type' => 'array',
             ],
             'ip_address' => [
                 'description' => _x('Limit result set to reviews submitted from a given IP address.', 'admin-text', 'site-reviews'),
                 'format' => 'ip',
+                'maxLength' => Limits::IP,
                 'type' => 'string',
             ],
             // Not using Rating::max() or Rating::min() here due to WooCommerce preloading
@@ -97,16 +111,20 @@ class SummaryParameters
                 'default' => [],
                 'description' => _x('Limit result set to reviews authored by specific users.', 'admin-text', 'site-reviews'),
                 'items' => [
+                    'maxLength' => Limits::SLUG,
                     'type' => ['integer', 'string'],
                 ],
+                'maxItems' => Limits::ITEMS,
                 'type' => 'array',
             ],
             'user__not_in' => [
                 'default' => [],
                 'description' => _x('Ensure result set excludes reviews authored by specific users.', 'admin-text', 'site-reviews'),
                 'items' => [
+                    'maxLength' => Limits::SLUG,
                     'type' => ['integer', 'string'],
                 ],
+                'maxItems' => Limits::ITEMS,
                 'type' => 'array',
             ],
             'verified' => [

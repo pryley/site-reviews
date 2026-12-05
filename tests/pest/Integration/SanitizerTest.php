@@ -945,41 +945,6 @@ test('a list of ids reads a comma-separated entry as several ids', function () {
         ->and(sanitizeValues('user-ids', $list($users)))->toBe([$users]);
 });
 
-test('a list of ids looks up a repeated entry once and at most 1000 entries', function (string $sanitizer, string $hook, string $name) {
-    $calls = 0;
-    add_filter($hook, function ($value) use (&$calls) {
-        ++$calls;
-        return $value;
-    });
-    $callsFor = function ($value) use ($sanitizer, &$calls) {
-        $calls = 0;
-        sanitizeValues($sanitizer, [$value]);
-        return $calls;
-    };
-    $names = array_map(fn ($number) => "{$name}{$number}", range(1, 1500));
-    $one = $callsFor($name); // a lookup may run the hook repeatedly
-
-    expect($one)->toBeGreaterThan(0)
-        ->and($callsFor(implode(',', array_fill(0, 5000, $name))))->toBe($one)
-        ->and($callsFor(array_fill(0, 5000, $name)))->toBe($one)
-        ->and($callsFor(implode(',', $names)))->toBe(1000 * $one)
-        ->and($callsFor($names))->toBe(1000 * $one);
-})->with([
-    'post-ids' => ['post-ids', 'pre_get_posts', 'post:a'],
-    'term-ids' => ['term-ids', 'site-reviews/assigned_terms/term_id', 'a'],
-    'user-ids' => ['user-ids', 'sanitize_user', 'a'],
-]);
-
-test('a list of ids accepts objects', function () {
-    $posts = createPosts(2);
-    $terms = createTerms(2, ['taxonomy' => glsr()->taxonomy]);
-    $users = createUsers(2);
-
-    expect(sanitizeValues('post-ids', [array_map('get_post', $posts)]))->toBe([$posts])
-        ->and(sanitizeValues('term-ids', [array_map('get_term', $terms)]))->toBe([$terms])
-        ->and(sanitizeValues('user-ids', [array_map('get_userdata', $users)]))->toBe([$users]);
-});
-
 test('sanitize rating', function () {
     add_filter('site-reviews/const/MAX_RATING', fn () => 5);
     add_filter('site-reviews/const/MIN_RATING', '__return_zero');

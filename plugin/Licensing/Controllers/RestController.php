@@ -7,6 +7,7 @@ use GeminiLabs\SiteReviews\Licensing\Commands\Authorize;
 use GeminiLabs\SiteReviews\Licensing\Commands\Deactivate;
 use GeminiLabs\SiteReviews\Licensing\Commands\Install;
 use GeminiLabs\SiteReviews\Licensing\Commands\Verify;
+use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Request;
 
 class RestController extends AbstractRestController
@@ -79,6 +80,7 @@ class RestController extends AbstractRestController
                 'args' => [
                     'license' => [
                         'description' => 'The premium license key.',
+                        'maxLength' => Limits::KEY,
                         'required' => true,
                         'type' => 'string',
                     ],
@@ -112,6 +114,7 @@ class RestController extends AbstractRestController
                 'args' => [
                     'token' => [
                         'description' => 'The one-time token premium/connect made for the store.',
+                        'maxLength' => Limits::KEY,
                         'required' => true,
                         'type' => 'string',
                     ],

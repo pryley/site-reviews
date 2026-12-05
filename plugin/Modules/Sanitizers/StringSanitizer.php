@@ -3,10 +3,33 @@
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Helpers\Cast;
+use GeminiLabs\SiteReviews\Limits;
 
 abstract class StringSanitizer extends AbstractSanitizer
 {
+    public const MAX_LENGTH = Limits::SANITIZER_STRING;
+
     abstract public function run(): string;
+
+    public function isOverLimit(): bool
+    {
+        return $this->value() !== $this->fullValue();
+    }
+
+    public function maxLength(): int
+    {
+        return static::MAX_LENGTH;
+    }
+
+    /**
+     * The value before the length limit.
+     */
+    protected function fullValue(): string
+    {
+        $value = wp_check_invalid_utf8(Cast::toString($this->value), true);
+        $value = wp_kses_no_null($value, ['slash_zero' => 'keep']);
+        return trim($value);
+    }
 
     protected function kses(string $value): string
     {
@@ -17,8 +40,16 @@ abstract class StringSanitizer extends AbstractSanitizer
         return $value;
     }
 
+    /**
+     * The value within the length limit.
+     */
     protected function value(): string
     {
-        return trim(Cast::toString($this->value));
+        $value = $this->fullValue();
+        $max = $this->maxLength();
+        if ($max < 1) {
+            return $value;
+        }
+        return mb_substr($value, 0, $max, 'UTF-8');
     }
 }

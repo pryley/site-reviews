@@ -41,6 +41,11 @@ interface FormContract
     public function session(): Arguments;
 
     /**
+     * The values already saved for the form.
+     */
+    public function storedValues(): array;
+
+    /**
      * @return FieldContract[]
      */
     public function visible(): array;

@@ -8,6 +8,6 @@ class SanitizeArrayConsolidate extends ArraySanitizer
 {
     public function run(): array
     {
-        return Arr::consolidate($this->value);
+        return array_slice(Arr::consolidate($this->value), 0, static::MAX_ITEMS, true);
     }
 }

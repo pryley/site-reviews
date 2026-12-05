@@ -2,8 +2,12 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
+use GeminiLabs\SiteReviews\Limits;
+
 class SanitizeDateFormat extends SanitizeText
 {
+    public const MAX_LENGTH = Limits::SANITIZER_DATE_FORMAT;
+
     public function run(): string
     {
         $format = $this->value();

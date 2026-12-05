@@ -16,6 +16,7 @@ use GeminiLabs\SiteReviews\Commands\ToggleStatus;
 use GeminiLabs\SiteReviews\Commands\ToggleVerified;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Helpers\Cast;
+use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
 
@@ -119,6 +120,7 @@ class RestReviewPartsController extends AbstractRestController
                     ],
                     'source' => [
                         'default' => 'csv',
+                        'maxLength' => Limits::SLUG,
                         'pattern' => '^[a-z-]+$',
                         'type' => 'string',
                     ],
