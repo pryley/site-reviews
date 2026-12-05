@@ -3,6 +3,8 @@
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 
 use GeminiLabs\SiteReviews\Commands\FetchPagedReviews;
+use GeminiLabs\SiteReviews\Controllers\Api\Version1\Schema\ArgumentSchema;
+use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Encryption;
 use GeminiLabs\SiteReviews\Request;
 
@@ -13,11 +15,10 @@ class RestRenderController extends AbstractRestController
         register_rest_route($this->restNamespace(), '/render/reviews', [
             [
                 'args' => [
-                    'atts' => [
+                    'atts' => array_merge(ArgumentSchema::attributes(), [
                         'default' => [],
                         'description' => 'The shortcode attributes of the rendered reviews.',
-                        'type' => 'object',
-                    ],
+                    ]),
                     'page' => [
                         'default' => 1,
                         'minimum' => 1,
@@ -29,6 +30,7 @@ class RestRenderController extends AbstractRestController
                     ],
                     'url' => [
                         'default' => '',
+                        'maxLength' => Limits::URL,
                         'type' => 'string',
                     ],
                 ],
@@ -42,6 +44,7 @@ class RestRenderController extends AbstractRestController
                 'args' => [
                     'form' => [
                         'default' => '',
+                        'maxLength' => Limits::SLUG,
                         'type' => 'string',
                     ],
                     'id' => [
@@ -49,11 +52,13 @@ class RestRenderController extends AbstractRestController
                     ],
                     'theme' => [
                         'default' => '',
+                        'maxLength' => Limits::SLUG,
                         'type' => 'string',
                     ],
                     'verified' => [
                         'default' => '',
                         'description' => 'The encrypted verification token from the review verification redirect.',
+                        'maxLength' => Limits::KEY,
                         'type' => 'string',
                     ],
                 ],

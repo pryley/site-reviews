@@ -2,11 +2,15 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
+use GeminiLabs\SiteReviews\Limits;
+
 /**
  * Returns slashed data.
  */
 class SanitizeTextPost extends StringSanitizer
 {
+    public const MAX_LENGTH = Limits::SANITIZER_TEXT_POST;
+
     public function run(): string
     {
         $value = $this->kses($this->value());

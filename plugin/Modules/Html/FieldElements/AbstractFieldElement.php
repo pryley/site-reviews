@@ -8,11 +8,12 @@ use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 abstract class AbstractFieldElement implements FieldElementContract
 {
-    public const MAX_LENGTH = 250; // the most characters a value of the element may hold, 0 when it isn't limited
+    public const MAX_LENGTH = Limits::FIELD; // 0 when it isn't limited
 
     protected FieldContract $field;
 

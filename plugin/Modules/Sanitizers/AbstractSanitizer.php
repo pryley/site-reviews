@@ -10,9 +10,16 @@ abstract class AbstractSanitizer
 
     public function __construct($value, array $args = [], array $values = [])
     {
-        $args = array_pad($args, 2, ''); // minimum of 2 args
-        $this->args = $args;
+        $this->args = array_pad($args, 2, ''); // minimum of 2 args
         $this->value = $value;
         $this->values = $values;
+    }
+
+    /**
+     * If the value runs past its allowed limit.
+     */
+    public function isOverLimit(): bool
+    {
+        return false;
     }
 }

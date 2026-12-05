@@ -64,6 +64,18 @@ class ReviewForm extends Form
      * 
      * @return string[]
      */
+    /**
+     * The saved values of the review that the form was built to update.
+     */
+    public function storedValues(): array
+    {
+        $review = glsr_get_review($this->args->cast('review_id', 'int'));
+        if (!$review->isValid()) {
+            return [];
+        }
+        return array_merge($review->toArray(), $review->custom()->toArray());
+    }
+
     protected function allowedHiddenFieldOverrides(): array
     {
         return [

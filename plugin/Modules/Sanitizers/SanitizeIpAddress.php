@@ -2,8 +2,12 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
+use GeminiLabs\SiteReviews\Limits;
+
 class SanitizeIpAddress extends StringSanitizer
 {
+    public const MAX_LENGTH = Limits::SANITIZER_IP_ADDRESS;
+
     public function run(): string
     {
         $value = sanitize_text_field($this->value());

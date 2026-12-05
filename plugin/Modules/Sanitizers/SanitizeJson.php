@@ -5,9 +5,12 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
+use GeminiLabs\SiteReviews\Limits;
 
 class SanitizeJson extends ArraySanitizer
 {
+    public const MAX_LENGTH = Limits::SANITIZER_JSON;
+
     public const ERROR_CODES = [
         \JSON_ERROR_CTRL_CHAR => 'JSON Error: Control character error, possibly incorrectly encoded',
         \JSON_ERROR_DEPTH => 'JSON Error: The maximum stack depth has been exceeded',
@@ -26,6 +29,10 @@ class SanitizeJson extends ArraySanitizer
         $result = $this->value;
         if (is_scalar($this->value) && !Helper::isEmpty($this->value)) {
             $result = trim(Cast::toString($this->value));
+            if (mb_strlen($result, 'UTF-8') > static::MAX_LENGTH) {
+                glsr_log()->error(sprintf('JSON Error: The value is longer than %d characters', static::MAX_LENGTH));
+                return [];
+            }
             $result = html_entity_decode($result, \ENT_QUOTES, 'UTF-8'); // &amp;lt => &lt;
             $result = wp_specialchars_decode($result); // &lt; => <
             $result = json_decode($result, true); // associative array!
@@ -35,6 +42,6 @@ class SanitizeJson extends ArraySanitizer
                 $result = [];
             }
         }
-        return Arr::consolidate($result);
+        return array_slice(Arr::consolidate($result), 0, static::MAX_ITEMS, true);
     }
 }

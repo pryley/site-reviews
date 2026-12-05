@@ -36,8 +36,7 @@ abstract class AbstractRestController
         $values = Arr::consolidate($request->get_param(glsr()->id));
         $values['_action'] = $action;
         if (in_array($action, glsr(Captcha::class)->actions())) {
-            $tokenField = Cast::toString(Arr::get(glsr(Captcha::class)->config(), 'token_field'));
-            if ('' !== $tokenField) {
+            if ($tokenField = glsr(Captcha::class)->tokenField()) {
                 $values['_captcha'] = Cast::toString($request->get_param($tokenField));
             }
         }

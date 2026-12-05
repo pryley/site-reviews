@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 
 use GeminiLabs\SiteReviews\Database\ShortcodeOptionManager;
+use GeminiLabs\SiteReviews\Limits;
 
 /**
  * The options of a shortcode's editor controls used by blocks and page builder integrations.
@@ -44,10 +45,12 @@ class RestShortcodeController extends AbstractRestController
                 'args' => [
                     'include' => [
                         'default' => '',
+                        'maxLength' => Limits::IDS,
                         'type' => 'string', // ids joined by commas
                     ],
                     'search' => [
                         'default' => '',
+                        'maxLength' => Limits::SEARCH,
                         'type' => 'string',
                     ],
                 ],

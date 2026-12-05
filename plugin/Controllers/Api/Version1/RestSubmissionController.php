@@ -3,6 +3,9 @@
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 
 use GeminiLabs\SiteReviews\Commands\CreateReview;
+use GeminiLabs\SiteReviews\Controllers\Api\Version1\Schema\ArgumentSchema;
+use GeminiLabs\SiteReviews\Limits;
+use GeminiLabs\SiteReviews\Modules\Captcha;
 
 class RestSubmissionController extends AbstractRestController
 {
@@ -23,15 +26,29 @@ class RestSubmissionController extends AbstractRestController
 
     public function registerRoutes(): void
     {
+        $args = [
+            glsr()->id => [
+                'additionalProperties' => ArgumentSchema::value(),
+                'description' => 'The fields submitted by the review form.',
+                'maxProperties' => Limits::PROPERTIES,
+                'properties' => [
+                    '_pagination_atts' => ArgumentSchema::attributes(['url' => ['maxLength' => Limits::URL, 'type' => 'string']]),
+                    '_reviews_atts' => ArgumentSchema::attributes(),
+                    '_summary_atts' => ArgumentSchema::attributes(),
+                ],
+                'required' => true,
+                'type' => 'object',
+            ],
+        ];
+        if ($tokenField = glsr(Captcha::class)->tokenField()) {
+            $args[$tokenField] = [ // the captcha's answer, read by formRequest()
+                'maxLength' => Limits::TOKEN,
+                'type' => 'string',
+            ];
+        }
         register_rest_route($this->restNamespace(), '/submissions', [
             [
-                'args' => [
-                    glsr()->id => [
-                        'description' => 'The fields submitted by the review form.',
-                        'required' => true,
-                        'type' => 'object',
-                    ],
-                ],
+                'args' => $args,
                 'callback' => [$this, 'createSubmission'],
                 'methods' => \WP_REST_Server::CREATABLE,
                 'permission_callback' => [$this, 'checkSubmissionPermission'],

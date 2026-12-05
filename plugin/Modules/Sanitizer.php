@@ -3,21 +3,15 @@
 namespace GeminiLabs\SiteReviews\Modules;
 
 use GeminiLabs\SiteReviews\Helper;
-use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Str;
-use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeText;
+use GeminiLabs\SiteReviews\Modules\Sanitizers\AbstractSanitizer;
+use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeTextPlain;
+use GeminiLabs\SiteReviews\Modules\Sanitizers\StringSanitizer;
 
 class Sanitizer
 {
-    /**
-     * @var array
-     */
-    public $sanitizers;
-
-    /**
-     * @var array
-     */
-    public $values;
+    public array $sanitizers;
+    public array $values;
 
     public function __construct(array $values = [], array $sanitizers = [])
     {
@@ -27,15 +21,52 @@ class Sanitizer
 
     public function __call(string $method, array $args)
     {
-        $name = Str::dashcase(Str::removePrefix($method, 'sanitize'));
         $value = array_shift($args);
-        $className = Helper::buildClassName($method, 'Modules\Sanitizers');
-        $className = glsr()->filterString("sanitizer/{$name}", $className);
-        if (class_exists($className)) {
-            return (new $className($value, $args, $this->values))->run();
+        $className = $this->classFor(Str::dashcase(Str::removePrefix($method, 'sanitize')));
+        return (new $className($value, $args, $this->values))->run();
+    }
+
+    /**
+     * The resolved class of a sanitizer.
+     */
+    public function classFor(string $sanitizer): string
+    {
+        $className = Helper::buildClassName(['sanitize', $sanitizer], 'Modules\Sanitizers');
+        $className = glsr()->filterString("sanitizer/{$sanitizer}", $className);
+        if (is_a($className, AbstractSanitizer::class, true)) {
+            return $className;
         }
-        glsr_log()->error("Sanitizer method [$method] not found.");
-        return array_shift($args);
+        static $logged = []; // once per name per request
+        if (!isset($logged[$sanitizer])) {
+            $logged[$sanitizer] = true;
+            glsr_log()->error("Sanitizer [{$sanitizer}] not found.");
+        }
+        return SanitizeTextPlain::class;
+    }
+
+    /**
+     * If a value runs past the allowed size limit of a sanitizer.
+     *
+     * @param mixed $value
+     */
+    public function isOverLimit($value, string $sanitizer): bool
+    {
+        [$name, $args] = $this->parsed($sanitizer);
+        $className = $this->classFor($name);
+        return (new $className($value, $args))->isOverLimit();
+    }
+
+    /**
+     * The maximum number of characters allowed by the sanitizer.
+     */
+    public function maxLength(string $sanitizer): int
+    {
+        [$name, $args] = $this->parsed($sanitizer);
+        $className = $this->classFor($name);
+        if (is_a($className, StringSanitizer::class, true)) {
+            return (new $className('', $args))->maxLength();
+        }
+        return 0;
     }
 
     public function run(): array
@@ -57,34 +88,36 @@ class Sanitizer
 
     protected function buildSanitizer(string $sanitizer): array
     {
-        $parts = preg_split('/:/', $sanitizer, 2, \PREG_SPLIT_NO_EMPTY);
-        $name = trim(Arr::get($parts, 0));
-        $args = trim(Arr::get($parts, 1));
-        $args = 'regex' === $name ? [$args] : explode(',', $args);
-        $className = Helper::buildClassName(['sanitize', $name], 'Modules\Sanitizers');
-        $className = glsr()->filterString("sanitizer/{$name}", $className);
-        if (!class_exists($className)) {
-            $className = SanitizeText::class;
-        }
+        [$name, $args] = $this->parsed($sanitizer);
         return [
             'args' => $args,
-            'sanitizer' => $className,
+            'sanitizer' => $this->classFor($name),
         ];
     }
 
     protected function buildSanitizers(array $sanitizers): array
     {
         foreach ($sanitizers as $key => $value) {
-            $methods = Arr::consolidate(preg_split('/\|/', $value, -1, \PREG_SPLIT_NO_EMPTY));
+            $values = array_map('trim', explode('|', (string) $value));
+            $methods = array_filter($values, fn (string $method) => '' !== $method);
             $sanitizers[$key] = [];
-            if (empty($methods)) {
-                $sanitizers[$key][] = $this->buildSanitizer('text');
-                continue;
-            }
-            foreach ($methods as $sanitizer) {
+            foreach ($methods ?: [''] as $sanitizer) { // '' will fallback to default sanitizer
                 $sanitizers[$key][] = $this->buildSanitizer($sanitizer);
             }
         }
         return $sanitizers;
+    }
+
+    /**
+     * The name and the arguments of a sanitizer.
+     *
+     * @return array{0: string, 1: array}
+     */
+    protected function parsed(string $sanitizer): array
+    {
+        [$name, $args] = array_pad(explode(':', $sanitizer, 2), 2, '');
+        $name = trim($name);
+        $args = trim($args);
+        return [$name, 'regex' === $name ? [$args] : explode(',', $args)];
     }
 }

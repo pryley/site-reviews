@@ -8,6 +8,6 @@ class SanitizeArrayInt extends ArraySanitizer
 {
     public function run(): array
     {
-        return Arr::uniqueInt($this->value(), true); // use absint
+        return Arr::uniqueInt($this->splitValue(), true); // use absint
     }
 }

@@ -11,6 +11,7 @@ use GeminiLabs\SiteReviews\Commands\DetectIpAddress;
 use GeminiLabs\SiteReviews\Commands\MigratePlugin;
 use GeminiLabs\SiteReviews\Commands\RepairPermissions;
 use GeminiLabs\SiteReviews\Controllers\NoticeController;
+use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Console;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Notice;
@@ -213,18 +214,22 @@ class RestPluginController extends AbstractRestController
                 'args' => [
                     'details' => [
                         'default' => '',
+                        'maxLength' => Limits::TEXT,
                         'type' => 'string',
                     ],
                     'reason' => [
+                        'maxLength' => Limits::SLUG,
                         'required' => true,
                         'type' => 'string',
                     ],
                     'slug' => [
                         'default' => '',
+                        'maxLength' => Limits::SLUG,
                         'type' => 'string',
                     ],
                     'version' => [
                         'default' => '',
+                        'maxLength' => Limits::SLUG,
                         'type' => 'string',
                     ],
                 ],
@@ -245,14 +250,17 @@ class RestPluginController extends AbstractRestController
                 'args' => [
                     'custom_http_header' => [
                         'default' => '',
+                        'maxLength' => Limits::SLUG,
                         'type' => 'string',
                     ],
                     'proxy_http_header' => [
                         'default' => '',
+                        'maxLength' => Limits::SLUG,
                         'type' => 'string',
                     ],
                     'trusted_proxies' => [
                         'default' => '',
+                        'maxLength' => Limits::TEXT,
                         'type' => 'string',
                     ],
                 ],
@@ -310,6 +318,7 @@ class RestPluginController extends AbstractRestController
             [
                 'args' => [
                     'version' => [
+                        'maxLength' => Limits::SLUG,
                         'pattern' => '^\d+\.\d+\.\d+$',
                         'required' => true,
                         'type' => 'string',

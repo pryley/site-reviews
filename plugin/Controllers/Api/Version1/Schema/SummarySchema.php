@@ -48,6 +48,7 @@ class SummarySchema
                 'context' => ['view'],
                 'description' => _x('The total number of reviews for each rating level from zero to maximum rating.', 'admin-text', 'site-reviews'),
                 'items' => ['type' => 'integer'],
+                'readonly' => true,
                 'type' => 'array',
             ],
             'reviews' => [

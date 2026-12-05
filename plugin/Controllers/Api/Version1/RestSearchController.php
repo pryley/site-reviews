@@ -5,6 +5,7 @@ namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Modules\Translation;
 
@@ -36,6 +37,7 @@ class RestSearchController extends AbstractRestController
                     'args' => [
                         'search' => [
                             'default' => '',
+                            'maxLength' => Limits::SEARCH,
                             'type' => 'string',
                         ],
                     ],
@@ -50,11 +52,13 @@ class RestSearchController extends AbstractRestController
                 'args' => [
                     'exclude' => [
                         'default' => [],
-                        'items' => ['type' => 'string'],
+                        'items' => ['maxLength' => Limits::SLUG, 'type' => 'string'],
+                        'maxItems' => Limits::ITEMS_MANY,
                         'type' => 'array',
                     ],
                     'search' => [
                         'default' => '',
+                        'maxLength' => Limits::SEARCH,
                         'type' => 'string',
                     ],
                 ],

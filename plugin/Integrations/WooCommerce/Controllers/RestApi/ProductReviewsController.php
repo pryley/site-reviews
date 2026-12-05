@@ -6,6 +6,9 @@ use Automattic\WooCommerce\StoreApi\Utilities\Pagination;
 use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
+use GeminiLabs\SiteReviews\Modules\Validator\LengthValidator;
+use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
 
 class ProductReviewsController extends \WC_REST_Product_Reviews_Controller
@@ -33,6 +36,9 @@ class ProductReviewsController extends \WC_REST_Product_Reviews_Controller
         $args = $this->prepare_item_for_database($request);
         if (empty($args['content'])) {
             return new \WP_Error('woocommerce_rest_review_content_invalid', 'Invalid review content.', ['status' => 400]);
+        }
+        if ($error = $this->lengthError($args)) {
+            return $error;
         }
         if ($review = glsr_create_review($args)) {
             glsr()->action('woocommerce/rest-api/insert_product_review', $review, $request, true);
@@ -222,12 +228,21 @@ class ProductReviewsController extends \WC_REST_Product_Reviews_Controller
         if (is_wp_error($review)) {
             return $review;
         }
+        $postValues = $this->prepare_item_for_update($request);
+        $values = $this->prepare_item_for_database($request);
+        $error = $this->lengthError($values, $review->ID) ?? $this->lengthError([
+            'content' => $postValues['post_content'] ?? '',
+            'title' => $postValues['post_title'] ?? '',
+        ], $review->ID);
+        if ($error) {
+            return $error;
+        }
         // update review post
-        if (!glsr(Post::class)->update($review->ID, $this->prepare_item_for_update($request))) {
+        if (!glsr(Post::class)->update($review->ID, $postValues)) {
             return new \WP_Error('woocommerce_rest_comment_failed_edit', 'Updating review failed.', ['status' => 500]);
         }
         // update rating entry
-        glsr(ReviewManager::class)->update($review->ID, $this->prepare_item_for_database($request));
+        glsr(ReviewManager::class)->update($review->ID, $values);
         $review->refresh(); // refresh the review!
         glsr()->action('woocommerce/rest-api/insert_product_review', $review, $request, false);
         $updateAdditionalFields = $this->update_additional_fields_for_object($review, $request);
@@ -327,6 +342,30 @@ class ProductReviewsController extends \WC_REST_Product_Reviews_Controller
             }
         }
         return $review;
+    }
+
+    /**
+     * The error that WooCommerce returns for a value that is longer than its field allows.
+     */
+    protected function lengthError(array $values, int $reviewId = 0): ?\WP_Error
+    {
+        $form = new ReviewForm(['review_id' => $reviewId], $values);
+        $validator = new LengthValidator(new Request($values), $form);
+        if ($validator->isValid()) {
+            return null;
+        }
+        $names = [ // the names WooCommerce uses in its error codes
+            'content' => 'review_content',
+            'email' => 'reviewer_email',
+            'name' => 'reviewer',
+            'title' => 'review_title',
+        ];
+        $field = (string) array_key_first($validator->errors());
+        $name = $names[$field] ?? $field;
+        return new \WP_Error("woocommerce_rest_{$name}_column_length",
+            'Product review field exceeds maximum length allowed.',
+            ['status' => 400]
+        );
     }
 
     /**

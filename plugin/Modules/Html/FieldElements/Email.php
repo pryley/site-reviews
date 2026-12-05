@@ -3,11 +3,12 @@
 namespace GeminiLabs\SiteReviews\Modules\Html\FieldElements;
 
 use GeminiLabs\SiteReviews\Helpers\Cast;
+use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 class Email extends Text
 {
-    public const MAX_LENGTH = 100; // the email column of the ratings table
+    public const MAX_LENGTH = Limits::FIELD_EMAIL;
 
     public function required(): array
     {

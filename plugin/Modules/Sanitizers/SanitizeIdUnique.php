@@ -12,17 +12,12 @@ class SanitizeIdUnique extends StringSanitizer
 {
     public function run(): string
     {
-        $value = $this->value();
+        $value = (new SanitizeId($this->value))->run();
         if (empty($value)) {
             $value = sanitize_key(base64_encode(random_bytes(12)));
             $value = substr($value, 0, 8);
             $value = Str::prefix($value, $this->args[0] ?: glsr()->prefix);
         }
         return $value;
-    }
-
-    protected function value(): string
-    {
-        return (new SanitizeId($this->value))->run();
     }
 }

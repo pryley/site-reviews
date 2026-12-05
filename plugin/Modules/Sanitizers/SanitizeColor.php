@@ -3,9 +3,12 @@
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Helpers\Color;
+use GeminiLabs\SiteReviews\Limits;
 
 class SanitizeColor extends StringSanitizer
 {
+    public const MAX_LENGTH = Limits::SANITIZER_COLOR;
+
     public function run(): string
     {
         $value = $this->value();

@@ -3,12 +3,13 @@
 namespace GeminiLabs\SiteReviews\Modules\Html\FieldElements;
 
 use GeminiLabs\SiteReviews\Arguments;
+use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Html\SettingField;
 use GeminiLabs\SiteReviews\Modules\Html\Tooltip;
 
 class Textarea extends AbstractFieldElement
 {
-    public const MAX_LENGTH = 10000;
+    public const MAX_LENGTH = Limits::FIELD_TEXTAREA;
 
     public function defaults(): array
     {

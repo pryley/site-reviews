@@ -8,6 +8,7 @@ use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Licensing\LicenseRow;
+use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Modules\Translation;
 
 class SettingForm extends Form
@@ -111,6 +112,7 @@ class SettingForm extends Form
         $this->normalizeFieldErrors($field);
         $this->normalizeFieldId($field);
         $this->normalizeFieldIsHidden($field);
+        $this->normalizeFieldMaxlength($field);
         $this->normalizeFieldValue($field);
     }
 
@@ -155,6 +157,24 @@ class SettingForm extends Form
                 $field->is_hidden = true;
                 return;
             }
+        }
+    }
+
+    /**
+     * Set the maxlength of a text field.
+     */
+    protected function normalizeFieldMaxlength(FieldContract $field): void
+    {
+        if (!empty($field->maxlength)) {
+            return;
+        }
+        if (!in_array($field->original_type, ['email', 'secret', 'text', 'textarea', 'url'], true)) {
+            return;
+        }
+        $sanitizer = glsr()->settings($field->original_name)['sanitizer'] ?? '';
+        $maxLength = glsr(Sanitizer::class)->maxLength((string) $sanitizer);
+        if ($maxLength > 0) {
+            $field->maxlength = $maxLength;
         }
     }
 
