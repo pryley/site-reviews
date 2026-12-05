@@ -168,7 +168,7 @@ class ReviewManager
         if (!$review->isValid()) {
             return false;
         }
-        $data = $review->toArray();
+        $data = $review->toArray(['form']); // the form is copied with the meta
         $data['author_id'] = get_current_user_id();
         $data['is_approved'] = $data['is_approved'] && glsr()->can('publish_posts');
         if (empty($data['terms'])) {
