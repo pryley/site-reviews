@@ -68,6 +68,7 @@ class ReviewCopier
         $data = $review->toArray([
             'assigned_posts', // exclude
             'assigned_terms', // exclude
+            'form', // exclude
         ]);
         if (empty($data['terms'])) {
             unset($data['terms']); // see ReviewManager::duplicate()
