@@ -179,6 +179,7 @@ class ReviewManager
             unset($data['terms']);
         }
         if (!$duplicate = glsr_create_review($data)) {
+            glsr_log()->warning("Unable to duplicate review [{$reviewId}]");
             return false;
         }
         foreach ($review->meta() as $key => $value) {

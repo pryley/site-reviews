@@ -237,11 +237,13 @@ class CreateReview extends AbstractCommand
             $command->request->toArray(),
         ));
         $command->request->merge(compact('excluded'));
-        $validator = glsr(ValidateForm::class)->validate($command, [
+        $form = new ReviewForm([], $command->request->toArray());
+        $validator = glsr(ValidateForm::class)->validate($command, [ // order is intentional
+            LengthValidator::class,
             DefaultValidator::class,
             DuplicateValidator::class,
             CustomValidator::class,
-        ]); // no form passed
+        ], $form);
         if ($validator->isValid()) {
             return true;
         }
