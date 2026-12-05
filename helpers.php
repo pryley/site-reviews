@@ -4,6 +4,7 @@ use GeminiLabs\SiteReviews\Application;
 use GeminiLabs\SiteReviews\Arguments;
 use GeminiLabs\SiteReviews\BlackHole;
 use GeminiLabs\SiteReviews\Commands\CreateReview;
+use GeminiLabs\SiteReviews\Commands\UpdateReview;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\RatingManager;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
@@ -342,10 +343,12 @@ function glsr_trace(int $limit = 5): void
  */
 function glsr_update_review(int $postId, array $values = [])
 {
-    glsr()->store('glsr_update_review', true);
-    $result = glsr(ReviewManager::class)->update($postId, $values);
-    glsr()->discard('glsr_update_review');
-    return $result;
+    $request = new Request(array_merge($values, ['review_id' => $postId]));
+    $command = new UpdateReview($request, false); // not a form submission
+    if ($command->validateRequest()) {
+        return glsr(ReviewManager::class)->update($command);
+    }
+    return false;
 }
 
 function glsr_user_count(): int

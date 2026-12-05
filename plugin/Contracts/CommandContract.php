@@ -2,15 +2,21 @@
 
 namespace GeminiLabs\SiteReviews\Contracts;
 
+use GeminiLabs\SiteReviews\Request;
+
 interface CommandContract
 {
     public function fail(): void;
 
     public function handle(): void;
 
+    public function hasRequest(): bool;
+
     public function pass(): void;
 
     public function referer(): string;
+
+    public function request(): Request;
 
     public function response(): array;
 

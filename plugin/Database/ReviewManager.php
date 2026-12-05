@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Database;
 
 use GeminiLabs\SiteReviews\Commands\CreateReview;
+use GeminiLabs\SiteReviews\Commands\UpdateReview;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Defaults\CustomFieldsDefaults;
 use GeminiLabs\SiteReviews\Defaults\RatingDefaults;
@@ -254,8 +255,10 @@ class ReviewManager
     /**
      * @return Review|false
      */
-    public function update(int $reviewId, array $data = [])
+    public function update(UpdateReview $command)
     {
+        $reviewId = $command->reviewId();
+        $data = $command->toArray();
         $oldPost = get_post($reviewId);
         if (-1 === $this->updateRating($reviewId, $data)) {
             glsr_log('update rating failed');
@@ -281,7 +284,7 @@ class ReviewManager
             glsr()->action('review/updated/user_ids', $review, $assignedUsers); // triggers a recount of assigned posts
         }
         $review->refresh();
-        glsr()->action('review/updated', $review, $data, $oldPost);
+        glsr()->action('review/updated', $review, $command, $oldPost);
         return $review;
     }
 

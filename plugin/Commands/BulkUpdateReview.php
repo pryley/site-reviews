@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Commands;
 
 use GeminiLabs\SiteReviews\Helpers\Cast;
+use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
 
 /**
@@ -28,6 +29,7 @@ class BulkUpdateReview extends AbstractCommand
             glsr()->action('review/updated/user_ids', $this->review, Cast::toArray($assignedUserIds)); // trigger a recount of assigned users
         }
         $this->review->refresh();
-        glsr()->action('review/updated', $this->review, [], $this->oldPost); // pass an empty array since review values are unchanged
+        $command = new UpdateReview(new Request(['review_id' => $this->review->ID])); // no values since the review is unchanged
+        glsr()->action('review/updated', $this->review, $command, $this->oldPost);
     }
 }

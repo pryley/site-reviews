@@ -2,6 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Compat\Controllers;
 
+use GeminiLabs\SiteReviews\Commands\UpdateReview;
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
 use GeminiLabs\SiteReviews\Review;
 
@@ -52,10 +53,10 @@ class V6Controller extends AbstractController
     /**
      * @action site-reviews/review/updated
      */
-    public function reviewSaved(Review $review, array $data): void
+    public function reviewSaved(Review $review, UpdateReview $command): void
     {
         do_action_deprecated('site-reviews/review/saved',
-            [$review, $data],
+            [$review, $command->toArray()],
             '6.7.0',
             'site-reviews/review/updated'
         );

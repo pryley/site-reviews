@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Modules\Validator;
 
 use GeminiLabs\SiteReviews\Arguments;
+use GeminiLabs\SiteReviews\Contracts\CommandContract;
 use GeminiLabs\SiteReviews\Contracts\FormContract;
 use GeminiLabs\SiteReviews\Contracts\ValidatorContract;
 use GeminiLabs\SiteReviews\Helpers\Cast;
@@ -10,11 +11,11 @@ use GeminiLabs\SiteReviews\Request;
 
 class ValidateForm
 {
+    protected CommandContract $command;
     protected Request $request;
 
     public function __construct()
     {
-        $this->request = new Request();
         glsr()->sessionPluck('form_blacklisted');
         glsr()->sessionPluck('form_errors');
         glsr()->sessionPluck('form_invalid');
@@ -41,37 +42,36 @@ class ValidateForm
         return false;
     }
 
-    /**
-     * @param FormContract|null $form the form the request was submitted from, none for a review created in code
-     *
-     * @return static
-     */
-    public function validate(Request $request, array $validatorClasses = [], ?FormContract $form = null)
+    public function validate(CommandContract $command, ?array $validators = null, ?FormContract $form = null): static
     {
-        $this->request = $request;
-        $validators = $this->validators($validatorClasses);
-        foreach ($validators as $validatorClass) {
-            $validator = glsr($validatorClass, [
+        $this->command = $command;
+        $this->request = $command->request();
+        foreach ($this->validators($validators) as $className) {
+            try {
+                $validator = new \ReflectionClass($className);
+            } catch (\ReflectionException $e) {
+                glsr_log()->error("Validator not found [$className]");
+                continue;
+            }
+            if (!$validator->implementsInterface(ValidatorContract::class)) {
+                glsr_log()->error("Validator implementation invalid [$className]");
+                continue;
+            }
+            $args = [
                 'form' => $form,
                 'request' => $this->request,
-            ])->validate();
-            $this->request = $validator->request();
+            ];
+            $this->request = glsr($className, $args)->validate()->request();
         }
         return $this;
     }
 
-    public function validators(array $validatorClasses = []): array
+    protected function validators(?array $validators = null): array
     {
-        $defaults = [ // order is intentional
+        $validators ??= [ // order is intentional
             LengthValidator::class,
-            DefaultValidator::class,
-            CustomValidator::class,
             SignatureValidator::class,
-            PermissionValidator::class,
-            DuplicateValidator::class,
             HoneypotValidator::class,
-            ReviewLimitsValidator::class,
-            BlacklistValidator::class,
             AkismetValidator::class,
             FriendlycaptchaValidator::class,
             FriendlycaptchaV2Validator::class,
@@ -81,24 +81,6 @@ class ValidateForm
             RecaptchaV3Validator::class,
             TurnstileValidator::class,
         ];
-        if (empty($validatorClasses)) {
-            $validatorClasses = $defaults;
-        }
-        $validatorClasses = glsr()->filterArray('validators', $validatorClasses);
-        $validators = [];
-        foreach ($validatorClasses as $validatorClass) {
-            try {
-                $validator = new \ReflectionClass($validatorClass);
-            } catch (\ReflectionException $e) {
-                glsr_log()->error("Validator not found [$validatorClass]");
-                continue;
-            }
-            if (!$validator->implementsInterface(ValidatorContract::class)) {
-                glsr_log()->error("Validator implementation invalid [$validatorClass]");
-                continue;
-            }
-            $validators[] = $validatorClass;
-        }
-        return $validators;
+        return glsr()->filterArray('validators', $validators, $this->command);
     }
 }
