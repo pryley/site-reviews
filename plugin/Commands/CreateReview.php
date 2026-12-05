@@ -16,9 +16,23 @@ use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Helpers\Url;
 use GeminiLabs\SiteReviews\Modules\Avatar;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
+use GeminiLabs\SiteReviews\Modules\Validator\AkismetValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\BlacklistValidator;
 use GeminiLabs\SiteReviews\Modules\Validator\CustomValidator;
 use GeminiLabs\SiteReviews\Modules\Validator\DefaultValidator;
 use GeminiLabs\SiteReviews\Modules\Validator\DuplicateValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\FriendlycaptchaV2Validator;
+use GeminiLabs\SiteReviews\Modules\Validator\FriendlycaptchaValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\HcaptchaValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\HoneypotValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\LengthValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\PermissionValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\ProcaptchaValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\RecaptchaV2InvisibleValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\RecaptchaV3Validator;
+use GeminiLabs\SiteReviews\Modules\Validator\ReviewLimitsValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\SignatureValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\TurnstileValidator;
 use GeminiLabs\SiteReviews\Modules\Validator\ValidateForm;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
@@ -70,6 +84,11 @@ class CreateReview extends AbstractCommand
         $this->custom = $this->custom();
         $this->type = $this->type();
         $this->avatar = $this->avatar(); // do this last
+    }
+
+    public function __clone()
+    {
+        $this->request = clone $this->request;
     }
 
     public function handle(): void
@@ -184,7 +203,25 @@ class CreateReview extends AbstractCommand
     public function validateForm(): bool
     {
         $this->form = new ReviewForm([], $this->request->toArray());
-        $validator = glsr(ValidateForm::class)->validate($this->request, [], $this->form);
+        $validator = glsr(ValidateForm::class)->validate($this, [
+            LengthValidator::class,
+            DefaultValidator::class,
+            CustomValidator::class,
+            SignatureValidator::class,
+            PermissionValidator::class,
+            DuplicateValidator::class,
+            HoneypotValidator::class,
+            ReviewLimitsValidator::class,
+            BlacklistValidator::class,
+            AkismetValidator::class,
+            FriendlycaptchaValidator::class,
+            FriendlycaptchaV2Validator::class,
+            HcaptchaValidator::class,
+            ProcaptchaValidator::class,
+            RecaptchaV2InvisibleValidator::class,
+            RecaptchaV3Validator::class,
+            TurnstileValidator::class,
+        ], $this->form);
         $this->validation = $validator->result();
         return $validator->isValid();
     }
@@ -194,18 +231,17 @@ class CreateReview extends AbstractCommand
      */
     public function validateRequest(): bool
     {
-        $request = clone $this->request;
+        $command = clone $this;
         $excluded = array_keys(array_diff_key(
             Arr::consolidate(glsr()->settings('settings.forms.required')['options'] ?? []),
-            $this->request->toArray(),
+            $command->request->toArray(),
         ));
-        $request->merge(compact('excluded'));
-        $validators = glsr()->filterArray('validators', [ // order is intentional
+        $command->request->merge(compact('excluded'));
+        $validator = glsr(ValidateForm::class)->validate($command, [
             DefaultValidator::class,
             DuplicateValidator::class,
             CustomValidator::class,
-        ]);
-        $validator = glsr(ValidateForm::class)->validate($request, $validators); // no form passed
+        ]); // no form passed
         if ($validator->isValid()) {
             return true;
         }

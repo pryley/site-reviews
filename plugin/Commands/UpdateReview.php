@@ -2,79 +2,98 @@
 
 namespace GeminiLabs\SiteReviews\Commands;
 
+use GeminiLabs\SiteReviews\Compat\ReadsAsArray;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
-use GeminiLabs\SiteReviews\Helper;
-use GeminiLabs\SiteReviews\Helpers\Arr;
-use GeminiLabs\SiteReviews\Helpers\Cast;
-use GeminiLabs\SiteReviews\Metaboxes\ResponseMetabox;
-use GeminiLabs\SiteReviews\Modules\Avatar;
+use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
+use GeminiLabs\SiteReviews\Modules\Validator\CustomValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\DefaultValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\LengthValidator;
+use GeminiLabs\SiteReviews\Modules\Validator\ValidateForm;
+use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
 
 /**
- * A review saved from its edit screen.
+ * The values that a review is updated with. The request holds the review's ID as review_id.
  */
-class UpdateReview extends AbstractCommand
+class UpdateReview extends AbstractCommand implements \ArrayAccess
 {
-    protected \WP_Post $oldPost;
-    protected Review $review;
+    use ReadsAsArray; // @compat
 
-    public function __construct(Review $review, \WP_Post $oldPost)
+    protected bool $isFormSubmission;
+    protected Request $request;
+    protected ?Review $review = null;
+
+    public function __construct(Request $request, bool $isFormSubmission = true)
     {
-        $this->oldPost = $oldPost;
-        $this->review = $review;
+        $this->isFormSubmission = $isFormSubmission;
+        $this->request = $request;
+    }
+
+    public function __clone()
+    {
+        $this->request = clone $this->request;
     }
 
     public function handle(): void
     {
-        $data = $this->data();
-        if (!empty($data)) {
-            glsr(ReviewManager::class)->updateCustom($this->review->ID, $data); // values are sanitized here
-            glsr(ReviewManager::class)->updateGeolocation($this->review->ID, $data); // queues new geolocation request if needed
-            glsr(ReviewManager::class)->updateRating($this->review->ID, $data); // values are sanitized here
-            $this->review->refresh();
+        $review = glsr(ReviewManager::class)->update($this);
+        if (false === $review) {
+            $this->fail();
+            return;
         }
-        $assignedPostIds = filter_input(\INPUT_POST, 'post_ids', \FILTER_SANITIZE_NUMBER_INT, \FILTER_FORCE_ARRAY);
-        $assignedUserIds = filter_input(\INPUT_POST, 'user_ids', \FILTER_SANITIZE_NUMBER_INT, \FILTER_FORCE_ARRAY);
-        glsr()->action('review/updated/post_ids', $this->review, Cast::toArray($assignedPostIds)); // trigger a recount of assigned posts
-        glsr()->action('review/updated/user_ids', $this->review, Cast::toArray($assignedUserIds)); // trigger a recount of assigned users
-        glsr(ResponseMetabox::class)->save($this->review);
-        $this->review->refresh();
-        glsr()->action('review/updated', $this->review, $data, $this->oldPost);
+        $this->review = $review;
     }
 
-    protected function data(): array
+    public function isFormSubmission(): bool
     {
-        $customDefaults = array_fill_keys(array_keys($this->review->custom()->toArray()), ''); // preserve saved empty custom key values
-        $data = Helper::filterInputArray(glsr()->id);
-        $data = wp_parse_args($data, $customDefaults);
-        if (Arr::get($data, 'is_editing_review')) {
-            $data['avatar'] = $this->refreshAvatar($data);
-            $data['rating'] ??= '';
-            $data['terms'] ??= 0;
-        }
-        if (Arr::getAs('bool', $data, 'is_pinned') === $this->review->is_pinned) {
-            unset($data['is_pinned']);
-        }
-        if (Arr::getAs('bool', $data, 'is_verified') === $this->review->is_verified || !glsr()->filterBool('verification/enabled', false)) {
-            unset($data['is_verified']);
-        }
-        return $data;
+        return $this->isFormSubmission;
     }
 
     /**
-     * The initials fallback avatar follows the author's name.
+     * The updated review, null until the update succeeds.
      */
-    protected function refreshAvatar(array $data): string
+    public function review(): ?Review
     {
-        $avatarUrl = Cast::toString($data['avatar'] ?? '');
-        if ($this->review->author === ($data['name'] ?? false)) {
-            return $avatarUrl;
+        return $this->review;
+    }
+
+    public function reviewId(): int
+    {
+        return $this->request->cast('review_id', 'int');
+    }
+
+    /**
+     * The values to update, without the review's ID.
+     */
+    public function toArray(): array
+    {
+        return $this->request->toArray(['review_id']);
+    }
+
+    /**
+     * Validate a request that was not submitted from a form, as glsr_update_review() does.
+     */
+    public function validateRequest(): bool
+    {
+        $command = clone $this;
+        $form = new ReviewForm(['review_id' => $this->reviewId()], $this->toArray());
+        $excluded = [];
+        foreach ($form->fields() as $field) {
+            $name = (string) $field->original_name;
+            if ('' === trim($this->request->cast($name, 'string'))) {
+                $excluded[] = $name; // only validate the values that are updated
+            }
         }
-        $url = preg_replace('/(.*)\/site-reviews\/avatars\/[\p{L&}]+\.svg$/u', '', $avatarUrl);
-        if (!empty($url)) {
-            return $avatarUrl;
+        $command->request->merge(compact('excluded'));
+        $validator = glsr(ValidateForm::class)->validate($command, [ // order is intentional
+            LengthValidator::class,
+            DefaultValidator::class,
+            CustomValidator::class,
+        ], $form);
+        if ($validator->isValid()) {
+            return true;
         }
-        $this->review->set('author', $data['name'] ?? '');
-        return glsr(Avatar::class)->generateInitials($this->review);
+        glsr_log()->warning($validator->result()->errors);
+        return false;
     }
 }

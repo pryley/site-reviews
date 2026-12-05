@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Compat\Controllers;
 
 use GeminiLabs\SiteReviews\Commands\CreateReview;
 use GeminiLabs\SiteReviews\Commands\FetchPagedReviews;
+use GeminiLabs\SiteReviews\Commands\UpdateReview;
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
 use GeminiLabs\SiteReviews\Modules\Encryption;
 use GeminiLabs\SiteReviews\Request;
@@ -80,5 +81,73 @@ class V9Controller extends AbstractController
             ]);
         }
         wp_send_json_error();
+    }
+
+    /**
+     * Pass the values of the update as an array to the callbacks that expect one.
+     *
+     * @action site-reviews/review/updated
+     */
+    public function wrapReviewUpdatedCallbacks(): void
+    {
+        global $wp_filter;
+        $hookName = glsr()->id.'/review/updated';
+        foreach ($wp_filter[$hookName]->callbacks as $priority => $callbacks) {
+            foreach ($callbacks as $id => $callback) {
+                $function = $callback['function'];
+                if ($callback['accepted_args'] < 2 || !$this->expectsArray($function)) {
+                    continue;
+                }
+                $wp_filter[$hookName]->callbacks[$priority][$id]['function'] = static function (...$args) use ($function) {
+                    if (($args[1] ?? null) instanceof UpdateReview) {
+                        $args[1] = $args[1]->toArray();
+                    }
+                    return call_user_func_array($function, $args);
+                };
+            }
+        }
+    }
+
+    /**
+     * @param mixed $function
+     */
+    protected function expectsArray($function): bool
+    {
+        $reflection = $this->reflect($function);
+        if (null === $reflection) {
+            return false;
+        }
+        $parameter = $reflection->getParameters()[1] ?? null;
+        $type = $parameter ? $parameter->getType() : null;
+        if (!$type instanceof \ReflectionNamedType || 'array' !== $type->getName()) {
+            return false;
+        }
+        $name = $reflection->getName();
+        if ($reflection instanceof \ReflectionMethod) {
+            $name = "{$reflection->class}::{$name}";
+        }
+        glsr_log()->warning("The second argument of site-reviews/review/updated is the UpdateReview command since 9.0.0, the callback [{$name}] in {$reflection->getFileName()}:{$reflection->getStartLine()} expects an array.");
+        return true;
+    }
+
+    /**
+     * @param mixed $function
+     */
+    protected function reflect($function): ?\ReflectionFunctionAbstract
+    {
+        try {
+            if (is_string($function) && str_contains($function, '::')) {
+                return new \ReflectionMethod(...explode('::', $function, 2));
+            }
+            if (is_array($function)) {
+                return new \ReflectionMethod($function[0], $function[1]);
+            }
+            if (is_object($function) && !$function instanceof \Closure) {
+                return new \ReflectionMethod($function, '__invoke');
+            }
+            return new \ReflectionFunction($function);
+        } catch (\Throwable $e) {
+            return null;
+        }
     }
 }

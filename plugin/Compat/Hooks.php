@@ -33,6 +33,7 @@ class Hooks extends AbstractHooks
                 ['filterOptimizeAsset', 'wp_enqueue_scripts'],
                 ['submitReviewAjax', 'site-reviews/route/ajax/submit-review'],
                 ['verifiedReviewAjax', 'site-reviews/route/ajax/verified-review'],
+                ['wrapReviewUpdatedCallbacks', 'site-reviews/review/updated', -10],
             ]);
         }
         if (glsr()->filterBool('support/deprecated/v8', true)) {

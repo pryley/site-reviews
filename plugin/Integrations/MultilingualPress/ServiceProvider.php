@@ -44,7 +44,7 @@ class ServiceProvider implements ModuleServiceProvider
             ['onBulkEditReviews', 'bulk_edit_posts', 10, 2],
             ['onFrontendCreated', 'site-reviews/review/created', 20, 2],
             ['onFrontendTransitioned', 'site-reviews/review/transitioned', 10, 3],
-            ['onFrontendUpdated', 'site-reviews/review/updated', 20],
+            ['onFrontendUpdated', 'site-reviews/review/updated', 20, 2],
             ['onGeolocated', 'site-reviews/review/geolocated', 10, 2],
             ['onPinned', 'site-reviews/review/pinned', 10, 2],
             ['onResponded', 'site-reviews/review/responded', 10, 2],

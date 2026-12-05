@@ -11,7 +11,7 @@ use GeminiLabs\SiteReviews\Commands\ToggleStatus;
 use GeminiLabs\SiteReviews\Commands\UnassignPosts;
 use GeminiLabs\SiteReviews\Commands\UnassignTerms;
 use GeminiLabs\SiteReviews\Commands\UnassignUsers;
-use GeminiLabs\SiteReviews\Commands\UpdateReview;
+use GeminiLabs\SiteReviews\Commands\UpdateReviewDetails;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Cache;
 use GeminiLabs\SiteReviews\Database\CountManager;
@@ -159,7 +159,7 @@ class ReviewController extends AbstractController
             glsr(CountManager::class)->recalculate();
             $review = glsr_get_review($post->ID);
             if ($isAutoDraft) {
-                $this->execute(new UpdateReview($review, $post));
+                $this->execute(new UpdateReviewDetails($review, $post));
                 return; // transition hooks should only fire on existing reviews
             }
             if ('publish' === $new) {
@@ -356,7 +356,7 @@ class ReviewController extends AbstractController
         $review = glsr(ReviewManager::class)->get($postId);
         $command = 'edit' === glsr_current_screen()->base
             ? new BulkUpdateReview($review, $oldPost)
-            : new UpdateReview($review, $oldPost);
+            : new UpdateReviewDetails($review, $oldPost);
         $this->execute($command);
     }
 
