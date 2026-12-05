@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\RestApi;
 
 use Automattic\WooCommerce\StoreApi\Utilities\Pagination;
+use GeminiLabs\SiteReviews\Commands\UpdateReview;
 use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Helpers\Arr;
@@ -242,7 +243,8 @@ class ProductReviewsController extends \WC_REST_Product_Reviews_Controller
             return new \WP_Error('woocommerce_rest_comment_failed_edit', 'Updating review failed.', ['status' => 500]);
         }
         // update rating entry
-        glsr(ReviewManager::class)->update($review->ID, $values);
+        $values['review_id'] = $review->ID;
+        glsr(ReviewManager::class)->update(new UpdateReview(new Request($values)));
         $review->refresh(); // refresh the review!
         glsr()->action('woocommerce/rest-api/insert_product_review', $review, $request, false);
         $updateAdditionalFields = $this->update_additional_fields_for_object($review, $request);

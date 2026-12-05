@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Integrations\MultilingualPress\Controllers;
 
 use GeminiLabs\SiteReviews\Commands\CreateReview;
+use GeminiLabs\SiteReviews\Commands\UpdateReview;
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
 use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\PostMeta;
@@ -115,12 +116,12 @@ class RelationController extends AbstractController
     /**
      * @action site-reviews/review/updated
      */
-    public function onFrontendUpdated(Review $review): void
+    public function onFrontendUpdated(Review $review, UpdateReview $command): void
     {
         if ($this->isReviewEditor()) {
             return; // review was updated on the wp_admin side
         }
-        if (glsr()->retrieve('glsr_update_review', false)) {
+        if (!$command->isFormSubmission()) {
             return; // review was updated with the helper function
         }
         $copier = new ReviewCopier($review->ID, get_current_blog_id());

@@ -268,7 +268,7 @@ site-reviews/validate/review-limits                         (bool $isValid, Revi
 site-reviews/validate/signature                             (bool $isValid, array $values, Request $request): bool
 site-reviews/validation/rules                               (array $rules, Request $request): array
 site-reviews/validation/type/<attribute>                    (string $type): string
-site-reviews/validators                                     (array $validatorClasses): array
+site-reviews/validators                                     (array $validatorClasses, Contracts\CommandContract $command): array
 site-reviews/verification/enabled                           (bool $bool): bool
 site-reviews/views/data                                     (array $data, string $view, string $file): array
 site-reviews/views/data/<view_path>                         (array $data, string $file): array

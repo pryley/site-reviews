@@ -42,7 +42,7 @@ site-reviews/review/responded                               (Review $review, str
 site-reviews/review/transitioned                            (Review $review, string $status, string $prevStatus)
 site-reviews/review/trashed                                 (Review $review, string $prevStatus, string $status)
 site-reviews/review/unapproved                              (Review $review, string $prevStatus, string $status)
-site-reviews/review/updated                                 (Review $review, array $data, \WP_Post $oldPost)
+site-reviews/review/updated                                 (Review $review, Commands\UpdateReview $command, \WP_Post $oldPost)
 site-reviews/review/updated/post_ids                        (Review $review, array $assignedPostIds)
 site-reviews/review/updated/user_ids                        (Review $review, array $assignedUserIds)
 site-reviews/review/verified                                (Review $review)
