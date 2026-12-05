@@ -37,12 +37,6 @@ class Captcha
         ]);
     }
 
-    public function token(): string
-    {
-        $config = $this->config();
-        return (string) Helper::filterInput($config['token_field'] ?? '');
-    }
-
     public function isEnabled(string $service = ''): bool
     {
         $integration = glsr_get_option('forms.captcha.integration');
@@ -61,5 +55,15 @@ class Captcha
             return glsr_get_option('settings.forms.captcha.badge', 'bottomleft', 'string');
         }
         return glsr_get_option('settings.forms.captcha.placement', 'below', 'string');
+    }
+
+    public function token(): string
+    {
+        return (string) Helper::filterInput($this->tokenField());
+    }
+
+    public function tokenField(): string
+    {
+        return $this->config()['token_field'] ?? '';
     }
 }

@@ -3,6 +3,7 @@ includes:
 rules:
   - GeminiLabs\SiteReviews\PhpStan\PublicRouteRule
   - GeminiLabs\SiteReviews\PhpStan\QuerySqlRule
+  - GeminiLabs\SiteReviews\PhpStan\RestArgumentLimitRule
   - GeminiLabs\SiteReviews\PhpStan\RestPermissionRule
   - GeminiLabs\SiteReviews\PhpStan\SlashedWriteRule
 services:

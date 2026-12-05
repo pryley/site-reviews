@@ -3,12 +3,15 @@
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Limits;
 
 /**
  * Returns unslashed data.
  */
 class SanitizeTextHtml extends StringSanitizer
 {
+    public const MAX_LENGTH = Limits::SANITIZER_TEXT_HTML;
+
     /** @var array<string, string[]> */
     public const ALLOWED_ATTRIBUTES = [
         'a' => ['href', 'rel', 'target', 'title'],

@@ -2,11 +2,15 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
+use GeminiLabs\SiteReviews\Limits;
+
 /**
  * This allows lowercase alpha characters, dashes, underscores, and brackets.
  */
 class SanitizeName extends StringSanitizer
 {
+    public const MAX_LENGTH = Limits::SANITIZER_NAME;
+
     public function run(): string
     {
         $value = strtolower($this->value());
@@ -18,7 +22,7 @@ class SanitizeName extends StringSanitizer
         return $value;
     }
 
-    protected function value(): string
+    protected function fullValue(): string
     {
         return (new SanitizeText($this->value))->run();
     }

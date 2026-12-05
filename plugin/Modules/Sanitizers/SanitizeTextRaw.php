@@ -4,6 +4,8 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 class SanitizeTextRaw extends StringSanitizer
 {
+    public const MAX_LENGTH = 0; // no limit
+
     public function run(): string
     {
         $text = $this->value();

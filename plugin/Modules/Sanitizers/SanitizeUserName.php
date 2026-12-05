@@ -3,9 +3,12 @@
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Helpers\Cast;
+use GeminiLabs\SiteReviews\Limits;
 
 class SanitizeUserName extends StringSanitizer
 {
+    public const MAX_LENGTH = Limits::SANITIZER_USER_NAME;
+
     public array $args;
     public $value;
     public array $values;

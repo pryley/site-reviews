@@ -171,6 +171,11 @@ class Form extends \ArrayObject implements FormContract
         return $this->session;
     }
 
+    public function storedValues(): array
+    {
+        return [];
+    }
+
     /**
      * The validation rules of the visible fields, keyed by the field name.
      *

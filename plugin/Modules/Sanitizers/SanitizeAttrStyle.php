@@ -2,8 +2,12 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
+use GeminiLabs\SiteReviews\Limits;
+
 class SanitizeAttrStyle extends StringSanitizer
 {
+    public const MAX_LENGTH = Limits::SANITIZER_ATTR_STYLE;
+
     /**
      * @param string $css the declaration without the functions WordPress allows
      *

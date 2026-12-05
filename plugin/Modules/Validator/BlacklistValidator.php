@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Modules\Validator;
 
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Limits;
 
 class BlacklistValidator extends ValidatorAbstract
 {
@@ -48,7 +49,7 @@ class BlacklistValidator extends ValidatorAbstract
         $lines = explode("\n", $blacklist);
         foreach ((array) $lines as $line) {
             $line = trim($line);
-            if (empty($line) || 256 < strlen($line)) {
+            if (empty($line) || Limits::VALIDATOR_BLACKLIST < mb_strlen($line, 'UTF-8')) {
                 continue;
             }
             $pattern = sprintf('#%s#iu', preg_quote($line, '#'));

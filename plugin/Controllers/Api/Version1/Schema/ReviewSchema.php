@@ -2,6 +2,8 @@
 
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1\Schema;
 
+use GeminiLabs\SiteReviews\Limits;
+
 class ReviewSchema
 {
     /**
@@ -118,8 +120,10 @@ class ReviewSchema
                 'context' => ['edit', 'view'],
                 'description' => _x('The posts assigned to the review of any public post type.', 'admin-text', 'site-reviews'),
                 'items' => [
+                    'maxLength' => Limits::SLUG,
                     'type' => ['integer', 'string'],
                 ],
+                'maxItems' => Limits::ITEMS,
                 'type' => 'array',
             ],
             'assigned_terms' => [
@@ -127,16 +131,20 @@ class ReviewSchema
                 /* translators: %s: taxonomy name */
                 'description' => sprintf(_x('The terms assigned to the review in the %s taxonomy.', 'admin-text', 'site-reviews'), glsr()->taxonomy),
                 'items' => [
+                    'maxLength' => Limits::SLUG,
                     'type' => ['integer', 'string'],
                 ],
+                'maxItems' => Limits::ITEMS,
                 'type' => 'array',
             ],
             'assigned_users' => [
                 'context' => ['edit', 'view'],
                 'description' => _x('The users assigned to the review.', 'admin-text', 'site-reviews'),
                 'items' => [
+                    'maxLength' => Limits::SLUG,
                     'type' => ['integer', 'string'],
                 ],
+                'maxItems' => Limits::ITEMS,
                 'type' => 'array',
             ],
             'author' => [
@@ -147,37 +155,43 @@ class ReviewSchema
             'avatar' => [
                 'context' => ['edit', 'view'],
                 'description' => _x('The avatar of the person who submitted the review.', 'admin-text', 'site-reviews'),
+                'maxLength' => Limits::FIELD_URL,
                 'type' => 'string',
             ],
             'content' => [
                 'context' => ['edit', 'view'],
                 'description' => _x('The content of the review.', 'admin-text', 'site-reviews'),
+                'maxLength' => Limits::FIELD_TEXTAREA,
                 'type' => 'string',
             ],
             'custom' => [
+                'additionalProperties' => ArgumentSchema::value(2, Limits::FIELD_TEXTAREA), // depth
                 'arg_options' => [
-                    'sanitize_callback' => null,
-                    'validate_callback' => null,
+                    'sanitize_callback' => null, // the values reach the review as sent
                 ],
                 'context' => ['edit', 'view'],
                 'description' => _x('Custom fields.', 'admin-text', 'site-reviews'),
+                'maxProperties' => Limits::PROPERTIES,
                 'type' => 'object',
             ],
             'date' => [
                 'context' => ['edit', 'view'],
                 'description' => _x('The date the review was published.', 'admin-text', 'site-reviews'),
                 'format' => 'date-time',
+                'maxLength' => Limits::DATE,
                 'type' => ['null', 'string'],
             ],
             'date_gmt' => [
                 'context' => ['edit', 'view'],
                 'description' => _x('The date the review was published, in the site\'s timezone.', 'admin-text', 'site-reviews'),
                 'format' => 'date-time',
+                'maxLength' => Limits::DATE,
                 'type' => ['null', 'string'],
             ],
             'email' => [
                 'context' => ['edit'],
                 'description' => _x('The email of the person who submitted the review.', 'admin-text', 'site-reviews'),
+                'maxLength' => Limits::FIELD_EMAIL,
                 'type' => 'string',
             ],
             'id' => [
@@ -190,6 +204,7 @@ class ReviewSchema
                 'context' => ['edit'],
                 'description' => _x('The IP address of the person who submitted the review.', 'admin-text', 'site-reviews'),
                 'format' => 'ip',
+                'maxLength' => Limits::IP,
                 'type' => ['null', 'string'],
             ],
             'is_approved' => [
@@ -232,6 +247,7 @@ class ReviewSchema
             'name' => [
                 'context' => ['edit', 'view'],
                 'description' => _x('The name of the person who submitted the review.', 'admin-text', 'site-reviews'),
+                'maxLength' => Limits::FIELD,
                 'type' => 'string',
             ],
             'rating' => [
@@ -242,6 +258,7 @@ class ReviewSchema
             'response' => [
                 'context' => ['edit', 'view'],
                 'description' => _x('The response given to the review.', 'admin-text', 'site-reviews'),
+                'maxLength' => Limits::FIELD_TEXTAREA,
                 'type' => 'string',
             ],
             'score' => [
@@ -257,6 +274,7 @@ class ReviewSchema
             'title' => [
                 'context' => ['edit', 'view'],
                 'description' => _x('The title of the review.', 'admin-text', 'site-reviews'),
+                'maxLength' => Limits::FIELD,
                 'type' => 'string',
             ],
             'type' => [
@@ -268,6 +286,7 @@ class ReviewSchema
             'url' => [
                 'context' => ['edit', 'view'],
                 'description' => _x('The external URL of the review when the review source is from a third-party.', 'admin-text', 'site-reviews'),
+                'maxLength' => Limits::FIELD_URL,
                 'type' => ['null', 'string'],
             ],
         ];

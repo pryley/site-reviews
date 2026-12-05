@@ -18,8 +18,10 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Modules\Date;
 use GeminiLabs\SiteReviews\Modules\Diagnostics\Dump;
+use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
 use GeminiLabs\SiteReviews\Modules\Notice;
 use GeminiLabs\SiteReviews\Modules\Rating;
+use GeminiLabs\SiteReviews\Modules\Validator\LengthValidator;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Upload;
 use GeminiLabs\SiteReviews\UploadedFile;
@@ -50,6 +52,9 @@ class ProcessCsvFile extends AbstractCommand
     protected string $delimiter;
 
     protected array $errors;
+
+    /** @var ReviewForm[] the form of each value in the form column */
+    protected array $forms = [];
 
     protected int $skipped;
 
@@ -142,6 +147,9 @@ class ProcessCsvFile extends AbstractCommand
                 $staged = [];
                 foreach ($records as $record) {
                     $record = $this->formatRecord($record);
+                    if (!$this->validateLength($record)) {
+                        continue;
+                    }
                     $record = $escaper->escapeRecord($record);
                     $hash = $this->submittedHash($record);
                     if (isset($staged[$hash])) {
@@ -231,6 +239,21 @@ class ProcessCsvFile extends AbstractCommand
             return false;
         }
         return true;
+    }
+
+    protected function validateLength(array $record): bool
+    {
+        $form = $this->forms[$record['form'] ?? ''] ??= new ReviewForm([], $record);
+        $validator = new LengthValidator(new Request($record), $form);
+        if ($validator->isValid()) {
+            return true;
+        }
+        foreach (array_keys($validator->errors()) as $column) {
+            /* translators: %s: column name */
+            $this->errors["{$column}_length"] = sprintf(_x('The %s is too long', 'admin-text', 'site-reviews'), $column);
+        }
+        ++$this->skipped;
+        return false;
     }
 
     protected function validateRecord(array $record): bool

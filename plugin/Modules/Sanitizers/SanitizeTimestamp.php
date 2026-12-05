@@ -2,10 +2,13 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
+use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Date;
 
 class SanitizeTimestamp extends StringSanitizer
 {
+    public const MAX_LENGTH = Limits::SANITIZER_TIMESTAMP;
+
     public function run(): string
     {
         $timestamp = $this->value();
