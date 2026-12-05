@@ -52,7 +52,7 @@ class ReviewCopier
                     $helper->syncAssignedUsers($review->assigned_users, true);
                     $helper->syncAssignedTerms();
                 } else {
-                    glsr_log()->error('MLP: unable to copy remote review')
+                    glsr_log()->error("MLP: unable to copy review [{$this->sourcePostId}] to site [{$remoteSiteId}]")
                       ->debug($data);
                 }
                 $this->maybeRestoreSite($originalSiteId);
