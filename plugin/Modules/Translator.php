@@ -2,6 +2,8 @@
 
 namespace GeminiLabs\SiteReviews\Modules;
 
+use GeminiLabs\SiteReviews\Helpers\Text;
+
 class Translator
 {
     public function translate(string $original, string $domain, array $args): string
@@ -32,10 +34,13 @@ class Translator
 
     protected function getTranslationStrings(string $single, string $plural): array
     {
-        return array_filter(glsr(Translation::class)->strings(), function ($string) use ($single, $plural) {
-            return $string['s1'] === html_entity_decode($single, \ENT_COMPAT, 'UTF-8')
-                && $string['p1'] === html_entity_decode($plural, \ENT_COMPAT, 'UTF-8');
-        });
+        $strings = glsr(Translation::class)->strings();
+        if (empty($strings)) {
+            return [];
+        }
+        $single = Text::decode($single);
+        $plural = Text::decode($plural);
+        return array_filter($strings, fn ($string) => $string['s1'] === $single && $string['p1'] === $plural);
     }
 
     protected function normalizeTranslationArgs(array $args): array
