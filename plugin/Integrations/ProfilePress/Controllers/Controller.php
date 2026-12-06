@@ -36,8 +36,7 @@ class Controller extends AbstractController
     public function filterSettingsCallback(array $settings, array $input): array
     {
         $path = 'settings.integrations.profilepress.enabled';
-        $isEnabling = 'yes' === Arr::get($input, $path)
-            && !glsr_get_option($path, false, 'bool'); // only a fresh enable attempt is gated; an enabled integration is never disabled here
+        $isEnabling = 'yes' === Arr::get($input, $path) && !glsr_get_option($path, false, 'bool');
         if ($isEnabling && !$this->gatekeeper()->allowsEnabling()) { // this renders any error notices
             $settings = Arr::set($settings, $path, 'no');
         }
@@ -49,7 +48,7 @@ class Controller extends AbstractController
         ];
         foreach ($shortcodes as $settingKey => $shortcode) {
             $path = "settings.integrations.profilepress.{$settingKey}";
-            $value = Arr::get($input, $path);
+            $value = Arr::get($settings, $path);
             $pattern = get_shortcode_regex([$shortcode]);
             $normalizedValue = preg_replace_callback("/$pattern/", function ($match) use ($settingKey) {
                 $atts = shortcode_parse_atts($match[3]);

@@ -5,6 +5,7 @@ namespace GeminiLabs\SiteReviews;
 use GeminiLabs\SiteReviews\Addons\Registry;
 use GeminiLabs\SiteReviews\Compat\Hooks as CompatHooks;
 use GeminiLabs\SiteReviews\Contracts\ProviderContract;
+use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Licensing\Hooks as LicensingHooks;
 use GeminiLabs\SiteReviews\Licensing\License;
 use GeminiLabs\SiteReviews\Licensing\LicenseServer;
@@ -29,6 +30,7 @@ class Provider implements ProviderContract
         $app->singleton(LicensingHooks::class);
         $app->singleton(Multilingual::class);
         $app->singleton(Notice::class);
+        $app->singleton(OptionManager::class);
         $app->singleton(Queue::class);
         $app->singleton(Registry::class);
         $app->singleton(Router::class);

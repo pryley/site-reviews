@@ -15,7 +15,7 @@ class Migrate_7_3_0 implements MigrateContract
 
     public function migrateSettings(): void
     {
-        $settings = get_option(OptionManager::databaseKey());
+        $settings = get_option(glsr(OptionManager::class)->optionKey());
         if (isset($settings['settings']['forms']['captcha']['position'])) {
             $position = $settings['settings']['forms']['captcha']['position'];
             if ('inline' === $position) {
@@ -23,6 +23,6 @@ class Migrate_7_3_0 implements MigrateContract
             }
             $settings['settings']['forms']['captcha']['badge'] = $position;
         }
-        update_option(OptionManager::databaseKey(), $settings, true);
+        update_option(glsr(OptionManager::class)->optionKey(), $settings, true);
     }
 }

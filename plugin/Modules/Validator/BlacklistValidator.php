@@ -34,11 +34,14 @@ class BlacklistValidator extends ValidatorAbstract
         }
     }
 
+    /**
+     * The blacklisted entries.
+     */
     protected function blacklist(): string
     {
         return 'comments' === glsr_get_option('forms.blacklist.integration')
-            ? trim(glsr(OptionManager::class)->wp('disallowed_keys'))
-            : trim(glsr_get_option('forms.blacklist.entries'));
+            ? trim(glsr(OptionManager::class)->wp('disallowed_keys', '', 'string'))
+            : trim(glsr_get_option('forms.blacklist.entries', '', 'string'));
     }
 
     protected function validateBlacklist(string $target): bool

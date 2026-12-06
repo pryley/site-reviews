@@ -27,7 +27,7 @@ class Migrate_6_1_0 implements MigrateContract
             return;
         }
         $defaults = Arr::unflatten(glsr()->defaults());
-        $settings = Arr::consolidate(get_option(OptionManager::databaseKey(6)));
+        $settings = Arr::consolidate(get_option(glsr(OptionManager::class)->optionKey(6)));
         if (empty($defaults['settings']) || empty($settings['settings'])) {
             return;
         }
@@ -45,7 +45,7 @@ class Migrate_6_1_0 implements MigrateContract
         }
         if (!empty($cleanSettings)) {
             $settings['settings'] = Arr::unflatten($cleanSettings);
-            update_option(OptionManager::databaseKey(6), $settings, true);
+            update_option(glsr(OptionManager::class)->optionKey(6), $settings, true);
         }
     }
 }

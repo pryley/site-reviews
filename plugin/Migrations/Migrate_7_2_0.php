@@ -15,11 +15,11 @@ class Migrate_7_2_0 implements MigrateContract
 
     public function migrateSettings(): void
     {
-        $settings = get_option(OptionManager::databaseKey());
+        $settings = get_option(glsr(OptionManager::class)->optionKey());
         if (isset($settings['settings']['addons']['woocommerce'])) {
             $settings['settings']['integrations']['woocommerce'] = $settings['settings']['addons']['woocommerce'];
             unset($settings['settings']['addons']['woocommerce']);
         }
-        update_option(OptionManager::databaseKey(), $settings, true);
+        update_option(glsr(OptionManager::class)->optionKey(), $settings, true);
     }
 }

@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Addons;
 
 use GeminiLabs\SiteReviews\Licensing\LicenseServer;
+
 class UpdateNotice
 {
     public string $status;

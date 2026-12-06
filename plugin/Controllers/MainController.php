@@ -11,6 +11,7 @@ use GeminiLabs\SiteReviews\Commands\RegisterTaxonomy;
 use GeminiLabs\SiteReviews\Commands\RegisterUserMeta;
 use GeminiLabs\SiteReviews\Commands\RegisterWidgets;
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Database\OptionNormalizer;
 use GeminiLabs\SiteReviews\Database\Tables;
 use GeminiLabs\SiteReviews\Database\Tables\TableRatings;
 use GeminiLabs\SiteReviews\Install;
@@ -92,7 +93,7 @@ class MainController extends AbstractController
     public function onInit(): void
     {
         $defaults = glsr()->defaults();
-        glsr(OptionManager::class)->mergeDefaults($defaults);
+        glsr(OptionNormalizer::class)->mergeDefaults($defaults);
         glsr(OptionManager::class)->updateVersion();
     }
 
@@ -101,12 +102,10 @@ class MainController extends AbstractController
      */
     public function onMigrationEnd(): void
     {
-        // This method persists what it reads. The raw migration writes can
-        // leave the options cache stale; a stale read overwrites the settings.
-        OptionManager::flushSettingsCache();
-        $settings = glsr(OptionManager::class)->reset(); // fresh composed view
-        $settings = glsr(OptionManager::class)->clean($settings);
-        glsr(OptionManager::class)->replace($settings); // persists addon settings to their own options
+        glsr(OptionManager::class)->flushCache();
+        $settings = glsr(OptionManager::class)->reload();
+        $settings = glsr(OptionNormalizer::class)->clean($settings);
+        glsr(OptionManager::class)->replace($settings);
     }
 
     /**
