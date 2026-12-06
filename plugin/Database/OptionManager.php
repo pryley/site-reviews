@@ -28,6 +28,7 @@ class OptionManager
 
     protected bool $saving = false;
 
+    /** @var array<int, array> site ID => settings */
     protected array $settings = [];
 
     /**
@@ -49,10 +50,11 @@ class OptionManager
 
     public function all(): array
     {
-        if (empty($this->settings)) {
+        $siteId = get_current_blog_id();
+        if (empty($this->settings[$siteId])) {
             $this->reload();
         }
-        return $this->settings;
+        return $this->settings[$siteId];
     }
 
     /**
@@ -85,11 +87,11 @@ class OptionManager
     }
 
     /**
-     * Forget the loaded settings so that the next read loads them again.
+     * Forget the loaded settings of the current site so that the next read loads them again.
      */
     public function forget(): void
     {
-        $this->settings = [];
+        unset($this->settings[get_current_blog_id()]);
     }
 
     /**
@@ -168,7 +170,7 @@ class OptionManager
         }
         $settings = glsr(AddonSettings::class)->load($settings);
         $settings = glsr(OptionNormalizer::class)->normalize($settings);
-        $this->settings = $settings;
+        $this->settings[get_current_blog_id()] = $settings;
         return $settings;
     }
 
@@ -196,7 +198,7 @@ class OptionManager
         if (!$this->save($settings)) {
             return false;
         }
-        $this->settings = $settings;
+        $this->settings[get_current_blog_id()] = $settings;
         return true;
     }
 
