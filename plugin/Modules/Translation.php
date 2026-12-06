@@ -6,6 +6,7 @@ use GeminiLabs\Sepia\PoParser\Parser;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\OptionNormalizer;
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Modules\Html\Template;
 
 class Translation
@@ -14,9 +15,7 @@ class Translation
     public const SEARCH_THRESHOLD = 3;
 
     protected array $entries = [];
-
     protected array $results = [];
-
     protected array $strings = [];
 
     /**
@@ -78,7 +77,7 @@ class Translation
                     continue;
                 }
                 $entry['domain'] = $domain; // the text-domain of the entry
-                $entries[html_entity_decode($key, \ENT_COMPAT, 'UTF-8')] = $entry;
+                $entries[Text::decode($key)] = $entry;
             }
         } catch (\Exception $e) {
             glsr_log()->error($e->getMessage());
