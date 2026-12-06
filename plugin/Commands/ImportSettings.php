@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Commands;
 
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Database\OptionNormalizer;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Modules\Migrate;
 use GeminiLabs\SiteReviews\Modules\Notice;
@@ -31,6 +32,20 @@ class ImportSettings extends AbstractCommand
         );
     }
 
+    protected function extractKnownSettings(array $normalized, array $data): array
+    {
+        $settings = [];
+        foreach (array_keys(glsr()->settings()) as $path) {
+            if (null !== Arr::get($data, $path, null)) {
+                $settings = Arr::set($settings, $path, Arr::get($normalized, $path));
+            }
+        }
+        if (isset($data['settings']['strings'])) {
+            $settings = Arr::set($settings, 'settings.strings', Arr::get($normalized, 'settings.strings', []));
+        }
+        return $settings;
+    }
+
     protected function import(array $data): bool
     {
         $tooLong = $this->tooLong($data);
@@ -48,15 +63,20 @@ class ImportSettings extends AbstractCommand
         if (isset($data['version_upgraded_from'])) { // don't import version_upgraded_from
             $data['version_upgraded_from'] = glsr(OptionManager::class)->get('version_upgraded_from');
         }
-        $settings = glsr(OptionManager::class)->normalize($data);
-        glsr(OptionManager::class)->replace($settings);
-        glsr()->action('import/settings/extra', Arr::consolidate($data['extra'] ?? [])); // @compat for legacy Review Notifications addon
+        $normalized = glsr(OptionNormalizer::class)->normalize($data);
+        $settings = $this->extractKnownSettings($normalized, $data);
+        $command = new ValidateSettings($normalized, $settings, true);
+        $command->handle();
+        $options = glsr()->filterArray('settings/sanitize', $command->options, $settings);
+        glsr(OptionManager::class)->replace($options);
+        glsr()->action('settings/updated', $options, $settings);
+        glsr()->action('import/settings/extra', Arr::consolidate($data['extra'] ?? [])); // @compat for legacy Review Notifications
         glsr(Migrate::class)->runAll(); // migrate the imported settings
         return true;
     }
 
     /**
-     * The labels of the settings that exceed their key's allowed size.
+     * The labels of the settings that exceed their allowed size.
      *
      * @return string[]
      */

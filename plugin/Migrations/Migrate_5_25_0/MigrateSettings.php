@@ -19,8 +19,8 @@ class MigrateSettings implements MigrateContract
 
     protected function migrateSettings(): void
     {
-        $oldSettings = Arr::consolidate(get_option(OptionManager::databaseKey(4)));
-        $newSettings = Arr::consolidate(get_option(OptionManager::databaseKey(5)));
+        $oldSettings = Arr::consolidate(get_option(glsr(OptionManager::class)->optionKey(4)));
+        $newSettings = Arr::consolidate(get_option(glsr(OptionManager::class)->optionKey(5)));
         if (empty($oldSettings)) {
             return;
         }
@@ -57,6 +57,6 @@ class MigrateSettings implements MigrateContract
         unset($settings['counts']);
         unset($settings['last_review_count']);
         $settings = Arr::unflatten($settings);
-        update_option(OptionManager::databaseKey(5), $settings, true);
+        update_option(glsr(OptionManager::class)->optionKey(5), $settings, true);
     }
 }

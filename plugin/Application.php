@@ -124,10 +124,10 @@ final class Application extends Container implements PluginContract
             $this->make(Install::class)->run();
         }
         // If this is a new major version, copy over the previous version settings
-        if (empty(get_option(OptionManager::databaseKey()))) {
+        if (empty(get_option(glsr(OptionManager::class)->optionKey()))) {
             $previous = $this->make(OptionManager::class)->previous();
             if (!empty($previous)) {
-                update_option(OptionManager::databaseKey(), $previous, true);
+                update_option(glsr(OptionManager::class)->optionKey(), $previous, true);
                 $args['settings'] = true;
             }
         }
@@ -205,13 +205,12 @@ final class Application extends Container implements PluginContract
 
     /**
      * The plugin settings configuration.
-     * This is first triggered on "init:5" by MainController::onInit.
      *
      * @return mixed
      */
     public function settings(string $path = '')
     {
-        if (empty($this->settings)) {
+        if (empty($this->settings)) { // first called by defaults() on init:5
             $settings = $this->config('settings');
             $settings = $this->filterArray('settings', $settings);
             array_walk($settings, function (&$setting) {
@@ -220,9 +219,10 @@ final class Application extends Container implements PluginContract
                     'sanitizer' => 'text',
                 ]);
             });
-            $this->settings = $settings; // do this before adding license settings!
+            $this->settings = $settings; // do this before adding license settings
             $licensedAddons = $this->retrieveAs('array', 'licensed', []);
             array_walk($licensedAddons, fn ($addon) => $this->license($addon));
+            $this->make(OptionManager::class)->forget(); // loaded settings are missing defaults
         }
         if (empty($path)) {
             return $this->settings;

@@ -23,7 +23,7 @@ class Controller extends AbstractController
      */
     public function storeFunctionNotice(string $function, string $replacement, string $version): void
     {
-        if (!str_starts_with($function, glsr()->prefix)) {
+        if (!str_starts_with($function, glsr()->prefix) && !str_starts_with($function, 'GeminiLabs\\SiteReviews\\')) {
             return;
         }
         $format = '' === $replacement

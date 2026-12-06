@@ -2,11 +2,13 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Html;
 
+use GeminiLabs\SiteReviews\Addons\Registry;
 use GeminiLabs\SiteReviews\Contracts\FieldContract;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Licensing\LicenseRow;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Modules\Translation;
@@ -185,7 +187,22 @@ class SettingForm extends Form
     {
         $default = $field instanceof SettingField ? $field->default : null;
         $value = $this->session->values[$field->original_name] ?? $default ?? '';
+        if ('textarea' === $field->original_type && is_string($value)) {
+            $value = $this->textareaValue($field, $value);
+        }
         $field->value = $value;
+    }
+
+    /**
+     * The value shown in the textarea of a setting.
+     */
+    protected function textareaValue(FieldContract $field, string $value): string
+    {
+        $sanitizer = glsr()->settings($field->original_name)['sanitizer'] ?? '';
+        if (in_array((string) $sanitizer, ['text', 'text:multiline'], true)) {
+            return Text::decode($value);
+        }
+        return $value;
     }
 
     protected function templateData(string $group): array
@@ -209,7 +226,7 @@ class SettingForm extends Form
             $results[$addon] ??= '';
             $results[$addon] .= $field->build();
         }
-        $addons = OptionManager::addons();
+        $addons = glsr(Registry::class)->instances();
         $label = fn (string $slug) => isset($addons[$slug]) ? $addons[$slug]->label() : ucfirst($slug);
         uksort($results, fn ($a, $b) => strnatcasecmp($label($a), $label($b)));
         $subsubsub = array_combine(array_keys($results), array_map($label, array_keys($results)));
@@ -268,7 +285,7 @@ class SettingForm extends Form
         return [
             'context' => [
                 'class' => $class,
-                'database_key' => OptionManager::databaseKey(),
+                'database_key' => glsr(OptionManager::class)->optionKey(),
                 'strings' => $strings,
             ],
         ];
