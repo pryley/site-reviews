@@ -117,7 +117,7 @@ class ToolsController extends AbstractController
             );
             return;
         }
-        $settings = glsr(OptionManager::class)->json();
+        $settings = glsr(OptionManager::class)->toJson();
         $this->download(glsr()->id.'-settings.json', $settings);
     }
 

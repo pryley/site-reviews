@@ -19,7 +19,7 @@ class Migrate_6_2_0 implements MigrateContract
 
     public function migrateAddonWoocommerce(): void
     {
-        $settings = Arr::consolidate(get_option(OptionManager::databaseKey(6)));
+        $settings = Arr::consolidate(get_option(glsr(OptionManager::class)->optionKey(6)));
         if (empty($settings)) {
             return;
         }
@@ -36,6 +36,6 @@ class Migrate_6_2_0 implements MigrateContract
         unset($woocommerce['experiments']);
         unset($woocommerce['experiment']);
         $settings['settings']['addons']['woocommerce'] = $woocommerce;
-        update_option(OptionManager::databaseKey(6), $settings, true);
+        update_option(glsr(OptionManager::class)->optionKey(6), $settings, true);
     }
 }

@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules;
 
 use GeminiLabs\Sepia\PoParser\Parser;
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Database\OptionNormalizer;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Modules\Html\Template;
 
@@ -187,7 +188,7 @@ class Translation
         $rendered = '';
         foreach ($this->all() as $index => $entry) {
             $entry['index'] = $index;
-            $entry['prefix'] = OptionManager::databaseKey();
+            $entry['prefix'] = glsr(OptionManager::class)->optionKey();
             $rendered .= $this->render($entry['type'], $entry);
         }
         return $rendered;
@@ -257,8 +258,8 @@ class Translation
     public function strings(): array
     {
         if (empty($this->strings)) {
-            // we need to bypass the filter hooks because this is run before the settings are initiated
-            $settings = get_option(OptionManager::databaseKey());
+            // bypass the filter hooks because this is run before settings init
+            $settings = get_option(glsr(OptionManager::class)->optionKey());
             $strings = Arr::getAs('array', $settings, 'settings.strings');
             $this->strings = $this->normalizeStrings($strings);
         }
@@ -296,7 +297,7 @@ class Translation
     protected function normalizeStrings(array $strings): array
     {
         $defaultString = array_fill_keys(['id', 's1', 's2', 'p1', 'p2'], '');
-        $strings = array_filter($strings, 'is_array');
+        $strings = glsr(OptionNormalizer::class)->sanitizeStrings($strings);
         foreach ($strings as &$string) {
             $string['type'] = isset($string['p1']) ? 'plural' : 'single';
             $string = wp_parse_args($string, $defaultString);

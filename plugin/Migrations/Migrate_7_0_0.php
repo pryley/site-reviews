@@ -13,7 +13,7 @@ class Migrate_7_0_0 implements MigrateContract
 {
     public function run(): bool
     {
-        delete_option(OptionManager::databaseKey(5));
+        delete_option(glsr(OptionManager::class)->optionKey(5));
         delete_transient(glsr()->prefix.'cloudflare_ips');
         $this->migrateDatabase();
         $this->migrateSettings();
@@ -29,7 +29,7 @@ class Migrate_7_0_0 implements MigrateContract
 
     public function migrateSettings(): void
     {
-        $settings = get_option(OptionManager::databaseKey());
+        $settings = get_option(glsr(OptionManager::class)->optionKey());
         // remove last_migration_run from settings
         if (isset($settings['last_migration_run'])) {
             unset($settings['last_migration_run']);
@@ -47,7 +47,7 @@ class Migrate_7_0_0 implements MigrateContract
             $notification = str_replace($search, $replace, $settings['settings']['general']['notification_message']);
             $settings['settings']['general']['notification_message'] = $notification;
         }
-        update_option(OptionManager::databaseKey(), $settings, true);
+        update_option(glsr(OptionManager::class)->optionKey(), $settings, true);
     }
 
     protected function insertTableColumn(string $column, string $afterColumn): bool

@@ -86,7 +86,7 @@ class Controller extends AbstractController
         ];
         foreach ($shortcodes as $settingKey => $shortcode) {
             $path = "settings.integrations.ultimatemember.{$settingKey}";
-            $value = Arr::get($input, $path);
+            $value = Arr::get($settings, $path);
             $pattern = get_shortcode_regex([$shortcode]);
             $normalizedValue = preg_replace_callback("/$pattern/", function ($match) use ($settingKey) {
                 $atts = shortcode_parse_atts($match[3]);

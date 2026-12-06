@@ -2,22 +2,25 @@
 
 namespace GeminiLabs\SiteReviews\Commands;
 
+use GeminiLabs\SiteReviews\Database\OptionNormalizer;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Modules\Notice;
-use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 class ValidateSettings extends AbstractCommand
 {
     public array $options;
     protected array $input;
+    protected bool $isImport;
 
     /**
-     * @param array $options the saved settings merged with the posted values
-     * @param array $input   the raw post
+     * @param array $options  the saved settings merged with the input
+     * @param array $input    the posted or imported values
+     * @param bool  $isImport if the input is an import
      */
-    public function __construct(array $options, array $input)
+    public function __construct(array $options, array $input, bool $isImport = false)
     {
         $this->input = $input;
+        $this->isImport = $isImport;
         $this->options = $options;
     }
 
@@ -49,7 +52,7 @@ class ValidateSettings extends AbstractCommand
      */
     protected function normalizeMessageFallbacks(): void
     {
-        $general = $this->posted('settings.general');
+        $general = $this->input('settings.general');
         if (empty($general)) {
             return;
         }
@@ -71,65 +74,54 @@ class ValidateSettings extends AbstractCommand
                 continue;
             }
             $section = substr($key, 0, (int) strrpos($key, '.'));
-            if (empty($this->posted($section))) {
+            if (empty($this->input($section))) {
                 continue;
+            }
+            if ($this->isImport && null === Arr::get($this->input, $key, null)) {
+                continue; // the import doesn't have this setting
             }
             $this->options = Arr::set($this->options, $key, Arr::get($this->input, $key, []));
         }
     }
 
     /**
-     * The posted values of a section, or an empty array when the section's tab was not saved.
+     * The posted or imported values of a section.
      */
-    protected function posted(string $section): array
+    protected function input(string $section): array
     {
         return Arr::consolidate(Arr::get($this->input, $section));
     }
 
     /**
-     * Sanitize every setting with the sanitizer named for it in config/settings.php.
+     * Sanitize every setting.
      */
     protected function sanitizeSettings(): void
     {
-        $values = Arr::flatten($this->options);
-        $sanitizers = wp_list_pluck(glsr()->settings(), 'sanitizer');
-        $options = (new Sanitizer($values, $sanitizers))->run();
-        $this->options = Arr::unflatten($options);
+        $strings = $this->input('settings.strings');
+        if (!empty($strings)) {
+            $this->options['settings']['strings'] = $strings; // replace the saved strings
+        }
+        $this->options = glsr(OptionNormalizer::class)->sanitize($this->options);
     }
 
     /**
-     * Sanitize the Custom Text strings and display a notice for missing string placeholders.
+     * Add an error notice for each Custom Text string that is missing a placeholder.
      */
     protected function sanitizeStrings(): void
     {
-        $strings = $this->posted('settings.strings');
-        if (empty($strings)) {
+        if (empty($this->input('settings.strings'))) {
             return;
         }
-        $allowedTags = [
-            'a' => ['class' => [], 'href' => [], 'target' => []],
-            'span' => ['class' => []],
-        ];
         $missing = [];
-        $sanitized = [];
-        foreach ($strings as $string) {
-            if (!isset($string['s1'])) {
-                continue; // all entries should have this key
-            }
-            $string['s2'] = wp_kses($string['s2'] ?? '', $allowedTags);
-            if (isset($string['p1'])) {
-                $string['p2'] = wp_kses($string['p2'] ?? '', $allowedTags);
-            }
+        foreach (Arr::consolidate($this->options['settings']['strings'] ?? []) as $string) {
             $missing = array_merge_recursive($missing, $this->missingPlaceholders($string));
-            $sanitized[] = $string;
         }
         foreach ($missing as $needle => $values) {
             glsr(Notice::class)->addError(
                 /* translators: %s: the missing placeholder tag */
                 sprintf(_x('You forgot to include the %s placeholder tags in your Custom Text.', 'admin-text', 'site-reviews'), "<code>{$needle}</code>"),
-                array_map('esc_html', $values) // the typed strings, as text
+                array_map('esc_html', $values)
             );
         }
-        $this->options['settings']['strings'] = $sanitized;
     }
 }

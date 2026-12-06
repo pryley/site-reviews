@@ -19,7 +19,7 @@ class SettingsCopier
 
     public function sync(array $sanitizedSettings): void
     {
-        $option = OptionManager::databaseKey();
+        $option = glsr(OptionManager::class)->optionKey();
         $sites = get_sites([
             'count' => false, // this ensures we return an array
             'fields' => 'ids',

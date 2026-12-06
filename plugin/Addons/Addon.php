@@ -37,10 +37,10 @@ abstract class Addon implements PluginContract
     public const LICENSED = false;
     public const NAME = '';
     public const POST_TYPE = '';
-    public const REPLACES = []; // the ids of the addons this one replaces
-    public const SHORTCODES = []; // the shortcodes registered by the addon
+    public const REPLACES = []; // addon ids replaced by the addon
+    public const SHORTCODES = []; // shortcodes registered by the addon
     public const SLUG = '';
-    public const STYLESHEETS = []; // the stylesheet components the addon owns
+    public const STYLESHEETS = []; // stylesheet ids of the addon
 
     protected ?PluginContract $host = null;
     protected bool $isHost = false;
@@ -266,9 +266,9 @@ abstract class Addon implements PluginContract
     public function storageKey(): string
     {
         if ($this->host instanceof PluginContract) {
-            return Database\OptionManager::addonKey($this->host->id);
+            return glsr(AddonSettings::class)->optionKey($this->host->id);
         }
-        return Database\OptionManager::addonKey(static::ID);
+        return glsr(AddonSettings::class)->optionKey(static::ID);
     }
 
     /**

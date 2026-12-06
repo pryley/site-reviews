@@ -19,7 +19,7 @@ class Migrate_6_0_0 implements MigrateContract
     {
         $version = 4; // remove settings from versions older than v5
         while ($version) {
-            delete_option(OptionManager::databaseKey($version--));
+            delete_option(glsr(OptionManager::class)->optionKey($version--));
         }
         $this->migrateDatabase();
         $this->migrateRoles();
@@ -65,8 +65,8 @@ class Migrate_6_0_0 implements MigrateContract
 
     public function migrateSettings(): void
     {
-        $oldSettings = Arr::consolidate(get_option(OptionManager::databaseKey(5)));
-        $newSettings = Arr::consolidate(get_option(OptionManager::databaseKey(6)));
+        $oldSettings = Arr::consolidate(get_option(glsr(OptionManager::class)->optionKey(5)));
+        $newSettings = Arr::consolidate(get_option(glsr(OptionManager::class)->optionKey(6)));
         if (empty($oldSettings)) {
             return;
         }
@@ -78,7 +78,7 @@ class Migrate_6_0_0 implements MigrateContract
             $newSettings = Arr::set($newSettings, 'settings.general.style', 'bootstrap');
         }
         unset($newSettings['settings']['submissions']);
-        update_option(OptionManager::databaseKey(6), $newSettings, true);
+        update_option(glsr(OptionManager::class)->optionKey(6), $newSettings, true);
     }
 
     protected function insertTableColumn(string $column, string $afterColumn): bool

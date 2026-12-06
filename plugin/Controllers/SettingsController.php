@@ -2,8 +2,10 @@
 
 namespace GeminiLabs\SiteReviews\Controllers;
 
+use GeminiLabs\SiteReviews\Addons\AddonSettings;
 use GeminiLabs\SiteReviews\Commands\ValidateSettings;
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Database\OptionNormalizer;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Modules\Notice;
 
@@ -14,7 +16,7 @@ class SettingsController extends AbstractController
      */
     public function registerSettings(): void
     {
-        register_setting(glsr()->id, OptionManager::databaseKey(), [
+        register_setting(glsr()->id, glsr(OptionManager::class)->optionKey(), [
             'default' => glsr()->defaults(),
             'sanitize_callback' => [$this, 'sanitizeSettingsCallback'],
             'type' => 'array',
@@ -28,13 +30,12 @@ class SettingsController extends AbstractController
      */
     public function sanitizeSettingsCallback($input): array
     {
-        OptionManager::flushSettingsCache(); // remove settings from object cache before updating
+        glsr(OptionManager::class)->flushCache(); // flush settings cache before updating
         $input = Arr::consolidate($input);
         if (!array_key_exists('settings', $input)) {
             return $input;
         }
-        if (OptionManager::isPersisting()) {
-            // OptionManager::persist() is writing settings it already sanitized and split
+        if (glsr(OptionManager::class)->isSaving()) {
             return $input;
         }
         $options = array_replace_recursive(glsr(OptionManager::class)->all(), [
@@ -42,12 +43,13 @@ class SettingsController extends AbstractController
         ]);
         $command = new ValidateSettings($options, $input);
         $this->execute($command);
-        $options = glsr()->filterArray('settings/sanitize', $command->options, $input); // fires for every write of the option, not only saves
+        $options = glsr()->filterArray('settings/sanitize', $command->options, $input);
+        $options = glsr(OptionNormalizer::class)->sanitize($options);
         if (filter_input(\INPUT_POST, 'option_page') === glsr()->id) {
             glsr(Notice::class)->addSuccess(_x('Settings updated.', 'admin-text', 'site-reviews'));
         }
         glsr(Notice::class)->store(); // store the notices before the page reloads
         glsr()->action('settings/updated', $options, $input);
-        return glsr(OptionManager::class)->split($options); // splits addon settings out to their own options
+        return glsr(AddonSettings::class)->save($options); // save addon settings to their own options
     }
 }

@@ -107,7 +107,7 @@ class SettingField extends Field
 
     public function namePrefix(): string
     {
-        return OptionManager::databaseKey();
+        return glsr(OptionManager::class)->optionKey();
     }
 
     protected function classAttrField(): string

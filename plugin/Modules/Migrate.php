@@ -31,7 +31,7 @@ class Migrate
             return false;
         }
         $cooldown = glsr()->filterInt('migration/cooldown', \HOUR_IN_SECONDS);
-        // the same clock that updateMigrationStatus() writes
+        // use the same timestamp set by updateMigrationStatus()
         return current_time('timestamp') - $this->lastRun() >= $cooldown;
     }
 
@@ -138,9 +138,9 @@ class Migrate
             return;
         }
         if (!empty($this->pendingMigrations())) {
-            return; // a pending migration may own the version stamp
+            return; // a pending migration may set the DB version
         }
-        // Every migration is recorded as run but the version is wrong (a database restore can do this)
+        // Every migration is recorded as run but the DB version is wrong (a database restore can do this)
         $this->runAll();
     }
 
@@ -156,7 +156,7 @@ class Migrate
                     glsr_log()->debug("[$migration] was skipped");
                     continue;
                 }
-                if (OptionManager::whilePersisting(fn () => $instance->run())) {
+                if (glsr(OptionManager::class)->whileSaving(fn () => $instance->run())) {
                     $migrations[$migration] = true;
                     glsr_log()->debug("[$migration] has run successfully");
                     continue;
@@ -176,7 +176,7 @@ class Migrate
 
     protected function versionUpgradedFrom(): string
     {
-        $settings = get_option(OptionManager::databaseKey());
+        $settings = get_option(glsr(OptionManager::class)->optionKey());
         $version = Arr::getAs('string', $settings, 'version_upgraded_from');
         return $version ?: '0.0.0';
     }

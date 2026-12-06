@@ -316,7 +316,7 @@ abstract class Controller extends AbstractController
     {
         $addon = $this->app();
         if ($addon instanceof Addon && $addon->hostedBy()) {
-            return $entries; // the host's catalog carries the hosted addon's strings
+            return $entries; // strings are in the host's POT file
         }
         $potFile = $addon->path("{$addon->languages}/{$addon->id}.pot");
         return glsr(Translation::class)->extractEntriesFromPotFile($potFile, $addon->id, $entries);
@@ -342,11 +342,7 @@ abstract class Controller extends AbstractController
     }
 
     /**
-     * Migrates legacy addon settings (stored in the core plugin's option) to
-     * the addon's own option. One-shot: skipped once the addon's option exists.
-     * The legacy subtree is copied, not deleted — it is shadowed by the composed
-     * settings view and garbage-collected on the next settings save; leaving it
-     * in place protects downgrades to older addon versions.
+     * Migrate legacy addon settings from core's option key to the addon's option key.
      *
      * @action admin_init:5
      * @action {$this->app()->hookPrefix()}/activated
@@ -358,35 +354,32 @@ abstract class Controller extends AbstractController
             return;
         }
         if ($addon->isHost()) {
-            return; // a host imports its own state
+            return; // hosts import their own state
         }
         $key = $addon->storageKey();
         $stored = get_option($key);
-        if (is_array($stored) && !OptionManager::isAddonRow($stored)) {
-            // The key holds the addon's own data (see OptionManager::isAddonRow).
-            // Strip the stale stamps v8.2.0/v8.2.1 wrote into it; the addon's
-            // settings stay in the parent's row until the addon vacates the key.
+        if (is_array($stored) && !glsr(AddonSettings::class)->hasSettings($stored)) {
             $stripped = array_diff_key($stored, array_flip(['version', 'version_upgraded_from']));
             if ($stripped === $stored) {
-                return; // the addon's own data; the key is taken
+                return; // not addon settings
             }
             if (!empty($stripped)) {
-                update_option($key, $stripped, true);
-                return; // the addon's own data, now clean of the stale stamps
+                update_option($key, $stripped, true); // not addon settings so strip version keys
+                return;
             }
-            delete_option($key); // only stale stamps held the key; migrate below
+            delete_option($key); // only version keys, no settings
             $stored = false;
         }
         if (false !== $stored) {
             return;
         }
-        $legacy = Arr::consolidate(glsr(OptionManager::class)->wp(OptionManager::databaseKey(), []));
+        $legacy = Arr::consolidate(glsr(OptionManager::class)->wp(glsr(OptionManager::class)->optionKey(), []));
         $legacy = Arr::getAs('array', $legacy, "settings.addons.{$addon->slug}");
         add_option($key, [
             'settings' => $legacy,
             'version' => $addon->version,
         ], '', true);
-        glsr()->discard('settings'); // recompose the settings view
+        glsr(OptionManager::class)->forget(); // reload the settings view
     }
 
     /**
