@@ -33,6 +33,7 @@ class ServiceProvider implements ModuleServiceProvider
             ['filterGettext', 'gettext_multilingualpress', 10, 2],
             ['filterMetaboxTabs', 'multilingualpress.post_translation_metabox_tabs', 10, 2],
             ['filterNotices', 'site-reviews/notices'],
+            ['filterNotificationsOption', 'site-reviews/option/general/notifications'],
             ['filterPostStatuses', 'multilingualpress.translation_ui_post_statuses'],
             ['filterSettingForm', 'site-reviews/setting-form/config'],
             ['filterSupportedPostTypes', 'multilingualpress.supported_post_types'],

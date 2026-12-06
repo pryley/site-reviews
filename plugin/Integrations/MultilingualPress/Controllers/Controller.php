@@ -7,6 +7,7 @@ use GeminiLabs\SiteReviews\Integrations\MultilingualPress\MetaboxFields\Assigned
 use GeminiLabs\SiteReviews\Integrations\MultilingualPress\MetaboxFields\AssignedTermsField;
 use GeminiLabs\SiteReviews\Integrations\MultilingualPress\MetaboxFields\AssignedUsersField;
 use GeminiLabs\SiteReviews\Integrations\MultilingualPress\Notices\NetworkNotice;
+use GeminiLabs\SiteReviews\Integrations\MultilingualPress\SyncState;
 use Inpsyde\MultilingualPress\Core\PostTypeRepository;
 use Inpsyde\MultilingualPress\Core\TaxonomyRepository;
 use Inpsyde\MultilingualPress\TranslationUi\Post;
@@ -122,6 +123,21 @@ class Controller extends AbstractController
     {
         $notices[] = NetworkNotice::class;
         return $notices;
+    }
+
+    /**
+     * @param mixed $notifications
+     *
+     * @return mixed
+     *
+     * @filter site-reviews/option/general/notifications
+     */
+    public function filterNotificationsOption($notifications)
+    {
+        if (glsr(SyncState::class)->isActive()) {
+            return []; // only the original review sends notifications
+        }
+        return $notifications;
     }
 
     /**
