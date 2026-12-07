@@ -157,7 +157,7 @@ class TemplateTags
 
     public function tagReviewResponse(Review $review): string
     {
-        return (string) $review->response;
+        return glsr(Sanitizer::class)->sanitizeTextHtml($review->response, 'a');
     }
 
     public function tagReviewStars(Review $review): string
