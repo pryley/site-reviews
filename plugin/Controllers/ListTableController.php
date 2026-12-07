@@ -226,15 +226,23 @@ class ListTableController extends AbstractController
      */
     public function filterSearchQuery(string $search, \WP_Query $query): string
     {
-        if (!$this->hasQueryPermission($query)) {
-            return $search;
-        }
-        if (!is_numeric($query->get('s')) || empty($search)) {
+        if (!$this->hasQueryPermission($query) || empty($search)) {
             return $search;
         }
         global $wpdb;
-        $replace = $wpdb->prepare("{$wpdb->posts}.ID = %d", $query->get('s'));
-        return str_replace('AND (((', "AND ((({$replace}) OR (", $search);
+        $term = (string) $query->get('s');
+        if (is_numeric($term)) {
+            $replace = $wpdb->prepare("{$wpdb->posts}.ID = %d", $term);
+            return str_replace('AND (((', "AND ((({$replace}) OR (", $search);
+        }
+        $stored = htmlspecialchars($term, \ENT_NOQUOTES, 'UTF-8'); // as the text of a review is stored
+        if ($stored === $term || !str_starts_with(ltrim($search), 'AND')) {
+            return $search;
+        }
+        $like = '%'.$wpdb->esc_like($stored).'%';
+        $clause = $wpdb->prepare("({$wpdb->posts}.post_title LIKE %s OR {$wpdb->posts}.post_content LIKE %s)", $like, $like);
+        $search = substr(ltrim($search), 3); // without its AND
+        return " AND ({$search} OR {$clause}) ";
     }
 
     /**
