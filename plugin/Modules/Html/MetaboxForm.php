@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Html;
 
 use GeminiLabs\SiteReviews\Contracts\FieldContract;
 use GeminiLabs\SiteReviews\Helpers\Cast;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Review;
 
 class MetaboxForm extends Form
@@ -84,6 +85,19 @@ class MetaboxForm extends Form
     protected function normalizeFieldDisabled(FieldContract $field): void
     {
         $field->disabled = !$this->editable;
+    }
+
+    /**
+     * Decode the stored value of a field.
+     */
+    protected function normalizeFieldValue(FieldContract $field): void
+    {
+        parent::normalizeFieldValue($field);
+        if (is_string($field->value)) {
+            $field->value = Text::decode($field->value);
+        } elseif (is_array($field->value)) {
+            $field->value = array_map(fn ($item) => is_string($item) ? Text::decode($item) : $item, $field->value);
+        }
     }
 
     protected function signForm(): void

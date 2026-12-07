@@ -20,11 +20,13 @@ use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Defaults\RatingDefaults;
+use GeminiLabs\SiteReviews\Defaults\ReviewDefaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Modules\Html\Attributes;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewHtml;
 use GeminiLabs\SiteReviews\Modules\Queue;
+use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
 
@@ -77,6 +79,47 @@ class ReviewController extends AbstractController
         if (is_numeric(filter_input(\INPUT_POST, 'post_author_override'))) {
             // use the value from the author meta box
             $data['post_author'] = filter_input(\INPUT_POST, 'post_author_override');
+        }
+        return $data;
+    }
+
+    /**
+     * Sanitize the title and content of a review that is saved.
+     *
+     * @param array<string, mixed> $data
+     * @param array<string, mixed> $postarr
+     * @param array<string, mixed> $unsanitizedPostarr
+     *
+     * @filter wp_insert_post_data
+     */
+    public function filterReviewText(array $data, array $postarr, array $unsanitizedPostarr): array
+    {
+        $postType = (string) ($data['post_type'] ?? '');
+        $parentId = (int) ($data['post_parent'] ?? 0);
+        $isRevision = 'revision' === $postType
+            // the names WordPress gives a revision
+            && in_array($data['post_name'] ?? '', ["{$parentId}-autosave-v1", "{$parentId}-revision-v1"], true)
+            && glsr()->post_type === get_post_type($parentId);
+        if (glsr()->post_type !== $postType && !$isRevision) {
+            return $data;
+        }
+        $postId = (int) ($postarr['ID'] ?? 0);
+        $storedId = $isRevision ? $parentId : $postId;
+        $keys = glsr(ReviewDefaults::class)->property('sanitize');
+        foreach (['post_content' => 'content', 'post_title' => 'title'] as $field => $key) {
+            if (!array_key_exists($field, $unsanitizedPostarr)) {
+                continue;
+            }
+            $posted = wp_unslash(Cast::toString($unsanitizedPostarr[$field]));
+            if ($storedId > 0 && $posted === get_post_field($field, $storedId, 'raw')) {
+                continue; // the text hasn't changed
+            }
+            $value = (string) (new Sanitizer([$key => $posted], [$key => $keys[$key]]))->run()[$key];
+            if ($value === $posted) {
+                continue; // the sanitizer keeps the posted value
+            }
+            $value = wp_unslash(sanitize_post_field($field, wp_slash($value), $postId, 'db'));
+            $data[$field] = wp_slash($value);
         }
         return $data;
     }
@@ -418,5 +461,4 @@ class ReviewController extends AbstractController
             glsr(Cache::class)->delete($reviewId, 'reviews');
         });
     }
-
 }
