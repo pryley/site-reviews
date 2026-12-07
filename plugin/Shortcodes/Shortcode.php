@@ -87,6 +87,8 @@ abstract class Shortcode implements ShortcodeContract
 
     public function buildCallback(array $args = []): string
     {
+        // an attribute is written as HTML
+        $args = array_map(fn ($arg) => is_string($arg) ? Text::decode($arg) : $arg, $args);
         $this->enqueue();
         glsr()->action('shortcode/enqueue', $this);
         return $this->build($args);
