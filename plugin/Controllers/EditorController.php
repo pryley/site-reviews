@@ -6,6 +6,7 @@ use GeminiLabs\SiteReviews\Controllers\ListTableColumns\ColumnValueType;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Defaults\UpdatedMessageDefaults;
 use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Modules\Html\Template;
 use GeminiLabs\SiteReviews\Modules\Notice;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
@@ -45,6 +46,32 @@ class EditorController extends AbstractController
     }
 
     /**
+     * The content of a review, decoded for the textarea.
+     *
+     * @filter edit_post_content
+     */
+    public function filterEditPostContent(string $content, int $postId): string
+    {
+        if (glsr()->post_type !== get_post_type($postId) || user_can_richedit()) {
+            return $content;
+        }
+        return Text::decode($content);
+    }
+
+    /**
+     * The title of a review, decoded for the editor.
+     * 
+     * @filter edit_post_title
+     */
+    public function filterEditPostTitle(string $title, int $postId): string
+    {
+        if (glsr()->post_type !== get_post_type($postId)) {
+            return $title;
+        }
+        return Text::decode($title);
+    }
+
+    /**
      * @filter is_protected_meta
      */
     public function filterIsProtectedMeta(bool $protected, string $metaKey, ?string $metaType): bool
@@ -58,6 +85,23 @@ class EditorController extends AbstractController
             }
         }
         return $protected;
+    }
+
+    /**
+     * The title or content of a review, decoded for the revisions screen.
+     *
+     * @param mixed $value
+     *
+     * @filter _wp_post_revision_field_post_content
+     * @filter _wp_post_revision_field_post_title
+     */
+    public function filterRevisionField($value, string $field, \WP_Post $revision, string $type): string
+    {
+        $value = (string) $value;
+        if (glsr()->post_type !== get_post_type($revision->post_parent)) {
+            return $value;
+        }
+        return Text::decode($value);
     }
 
     /**
