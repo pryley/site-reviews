@@ -58,6 +58,15 @@ class Slack implements WebhookContract
         return $this;
     }
 
+    /**
+     * The text with Slack's control characters escaped.
+     */
+    public static function escaped(string $text): string
+    {
+        // a bar ends the text of a link
+        return str_replace(['&', '<', '>', '|'], ['&amp;', '&lt;', '&gt;', '&#124;'], $text);
+    }
+
     public function send(): bool
     {
         if (empty($this->webhook)) {
