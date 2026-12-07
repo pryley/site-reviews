@@ -6,6 +6,7 @@ use GeminiLabs\League\Csv\Reader;
 use GeminiLabs\League\Csv\Statement;
 use GeminiLabs\League\Csv\TabularDataReader;
 use GeminiLabs\SiteReviews\Commands\CreateReview;
+use GeminiLabs\SiteReviews\Commands\ProcessCsvFile;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Tables\TableTmp;
 use GeminiLabs\SiteReviews\Defaults\ImportResultDefaults;
@@ -131,7 +132,9 @@ class ImportManager
     {
         $this->prepare();
         $reader = Reader::from($this->tempFilePath());
+        $reader->setEscape(''); // a backslash is text
         $reader->setHeaderOffset(0);
+        $reader->addFormatter(ProcessCsvFile::escaper()->unescapeRecord(...));
         return (new Statement())
             ->offset(max(0, $offset))
             ->limit(max(1, $limit))
