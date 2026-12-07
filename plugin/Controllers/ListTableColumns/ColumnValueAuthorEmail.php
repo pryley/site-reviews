@@ -9,6 +9,6 @@ class ColumnValueAuthorEmail implements ColumnValueContract
 {
     public function handle(Review $review): string
     {
-        return esc_html($review->email);
+        return glsr()->can('edit_post', $review->ID) ? esc_html($review->email) : '';
     }
 }

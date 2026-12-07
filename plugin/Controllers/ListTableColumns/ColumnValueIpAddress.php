@@ -9,6 +9,6 @@ class ColumnValueIpAddress implements ColumnValueContract
 {
     public function handle(Review $review): string
     {
-        return $review->ip_address;
+        return glsr()->can('edit_post', $review->ID) ? $review->ip_address : '';
     }
 }
