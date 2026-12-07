@@ -9,6 +9,7 @@ use GeminiLabs\SiteReviews\Contracts\TemplateContract;
 use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
 use GeminiLabs\SiteReviews\Defaults\EmailDefaults;
 use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Modules\Html\Template;
 
 class Email implements EmailContract
@@ -34,7 +35,7 @@ class Email implements EmailContract
         $this->headers = $this->buildHeaders();
         $this->message = $this->buildHtmlMessage();
         $this->recipients = $this->email['recipients'];
-        $this->subject = $this->email['subject'];
+        $this->subject = Text::decode($this->email['subject']);
         add_action('phpmailer_init', [$this, 'buildPlainTextMessage']);
         return $this;
     }
@@ -144,10 +145,8 @@ class Email implements EmailContract
             return '';
         }
         $message = $this->buildMessage();
-        $message = strip_shortcodes($message);
         $message = wptexturize($message);
         $message = wpautop($message);
-        $message = str_replace('&lt;&gt; ', '', $message);
         $message = str_replace(']]>', ']]&gt;', $message);
         $context = wp_parse_args(['message' => $message], $this->email['template-tags']);
         $message = $this->template()->build("templates/emails/{$this->email['template']}", [
@@ -156,13 +155,18 @@ class Email implements EmailContract
         return $this->app()->filterString('email/message', $message, 'html', $this);
     }
 
+    /**
+     * The message of the email with template tags filled.
+     */
     protected function buildMessage(): string
     {
         $context = $this->email['template-tags'];
-        $after = $this->template()->interpolateContext($this->email['after'], $context);
-        $before = $this->template()->interpolateContext($this->email['before'], $context);
-        $message = $this->template()->interpolateContext($this->email['message'], $context);
-        return trim("{$before} {$message} {$after}");
+        $parts = [];
+        foreach (['before', 'message', 'after'] as $key) { // order is intentional
+            $part = strip_shortcodes($this->email[$key]);
+            $parts[] = $this->template()->interpolateContext($part, $context);
+        }
+        return trim(implode(' ', $parts));
     }
 
     protected function normalize(array $email = []): array
@@ -203,10 +207,9 @@ class Email implements EmailContract
         $string = preg_replace('@<(li)[^>]*?>@siu', '$0-o-^-o-', $string) ?? $string;
         // strip all remaining HTML tags
         $string = wp_strip_all_tags($string);
-        $string = wp_specialchars_decode($string, \ENT_QUOTES);
         $string = preg_replace('/\v(?:[\v\h]+){2,}/u', "\r\n\r\n", $string) ?? $string;
         $string = str_replace('-o-^-o-', ' - ', $string);
-        return html_entity_decode($string, \ENT_QUOTES, 'UTF-8');
+        return Text::decode($string); // plain text has no entities
     }
 
     protected function validate(): bool
