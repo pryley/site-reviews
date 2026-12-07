@@ -80,6 +80,9 @@ class EditorController extends AbstractController
             if ('delete-meta' === filter_input(\INPUT_POST, 'action')) {
                 return false; // allow delete but not update
             }
+            if (in_array(filter_input(\INPUT_POST, 'action'), ['add-meta', 'editpost'], true)) {
+                return $protected; // don't save from the Custom Fields metabox
+            }
             if (glsr()->post_type === get_post_type()) {
                 return false; // display the field in the Custom Fields metabox
             }
