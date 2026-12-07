@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1\Response;
 
 use GeminiLabs\SiteReviews\Helper;
+use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Review;
 
 class PrepareReviewData
@@ -86,9 +87,7 @@ class PrepareReviewData
     protected function prepareDateGmt(): void
     {
         $date = $this->review->date_gmt;
-        // A zero/invalid stored date reaches here as '' (SanitizeDate blanks it);
-        // derive from the local date, as core's posts controller does.
-        if (empty($date)) {
+        if (empty($date)) { // a zero date
             $date = get_gmt_from_date($this->review->date);
         }
         $this->data['date_gmt'] = mysql_to_rfc3339($date); // phpcs:ignore
@@ -156,7 +155,7 @@ class PrepareReviewData
 
     protected function prepareResponse(): void
     {
-        $this->data['response'] = $this->review->response;
+        $this->data['response'] = glsr(Sanitizer::class)->sanitizeTextHtml($this->review->response, 'a');
     }
 
     protected function prepareScore(): void

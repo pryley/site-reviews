@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 
 use GeminiLabs\SiteReviews\Database\ShortcodeOptionManager;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Limits;
 
 /**
@@ -33,6 +34,7 @@ class RestShortcodeController extends AbstractRestController
         $results = [];
         $values = glsr(ShortcodeOptionManager::class)->get((string) $request['option'], $request->get_params());
         foreach ($values as $id => $title) {
+            $title = Text::decode((string) $title); // the script prints it as text
             $results[] = compact('id', 'title');
         }
         return $this->respond($results);
