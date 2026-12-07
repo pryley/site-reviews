@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 
 use GeminiLabs\SiteReviews\Commands\FetchPagedReviews;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\Schema\ArgumentSchema;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Encryption;
 use GeminiLabs\SiteReviews\Request;
@@ -70,8 +71,7 @@ class RestRenderController extends AbstractRestController
     }
 
     /**
-     * Renders a single review after the submit redirect (approved) or the
-     * verification redirect (verified).
+     * Render a review that is approved or verified.
      *
      * @return \WP_REST_Response|\WP_Error
      */
@@ -100,7 +100,8 @@ class RestRenderController extends AbstractRestController
             'verified' => $token,
         ]);
         $data = [
-            'attributes' => $html->attributes(),
+            // JSON is plain text
+            'attributes' => array_map(fn ($value) => is_string($value) ? Text::decode($value) : $value, $html->attributes()),
             'review' => (string) $html,
         ];
         if ($isVerification) {
