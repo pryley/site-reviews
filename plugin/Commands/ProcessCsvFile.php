@@ -16,6 +16,7 @@ use GeminiLabs\SiteReviews\Defaults\SubmittedFieldsDefaults;
 use GeminiLabs\SiteReviews\Exceptions\FileNotFoundException;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Modules\Avatars\InitialsAvatar;
 use GeminiLabs\SiteReviews\Modules\Date;
 use GeminiLabs\SiteReviews\Modules\Diagnostics\Dump;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
@@ -122,7 +123,7 @@ class ProcessCsvFile extends AbstractCommand
             $date = \DateTime::createFromFormat('!'.$this->dateFormat, $record['date']);
             $record['date'] = $date->format('Y-m-d H:i:s'); // format the provided date
         }
-        if (1 === preg_match('#/'.glsr()->id.'/avatars/[A-Z]+\.svg$#', $record['avatar'] ?? '')) {
+        if (glsr(InitialsAvatar::class)->isGeneratedUrl($record['avatar'] ?? '')) {
             $record['avatar'] = ''; // discard locally generated avatar SVG URLs
         }
         return $record;
