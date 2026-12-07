@@ -7,6 +7,7 @@ use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\RatingManager;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Modules\SchemaParser;
 use GeminiLabs\SiteReviews\Modules\Schema\BaseType;
 use GeminiLabs\SiteReviews\Modules\Schema\UnknownType;
@@ -169,13 +170,13 @@ class Schema
     {
         $schema = $this->getSchemaType('Review')
             ->doIf(!in_array('title', $this->args['hide']), function ($schema) use ($review) {
-                $schema->name($review->title);
+                $schema->name(Text::decode($review->title));
             })
             ->doIf(!in_array('excerpt', $this->args['hide']), function ($schema) use ($review) {
-                $schema->reviewBody($review->content);
+                $schema->reviewBody(Text::decode($review->content));
             })
             ->datePublished(new \DateTime($review->date))
-            ->author($this->getSchemaType('Person')->name($review->author()))
+            ->author($this->getSchemaType('Person')->name(Text::decode($review->author())))
             // ->url($this->getSchemaOptionValue('url')."#review-{$review->ID}")
             ->itemReviewed($this->getSchemaType()->name($this->getSchemaOptionValue('name')));
         if (!empty($review->rating)) {
@@ -233,13 +234,13 @@ class Schema
         $option = strtolower($option);
         $metaValue = glsr(PostMeta::class)->get(get_the_ID(), "schema_{$option}", 'string');
         if (!empty($metaValue)) {
-            return $metaValue;
+            return Text::decode($metaValue);
         }
         $setting = glsr(OptionManager::class)->get("settings.schema.{$option}");
         if (is_array($setting)) {
-            return $this->getSchemaOptionDefault($setting, $fallback);
+            return Text::decode($this->getSchemaOptionDefault($setting, $fallback));
         }
-        return Helper::ifEmpty($setting, $fallback, true); // use strict comparison
+        return Text::decode(Helper::ifEmpty($setting, $fallback, true)); // use strict comparison
     }
 
     protected function getSchemaOptionDefault(array $setting, string $fallback): string
