@@ -3,7 +3,6 @@
 namespace GeminiLabs\SiteReviews\Commands;
 
 use GeminiLabs\League\Csv\CannotInsertRecord;
-use GeminiLabs\League\Csv\EscapeFormula;
 use GeminiLabs\League\Csv\Writer;
 use GeminiLabs\SiteReviews\Modules\Notice;
 use GeminiLabs\SiteReviews\Modules\Rating;
@@ -135,7 +134,8 @@ class DownloadCsvTemplate extends AbstractCommand
     protected function writer(): Writer
     {
         $writer = Writer::fromString('');
-        $writer->addFormatter((new EscapeFormula())->escapeRecord(...));
+        $writer->setEscape(''); // a backslash is text
+        $writer->addFormatter(ProcessCsvFile::escaper()->escapeRecord(...));
         return $writer;
     }
 }
