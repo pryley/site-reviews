@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules;
 
 use GeminiLabs\SiteReviews\Contracts\WebhookContract;
 use GeminiLabs\SiteReviews\Defaults\DiscordDefaults;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Review;
 
 /**
@@ -47,6 +48,7 @@ class Discord implements WebhookContract
         $this->args = glsr(DiscordDefaults::class)->restrict($args);
         $this->review = $review;
         $notification = [
+            'allowed_mentions' => ['parse' => []], // a review mentions nobody
             'content' => $this->args['header'],
             'embeds' => [
                 [
@@ -60,6 +62,14 @@ class Discord implements WebhookContract
         ];
         $this->notification = glsr()->filterArray('discord/notification', $notification, $this);
         return $this;
+    }
+
+    /**
+     * The text with each of Discord's markdown characters escaped.
+     */
+    public static function escaped(string $text): string
+    {
+        return addcslashes($text, '\\*_~`|#-[]()>');
     }
 
     public function send(): bool
@@ -96,7 +106,7 @@ class Discord implements WebhookContract
         $parts = [
             $this->rating(),
             $this->assignedLinks(),
-            $this->review->content,
+            static::escaped(Text::decode($this->review->content)),
         ];
         $parts = array_filter($parts);
         $description = implode(\PHP_EOL.\PHP_EOL, $parts);
@@ -113,7 +123,7 @@ class Discord implements WebhookContract
         $fields = [
             'name' => [
                 'name' => 'Name',
-                'value' => $this->review->name,
+                'value' => static::escaped(Text::decode($this->review->name)),
                 'inline' => true,
             ],
             'email' => [
@@ -157,9 +167,9 @@ class Discord implements WebhookContract
 
     protected function title(): string
     {
-        $title = trim($this->review->title);
+        $title = Text::decode(trim($this->review->title));
         return empty($title)
             ? __('(no title)', 'site-reviews')
-            : $title;
+            : static::escaped($title);
     }
 }

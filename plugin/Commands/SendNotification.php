@@ -4,6 +4,8 @@ namespace GeminiLabs\SiteReviews\Commands;
 
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Modules\Discord;
 use GeminiLabs\SiteReviews\Modules\Email;
 use GeminiLabs\SiteReviews\Modules\Html\TemplateTags;
@@ -86,8 +88,15 @@ class SendNotification extends AbstractCommand
 
     protected function sendToDiscord(): void
     {
+        $links = array_map(
+            fn (array $link) => sprintf('[%s](%s)',
+                Discord::escaped(Text::decode($link['title'])),
+                $link['url']
+            ),
+            glsr(TemplateTags::class)->assignedLinks($this->review)
+        );
         $notification = glsr(Discord::class)->compose($this->review, [
-            'assigned_links' => glsr(TemplateTags::class)->tagReviewAssignedLinks($this->review, '[%2$s](%1$s)'),
+            'assigned_links' => Str::naturalJoin($links),
             'header' => $this->subject(),
         ]);
         $notification->send();
@@ -103,8 +112,9 @@ class SendNotification extends AbstractCommand
 
     protected function sendToSlack(): void
     {
+        $links = array_map(fn (array $link) => sprintf('<%s|%s>', $link['url'], Slack::escaped(Text::decode($link['title']))), glsr(TemplateTags::class)->assignedLinks($this->review));
         $notification = glsr(Slack::class)->compose($this->review, [
-            'assigned_links' => glsr(TemplateTags::class)->tagReviewAssignedLinks($this->review, '<%s|%s>'),
+            'assigned_links' => Str::naturalJoin($links),
             'header' => $this->subject(),
         ]);
         $notification->send();
