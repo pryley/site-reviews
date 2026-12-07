@@ -8,6 +8,8 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Metaboxes\ResponseMetabox;
 use GeminiLabs\SiteReviews\Modules\Avatar;
+use GeminiLabs\SiteReviews\Modules\Avatars\InitialsAvatar;
+use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
 
@@ -68,14 +70,15 @@ class UpdateReviewDetails extends AbstractCommand
     protected function refreshAvatar(array $data): string
     {
         $avatarUrl = Cast::toString($data['avatar'] ?? '');
-        if ($this->review->author === ($data['name'] ?? false)) {
+        $sanitizer = glsr(Sanitizer::class);
+        $author = $sanitizer->sanitizeUserName(Cast::toString($data['name'] ?? ''));
+        if ($author === $sanitizer->sanitizeUserName($this->review->author)) {
             return $avatarUrl;
         }
-        $url = preg_replace('/(.*)\/site-reviews\/avatars\/[\p{L&}]+\.svg$/u', '', $avatarUrl);
-        if (!empty($url)) {
+        if ('' !== $avatarUrl && !glsr(InitialsAvatar::class)->isGeneratedUrl($avatarUrl)) {
             return $avatarUrl;
         }
-        $this->review->set('author', $data['name'] ?? '');
+        $this->review->set('author', $author);
         return glsr(Avatar::class)->generateInitials($this->review);
     }
 }
