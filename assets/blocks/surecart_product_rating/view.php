@@ -29,7 +29,7 @@ $context = [
 $ratingColor = sanitize_key($attributes['style_rating_color'] ?? '');
 $ratingColorCustom = (string) ($attributes['style_rating_color_custom'] ?? '');
 // A ; would start a second declaration.
-$ratingColorCustom = preg_match('/[;{}\\\\<>"\']/', $ratingColorCustom) ? '' : $ratingColorCustom;
+$ratingColorCustom = 0 === preg_match('/[;{}\\\\<>"\']/', $ratingColorCustom) ? $ratingColorCustom : '';
 
 $blockClassAttr = '';
 if (!empty($ratingColor) || !empty($ratingColorCustom)) {

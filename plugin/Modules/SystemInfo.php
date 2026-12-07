@@ -202,7 +202,7 @@ class SystemInfo implements \Stringable
             if (str_starts_with($key, 'strings') && str_ends_with($key, 'id')) {
                 continue;
             }
-            $details[$key] = trim(preg_replace('/\s\s+/u', '\\n', $value));
+            $details[$key] = trim(preg_replace('/\s\s+/u', '\\n', $value) ?? $value);
         }
         return $details;
     }

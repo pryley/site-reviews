@@ -55,8 +55,7 @@ class Template implements TemplateContract
     public function minify(string $html): string
     {
         $html = trim($html);
-        $html = preg_replace('/>\s+</u', '><', $html);
-        return $html;
+        return preg_replace('/>\s+</u', '><', $html) ?? $html;
     }
 
     public function render(string $templatePath, array $data = []): void
