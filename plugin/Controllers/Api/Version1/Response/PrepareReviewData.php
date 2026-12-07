@@ -44,6 +44,11 @@ class PrepareReviewData
         return $this->data;
     }
 
+    protected function canEdit(): bool
+    {
+        return glsr()->can('edit_post', $this->review->ID);
+    }
+
     protected function prepareAssignedPosts(): void
     {
         $this->data['assigned_posts'] = $this->review->assigned_posts;
@@ -95,7 +100,9 @@ class PrepareReviewData
 
     protected function prepareEmail(): void
     {
-        $this->data['email'] = $this->review->email;
+        if ($this->canEdit()) {
+            $this->data['email'] = $this->review->email;
+        }
     }
 
     protected function prepareId(): void
@@ -105,7 +112,9 @@ class PrepareReviewData
 
     protected function prepareIpAddress(): void
     {
-        $this->data['ip_address'] = $this->review->ip_address;
+        if ($this->canEdit()) {
+            $this->data['ip_address'] = $this->review->ip_address;
+        }
     }
 
     protected function prepareIsApproved(): void

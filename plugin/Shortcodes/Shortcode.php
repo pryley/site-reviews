@@ -16,6 +16,7 @@ use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Multilingual;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Modules\Style;
+use GeminiLabs\SiteReviews\Review;
 
 abstract class Shortcode implements ShortcodeContract
 {
@@ -156,6 +157,7 @@ abstract class Shortcode implements ShortcodeContract
     public function normalize(array $args, string $from = ''): ShortcodeContract
     {
         $this->args = [];
+        $this->debug = '';
         $this->from = ($args['from'] ?? $from) ?: $this->from;
         $args = glsr()->filterArray("shortcode/args/{$this->tag}", $args, $this);
         $args = glsr()->filterArray('shortcode/args', $args, $this);
@@ -243,8 +245,17 @@ abstract class Shortcode implements ShortcodeContract
 
     protected function debug(array $data = []): void
     {
-        if (empty($this->args['debug']) || 'shortcode' !== $this->from) {
-            return;
+        if (empty($this->args['debug']) || 'shortcode' !== $this->from || !glsr()->can('edit_others_posts')) {
+            return; // the dump has emails and IP addresses
+        }
+        foreach ($data as $key => $value) {
+            if ($value instanceof Review) {
+                $copy = clone $value; // the dump is plain text
+                $copy->set('content', Text::decode($value->content));
+                $copy->set('response', Text::decode($value->response));
+                $copy->set('title', Text::decode($value->title));
+                $data[$key] = $copy;
+            }
         }
         $data = wp_parse_args($data, [
             'args' => $this->args,
