@@ -133,6 +133,7 @@ class SummaryParameters
             ],
         ];
         $parameters = glsr()->filterArray('rest-api/summary/parameters', $parameters);
+        $parameters += glsr(ReviewParameters::class)->rendered();
         ksort($parameters);
         return $parameters;
     }

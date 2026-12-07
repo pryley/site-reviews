@@ -101,7 +101,7 @@ class RestReviewController extends \WP_REST_Controller
      */
     public function get_endpoint_args_for_item_schema($method = \WP_REST_Server::CREATABLE)
     {
-        $args = rest_get_endpoint_args_for_schema($this->get_item_schema(), $method);
+        $args = rest_get_endpoint_args_for_schema($this->get_item_schema(), $method) + glsr(ReviewParameters::class)->rendered();
         return glsr()->filterArray('rest-api/reviews/endpoint_args_for_schema', $args, $method);
     }
 
@@ -209,7 +209,7 @@ class RestReviewController extends \WP_REST_Controller
                     'description' => _x('Unique identifier for the object.', 'admin-text', 'site-reviews'),
                     'type' => 'integer',
                 ],
-            ],
+            ] + glsr(ReviewParameters::class)->rendered(),
             'schema' => [$this, 'get_public_item_schema'],
             [
                 'args' => [
