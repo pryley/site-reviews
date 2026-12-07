@@ -6,6 +6,7 @@ use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Defaults\RatingDefaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Modules\Avatars\InitialsAvatar;
 use GeminiLabs\SiteReviews\Modules\Migrate;
 
 class ImportRatings extends AbstractCommand
@@ -99,7 +100,7 @@ class ImportRatings extends AbstractCommand
         $values = maybe_unserialize($result['meta_value']);
         $values['review_id'] = $result['post_id'];
         $result = glsr(RatingDefaults::class)->unguardedRestrict($values);
-        if (1 === preg_match('#/'.glsr()->id.'/avatars/[A-Z]+\.svg$#', $result['avatar'])) {
+        if (glsr(InitialsAvatar::class)->isGeneratedUrl($result['avatar'])) {
             $result['avatar'] = ''; // discard locally generated avatar SVG URLs
         }
     }
