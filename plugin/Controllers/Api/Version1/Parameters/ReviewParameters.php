@@ -166,7 +166,28 @@ class ReviewParameters
         ];
         $parameters = glsr()->filterArray('rest-api/reviews/parameters', $parameters);
         $parameters['context'] = $context;
+        $parameters += $this->rendered();
         ksort($parameters);
         return $parameters;
+    }
+
+    /**
+     * The arguments of a rendered response.
+     */
+    public function rendered(): array
+    {
+        $hide = [
+            'description' => _x('The parts to hide in the rendered HTML, joined by commas.', 'admin-text', 'site-reviews'),
+            'maxLength' => Limits::TEXT_LINE,
+            'type' => 'string',
+        ];
+        return [
+            '_hide' => $hide,
+            '_rendered' => [
+                'description' => _x('Whether to answer with the rendered HTML instead of the data.', 'admin-text', 'site-reviews'),
+                'type' => 'boolean',
+            ],
+            '_rendered_hide' => $hide,
+        ];
     }
 }
