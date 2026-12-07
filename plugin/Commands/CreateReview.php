@@ -211,6 +211,8 @@ class CreateReview extends AbstractCommand
     public function validateForm(): bool
     {
         $this->form = new ReviewForm([], $this->request->toArray());
+        $this->custom = $this->custom(); // keep only the fields of the form
+        $this->review = new Review($this->toArray(), false); // don't init
         $validator = glsr(ValidateForm::class)->validate($this, [
             LengthValidator::class,
             DefaultValidator::class,
@@ -269,7 +271,6 @@ class CreateReview extends AbstractCommand
 
     protected function create(): void
     {
-        $this->removeUnknownFields();
         $message = __('Your review could not be submitted and the error has been logged. Please notify the site administrator.', 'site-reviews');
         if ($review = glsr(ReviewManager::class)->create($this)) {
             $this->review = $review; // overwrite the dummy review with the submitted review
@@ -287,7 +288,11 @@ class CreateReview extends AbstractCommand
             $key = Str::removePrefix($key, 'custom_');
             $fields[$key] = $value;
         }
-        return glsr(CustomFieldsDefaults::class)->filter($fields);
+        $fields = glsr(CustomFieldsDefaults::class)->filter($fields);
+        if ($this->form instanceof FormContract) {
+            $fields = array_intersect_key($fields, $this->form->configKeyedByName());
+        }
+        return $fields;
     }
 
     protected function normalize(Request $request): Request
@@ -324,29 +329,6 @@ class CreateReview extends AbstractCommand
             $redirect = $fallback;
         }
         return sanitize_text_field($redirect);
-    }
-
-    /**
-     * Remove the submitted values that are not fields of the form or of the review.
-     */
-    protected function removeUnknownFields(): void
-    {
-        if (!$this->form instanceof FormContract) {
-            return; // the review was not submitted from a form
-        }
-        $allowed = array_merge(
-            array_keys($this->form->configKeyedByName()),
-            array_keys(glsr(CreateReviewDefaults::class)->defaults()),
-            array_keys(glsr(CreateReviewDefaults::class)->property('mapped')),
-            glsr(SubmittedFieldsDefaults::class)->property('guarded'),
-        );
-        $values = array_filter($this->request->toArray(),
-            fn ($key) => in_array(Str::removePrefix((string) $key, 'custom_'), $allowed, true),
-            \ARRAY_FILTER_USE_KEY
-        );
-        $this->request = new Request($values);
-        $this->custom = $this->custom();
-        $this->review = new Review($this->toArray(), false); // don't init
     }
 
     protected function setProperties(): void
