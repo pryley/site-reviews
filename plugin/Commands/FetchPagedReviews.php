@@ -2,6 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Commands;
 
+use GeminiLabs\SiteReviews\Defaults\SiteReviewsDefaults;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewsHtml;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsShortcode;
@@ -20,8 +21,12 @@ class FetchPagedReviews extends AbstractCommand
     public function handle(): void
     {
         glsr()->store(glsr()->paged_handle, $this->request->toArray());
+        $atts = array_diff_key( // remove the guarded shortcode options
+            $this->request->cast('atts', 'array'),
+            array_flip(glsr(SiteReviewsDefaults::class)->property('guarded'))
+        );
         $this->html = glsr(SiteReviewsShortcode::class)
-            ->normalize($this->request->cast('atts', 'array'))
+            ->normalize($atts)
             ->buildReviewsHtml();
     }
 

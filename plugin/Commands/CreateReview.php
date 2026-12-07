@@ -9,6 +9,8 @@ use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Defaults\AdditionalFieldsDefaults;
 use GeminiLabs\SiteReviews\Defaults\CreateReviewDefaults;
 use GeminiLabs\SiteReviews\Defaults\CustomFieldsDefaults;
+use GeminiLabs\SiteReviews\Defaults\SiteReviewsDefaults;
+use GeminiLabs\SiteReviews\Defaults\SiteReviewsSummaryDefaults;
 use GeminiLabs\SiteReviews\Defaults\SubmittedFieldsDefaults;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
@@ -135,7 +137,10 @@ class CreateReview extends AbstractCommand
 
     public function reloadedReviews(): string
     {
-        $args = $this->request->cast('_reviews_atts', 'array');
+        $args = array_diff_key( // remove the guarded shortcode options
+            $this->request->cast('_reviews_atts', 'array'),
+            array_flip(glsr(SiteReviewsDefaults::class)->property('guarded'))
+        );
         if (!empty($args) && $this->review->is_approved) {
             $paginationArgs = $this->request->cast('_pagination_atts', 'array');
             glsr()->store(glsr()->paged_handle, $paginationArgs); // Same store as FetchPagedReviews
@@ -148,7 +153,10 @@ class CreateReview extends AbstractCommand
 
     public function reloadedSummary(): string
     {
-        $args = $this->request->cast('_summary_atts', 'array');
+        $args = array_diff_key( // remove the guarded shortcode options
+            $this->request->cast('_summary_atts', 'array'),
+            array_flip(glsr(SiteReviewsSummaryDefaults::class)->property('guarded'))
+        );
         if (!empty($args) && $this->review->is_approved) {
             return glsr(SiteReviewsSummaryShortcode::class)
                 ->build($args, $args['from'] ?? 'shortcode');
