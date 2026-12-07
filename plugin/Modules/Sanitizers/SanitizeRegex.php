@@ -11,7 +11,7 @@ class SanitizeRegex extends StringSanitizer
     {
         $pattern = $this->args[0];
         if (!empty($pattern)) {
-            return preg_replace($pattern, '', $this->value());
+            return preg_replace($pattern, '', $this->value()) ?? '';
         }
         return '';
     }

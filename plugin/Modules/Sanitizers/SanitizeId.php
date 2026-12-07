@@ -14,7 +14,7 @@ class SanitizeId extends StringSanitizer
     public function run(): string
     {
         $value = sanitize_key($this->fullValue());
-        $value = preg_replace('/^\d+/', '', $value);
+        $value = preg_replace('/^\d+/', '', $value) ?? '';
         $value = substr($value, 0, static::MAX_LENGTH);
         return esc_attr($value);
     }

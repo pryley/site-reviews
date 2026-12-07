@@ -19,8 +19,8 @@ class SanitizeAttrStyle extends StringSanitizer
             return true;
         }
         // rgb(), rgba(), hsl() and hsla() that hold numbers, percentages, angles and separators
-        $css = preg_replace('/\b(?:rgb|hsl)a?\((?:[\d\s.,%\/+-]|deg|grad|rad|turn|none)+\)/i', '', (string) $css);
-        return 0 === preg_match('%[\\\(&=}]|/\*%', (string) $css); // the test WordPress runs, on what is left
+        $css = preg_replace('/\b(?:rgb|hsl)a?\((?:[\d\s.,%\/+-]++|deg|grad|rad|turn|none)++\)/i', '', $css) ?? $css;
+        return 0 === preg_match('%[\\\(&=}]|/\*%', $css); // the test WordPress runs, on what is left
     }
 
     public function run(): string

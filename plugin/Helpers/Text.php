@@ -90,7 +90,7 @@ class Text
     public static function initials(?string $name, string $initialPunctuation = ''): string
     {
         preg_match_all('/(?<=\s|\b)\p{L}/u', (string) $name, $matches); // match first letter of each word
-        $result = (string) array_reduce($matches[0], function ($carry, $word) use ($initialPunctuation) {
+        $result = (string) array_reduce($matches[0] ?? [], function ($carry, $word) use ($initialPunctuation) {
             $initial = mb_substr($word, 0, 1, 'UTF-8');
             $initial = mb_strtoupper($initial, 'UTF-8');
             return $carry.$initial.$initialPunctuation;
@@ -104,7 +104,7 @@ class Text
      */
     public static function name(?string $name, string $nameFormat = '', string $initialType = 'space'): string
     {
-        $names = preg_split('/\W/u', (string) $name, 0, \PREG_SPLIT_NO_EMPTY);
+        $names = preg_split('/\W/u', (string) $name, 0, \PREG_SPLIT_NO_EMPTY) ?: [];
         $firstName = (string) array_shift($names);
         $lastName = (string) array_pop($names);
         $nameFormat = Str::restrictTo('first,first_initial,last_initial,initials', $nameFormat, '');
