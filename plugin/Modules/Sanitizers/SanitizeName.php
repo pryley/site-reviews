@@ -14,8 +14,7 @@ class SanitizeName extends StringSanitizer
     public function run(): string
     {
         $value = strtolower($this->value());
-        $value = preg_replace('/[^a-z_\-\[\]]/', '', $value);
-        // $value = preg_replace('/[^a-z_]/', '', $value);
+        $value = preg_replace('/[^a-z_\-\[\]]/', '', $value) ?? '';
         if (empty(trim($value, '_-[]'))) {
             return '';
         }

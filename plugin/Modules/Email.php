@@ -185,25 +185,26 @@ class Email implements EmailContract
 
     protected function stripHtmlTags($string): string
     {
+        $string = (string) $string;
         // remove invisible elements
-        $string = preg_replace('@<(embed|head|noembed|noscript|object|script|style)[^>]*?>.*?</\\1>@siu', '', $string);
+        $string = preg_replace('@<(embed|head|noembed|noscript|object|script|style)[^>]*?>.*?</\\1>@siu', '', $string) ?? '';
         // replace link elements
         $string = preg_replace_callback('@<a[^>]*href=("|\')(.*?)\1[^>]*>(.*?)<\/a>@iu', function ($matches) {
             $matches = array_map('trim', $matches);
             return ($matches[2] !== $matches[3])
                 ? sprintf('%s (%s)', $matches[3], $matches[2])
                 : $matches[2];
-        }, $string);
+        }, $string) ?? $string;
         // replace certain elements with a line-break
-        $string = preg_replace('@</(div|h[1-9]|p|pre|tr)@iu', "\r\n\$0", $string);
+        $string = preg_replace('@</(div|h[1-9]|p|pre|tr)@iu', "\r\n\$0", $string) ?? $string;
         // replace other elements with a space
-        $string = preg_replace('@</(td|th)@iu', ' $0', $string);
+        $string = preg_replace('@</(td|th)@iu', ' $0', $string) ?? $string;
         // add a placeholder for plain-text bullets to list elements
-        $string = preg_replace('@<(li)[^>]*?>@siu', '$0-o-^-o-', $string);
+        $string = preg_replace('@<(li)[^>]*?>@siu', '$0-o-^-o-', $string) ?? $string;
         // strip all remaining HTML tags
         $string = wp_strip_all_tags($string);
         $string = wp_specialchars_decode($string, \ENT_QUOTES);
-        $string = preg_replace('/\v(?:[\v\h]+){2,}/u', "\r\n\r\n", $string);
+        $string = preg_replace('/\v(?:[\v\h]+){2,}/u', "\r\n\r\n", $string) ?? $string;
         $string = str_replace('-o-^-o-', ' - ', $string);
         return html_entity_decode($string, \ENT_QUOTES, 'UTF-8');
     }
