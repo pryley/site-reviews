@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Integrations\WooCommerce\Widgets;
 
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Modules\Style;
 
 class WidgetRecentReviews extends \WC_Widget_Recent_Reviews
@@ -34,8 +35,8 @@ class WidgetRecentReviews extends \WC_Widget_Recent_Reviews
             ]);
             $this->widget_end($args);
         }
-        $content = ob_get_clean();
-        echo $content; // WPCS: XSS ok
+        $content = Text::escapeShortcodes((string) ob_get_clean()); // a [shortcode] typed in a review is text
+        echo $content;
         $this->cache_widget($args, $content);
     }
 }

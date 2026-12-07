@@ -6,6 +6,7 @@ use GeminiLabs\SiteReviews\Arguments;
 use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Modules\Html\WidgetBuilder;
 use GeminiLabs\SiteReviews\Modules\Html\WidgetField;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
@@ -140,6 +141,7 @@ abstract class Widget extends \WP_Widget
     protected function widgetTitle(array $instance): string
     {
         $title = glsr(Sanitizer::class)->sanitizeText($instance['title'] ?? '');
-        return Cast::toString(apply_filters('widget_title', $title, $instance, $this->id_base));
+        $title = Cast::toString(apply_filters('widget_title', $title, $instance, $this->id_base));
+        return Text::escapeShortcodes($title); // a block widget area runs shortcodes
     }
 }
