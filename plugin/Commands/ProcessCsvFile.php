@@ -69,6 +69,14 @@ class ProcessCsvFile extends AbstractCommand
         $this->total = 0;
     }
 
+    /**
+     * The formula escaper of the plugin's CSV files.
+     */
+    public static function escaper(): EscapeFormula
+    {
+        return new EscapeFormula();
+    }
+
     public function handle(): void
     {
         try {
@@ -140,17 +148,13 @@ class ProcessCsvFile extends AbstractCommand
                 ->where(fn (array $record) => $this->validateRecord($record))
                 ->process($reader, $header);
             $writer->insertAll((function () use ($records) {
-                // Format and escape before hashing: the hash must see the record
-                // as stage 2 reads it back. The writer escapes again; EscapeFormula
-                // is idempotent.
-                $escaper = new EscapeFormula();
+                $escaper = static::escaper();
                 $staged = [];
                 foreach ($records as $record) {
-                    $record = $this->formatRecord($record);
+                    $record = $this->formatRecord($escaper->unescapeRecord($record));
                     if (!$this->validateLength($record)) {
                         continue;
                     }
-                    $record = $escaper->escapeRecord($record);
                     $hash = $this->submittedHash($record);
                     if (isset($staged[$hash])) {
                         $this->errors['duplicate'] = _x('Duplicate row', 'admin-text', 'site-reviews');
@@ -189,6 +193,7 @@ class ProcessCsvFile extends AbstractCommand
     protected function reader(string $filepath): Reader
     {
         $reader = Reader::from($filepath);
+        $reader->setEscape(''); // a backslash is text
         if (empty($this->delimiter)) {
             $delimiters = Info::getDelimiterStats($reader, static::ALLOWED_DELIMITERS);
             $delimiters = array_keys(array_filter($delimiters));
@@ -279,7 +284,8 @@ class ProcessCsvFile extends AbstractCommand
     protected function writer(string $filePath): Writer
     {
         $writer = Writer::from($filePath, 'w+');
-        $writer->addFormatter((new EscapeFormula())->escapeRecord(...));
+        $writer->setEscape(''); // a backslash is text
+        $writer->addFormatter(static::escaper()->escapeRecord(...));
         return $writer;
     }
 }
