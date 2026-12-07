@@ -37,7 +37,7 @@ site-reviews/review/create                                  (int $postId, Comman
 site-reviews/review/created                                 (Review $review, Commands\CreateReview $command)
 site-reviews/review/geolocated                              (Review $review, array $data)
 site-reviews/review/pinned                                  (Review $review, bool $isPinned)
-site-reviews/review/request                                 (Request $request)
+site-reviews/review/request                                 (Request $request, Commands\CreateReview $command)
 site-reviews/review/responded                               (Review $review, string $response)
 site-reviews/review/transitioned                            (Review $review, string $status, string $prevStatus)
 site-reviews/review/trashed                                 (Review $review, string $prevStatus, string $status)
