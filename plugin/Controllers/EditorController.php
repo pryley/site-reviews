@@ -22,9 +22,9 @@ class EditorController extends AbstractController
     {
         if ($this->isReviewEditor()) {
             $settings = [
+                'editor_height' => 300, // editor-expand needs an inline height
                 'media_buttons' => false,
                 'quicktags' => false,
-                'textarea_rows' => 12,
                 'tinymce' => false,
             ];
         }
