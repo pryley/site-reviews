@@ -317,7 +317,7 @@ class CreateReview extends AbstractCommand
             $request->set('verified_on', '');
             $request->set('verified_requested', '');
         }
-        glsr()->action('review/request', $request);
+        glsr()->action('review/request', $request, $this);
         return $request;
     }
 

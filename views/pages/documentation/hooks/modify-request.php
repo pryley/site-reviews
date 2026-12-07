@@ -13,15 +13,16 @@
         <pre><code class="language-php">/**
  * Paste this in your active theme's functions.php file.
  * @param \GeminiLabs\SiteReviews\Request $request
+ * @param \GeminiLabs\SiteReviews\Commands\CreateReview $command
  * @return void
  */
-add_action('site-reviews/review/request', function ($request) {
+add_action('site-reviews/review/request', function ($request, $command) {
     // modify the $request object here, you do this by using the "get" and "set" methods of the object.
     // For example:
     $assignedPosts = $request->get('assigned_posts'); // this is a comma-separated string, not an array!
     if ('13' === $assignedPosts) {
         $request->set('assigned_posts', '13,14,15');
     }
-});</code></pre>
+}, 10, 2);</code></pre>
     </div>
 </div>
