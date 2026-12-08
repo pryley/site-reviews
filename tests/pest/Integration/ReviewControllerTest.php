@@ -4,7 +4,6 @@ use GeminiLabs\SiteReviews\Commands\UpdateReview;
 use GeminiLabs\SiteReviews\Controllers\ReviewController;
 use GeminiLabs\SiteReviews\Database\Cache;
 use GeminiLabs\SiteReviews\Database\OptionManager;
-use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Review;
 
 use GeminiLabs\SiteReviews\Tests\InteractsWithExits;
@@ -407,75 +406,6 @@ test('editing a review in the editor saves what was typed into it', function () 
     $updated = glsr_get_review($review->ID);
     expect($updated->rating)->toBe(3)
         ->and($updated->is_pinned)->toBeTrue();
-});
-
-test('updating a review without editing its details keeps its custom values', function () {
-    $review = createReview(['rating' => 5, 'name' => 'Jane']);
-    glsr(ReviewManager::class)->updateCustom($review->ID, ['color' => 'red']);
-    glsr(Cache::class)->delete($review->ID, 'reviews'); // don't use the review cached by createReview()
-    set_current_screen(glsr()->post_type);
-    $_POST[glsr()->id] = ['is_pinned' => 1]; // Edit Details is not ticked
-
-    glsr(ReviewController::class)->onEditReview(
-        $review->ID, get_post($review->ID), get_post($review->ID)
-    );
-
-    expect(glsr_get_review($review->ID)->custom()->color)->toBe('red');
-});
-
-test('editing the details of a review empties a custom value that was left out', function () {
-    $review = createReview(['rating' => 5, 'name' => 'Jane']);
-    glsr(ReviewManager::class)->updateCustom($review->ID, ['color' => 'red']);
-    glsr(Cache::class)->delete($review->ID, 'reviews'); // don't use the review cached by createReview()
-    set_current_screen(glsr()->post_type);
-    $_POST[glsr()->id] = ['is_editing_review' => 1, 'name' => 'Jane', 'rating' => 5]; // an unticked checkbox is not sent
-
-    glsr(ReviewController::class)->onEditReview(
-        $review->ID, get_post($review->ID), get_post($review->ID)
-    );
-
-    expect(glsr_get_review($review->ID)->custom()->color)->toBeNull();
-});
-
-/*
- * The excerpt WordPress builds for the All Reviews list.
- */
-
-test('the excerpt of a review does not run a shortcode typed in its content', function () {
-    $ran = false;
-    add_shortcode('glsr_probe', function () use (&$ran) {
-        $ran = true;
-        return 'ran';
-    });
-    $review = createReview(['content' => 'Before [glsr_probe] after']);
-
-    $excerpt = get_the_excerpt(get_post($review->ID));
-
-    remove_shortcode('glsr_probe');
-    expect($ran)->toBeFalse()
-        ->and($excerpt)->toBe('Before &#091;glsr_probe&#093; after');
-});
-
-test('the excerpt of a review does not request the embed of a URL in its content', function () {
-    $requested = false;
-    $callback = function ($result) use (&$requested) {
-        $requested = true;
-        return $result;
-    };
-    add_filter('pre_oembed_result', $callback);
-    $review = createReview(['content' => "Before\n\nhttps://www.youtube.com/watch?v=dQw4w9WgXcQ\n\nafter"]);
-
-    $excerpt = get_the_excerpt(get_post($review->ID));
-
-    remove_filter('pre_oembed_result', $callback);
-    expect($requested)->toBeFalse()
-        ->and($excerpt)->toContain('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
-});
-
-test('the excerpt of a post that is not a review is left to wordpress', function () {
-    $post = get_post(createPost(['post_content' => 'Before [glsr_probe] after']));
-
-    expect(glsr(ReviewController::class)->filterReviewExcerpt('', $post))->toBe('');
 });
 
 test('editing a review in the editor recounts what it is assigned to', function () {

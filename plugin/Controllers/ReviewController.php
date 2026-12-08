@@ -25,6 +25,7 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Modules\Html\Attributes;
+use GeminiLabs\SiteReviews\Modules\Html\HtmlParser;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewHtml;
 use GeminiLabs\SiteReviews\Modules\Queue;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
@@ -72,7 +73,7 @@ class ReviewController extends AbstractController
         if ('' !== trim($excerpt) || glsr()->post_type !== $post->post_type) {
             return $excerpt;
         }
-        $text = Text::escapeShortcodes($post->post_content);
+        $text = Text::escapeShortcodes((new HtmlParser($post->post_content))->html([]));
         /* translators: Maximum number of words used in a post excerpt. */
         $length = (int) apply_filters('excerpt_length', (int) _x('55', 'excerpt_length')); // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WordPress's own string, as wp_trim_excerpt() reads it
         return wp_trim_words($text, $length, apply_filters('excerpt_more', ' [&hellip;]'));
