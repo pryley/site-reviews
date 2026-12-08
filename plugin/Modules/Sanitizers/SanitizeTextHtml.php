@@ -6,6 +6,7 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Limits;
 
 /**
+ * Encoded text that allows em, mark, strong and the tags named in the key (i.e. text-html:a).
  * Returns unslashed data.
  */
 class SanitizeTextHtml extends StringSanitizer
@@ -67,13 +68,7 @@ class SanitizeTextHtml extends StringSanitizer
 
     public function run(): string
     {
-        $allowedHtml = $this->allowedHtml();
-        $value = $this->kses($this->value());
-        $value = html_entity_decode($value, \ENT_QUOTES, 'UTF-8'); // &amp;lt => &lt;
-        $value = wp_kses($value, $allowedHtml);
-        $value = wp_specialchars_decode($value); // &lt; => <
-        $value = wp_kses($value, $allowedHtml); // do this a final time to catch tags inside <script> tag
-        return $value;
+        return $this->html($this->allowedHtml());
     }
 
     /**

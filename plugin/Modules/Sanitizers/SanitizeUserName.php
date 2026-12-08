@@ -5,6 +5,9 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Limits;
 
+/**
+ * A reviewer's name with the email domain and special characters removed.
+ */
 class SanitizeUserName extends StringSanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_USER_NAME;
@@ -38,7 +41,7 @@ class SanitizeUserName extends StringSanitizer
 
     protected function sanitizeValue(string $value): string
     {
-        $name = wp_specialchars_decode((new SanitizeText($value))->run(), \ENT_QUOTES); // decoded with no tags
+        $name = (new SanitizeText($value))->run(); // remove tags and line breaks
         $name = explode('@', ltrim($name, '@ '))[0]; // prevent exposing user email
         $name = str_replace(['"', '<', '=', '>', '[', '\\', ']', '`', '{', '}'], ' ', $name);
         $name = sanitize_text_field($name); // percent-encoded octets and extra spaces
