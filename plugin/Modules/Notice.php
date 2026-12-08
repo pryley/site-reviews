@@ -7,6 +7,17 @@ use GeminiLabs\SiteReviews\Modules\Html\Builder;
 
 class Notice
 {
+    /** @var array<string, array<string, bool>> the HTML tags allowed in a notice */
+    protected const ALLOWED_HTML = [
+        'a' => ['class' => true, 'data-expand' => true, 'href' => true, 'rel' => true, 'target' => true],
+        'br' => [],
+        'code' => [],
+        'em' => [],
+        'mark' => [],
+        'span' => ['class' => true],
+        'strong' => [],
+    ];
+
     protected array $notices = [];
 
     public function __construct()
@@ -125,6 +136,8 @@ class Notice
 
     protected function normalizeArgs(array $args): array
     {
+        $args['details'] = array_map(fn ($detail) => wp_kses((string) $detail, static::ALLOWED_HTML), $args['details']);
+        $args['messages'] = array_map(fn ($message) => wp_kses((string) $message, static::ALLOWED_HTML), $args['messages']);
         $class = sprintf('glsr-notice notice notice-%s inline is-dismissible', $args['type']);
         if (!empty($args['details'])) {
             $class = "bulk-action-notice {$class}";

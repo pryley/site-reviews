@@ -77,6 +77,9 @@ export const selectText = (el) => {
   }
 };
 
+// get the text of an HTML string
+export const textOf = (html) => new DOMParser().parseFromString(String(html ?? ''), 'text/html').body.textContent ?? ''
+
 export const throttle = (func, wait = 32) => {
   let timeout = null;
   let lastRan = 0;

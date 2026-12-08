@@ -32,7 +32,7 @@ export default class ToggleFlag {
         icon.classList.remove('spinner', 'is-active')
         icon.classList.add('dashicons-sticky')
         if (data?.notices) {
-            Notice.add(data.notices)
+            Notice.render(data.notices)
         } else if (!success && data?.message) {
             Notice.error(data.message) // a refusal answers with a WP_Error body
         }

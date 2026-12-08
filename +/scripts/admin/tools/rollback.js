@@ -109,7 +109,7 @@ export default class Rollback {
     }
 
     showError (error) {
-        const message = ('string' === typeof error ? error : '').replace(/<[\/a-z][^<>]*>/gi, '');
+        const message = 'string' === typeof error ? error : '';
         Notice.error(`${config.text.rollbackError}: ${message || wp?.i18n?.__('An error has occurred. Please reload the page and try again.') || ''}`)
     }
 }
