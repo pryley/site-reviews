@@ -63,7 +63,7 @@ class CreateReviewDefaults extends DefaultsAbstract
         'ip_address' => 'ip-address',
         'name' => 'user-name:current_user',
         'rating' => 'rating',
-        'referer' => 'text-plain',
+        'referer' => 'text',
         'response' => 'text-html:a',
         'response_by' => 'user-id',
         'title' => 'text-plain',
