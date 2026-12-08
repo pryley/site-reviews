@@ -2,6 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
+/**
+ * Text kept as typed, used for values that are compared but not rendered.
+ */
 class SanitizeTextRaw extends StringSanitizer
 {
     public const MAX_LENGTH = 0; // no limit

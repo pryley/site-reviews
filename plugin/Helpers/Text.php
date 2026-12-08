@@ -9,7 +9,7 @@ use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeTextPlain;
 class Text
 {
     /**
-     * The value of an attribute of the first $tag in the HTML, empty when there is none.
+     * Get the value of an attribute from the first $tag in the HTML.
      */
     public static function attribute(string $html, string $tag, string $name): string
     {
@@ -36,7 +36,7 @@ class Text
     }
 
     /**
-     * The text with its character references decoded.
+     * Decode the character references in the text.
      */
     public static function decode(?string $text): string
     {
@@ -46,7 +46,7 @@ class Text
     }
 
     /**
-     * Encode the square brackets and the braces of rendered HTML.
+     * Encode the brackets and braces of rendered HTML.
      */
     public static function escapeShortcodes(string $html): string
     {
@@ -87,6 +87,9 @@ class Text
         return static::restoreTags($text, $map);
     }
 
+    /**
+     * Get the initials of a name.
+     */
     public static function initials(?string $name, string $initialPunctuation = ''): string
     {
         preg_match_all('/(?<=\s|\b)\p{L}/u', (string) $name, $matches); // match first letter of each word
@@ -99,6 +102,18 @@ class Text
     }
 
     /**
+     * Get the text with extra spaces removed and line breaks normalized.
+     */
+    public static function multiline(string $text): string
+    {
+        $text = preg_replace('/[\t ]+/u', ' ', $text) ?? $text;
+        $text = preg_replace('/(?: ?\R ?)+/u', "\n\n", $text) ?? $text; // every line break is a paragraph
+        return mb_trim($text, null, 'UTF-8');
+    }
+
+    /**
+     * Format a name as the first name or with initials.
+     *
      * @param string $nameFormat  first|first_initial|last_initial|initials
      * @param string $initialType period|period_space|space
      */
@@ -123,45 +138,47 @@ class Text
         $nameFormats = [
             'first' => $firstName,
             'first_initial' => $firstNameInitial.$lastName,
-            'last' => $lastName,
             'last_initial' => "{$firstName} {$lastNameInitial}",
         ];
         return trim((string) Arr::get($nameFormats, $nameFormat, $name));
     }
 
     /**
+     * Sanitize the text and prepare it for display.
+     *
      * @param string[] $allowedTags
      */
     public static function normalize(?string $text, array $allowedTags = []): string
     {
         $sanitizer = empty($allowedTags) ? new SanitizeTextPlain($text, ['multiline']) : new SanitizeTextHtml($text, $allowedTags);
         $text = $sanitizer->run();
-        $text = strip_shortcodes($text);
-        $text = excerpt_remove_blocks($text); // just in case...
         $text = str_replace(']]>', ']]&gt;', $text);
-        $text = normalize_whitespace($text); // also strips duplicate whitespace
-        $text = preg_replace('/\R{1,}/u', \PHP_EOL.\PHP_EOL, $text); // replace all line-breaks with a double line break
+        $text = static::multiline($text);
         $text = wptexturize($text); // straight quotes to curly quotes, etc.
         $text = ent2ncr($text); // named entities to numbered entities
         $text = convert_chars($text); // lone & characters to &#038;
         $text = convert_invalid_entities($text);
         $text = static::convertEmoji($text);
-        $text = wp_specialchars_decode($text);
-        $text = wp_kses($text, $sanitizer->allowedHtml()); // strip any tag the trailing decode re-formed past the sanitizer.
-        return $text;
+        return static::escapeShortcodes($text);
     }
 
     /**
+     * Get the text with line breaks and extra spaces removed.
+     */
+    public static function singleline(string $text): string
+    {
+        $text = preg_replace('/(?:[\t ]|\R)+/u', ' ', $text) ?? $text;
+        return mb_trim($text, null, 'UTF-8');
+    }
+
+    /**
+     * Normalize the text and wrap it in paragraph tags.
+     *
      * @param string[] $allowedTags
      */
     public static function text(?string $text, array $allowedTags = []): string
     {
-        $text = static::normalize($text, $allowedTags);
-        if ($paragraphs = preg_split('/\R+/um', $text)) { // split text by line-breaks
-            $paragraphs = array_map('trim', $paragraphs);
-            $text = implode(\PHP_EOL.\PHP_EOL, $paragraphs);
-        }
-        return wpautop($text);
+        return wpautop(static::normalize($text, $allowedTags));
     }
 
     public static function wordCount(?string $text): int
