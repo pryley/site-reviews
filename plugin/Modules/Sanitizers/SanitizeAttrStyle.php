@@ -26,7 +26,8 @@ class SanitizeAttrStyle extends StringSanitizer
     public function run(): string
     {
         add_filter('safecss_filter_attr_allow_css', [$this, 'allowColorFunctions'], 10, 2);
-        $css = safecss_filter_attr($this->value());
+        // decode a style that was sanitized before
+        $css = safecss_filter_attr(\WP_HTML_Decoder::decode_attribute($this->value()));
         remove_filter('safecss_filter_attr_allow_css', [$this, 'allowColorFunctions'], 10);
         if ('' === $css) {
             return '';
