@@ -30,7 +30,7 @@ export default class ToolButton {
             route,
         });
         if (data?.notices) {
-            Notice.add(data.notices)
+            Notice.render(data.notices)
         } else if (!success) {
             Notice.error(data?.message || 'Unknown error.')
         }

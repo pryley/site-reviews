@@ -162,7 +162,7 @@ GLSR.Util     // { debounce, dom, fadeIn, fadeOut, feature, historyState, isEmpt
 ## The admin script
 
 ```js
-GLSR.Notice      // { add(notices), error(message), notice(level, message) }
+GLSR.Notice      // { add(level, message), error(message), render(notices) }
 GLSR.Rating      // { init(selector, options), rebuild(), destroy() }
 GLSR.Event
 GLSR.Request

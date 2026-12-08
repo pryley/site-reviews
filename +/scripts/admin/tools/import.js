@@ -63,7 +63,7 @@ export default class Import {
         const data = await this.import(this.button.dataset.per_page);
         window.setTimeout(() => {
             if (data?.notices) {
-                Notice.add(data.notices)
+                Notice.render(data.notices)
             } else if (data?.message) {
                 Notice.error(data.message) // a refusal or a failure answers with a WP_Error body
             }
