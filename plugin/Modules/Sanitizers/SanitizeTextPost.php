@@ -5,6 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 use GeminiLabs\SiteReviews\Limits;
 
 /**
+ * Post content with the HTML tags allowed in a post, blocks and shortcodes are kept.
  * Returns unslashed data.
  */
 class SanitizeTextPost extends StringSanitizer
@@ -13,11 +14,7 @@ class SanitizeTextPost extends StringSanitizer
 
     public function run(): string
     {
-        $value = $this->kses($this->value());
-        $value = html_entity_decode($value, \ENT_QUOTES, 'UTF-8'); // &amp;lt => &lt;
-        $value = wp_kses_post($value);
-        $value = wp_specialchars_decode($value); // &lt; => <
-        $value = wp_kses_post($value); // do this a second time to catch tags inside <script> tag
-        return $value;
+        // wp_kses_post() allows plugins to rewrite tags used in href attributes
+        return wp_kses($this->value(), wp_kses_allowed_html('post'));
     }
 }

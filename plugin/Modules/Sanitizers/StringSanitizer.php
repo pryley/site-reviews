@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Limits;
+use GeminiLabs\SiteReviews\Modules\Html\HtmlParser;
 
 abstract class StringSanitizer extends AbstractSanitizer
 {
@@ -31,13 +32,22 @@ abstract class StringSanitizer extends AbstractSanitizer
         return trim($value);
     }
 
-    protected function kses(string $value): string
+    /**
+     * The value as encoded HTML with the allowed tags and attributes.
+     *
+     * @param array<string, array<string, bool>> $allowedHtml
+     */
+    protected function html(array $allowedHtml): string
     {
-        $regex = '/on(abort|autocomplete|autocompleteerror|beforeprint|beforeunload|blur|cancel|canplay|canplaythrough|change|click|close|contextmenu|cuechange|dblclick|drag|dragend|dragenter|dragleave|dragover|dragstart|drop|durationchange|emptied|ended|error|focus|hashchange|input|invalid|keydown|keypress|keyup|languagechange|load|loadeddata|loadedmetadata|loadstart|message|mousedown|mouseenter|mouseleave|mousemove|mouseout|mouseover|mouseup|mousewheel|offline|online|pause|play|playing|popstate|progress|ratechange|redo|reset|resize|scroll|seeked|seeking|select|show|sort|stalled|storage|submit|suspend|timeupdate|toggle|undo|unload|volumechange|waiting)\s*=/i';
-        $value = preg_replace($regex, '', $value); // remove all event function attributes
-        $value = preg_replace('/(;amp)+/i', ';amp', $value);
-        $value = str_replace('&amp;amp;', '&amp;', $value);
-        return $value;
+        return (new HtmlParser($this->value()))->html($allowedHtml);
+    }
+
+    /**
+     * The text of the value, with no tag.
+     */
+    protected function text(): string
+    {
+        return (new HtmlParser($this->value()))->text();
     }
 
     /**
