@@ -2,6 +2,8 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Html\Tags;
 
+use GeminiLabs\SiteReviews\Helper;
+
 class ReviewTitleTag extends ReviewTag
 {
     protected function handle(): string
@@ -14,6 +16,6 @@ class ReviewTitleTag extends ReviewTag
 
     protected function value(): string
     {
-        return wptexturize($this->value) ?: __('No Title', 'site-reviews');
+        return Helper::isEmpty($this->value) ? __('No Title', 'site-reviews') : wptexturize((string) $this->value);
     }
 }
