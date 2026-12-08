@@ -424,7 +424,7 @@ return [ // order is intentional
         ],
         'label' => _x('Excerpt Length', 'admin-text', 'site-reviews'),
         'sanitizer' => 'min:0',
-        'tooltip' => _x('Set the excerpt word length.', 'admin-text', 'site-reviews'),
+        'tooltip' => _x('Set the excerpt length.', 'admin-text', 'site-reviews'),
         'type' => 'number',
     ],
     'settings.reviews.fallback' => [
