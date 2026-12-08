@@ -31,6 +31,8 @@ class FieldDefaults extends DefaultsAbstract
         'labels' => 'array-string',
         'name' => 'attr',
         'options' => 'array-consolidate',
+        'original_name' => 'attr',
+        'original_type' => 'attr',
         'type' => 'attr',
         'validation' => 'text',
     ];
