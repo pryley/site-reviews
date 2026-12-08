@@ -9,6 +9,7 @@ use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Metaboxes\ResponseMetabox;
 use GeminiLabs\SiteReviews\Modules\Avatar;
 use GeminiLabs\SiteReviews\Modules\Avatars\InitialsAvatar;
+use GeminiLabs\SiteReviews\Modules\Html\MetaboxForm;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
@@ -47,10 +48,12 @@ class UpdateReviewDetails extends AbstractCommand
 
     protected function data(): array
     {
-        $customDefaults = array_fill_keys(array_keys($this->review->custom()->toArray()), ''); // preserve saved empty custom key values
         $data = Helper::filterInputArray(glsr()->id);
-        $data = wp_parse_args($data, $customDefaults);
         if (Arr::get($data, 'is_editing_review')) {
+            $rendered = array_keys((new MetaboxForm($this->review, ['editable' => true]))->configKeyedByName());
+            $stored = array_keys($this->review->custom()->toArray());
+            // save a field that isn't posted as empty
+            $data = wp_parse_args($data, array_fill_keys(array_intersect($stored, $rendered), ''));
             $data['avatar'] = $this->refreshAvatar($data);
             $data['rating'] ??= '';
             $data['terms'] ??= 0;
