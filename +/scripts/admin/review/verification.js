@@ -19,6 +19,6 @@ export default class Verification {
             button.dataset.text = data.text;
         }
         state.loaded()
-        Notice.add(data?.notices)
+        Notice.render(data?.notices)
     }
 }

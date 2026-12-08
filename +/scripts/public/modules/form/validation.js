@@ -1,6 +1,6 @@
 // Inspired by https://github.com/sha256/Pristine/
 
-import { config, report, addRemoveClass, classListSelector } from '@/public/core/index.js';
+import { config, report, addRemoveClass, classListSelector, textOf } from '@/public/core/index.js';
 
 const allowedAttributes = [
     'required', 'max', 'maxlength', 'min', 'minlength', 'pattern',
@@ -177,7 +177,12 @@ class Validation {
             // display the form's error message
             let errorEl = fieldEl.querySelector(classListSelector(this.config.fieldMessage));
             if (errorEl) {
-                errorEl.innerHTML = (hasError ? field.errors.join('<br>') : ''); // because <br> is used in Field.php
+                // one line per message because <br> is used in Field.php
+                const nodes = hasError ? field.errors.flatMap((error, i) => [
+                    ...(i ? [document.createElement('br')] : []),
+                    document.createTextNode(textOf(error)),
+                ]) : [];
+                errorEl.replaceChildren(...nodes)
                 errorEl.style.display = (!hasError ? 'none' : '');
             }
         }

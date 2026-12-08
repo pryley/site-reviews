@@ -4,8 +4,8 @@ import { fadeOut } from '@/public/core/index.js';
 import Request from '@/public/modules/request/request.js';
 
 /**
- * The notices of a plugin screen: the ones PHP printed (dismissed through their route), the
- * banner and the popup, and the ones a request answers with, printed in #glsr-notices.
+ * Handles the notices on a plugin screen: dismissing them, the banner, the popup
+ * and the #glsr-notices container.
  */
 class Notices {
     static init (root = document) {
@@ -13,6 +13,18 @@ class Notices {
         document.addEventListener('click', Notices.onToggleDetails)
         Notices.showBanner(root)
         Notices.showPopup(root)
+    }
+
+    // the request's notices are rendered here
+    static container () {
+        let container = document.getElementById('glsr-notices');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'glsr-notices';
+            container.dataset.added = ''; // the screen printed none
+            document.querySelector('hr.wp-header-end')?.after(container)
+        }
+        return container;
     }
 
     static onDismiss (ev) {
@@ -73,37 +85,88 @@ class Notices {
             { height, overflow: 'hidden', paddingBottom, paddingTop },
         ], { duration: 400, easing: 'ease' })
     }
-
-    // the request's notices are rendered here
-    static container () {
-        let container = document.getElementById('glsr-notices');
-        if (!container) {
-            container = document.createElement('div');
-            container.id = 'glsr-notices';
-            container.dataset.added = ''; // the screen printed none
-            document.querySelector('hr.wp-header-end')?.after(container)
-        }
-        return container;
-    }
 }
 
-const add = (notices) => {
+// the HTML tags allowed in a notice
+const ALLOWED_HTML = {
+    a: ['class', 'data-expand', 'href', 'rel', 'target'],
+    br: [],
+    code: [],
+    em: [],
+    mark: [],
+    span: ['class'],
+    strong: [],
+};
+
+/**
+ * Add a notice with a level. The message is read as HTML and only its allowed tags are kept.
+ */
+const add = (level, message) => {
+    const { body } = new DOMParser().parseFromString(String(message ?? ''), 'text/html');
+    const el = document.createElement('div');
+    el.className = `notice notice-${level} inline is-dismissible`;
+    const p = document.createElement('p');
+    p.append(...nodesOf(body))
+    el.append(p)
+    show(container => container.replaceChildren(el))
+}
+
+// get the element with its allowed attributes
+const elementOf = (el) => {
+    const tag = el.localName;
+    if (!Object.hasOwn(ALLOWED_HTML, tag) || ('a' === tag && !isLink(el))) return null;
+    const allowed = document.createElement(tag);
+    ALLOWED_HTML[tag].filter(name => el.hasAttribute(name)).forEach(name => allowed.setAttribute(name, el.getAttribute(name)))
+    if ('_blank' === allowed.getAttribute('target')) {
+        allowed.setAttribute('rel', 'noopener noreferrer')
+    }
+    allowed.append(...nodesOf(el))
+    return allowed;
+}
+
+/**
+ * Add a notice with an error level.
+ */
+const error = (message) => add('error', message)
+
+// check if the link has an http or https URL
+const isLink = (el) => {
+    const href = el.getAttribute('href');
+    if (null === href || !URL.canParse(href, window.location.href)) return false;
+    return ['http:', 'https:'].includes(new URL(href, window.location.href).protocol);
+}
+
+// get the text and allowed elements of the message
+const nodesOf = (parent) => [...parent.childNodes].flatMap(node => {
+    if (3 === node.nodeType) return [document.createTextNode(node.textContent)]; // a text node
+    if (1 !== node.nodeType || node.matches('script, style')) return [];
+    const allowed = elementOf(node);
+    if (allowed) return [allowed];
+    const space = node.matches('div, li, p') ? [document.createTextNode(' ')] : [];
+    return [...nodesOf(node), ...space];
+})
+
+/**
+ * Show the notices of a response.
+ */
+const render = (notices) => {
     if (!notices) return;
+    show(container => { container.innerHTML = notices })
+}
+
+// replace the notices in the container
+const show = (fill) => {
     const container = Notices.container();
     if ('added' in container.dataset) {
         document.querySelector('#message.notice')?.remove() // WordPress's message is from before the request
     }
-    container.innerHTML = notices;
+    fill(container)
     if ('function' === typeof jQuery) {
         jQuery(document).trigger('wp-updates-notice-added') // WordPress triggers it through jQuery
     }
     window.scrollTo({ behavior: 'smooth', top: 0 })
 }
 
-const notice = (level, message) => add(`<div class="notice notice-${level} inline is-dismissible"><p>${message}</p></div>`)
-
-const error = (message) => notice('error', message)
-
 export { Notices }
 
-export default { add, error, notice }
+export default { add, error, render }

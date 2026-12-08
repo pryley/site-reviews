@@ -23,7 +23,7 @@ export default class SystemInfo {
             loaded = false;
             textarea.value = config.text.systemInfoFailed;
             if (data?.notices) {
-                Notice.error(data.notices)
+                Notice.render(data.notices)
             } else if (500 === status) {
                 Notice.error(config.text.systemInfo500)
             } else {
