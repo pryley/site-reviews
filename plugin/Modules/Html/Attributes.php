@@ -136,7 +136,7 @@ class Attributes
     ];
 
     public const GLOBAL_WILDCARD_ATTRIBUTES = [
-        'aria-', 'data-', 'item', 'on',
+        'aria-', 'data-', 'item',
     ];
 
     public const INPUT_TYPES = [
