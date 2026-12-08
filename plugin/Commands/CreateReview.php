@@ -141,7 +141,7 @@ class CreateReview extends AbstractCommand
             $this->request->cast('_reviews_atts', 'array'),
             array_flip(glsr(SiteReviewsDefaults::class)->property('guarded'))
         );
-        if (!empty($args) && $this->review->is_approved) {
+        if (!empty($args) && $this->successful() && $this->review->is_approved) {
             $paginationArgs = $this->request->cast('_pagination_atts', 'array');
             glsr()->store(glsr()->paged_handle, $paginationArgs); // Same store as FetchPagedReviews
             return glsr(SiteReviewsShortcode::class)
@@ -157,7 +157,7 @@ class CreateReview extends AbstractCommand
             $this->request->cast('_summary_atts', 'array'),
             array_flip(glsr(SiteReviewsSummaryDefaults::class)->property('guarded'))
         );
-        if (!empty($args) && $this->review->is_approved) {
+        if (!empty($args) && $this->successful() && $this->review->is_approved) {
             return glsr(SiteReviewsSummaryShortcode::class)
                 ->build($args, $args['from'] ?? 'shortcode');
         }
@@ -168,7 +168,7 @@ class CreateReview extends AbstractCommand
     {
         return [
             'errors' => $this->validation->array('errors'),
-            'html' => (string) $this->review,
+            'html' => $this->successful() ? (string) $this->review : '',
             'message' => $this->validation->cast('message', 'string'),
             'redirect' => $this->redirect(),
             'review' => $this->review->toArray(['email', 'ip_address']),
