@@ -10,6 +10,7 @@ class ReviewHooks extends AbstractHooks
     {
         $this->hook(ReviewController::class, [
             ['filterPostsToCacheReviews', 'the_posts'],
+            ['filterReviewExcerpt', 'get_the_excerpt', 9, 2], // before wp_trim_excerpt at 10
             ['filterReviewPostData', 'wp_insert_post_data', 10, 2],
             ['filterReviewText', 'wp_insert_post_data', \PHP_INT_MIN, 3], // run first
             ['filterReviewTemplate', 'site-reviews/rendered/template/review', 10, 2],
