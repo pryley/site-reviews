@@ -64,6 +64,16 @@ test('the assigned pages are linked by title', function () {
         ->toContain(get_the_permalink($postId));
 });
 
+test('an assigned page title with markup characters is printed as text', function () {
+    wp_set_current_user(createUser(['role' => 'administrator'])); // unfiltered_html: the title is stored as typed
+    $postId = createPost(['post_title' => 'A <b>bold</b> & "quoted" page']);
+    $review = createReview(['assigned_posts' => $postId]);
+
+    expect(glsr(ColumnValueAssignedPosts::class)->handle($review))
+        ->toContain('>A &lt;b&gt;bold&lt;/b&gt; &#038; &#8220;quoted&#8221; page<') // get_the_title() texturizes, esc_html() encodes the brackets
+        ->and(glsr(ColumnValueAssignedPosts::class)->handle($review))->not->toContain('<b>');
+});
+
 test('an assigned page with no title falls back to something identifiable', function () {
     // A cell reading "(no title)" tells nobody which page it is.
     $postId = createPost(['post_title' => '', 'post_name' => 'a-slug']);

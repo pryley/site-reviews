@@ -14,16 +14,16 @@ use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 beforeEach(fn () => resetPluginState());
 
 test('the woocommerce addon settings become integration settings', function () {
-    $settings = get_option(OptionManager::databaseKey());
+    $settings = get_option(glsr(OptionManager::class)->optionKey());
     $settings['settings']['addons'] = [
         'woocommerce' => ['enabled' => 'yes', 'wp_comments' => 'yes'],
         'filters' => ['enabled' => 'yes'],
     ];
-    update_option(OptionManager::databaseKey(), $settings);
+    update_option(glsr(OptionManager::class)->optionKey(), $settings);
 
     expect((new Migrate_7_2_0())->run())->toBeTrue();
 
-    $migrated = get_option(OptionManager::databaseKey());
+    $migrated = get_option(glsr(OptionManager::class)->optionKey());
     expect(Arr::get($migrated, 'settings.integrations.woocommerce'))
         ->toBe(['enabled' => 'yes', 'wp_comments' => 'yes'])
         ->and(Arr::get($migrated, 'settings.addons'))
@@ -33,10 +33,10 @@ test('the woocommerce addon settings become integration settings', function () {
 test('a site without the woocommerce addon settings is written back unchanged', function () {
     // The integration settings already have defaults, and a site that never had
     // the addon must not have them replaced by an empty addon branch.
-    $before = get_option(OptionManager::databaseKey());
+    $before = get_option(glsr(OptionManager::class)->optionKey());
     expect($before['settings'])->not->toHaveKey('addons');
 
     expect((new Migrate_7_2_0())->run())->toBeTrue();
 
-    expect(get_option(OptionManager::databaseKey()))->toBe($before);
+    expect(get_option(glsr(OptionManager::class)->optionKey()))->toBe($before);
 });

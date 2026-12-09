@@ -116,6 +116,20 @@ test('the Escape key does nothing after the popup is closed', () => {
     assert.equal(document.activeElement, form.version)
 });
 
+test('a failure message the server sends as HTML is shown as text', async () => {
+    const { confirm, document, settle, submit, window } = page('7.9.0');
+    const update = { _ajax_nonce: 'updates-nonce', action: 'update-plugin', plugin: 'site-reviews/site-reviews.php', slug: 'site-reviews' };
+    window.responses.push({ json: { data: update, url: 'https://example.org/wp-admin/edit.php?page=glsr-welcome' } })
+    window.responses.push({ status: 500, json: { success: false, data: { errorMessage: '<img src=x onerror=alert(1)><b>Update</b> failed.' } } })
+    submit()
+    confirm.click()
+    await settle()
+    const notice = document.querySelector('#glsr-notices .notice-error');
+    assert.ok(notice)
+    assert.equal(notice.querySelector('img, b'), null)
+    assert.equal(notice.querySelector('p').textContent, 'Rollback failed: Update failed.')
+});
+
 test('the confirm button closes the popup, stores the version through the route and posts the update request WordPress answered with', async () => {
     const { confirm, dialog, document, form, settle, submit, submitButton, window } = page('7.9.0');
     const update = { _ajax_nonce: 'updates-nonce', action: 'update-plugin', plugin: 'site-reviews/site-reviews.php', slug: 'site-reviews' };

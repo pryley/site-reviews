@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\UpdateReview;
+use GeminiLabs\SiteReviews\Commands\UpdateReviewDetails;
 use GeminiLabs\SiteReviews\Controllers\ReviewController;
 use GeminiLabs\SiteReviews\Database\Cache;
 use GeminiLabs\SiteReviews\Database\OptionManager;
@@ -28,7 +28,7 @@ use function GeminiLabs\SiteReviews\Tests\resetPluginState;
  *
  * The controller reads the request through filter_input(), which Support/filter-input.php shadows
  * for the Controllers and Commands namespaces — so $_GET/$_POST planted by a test ARE visible to it, including
- * the onApprove()/onUnapprove() fallbacks and UpdateReview's assigned post/user ids.
+ * the onApprove()/onUnapprove() fallbacks and UpdateReviewDetails's assigned post/user ids.
  */
 
 uses(InteractsWithExits::class);
@@ -408,6 +408,40 @@ test('editing a review in the editor saves what was typed into it', function () 
         ->and($updated->is_pinned)->toBeTrue();
 });
 
+test('a name posted back as it was typed keeps the avatar, and a changed name is stored through its key with new initials', function () {
+    $review = createReview(['name' => 'Tom & Jerry']);
+    set_current_screen(glsr()->post_type);
+    $avatar = $review->avatar;
+    expect($review->author)->toBe('Tom &amp; Jerry') // stored encoded, read as stored
+        ->and(glsr(\GeminiLabs\SiteReviews\Modules\Avatars\InitialsAvatar::class)->isGeneratedUrl($avatar))->toBeTrue();
+
+    $_POST[glsr()->id] = ['is_editing_review' => 1, 'name' => 'Tom & Jerry', 'avatar' => $avatar]; // the details box shows the name decoded
+    glsr(ReviewController::class)->onEditReview($review->ID, get_post($review->ID), get_post($review->ID));
+    $updated = glsr(\GeminiLabs\SiteReviews\Database\ReviewManager::class)->get($review->ID, true);
+    expect($updated->author)->toBe('Tom &amp; Jerry')
+        ->and($updated->avatar)->toBe($avatar);
+
+    $_POST[glsr()->id] = ['is_editing_review' => 1, 'name' => 'Jo "Ann" <b>Doe</b> & co', 'avatar' => $avatar];
+    glsr(ReviewController::class)->onEditReview($review->ID, get_post($review->ID), get_post($review->ID));
+    $updated = glsr(\GeminiLabs\SiteReviews\Database\ReviewManager::class)->get($review->ID, true);
+    expect($updated->author)->toBe('Jo Ann Doe &amp; co')
+        ->and($updated->avatar)->not->toBe($avatar)
+        ->and($updated->avatar)->toEndWith('/JA.svg'); // the initials of the name as stored
+});
+
+test('a custom field the details box does not show is kept when the review is saved', function () {
+    $review = createReview(['name' => 'Jane']);
+    glsr(\GeminiLabs\SiteReviews\Database\ReviewManager::class)->updateCustom($review->ID, ['shown_nowhere' => 'kept value', 'other' => 'also kept']);
+    set_current_screen(glsr()->post_type);
+    $_POST[glsr()->id] = ['is_editing_review' => 1, 'name' => 'Jane', 'rating' => 4];
+
+    glsr(ReviewController::class)->onEditReview($review->ID, get_post($review->ID), get_post($review->ID));
+
+    $custom = glsr(\GeminiLabs\SiteReviews\Database\ReviewManager::class)->get($review->ID, true)->custom()->toArray();
+    expect($custom['shown_nowhere'] ?? null)->toBe('kept value')
+        ->and($custom['other'] ?? null)->toBe('also kept');
+});
+
 test('editing a review in the editor recounts what it is assigned to', function () {
     // The assigned post/user ids are read with filter_input(INPUT_POST, 'post_ids', …,
     // FILTER_FORCE_ARRAY), shadowed for tests like every other filter_input() here, and
@@ -491,7 +525,7 @@ test('a response without its own nonce is not saved', function () {
 });
 
 test('a bulk edit on the reviews screen recounts what the review was reassigned to', function () {
-    // The `edit` screen (the list table) runs BulkUpdateReview, not UpdateReview: the review's
+    // The `edit` screen (the list table) runs BulkUpdateReview, not UpdateReviewDetails: the review's
     // own values did not change, but the posts/users it is assigned to may have, and both need a
     // recount. The ids come from the request as bare arrays.
     $review = createReview();
@@ -560,8 +594,8 @@ test('a status transition with no post is ignored rather than fatal', function (
 
 function refreshedAvatar(array $data, Review $review): string
 {
-    $command = new UpdateReview($review, get_post($review->ID));
-    return protectedMethod(UpdateReview::class, 'refreshAvatar')->invoke($command, $data);
+    $command = new UpdateReviewDetails($review, get_post($review->ID));
+    return protectedMethod(UpdateReviewDetails::class, 'refreshAvatar')->invoke($command, $data);
 }
 
 test('an avatar somebody uploaded is not thrown away when the name changes', function () {

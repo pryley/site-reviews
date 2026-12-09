@@ -1,11 +1,13 @@
 <?php
 
+
 use function GeminiLabs\SiteReviews\Tests\createPost;
 use function GeminiLabs\SiteReviews\Tests\createReview;
 use function GeminiLabs\SiteReviews\Tests\createReviews;
 use function GeminiLabs\SiteReviews\Tests\createUser;
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 use function GeminiLabs\SiteReviews\Tests\restRequest;
+use GeminiLabs\SiteReviews\Limits;
 
 /*
  * The REST API, driven through rest_do_request() — the same path a real HTTP request takes,
@@ -138,6 +140,43 @@ test('updates a review', function () {
     expect($response->get_status())->toBe(200);
     expect(glsr_get_review($review->ID)->content)->toContain('After the update.');
     expect(glsr_get_review($review->ID)->rating)->toBe(5);
+});
+
+test('a name set over the REST API is stored as the form stores it', function () {
+    actAsAdmin();
+    $review = createReview();
+    global $wpdb;
+    foreach (['Jo "Ann" [gallery] {tag} `x`' => 'Jo Ann gallery tag x', 'Bob <b>B</b> & Co' => 'Bob B &amp; Co', 'jane@example.org' => 'jane'] as $sent => $stored) {
+        expect(restRequest('PUT', '/'.REST_NS.'/reviews/'.$review->ID, ['name' => $sent])->get_status())->toBe(200);
+        $row = $wpdb->get_var($wpdb->prepare('SELECT name FROM %i WHERE review_id = %d', glsr(\GeminiLabs\SiteReviews\Database\Tables\TableRatings::class)->tablename, $review->ID));
+        expect($row)->toBe($stored, $sent);
+    }
+});
+
+test('an argument over its maximum is refused before the route runs, and one at it reaches the field rules', function () {
+    actAsAdmin();
+    $post = fn (array $params) => restRequest('POST', '/'.REST_NS.'/reviews', $params + ['content' => 'Fine.', 'rating' => 4, 'title' => 'Fine']);
+    $refused = fn (WP_REST_Response $response) => 'rest_invalid_param' === ($response->get_data()['code'] ?? '') ? array_keys($response->get_data()['data']['params']) : [];
+    $tooMany = array_fill_keys(array_map(fn ($n) => "f{$n}", range(1, Limits::PROPERTIES + 1)), 'x');
+
+    expect($refused($post(['title' => str_repeat('t', Limits::TEXT + 1)])))->toBe(['title'])
+        ->and($refused($post(['custom' => $tooMany])))->toBe(['custom'])
+        ->and($refused($post(['custom' => ['colour' => str_repeat('c', Limits::TEXT + 1)]])))->toBe(['custom'])
+        ->and($refused($post(['custom' => ['deep' => ['deeper' => ['deepest' => ['x']]]]])))->toBe(['custom']) // a field's value holds two levels of lists and objects, no more
+        ->and($post(['custom' => ['address' => ['city' => 'Paris'], 'colour' => 'blue', 'deep' => ['deeper' => ['deepest' => 'x']], 'sizes' => ['s', 'm']]])->get_status())->toBe(201)
+        ->and($refused($post(['assigned_posts' => array_fill(0, Limits::ITEMS + 1, 1)])))->toBe(['assigned_posts'])
+        ->and($refused($post(['avatar' => 'https://example.org/'.str_repeat('a', Limits::URL)])))->toBe(['avatar'])
+        ->and($refused($post(['email' => str_repeat('e', Limits::EMAIL + 1)])))->toBe(['email']);
+    $review = createReview();
+    expect($refused(restRequest('GET', '/'.REST_NS.'/reviews', ['_hide' => str_repeat('h', Limits::TEXT_LINE + 1)])))->toBe(['_hide'])
+        ->and($refused(restRequest('GET', '/'.REST_NS.'/reviews/'.$review->ID, ['_rendered_hide' => str_repeat('h', Limits::TEXT_LINE + 1)])))->toBe(['_rendered_hide'])
+        ->and(restRequest('GET', '/'.REST_NS.'/reviews/'.$review->ID, ['_hide' => str_repeat('h', Limits::TEXT_LINE), '_rendered' => true])->get_status())->toBe(200)
+        ->and($refused(restRequest('GET', '/'.REST_NS.'/summary', ['email' => str_repeat('e', Limits::EMAIL + 1)])))->toBe(['email'])
+        ->and($refused(restRequest('GET', '/'.REST_NS.'/summary', ['assigned_users' => array_fill(0, Limits::ITEMS + 1, 'u')])))->toBe(['assigned_users'])
+        ->and($refused(restRequest('GET', '/'.REST_NS.'/search/posts', ['search' => str_repeat('s', Limits::SEARCH + 1)])))->toBe(['search'])
+        ->and(restRequest('GET', '/'.REST_NS.'/search/posts', ['search' => str_repeat('s', Limits::SEARCH)])->get_status())->toBe(200)
+        ->and($refused(restRequest('GET', '/'.REST_NS.'/search/strings', ['exclude' => array_fill(0, Limits::ITEMS_MANY + 1, 'id')])))->toBe(['exclude'])
+        ->and($refused(restRequest('GET', '/'.REST_NS.'/shortcodes/site_reviews/options/assigned_posts', ['include' => str_repeat('1,', Limits::IDS)])))->toBe(['include']);
 });
 
 test('deletes a review', function () {
@@ -460,6 +499,33 @@ test('a subscriber cannot read the personal data on a review', function () {
     expect($response->get_status())->toBe(403)
         ->and($response->get_data()['code'])->toBe('rest_forbidden_context');
     expect((string) wp_json_encode($response->get_data()))->not->toContain('jane@example.org');
+});
+
+test('a reviewer\'s email and IP address are given only to a user who may edit the review', function () {
+    $approved = createReview(['email' => 'jane@example.org', 'ip_address' => '203.0.113.9']);
+    $pending = createReview(['email' => 'jack@example.org', 'ip_address' => '203.0.113.10', 'is_approved' => false]);
+    $item = fn (int $id) => restRequest('GET', '/'.REST_NS.'/reviews/'.$id, ['context' => 'edit'])->get_data();
+    $rows = fn () => array_column(restRequest('GET', '/'.REST_NS.'/reviews', ['context' => 'edit', 'status' => 'all'])->get_data(), null, 'id');
+
+    foreach (['contributor', 'author'] as $role) {
+        actAs($role);
+        expect($item($approved->ID))->not->toHaveKey('email', $role)
+            ->and($item($approved->ID))->not->toHaveKey('ip_address', $role)
+            ->and($rows()[$approved->ID])->not->toHaveKey('email', $role)
+            ->and($rows()[$approved->ID])->not->toHaveKey('ip_address', $role)
+            ->and($item($pending->ID)['code'] ?? '')->toBe('rest_cannot_view', $role);
+    }
+    $authorId = actAs('author');
+    $own = createReview(['author_id' => $authorId, 'email' => 'own@example.org', 'ip_address' => '203.0.113.11']);
+    expect($item($own->ID)['email'])->toBe('own@example.org')
+        ->and($item($own->ID)['ip_address'])->toBe('203.0.113.11')
+        ->and($rows()[$own->ID]['email'])->toBe('own@example.org');
+    foreach (['editor', 'administrator'] as $role) {
+        actAs($role);
+        expect($item($approved->ID)['email'])->toBe('jane@example.org', $role)
+            ->and($item($pending->ID)['ip_address'])->toBe('203.0.113.10', $role)
+            ->and($rows()[$pending->ID]['email'])->toBe('jack@example.org', $role);
+    }
 });
 
 test('a subscriber cannot list the reviews in the edit context either', function () {

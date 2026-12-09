@@ -128,7 +128,7 @@ test('an unpaginated count is the reviews already in hand', function () {
 });
 
 test('a site with no previous settings anywhere has none to restore', function () {
-    delete_option(OptionManager::databaseKey());
+    delete_option(glsr(OptionManager::class)->optionKey());
 
     expect(glsr(OptionManager::class)->previous())->toBe([]);
 });

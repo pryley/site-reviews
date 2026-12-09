@@ -123,6 +123,23 @@ test('one name becomes its first two letters, not one lonely one', function () {
         ->and($initials('jane'))->toBe('JA'); // and it is upper-cased
 });
 
+test('the initials of a name stored encoded are its letters, and a generated avatar is told from an upload by its address', function () {
+    $initials = fn (string $name) => protectedMethod(InitialsAvatar::class, 'filename')
+        ->invoke(glsr(InitialsAvatar::class), $name);
+
+    expect($initials('Tom &amp; Jerry'))->toBe('TJ') // not TAJ
+        ->and($initials('&lt;&gt; Bold Name'))->toBe('BN')
+        ->and($initials('"Jo" [Ann]'))->toBe('JA')
+        ->and($initials('&#x1F600; Smiley Face'))->toBe('SF');
+
+    $url = glsr(InitialsAvatar::class)->create('Jane Doe');
+    expect(glsr(InitialsAvatar::class)->isGeneratedUrl($url))->toBeTrue()
+        ->and(glsr(InitialsAvatar::class)->isGeneratedUrl('https://example.org/wp-content/uploads/site-reviews/avatars/%C5%81K.svg'))->toBeTrue()
+        ->and(glsr(InitialsAvatar::class)->isGeneratedUrl('https://example.org/wp-content/uploads/2026/11/me.svg'))->toBeFalse()
+        ->and(glsr(InitialsAvatar::class)->isGeneratedUrl('https://example.org/wp-content/uploads/site-reviews/avatars/x.png'))->toBeFalse()
+        ->and(glsr(InitialsAvatar::class)->isGeneratedUrl(''))->toBeFalse();
+});
+
 test('a name in an alphabet with no capitals still gets two characters', function () {
     // mb_substr, not substr. Cutting a multibyte name at two BYTES produces a broken character
     // and a mojibake avatar.

@@ -163,6 +163,38 @@ test('an email that wordpress refuses to send is logged with everything needed t
  * paragraphs are one run-on line, and a bulleted list is a sentence.
  */
 
+test('the message decodes once in the plain text, keeps a typed <> and sends a blog name with <', function () {
+    $plain = fn (string $typed) => glsr(\GeminiLabs\SiteReviews\Modules\Sanitizer::class)->sanitizeTextPlain($typed);
+    $email = glsr(Email::class)->compose([
+        'to' => 'a@example.org',
+        'subject' => 'Caf&eacute; &amp; Co',
+        'message' => '<p>{review_content}</p><p>{review_author} &lt;{review_email}&gt; wrote {{ review_author }} &lt;{{ review_email }}&gt; too</p>',
+        'template-tags' => ['review_author' => 'Ann', 'review_content' => $plain('I typed <> here').' &amp;lt; raw', 'review_email' => ''], // the raw tail as a filter or an addon passes markup
+    ]);
+
+    expect($email->subject)->toBe("Caf\u{E9} & Co")
+        ->and($email->read())->toContain('I typed &lt;&gt; here &amp;lt; raw') // the HTML part shows <> and &lt;
+        ->toContain('<p>Ann &lt;&gt; wrote Ann &lt;&gt; too</p>')
+        ->and($email->read('plaintext'))->toContain('I typed <> here &lt; raw') // decoded once, as the HTML part shows it
+        ->not->toContain('here < raw');
+
+    $email = glsr(Email::class)->compose([
+        'to' => 'a@example.org',
+        'subject' => 's',
+        'message' => '<p>{review_author} &lt;{review_email}&gt; wrote</p>',
+        'template-tags' => ['review_author' => 'Ann', 'review_email' => 'ann@example.org'],
+    ]);
+    expect($email->read())->toContain('<p>Ann &lt;ann@example.org&gt; wrote</p>');
+
+    $blogname = fn () => 'Shop &lt;3 &amp; Co'; // as WordPress stores a site title typed with <
+    add_filter('pre_option_blogname', $blogname);
+    $sent = sendEmail(['to' => 'a@example.org', 'subject' => 's', 'message' => '<p>From {site_title}</p>', 'template-tags' => ['site_title' => glsr(\GeminiLabs\SiteReviews\Modules\Html\TemplateTags::class)->tagSiteTitle()]]);
+    remove_filter('pre_option_blogname', $blogname);
+    $mail = sentMail();
+    expect($sent)->toBeTrue()
+        ->and(end($mail)['message'])->toContain('<p>From Shop &lt;3 &amp; Co</p>');
+});
+
 test('a link in the plain text keeps the address it pointed at', function () {
     $email = glsr(Email::class)->compose([
         'to' => 'a@example.org',
@@ -536,4 +568,14 @@ test('a verification email that cannot be sent fails the request and points at t
 
     expect($command->successful())->toBeFalse();
     expect(glsr(Notice::class)->get())->toContain('could not be sent');
+});
+
+test('a subject is sent as text, not encoded for an HTML document', function () {
+    sendEmail([
+        'to' => 'a@example.org',
+        'subject' => 'Review of Fish & Chips, 5 < 6',
+        'message' => 'm',
+    ]);
+
+    expect(sentMail()[0]['subject'])->toBe('Review of Fish & Chips, 5 < 6');
 });

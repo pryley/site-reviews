@@ -141,6 +141,27 @@ test('searching for a number finds the review with that id', function () {
         ->toContain('post_title LIKE'); // and it still searches the text too
 });
 
+test('searching for text with a bracket or an ampersand also finds it as a review stores it', function () {
+    $review = createReview(['content' => 'It scored 5 < 6 zzqfind and I <3 it', 'title' => 'Tom & Jerry zzqfind']);
+    $find = function (string $term): array {
+        $query = new WP_Query();
+        $query->set('post_type', glsr()->post_type);
+        $query->set('post_status', 'any');
+        $query->set('fields', 'ids');
+        $query->set('s', $term);
+        $filter = fn (string $search, WP_Query $searched) => glsr(ListTableController::class)->filterSearchQuery($search, mainReviewQuery(['s' => $term]));
+        add_filter('posts_search', $filter, 10, 2);
+        $ids = $query->get_posts();
+        remove_filter('posts_search', $filter, 10);
+        return array_map('intval', $ids);
+    };
+
+    expect($find('5 < 6 zzqfind'))->toBe([$review->ID])
+        ->and($find('I <3 it'))->toBe([$review->ID])
+        ->and($find('Tom & Jerry zzqfind'))->toBe([$review->ID])
+        ->and($find('zzqnothing <3'))->toBe([]);
+});
+
 test('searching for text is left alone', function () {
     $query = mainReviewQuery(['s' => 'some words']);
 
@@ -195,6 +216,38 @@ test('a column prints the value of its review', function () {
     $output = (string) ob_get_clean();
 
     expect($output)->toContain('star-rating');
+});
+
+test('the email and IP address columns print for a user who may edit the review, and a dash for anyone else', function () {
+    $review = createReview(['email' => 'jane@example.org', 'ip_address' => '203.0.113.9']);
+    $render = function (string $column) use ($review): string {
+        ob_start();
+        glsr(ListTableController::class)->renderColumnValues($column, $review->ID);
+        return (string) ob_get_clean();
+    };
+
+    wp_set_current_user(createUser(['role' => 'contributor']));
+    expect($render('author_email'))->toBe('&mdash;')
+        ->and($render('ip_address'))->toBe('&mdash;');
+    wp_set_current_user(createUser(['role' => 'author']));
+    expect($render('author_email'))->toBe('&mdash;');
+    wp_set_current_user(createUser(['role' => 'editor']));
+    expect($render('author_email'))->toBe('jane@example.org')
+        ->and($render('ip_address'))->toBe('203.0.113.9');
+});
+
+test('Quick Edit is handed the title as typed, and the title column prints it as before', function () {
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    $review = createReview(['title' => 'Tom & Jerry <3 "quotes"']);
+    $table = new \GeminiLabs\SiteReviews\Overrides\ReviewsListTable(['screen' => 'edit-'.glsr()->post_type]);
+
+    ob_start();
+    $table->column_title(get_post($review->ID));
+    $output = (string) ob_get_clean();
+
+    expect($output)->toContain('<div class="post_title">'.esc_textarea('Tom & Jerry <3 "quotes"').'</div>') // get_inline_data() encodes the decoded title once
+        ->not->toContain('&amp;amp;')
+        ->toContain('<div class="review-title"><strong>');
 });
 
 test('a column with nothing in it prints a dash rather than a blank', function () {
@@ -562,6 +615,38 @@ test('the inline save writes the response and redraws the row', function () {
     // Read past the plugin's in-memory review cache, which still holds the pre-save copy.
     expect(glsr(ReviewManager::class)->get($review->ID, true)->response)
         ->toBe('Thank you for the kind words.');
+});
+
+test('the inline data prints the response as its source, and the inline save keeps a row posted back unchanged', function () {
+    $stored = 'Thanks &amp; see you &lt;3 <a href="https://x.test/?a=1&amp;b=2" title="&quot;menu&quot;">our menu</a>';
+    $review = createReview();
+    glsr(\GeminiLabs\SiteReviews\Database\PostMeta::class)->set($review->ID, '_response', $stored);
+    set_current_screen('edit-'.glsr()->post_type);
+
+    $table = new ReviewsListTable(['screen' => 'edit-'.glsr()->post_type]);
+    ob_start();
+    (new ReflectionMethod(ReviewsListTable::class, 'renderInlineData'))->invoke($table, get_post($review->ID));
+    $inline = ob_get_clean();
+    expect($inline)->toContain(esc_textarea($stored)); // the source, encoded once more for the page
+
+    $this->setUpAjax();
+    $nonce = wp_create_nonce('inlineeditnonce');
+    $_POST = [
+        'screen' => 'edit-'.glsr()->post_type,
+        'post_ID' => (string) $review->ID,
+        '_inline_edit' => $nonce,
+        '_response' => str_replace("\n", "\r\n", $stored), // what the browser posts back from the box
+        'post_view' => 'list',
+    ];
+    $_REQUEST['_inline_edit'] = $nonce;
+    try {
+        $this->jsonSentBy(fn () => glsr(ListTableController::class)->overrideInlineSaveAjax());
+    } finally {
+        $this->tearDownAjax();
+        $_POST = [];
+        unset($_REQUEST['_inline_edit']);
+    }
+    expect(get_post_meta($review->ID, '_response', true))->toBe($stored); // byte for byte, read past the cache
 });
 
 /*

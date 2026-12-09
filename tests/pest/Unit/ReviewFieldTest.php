@@ -131,6 +131,16 @@ test('build email', function () {
         '</div>');
 });
 
+test('a field keys the original name and type it is given, and takes the keyed name and type when it is given none', function () {
+    $given = makeReviewField(['name' => 'foo', 'original_name' => 'bar"<x', 'original_type' => 'te"xt', 'type' => 'text']);
+    $fallback = makeReviewField(['name' => 'foo"<x', 'type' => 'te"xt']);
+
+    expect($given->original_name)->toBe('bar&quot;&lt;x')
+        ->and($given->original_type)->toBe('te&quot;xt')
+        ->and($fallback->original_name)->toBe($fallback->name)
+        ->and($fallback->original_name)->not->toContain('"');
+});
+
 test('build hidden', function () {
     expect(buildReviewField([
             'label' => 'Foobar',

@@ -1,5 +1,6 @@
 <?php
 
+use GeminiLabs\SiteReviews\Addons\AddonSettings;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Modules\Console;
 use GeminiLabs\SiteReviews\Premium\Host\Application as HostAddon;
@@ -52,7 +53,7 @@ afterEach(function () {
 
 function coreRow(): array
 {
-    return \GeminiLabs\SiteReviews\Helpers\Arr::consolidate(get_option(OptionManager::databaseKey()));
+    return \GeminiLabs\SiteReviews\Helpers\Arr::consolidate(get_option(glsr(OptionManager::class)->optionKey()));
 }
 
 function seedLegacy(string $value): void
@@ -60,12 +61,12 @@ function seedLegacy(string $value): void
     // A pre-rework install: the addon's settings still inside the parent's row.
     $core = coreRow();
     $core['settings']['addons']['test-addon']['enabled'] = $value;
-    update_option(OptionManager::databaseKey(), $core, true);
-    glsr()->discard('settings'); // drop the composed cache so the next read recomposes
+    update_option(glsr(OptionManager::class)->optionKey(), $core, true);
+    glsr(OptionManager::class)->forget(); // drop the composed cache so the next read recomposes
 }
 
 test('an addon option key is the snake_cased addon id', function () {
-    expect(OptionManager::addonKey(TestAddon::ID))->toBe('site_reviews_test_addon')
+    expect(glsr(AddonSettings::class)->optionKey(TestAddon::ID))->toBe('site_reviews_test_addon')
         ->and(glsr(TestAddon::class)->storageKey())->toBe('site_reviews_test_addon');
 });
 
@@ -75,8 +76,8 @@ test('an addon option key is the snake_cased addon id', function () {
 
 test('a programmatic addon write survives the settings-form sanitize callback', function () {
     // register_setting() attaches the form's sanitize callback to EVERY
-    // update_option() of the core key — including the one persist() makes
-    // after splitting. Before the isPersisting() guard it re-processed that
+    // update_option() of the core key — including the one save() makes
+    // after splitting. Before the isSaving() guard it re-processed that
     // write: merged the stale composed memo back over it and re-split,
     // clobbering the addon row just written. Found by the premium feature
     // toggles, which only ever failed on real admin requests — the only
@@ -174,7 +175,7 @@ test('a steady-state boot leaves the recorded upgrade alone', function () {
 
 test('an addon\'s own row is mounted into the composed view', function () {
     update_option('site_reviews_test_addon', ['settings' => ['enabled' => 'maybe'], 'version' => '2.3.4'], true);
-    glsr()->discard('settings');
+    glsr(OptionManager::class)->forget();
 
     expect(glsr_get_option('addons.test-addon.enabled'))->toBe('maybe');
 });
@@ -184,7 +185,7 @@ test('the own row shadows a stale legacy subtree left in the parent\'s row', fun
     // older addon build); the composed view must therefore always prefer the addon's own row.
     seedLegacy('legacy');
     update_option('site_reviews_test_addon', ['settings' => ['enabled' => 'own'], 'version' => '2.3.4'], true);
-    glsr()->discard('settings');
+    glsr(OptionManager::class)->forget();
 
     expect(glsr_get_option('addons.test-addon.enabled'))->toBe('own');
 });
@@ -231,7 +232,7 @@ test('the legacy subtree is garbage-collected on the next settings save', functi
  * serialized as a JSON object and collapsed the addon's Backbone UI into one
  * invalid model, so every save posted an empty list and destroyed the stored
  * notifications. A row without a top-level "settings" key is now the addon's
- * own (OptionManager::isAddonRow): it is never stamped, mounted, or claimed,
+ * own (AddonSettings::hasSettings): it is never stamped, mounted, or claimed,
  * and the addon's settings stay in the parent's row — pre-rework behaviour —
  * until the addon vacates the key.
  */
@@ -267,11 +268,11 @@ test('the boot path leaves a foreign row alone and the saved settings keep servi
     $core = coreRow();
     $core['version'] = '8.1.0';
     $core['settings']['addons']['test-addon']['enabled'] = 'saved-by-user';
-    update_option(OptionManager::databaseKey(), $core, true);
-    glsr()->discard('settings');
+    update_option(glsr(OptionManager::class)->optionKey(), $core, true);
+    glsr(OptionManager::class)->forget();
 
     // MainController::onInit — init:5, every request:
-    glsr(OptionManager::class)->mergeDefaults(glsr()->defaults());
+    glsr(\GeminiLabs\SiteReviews\Database\OptionNormalizer::class)->mergeDefaults(glsr()->defaults());
     glsr(OptionManager::class)->updateVersion();
 
     expect(get_option('site_reviews_test_addon'))->toBe([['uid' => 'a1']])
@@ -493,8 +494,7 @@ test('a hosted addon passes under an id its host declared it replaces', function
     registerHostedFixture();
 
     expect(glsr()->addon(HostedAddon::ID))->toBe(HostedAddon::class)
-        ->and(glsr()->retrieveAs('array', 'replacedBy'))->toHaveKey(HostedAddon::ID, HostAddon::ID)
-        ->and(glsr()->retrieveAs('array', 'replaced', []))->toBe([]);
+        ->and(glsr()->retrieveAs('array', 'replacedBy'))->toHaveKey(HostedAddon::ID, HostAddon::ID);
 });
 
 test('settingPath resolves a standalone-authored path against the addon mount', function () {

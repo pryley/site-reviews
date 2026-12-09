@@ -1,5 +1,6 @@
 <?php
 
+use GeminiLabs\SiteReviews\Commands\UpdateReview;
 use GeminiLabs\SiteReviews\Compat\Controllers\Controller;
 use GeminiLabs\SiteReviews\Compat\Controllers\V8Controller;
 use GeminiLabs\SiteReviews\Compat\Controllers\V9Controller;
@@ -7,6 +8,7 @@ use GeminiLabs\SiteReviews\Compat\Hooks;
 use GeminiLabs\SiteReviews\Controllers\PublicController;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Modules\Console;
+use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\Vectorface\Whip\Whip;
 
 use function GeminiLabs\SiteReviews\Tests\createPost;
@@ -56,7 +58,7 @@ test('a listener of an old action name receives every argument', function () {
     add_action('site-reviews/review/saved', function (...$args) use (&$heard) { $heard = $args; }, 10, 2);
 
     $review = createReview();
-    do_action('site-reviews/review/updated', $review, ['title' => 'x']);
+    do_action('site-reviews/review/updated', $review, new UpdateReview(new Request(['review_id' => $review->ID, 'title' => 'x'])));
 
     expect($heard)->toBe([$review, ['title' => 'x']]);
 });

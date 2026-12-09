@@ -371,3 +371,21 @@ test('the plugin tells the site what to put in its privacy policy', function () 
 
     expect($ours)->not->toBeEmpty();
 });
+
+test('the export holds the text of a review as it is stored, encoded for the page WordPress builds from it', function () {
+    createReview(['content' => 'Fish & Chips > all, 5 < 6, I <3 it', 'email' => 'typed@example.org', 'title' => 'Fish & Chips > all, 5 < 6, I <3 it']);
+    $fields = exportedFields(exportFor('typed@example.org'));
+    expect($fields['Review Title'])->toBe('Fish &amp; Chips &gt; all, 5 &lt; 6, I &lt;3 it')
+        ->and($fields['Review Content'])->toBe('Fish &amp; Chips &gt; all, 5 &lt; 6, I &lt;3 it')
+        ->and(wp_kses($fields['Review Content'], 'personal_data_export'))->toBe($fields['Review Content']); // what the export page prints
+});
+
+test('a hostile review reaches the export with no tag', function () {
+    createReview(['content' => '<img src=x onerror=alert(1)>x &lt;b&gt; <a href="javascript:alert(1)">l</a> <script>alert(2)</script> & <3', 'email' => 'hostile@example.org', 'title' => '<img src=x onerror=alert(1)>x &lt;b&gt; <a href="javascript:alert(1)">l</a> <script>alert(2)</script> & <3']);
+    $fields = exportedFields(exportFor('hostile@example.org'));
+
+    expect($fields['Review Content'])->not->toContain('<')
+        ->and(wp_kses($fields['Review Content'], 'personal_data_export'))->toBe($fields['Review Content'])
+        ->and($fields['Review Content'])->toContain('x &lt;b&gt; l'); // a tag typed as entities is text
+});
+

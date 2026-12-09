@@ -59,21 +59,9 @@ function snapshotStorage(): void
     storageSnapshot(glsr()->storage()->getArrayCopy());
 }
 
-/**
- * `settings` is the one register with an owner other than this. OptionManager memoises it and
- * re-reads it in resetGlobalState(), which runs BEFORE this — restoring the boot-time copy would
- * undo that refresh and hand every test the process-start settings, not what its own
- * resetPluginState() left. (Found by NoticeTest, which reads version_upgraded_from.) So it is
- * left as OptionManager put it and everything else is restored around it.
- */
 function restoreStorage(): void
 {
-    $storage = glsr()->storage();
-    $settings = $storage->get('settings');
-    $storage->exchangeArray(storageSnapshot());
-    if (!is_null($settings)) {
-        $storage->set('settings', $settings);
-    }
+    glsr()->storage()->exchangeArray(storageSnapshot());
 }
 
 /**
@@ -145,8 +133,8 @@ function purgeCommittedRows(): void
 }
 
 /**
- * Delete the options that are written again on demand: the engine cache Tables::tableEngine() fills
- * and the flag WordPress sets when a post is published or deleted.
+ * Delete the options that are written again on demand: the engine cache Tables::tableEngine() fills,
+ * the rewrite rules and the flag WordPress sets when a post is published or deleted.
  */
 function forgetDerivedOptions(): void
 {
@@ -154,6 +142,7 @@ function forgetDerivedOptions(): void
     $options = $wpdb->get_col($wpdb->prepare(
         "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", glsr()->prefix.'engine\\_%'
     ));
+    $options[] = 'rewrite_rules';
     $options[] = 'wp_calendar_block_has_published_posts';
     array_map('delete_option', $options);
 }
@@ -354,8 +343,8 @@ function resetGlobalState(): void
     // in-memory copy is left holding the PREVIOUS test's settings. (Harmless in production, where
     // the store cannot disagree with the database.) So re-read the settings from the rolled-back
     // database unconditionally; flush the cache first or get_option() returns the pre-rollback value.
-    \GeminiLabs\SiteReviews\Database\OptionManager::flushSettingsCache();
-    glsr(\GeminiLabs\SiteReviews\Database\OptionManager::class)->reset();
+    glsr(\GeminiLabs\SiteReviews\Database\OptionManager::class)->flushCache();
+    glsr(\GeminiLabs\SiteReviews\Database\OptionManager::class)->reload();
 
     // The container. A binding made in a test outlives it, so the suite's own bindings are put
     // back and anything else a test bound is overwritten.

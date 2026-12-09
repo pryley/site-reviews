@@ -1,6 +1,7 @@
 <?php
 
 use GeminiLabs\SiteReviews\Commands\CreateReview;
+use GeminiLabs\SiteReviews\Commands\ExportReviews;
 use GeminiLabs\SiteReviews\Commands\ImportReviews;
 use GeminiLabs\SiteReviews\Commands\ImportReviewsCleanup;
 use GeminiLabs\SiteReviews\Commands\ProcessCsvFile;
@@ -18,6 +19,7 @@ use GeminiLabs\SiteReviews\UploadedFile;
 use function GeminiLabs\SiteReviews\Tests\commitsTransaction;
 use function GeminiLabs\SiteReviews\Tests\definesWpImporting;
 use function GeminiLabs\SiteReviews\Tests\createPost;
+use function GeminiLabs\SiteReviews\Tests\createReview;
 use function GeminiLabs\SiteReviews\Tests\createUser;
 use function GeminiLabs\SiteReviews\Tests\protectedMethod;
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;
@@ -224,6 +226,31 @@ test('a csv becomes reviews', function () {
     expect($cleanup->response()['notices'])
         ->toContain('2 reviews were imported')
         ->toContain('2 entries were skipped');
+});
+
+test('a row whose value is over a field\'s limit is skipped and the notice names its column', function () {
+    $rows = [
+        ['date', 'rating', 'title', 'content', 'name', 'email'],
+        ['2024-01-15', '5', "'".'='.str_repeat('t', 249), 'Would come back', 'Alice', 'alice@example.org'], // 250 characters without the escape
+        ['2024-02-20', '3', str_repeat('t', 251), 'Nothing to report', 'Bob', 'bob@example.org'],
+        ['2024-02-21', '4', 'Long content', str_repeat('c', 10001), 'Carol', 'carol@example.org'],
+    ];
+    $command = processCsv(implode("\n", array_map(fn ($row) => implode(',', $row), $rows))."\n");
+    $staged = $command->response();
+    $import = new ImportReviews(new Request(['page' => 1, 'per_page' => 10]));
+    $import->handle();
+    $cleanup = new ImportReviewsCleanup(new Request(['errors' => $staged['errors'], 'imported' => 1, 'skipped' => $staged['skipped']]));
+    $cleanup->handle();
+
+    expect($staged['skipped'])->toBe(2)
+        ->and($staged['total'])->toBe(1)
+        ->and($import->response()['imported'])->toBe(1)
+        ->and($import->response()['failed'])->toBe(0)
+        ->and(importedReviewCount())->toBe(1)
+        ->and($cleanup->response()['notices'])
+            ->toContain('2 entries were skipped')
+            ->toContain('<mark>The content is too long</mark>')
+            ->toContain('<mark>The title is too long</mark>');
 });
 
 test('the same csv imported twice does not make the reviews twice', function () {
@@ -640,6 +667,86 @@ test('a row the writer refuses is reported and the import abandoned', function (
     expect(glsr(Notice::class)->get())->toContain('Unable to process a row in the CSV document');
 });
 
+test('a refused row holding markup is reported as text, and so are the errors a cleanup request carries', function () {
+    $command = new class(new Request(['date_format' => 'Y-m-d', 'delimiter' => ','])) extends ProcessCsvFile {
+        protected function writer(string $filePath): GeminiLabs\League\Csv\Writer
+        {
+            $writer = parent::writer($filePath);
+            $writer->addValidator(fn (array $record) => 'date' === ($record[0] ?? null), 'glsr-refused'); // the header passes, the row is refused
+            return $writer;
+        }
+    };
+    $csv = "date,rating,title,content\n2024-01-15,5,<b>bold</b>,<script>alert(1)</script> fine\n";
+    protectedMethod(ProcessCsvFile::class, 'process')->invoke($command, csvUpload($csv));
+    $notice = glsr(Notice::class)->get();
+
+    expect($notice)->toContain('Unable to process a row in the CSV document')
+        ->toContain('&lt;b&gt;bold&lt;/b&gt;')
+        ->toContain('&lt;script&gt;alert(1)&lt;/script&gt;')
+        ->not->toContain('<b>bold')
+        ->not->toContain('<script>');
+
+    glsr(Notice::class)->clear();
+    $cleanup = new ImportReviewsCleanup(new Request(['duplicates' => 0, 'errors' => ['<img src=x onerror=alert(1)>', ['a' => '<b>list</b>']], 'failed' => 0, 'imported' => 1, 'skipped' => 2]));
+    $cleanup->handle();
+    $notice = glsr(Notice::class)->get();
+
+    expect($notice)->toContain('&lt;img src=x onerror=alert(1)&gt;')
+        ->not->toContain('<img')
+        ->not->toContain('<b>list');
+});
+
+test('a value that starts with a formula sign or an apostrophe round-trips through the export and the import as typed', function () {
+    $typed = ['content' => '=SUM(A1:A2) is a formula', 'name' => '-dash first', 'title' => "'quoted title"];
+    createReview(array_merge($typed, ['rating' => 5, 'email' => 'round@example.org', 'date' => '2024-05-05 10:00:00']));
+    $export = new ExportReviews(new Request());
+    $writer = protectedMethod(ExportReviews::class, 'writer')->invoke($export);
+    $records = iterator_to_array(protectedMethod(ExportReviews::class, 'fetchReviews')->invoke($export), false);
+    $writer->insertOne(array_keys($records[0]));
+    $writer->insertAll($records);
+    $csv = $writer->toString();
+
+    expect($csv)->toContain("'=SUM(A1:A2)")->toContain("'-dash first")->toContain("'quoted title")->not->toContain("''quoted title");
+
+    purgeEverythingThisSuiteCreates();
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    processCsv($csv, ['date_format' => 'Y-m-d H:i:s']);
+    $import = new ImportReviews(new Request(['page' => 1, 'per_page' => 10]));
+    $import->handle();
+    $imported = glsr_get_reviews(['per_page' => 1, 'status' => 'all'])->reviews;
+
+    expect($import->response()['imported'])->toBe(1)
+        ->and($imported)->toHaveCount(1)
+        ->and([$imported[0]->content, $imported[0]->author, $imported[0]->title])->toBe(array_values($typed));
+});
+
+test('a backslash in a review is text in the export and the import', function () {
+    $titles = ['path C:\\', 'quoted \\"words\\" here', 'x\\",y,\\"', 'Plain'];
+    foreach ($titles as $i => $title) {
+        createReview(['content' => 'Content', 'date' => "2024-05-0".($i + 1).' 10:00:00', 'email' => "b{$i}@example.org", 'name' => 'Name', 'rating' => 5, 'title' => $title]);
+    }
+    $export = new ExportReviews(new Request());
+    $writer = protectedMethod(ExportReviews::class, 'writer')->invoke($export);
+    $records = iterator_to_array(protectedMethod(ExportReviews::class, 'fetchReviews')->invoke($export), false);
+    $writer->insertOne(array_keys($records[0]));
+    $writer->insertAll($records);
+    $csv = $writer->toString();
+    $rows = array_map(fn ($line) => str_getcsv($line, ',', '"', ''), explode("\n", trim($csv))); // as a spreadsheet reads it
+
+    expect(array_unique(array_map('count', $rows)))->toBe([count($records[0])])
+        ->and(array_column(array_slice($rows, 1), array_search('title', $rows[0])))->toBe($titles);
+
+    purgeEverythingThisSuiteCreates();
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    processCsv($csv, ['date_format' => 'Y-m-d H:i:s']);
+    $import = new ImportReviews(new Request(['page' => 1, 'per_page' => 10]));
+    $import->handle();
+    $imported = array_column(glsr_get_reviews(['order' => 'ASC', 'orderby' => 'date', 'per_page' => 10, 'status' => 'all'])->reviews, 'title');
+
+    expect($import->response()['imported'])->toBe(4)
+        ->and($imported)->toBe($titles);
+});
+
 /*
  * The dedupe lookup, batched — one query per chunk of a page instead of one per row —
  * the duplicate-row drop at staging, and the run lock that keeps a second import out
@@ -965,3 +1072,21 @@ test('the batched lookup asks nothing when there is nothing to look up', functio
     expect($reviewIds)->toBe([])
         ->and($queries)->toBe(0);
 });
+
+test('a hostile csv row becomes a review of text, encoded for a page', function () {
+    $hostile = '<img src=x onerror=alert(1)>x &lt;b&gt; <a href="javascript:alert(1)">l</a> <script>alert(2)</script> & I <3 it';
+    $rows = [
+        ['date', 'rating', 'title', 'content', 'name', 'email'],
+        ['2024-01-15', '5', $hostile, $hostile, 'Alice <img src=x onerror=alert(1)>', 'alice@example.org'],
+    ];
+    processCsv(implode("\n", array_map(fn ($row) => implode(',', array_map(fn ($cell) => '"'.str_replace('"', '""', $cell).'"', $row)), $rows))."\n");
+    (new ImportReviews(new Request(['page' => 1, 'per_page' => 10])))->handle();
+
+    $review = glsr_get_reviews(['display' => 1])->reviews[0] ?? null;
+    expect($review)->not->toBeNull()
+        ->and($review->content)->toBe('x &lt;b&gt; l alert(2) &amp; I &lt;3 it') // a tag typed as entities is text
+        ->and($review->title)->toBe('x &lt;b&gt; l alert(2) &amp; I &lt;3 it')
+        ->and($review->author)->toBe('Alice')
+        ->and(do_shortcode('[site_review post_id="'.$review->ID.'"]'))->not->toContain('<img src=x');
+});
+

@@ -111,14 +111,14 @@ test('the settings are cleaned once the migrations have finished', function () {
     // leavings are not written back on every save for ever. Its guard reads glsr()->settings —
     // empty() on an inaccessible property consults __isset (never __get), so the Plugin trait
     // must answer it: without __isset the guard was permanently false and this branch never ran.
-    $settings = get_option(OptionManager::databaseKey());
+    $settings = get_option(glsr(OptionManager::class)->optionKey());
     $settings['settings']['general']['a_stale_key'] = 'left behind by a migration';
-    update_option(OptionManager::databaseKey(), $settings);
+    update_option(glsr(OptionManager::class)->optionKey(), $settings);
     glsr()->settings(); // built, as init:5 leaves it in production
 
     glsr(MainController::class)->onMigrationEnd();
 
-    $cleaned = get_option(OptionManager::databaseKey());
+    $cleaned = get_option(glsr(OptionManager::class)->optionKey());
     expect($cleaned['settings']['general'])->toBeArray()
         ->not->toHaveKey('a_stale_key');
 });

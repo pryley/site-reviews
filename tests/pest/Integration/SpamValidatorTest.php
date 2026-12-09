@@ -183,6 +183,18 @@ test('a submission that comes back as it was sent is accepted', function () {
     expect($validator->isValid())->toBeTrue();
 });
 
+test('a signed value that holds markup characters comes back as it was sent and is accepted', function () {
+    $validator = signed([
+        'assigned_posts' => '13',
+        'form_id' => 'a-form-id',
+        'referer' => '/shop/?a=1&lt=4&copy=2 "q" <3',
+        'title' => 'Tom & Jerry <b>bold</b> it\'s "fine"',
+    ]);
+
+    expect($validator->isValid())->toBeTrue();
+    expect(signed(['title' => 'Tom & Jerry'], ['title' => 'Tom &amp; Jerry'])->isValid())->toBeFalse(); // a changed spelling is a changed value
+});
+
 test('a review cannot be pointed at a post it was not written about', function () {
     // THE POINT OF THE SIGNATURE. `assigned_posts` decides which page the review appears on.
     // It is a hidden input; anybody can edit it. Without the signature, one form on one page

@@ -77,9 +77,47 @@ test('a popup leaves the message of WordPress on the page', () => {
 test('the notices of a request replace the message of WordPress on a screen that prints no #glsr-notices', () => {
     const { window } = loadAdmin({ html: MESSAGE });
     window.scrollTo = () => {};
-    window.GLSR.Notice.add('<div class="notice notice-success"><p>Done.</p></div>')
+    window.GLSR.Notice.render('<div class="notice notice-success"><p>Done.</p></div>')
     assert.equal(window.document.querySelector('#message'), null)
     assert.equal(window.document.querySelector('#glsr-notices').textContent, 'Done.')
+});
+
+test('a notice the script adds shows the text and the links of its message', () => {
+    const { window } = loadAdmin({ html: MESSAGE });
+    window.scrollTo = () => {};
+    window.GLSR.Notice.add('warning', '<p>Tom &amp; <b>Jerry</b> <img src=x onerror="window.ran = 1"><script>window.ran = 1</script></p><p>See the <a href="/wp-admin/site-health.php?tab=debug" class="x" data-expand="#card" onclick="window.ran = 1" style="color:red" target="_blank">Site <i>Health</i> Info</a>.</p>')
+    const notice = window.document.querySelector('#glsr-notices .notice.notice-warning.inline.is-dismissible');
+    assert.ok(notice)
+    assert.equal(window.ran, undefined)
+    assert.equal(notice.querySelectorAll('*').length, 2) // the paragraph and the link
+    assert.equal(notice.textContent.trim(), 'Tom & Jerry  See the Site Health Info.')
+    const link = notice.querySelector('a');
+    assert.deepEqual([...link.attributes].map(({ name, value }) => `${name}=${value}`).sort(), [
+        'class=x', 'data-expand=#card', 'href=/wp-admin/site-health.php?tab=debug', 'rel=noopener noreferrer', 'target=_blank',
+    ])
+});
+
+test('a notice the script adds keeps the tags a notice of PHP keeps', () => {
+    const { window } = loadAdmin({ html: MESSAGE });
+    window.scrollTo = () => {};
+    window.GLSR.Notice.error('<strong onclick="window.ran = 1">a</strong><br><code id="x">b</code> <em>c</em> <mark style="color:red">d</mark> <span class="s" title="t">e</span> <a href="/x"><strong>f</strong><img src=x onerror="window.ran = 1"></a> <u>g</u><constructor>h</constructor>')
+    const p = window.document.querySelector('#glsr-notices .notice-error p');
+    assert.equal(p.innerHTML, '<strong>a</strong><br><code>b</code> <em>c</em> <mark>d</mark> <span class="s">e</span> <a href="/x"><strong>f</strong></a> gh')
+    assert.equal(window.ran, undefined)
+});
+
+test('a link that is not http or https is shown as its text', () => {
+    const { window } = loadAdmin({ html: MESSAGE });
+    window.scrollTo = () => {};
+    for (const href of ['javascript:alert(1)', ' JaVaScRiPt:alert(1)', 'java\tscript:alert(1)', 'data:text/html,x', 'vbscript:x', 'http://[bad']) {
+        window.GLSR.Notice.error(`before <a href="${href}">link</a> after`)
+        const notice = window.document.querySelector('#glsr-notices .notice-error');
+        assert.equal(notice.querySelector('a'), null, href)
+        assert.equal(notice.textContent, 'before link after', href)
+    }
+    window.GLSR.Notice.error('<a>no href</a> <a href="https://example.org/x">kept</a>')
+    assert.equal(window.document.querySelectorAll('#glsr-notices a').length, 1)
+    assert.equal(window.document.querySelector('#glsr-notices a').getAttribute('href'), 'https://example.org/x')
 });
 
 // views/partials/notices/license-premium.php on the review list, where the notice shows.

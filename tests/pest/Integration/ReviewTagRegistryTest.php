@@ -189,3 +189,23 @@ it('names every displayable tag and describes every insertable one', function ()
         ->and($undescribed)->toBe([])
         ->and($tags->all()['author']['label'])->toBe('Author Name');
 });
+
+it('writes the assigned data so its quotes stay inside an attribute, single or double quoted', function () {
+    $postId = GeminiLabs\SiteReviews\Tests\createPost(['post_title' => 'A page']);
+    $review = GeminiLabs\SiteReviews\Tests\createReview(['assigned_posts' => $postId]);
+    $context = $review->build()->context;
+    $assigned = [];
+    foreach (["<div data-assigned='{{ assigned_data }}'>", '<div data-assigned="{{ assigned_data }}">', '<div title="{{ assigned_data }} x">'] as $template) {
+        $processor = new WP_HTML_Tag_Processor(glsr(Template::class)->interpolateContext($template, $context));
+        $processor->next_tag();
+        $assigned[] = [$processor->get_attribute_names_with_prefix(''), $processor->get_attribute('data-assigned') ?? $processor->get_attribute('title')];
+    }
+
+    expect($assigned[0])->toBe([['data-assigned'], '{"assigned_posts":['.$postId.']}'])
+        ->and($assigned[1])->toBe([['data-assigned'], '{"assigned_posts":['.$postId.']}'])
+        ->and($assigned[2])->toBe([['title'], '{"assigned_posts":['.$postId.']} x']);
+
+    $rendered = new WP_HTML_Tag_Processor((string) $review->build());
+    expect($rendered->next_tag(['class_name' => 'glsr-review']))->toBeTrue()
+        ->and($rendered->get_attribute('data-assigned'))->toBe('{"assigned_posts":['.$postId.']}');
+});

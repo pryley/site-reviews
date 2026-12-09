@@ -3,6 +3,7 @@
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\AbstractRestController;
 use GeminiLabs\SiteReviews\Controllers\RestController;
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Encryption;
 use GeminiLabs\SiteReviews\Modules\Honeypot;
 use GeminiLabs\SiteReviews\Modules\Validator\TurnstileValidator;
@@ -407,6 +408,110 @@ test('the browser cannot smuggle an attribute the shortcode does not know', func
 
     expect($response->get_status())->toBe(200);
     expect($response->get_data()['reviews'])->toContain('glsr-review'); // rendered normally, junk ignored
+});
+
+test('a guarded attribute is dropped before the shortcode reads it, and one over the maximum is refused before the route runs', function () {
+    createReviews(3);
+    $url = get_permalink(createPost());
+    $plain = restRequest('GET', '/site-reviews/v1/render/reviews', ['atts' => ['display' => 2], 'page' => 1, 'url' => $url]);
+    $guarded = restRequest('GET', '/site-reviews/v1/render/reviews', [
+        'atts' => ['display' => 2, 'fallback' => '<a href="https://x.test/">x</a>'],
+        'page' => 1,
+        'url' => $url,
+    ]);
+    $long = restRequest('GET', '/site-reviews/v1/render/reviews', [
+        'atts' => ['display' => 2, 'fallback' => str_repeat('<a href="https://x.test/">x</a> ', 65536)], // 2 MB the text-html key would otherwise read
+        'page' => 1,
+        'url' => $url,
+    ]);
+
+    expect($guarded->get_status())->toBe(200)
+        ->and($guarded->get_data()['reviews'])->toBe($plain->get_data()['reviews'])
+        ->and($long->get_status())->toBe(400)
+        ->and($long->get_data()['code'])->toBe('rest_invalid_param');
+});
+
+/*
+ * The maximums of the public arguments (RestArgumentLimitRule): WordPress refuses a longer value with
+ * its own 400 before the permission check or the route runs, and a value at the maximum reaches the route.
+ */
+
+/**
+ * The arguments WordPress refused, joined by commas, or '' when the request reached the route.
+ */
+function refusedParams(WP_REST_Response $response): string
+{
+    if ('rest_invalid_param' !== ($response->get_data()['code'] ?? '')) {
+        return '';
+    }
+    return implode(',', array_keys($response->get_data()['data']['params']));
+}
+
+test('the render routes refuse an argument over its maximum and take one at it', function () {
+    createReviews(3);
+    $review = createReview();
+    $page = get_permalink(createPost());
+    $render = fn (array $params) => restRequest('GET', '/site-reviews/v1/render/reviews', $params + ['atts' => ['display' => 2], 'page' => 1, 'url' => $page]);
+    $one = fn (array $params) => restRequest('GET', "/site-reviews/v1/render/reviews/{$review->ID}", $params);
+    $tooMany = array_fill_keys(array_map(fn ($n) => "a{$n}", range(1, Limits::ATTRIBUTES + 1)), 'x');
+
+    expect(refusedParams($render(['url' => str_repeat('u', Limits::URL + 1)])))->toBe('url')
+        ->and($render(['url' => str_repeat('u', Limits::URL)])->get_status())->toBe(200)
+        ->and(refusedParams($render(['atts' => $tooMany])))->toBe('atts')
+        ->and($render(['atts' => array_slice($tooMany, 0, Limits::ATTRIBUTES - 1, true) + ['display' => 2]])->get_status())->toBe(200)
+        ->and(refusedParams($render(['atts' => ['display' => 2, 'class' => str_repeat('c', Limits::TEXT_LINE + 1)]])))->toBe('atts')
+        ->and($render(['atts' => ['display' => 2, 'class' => str_repeat('c', Limits::TEXT_LINE)]])->get_status())->toBe(200)
+        ->and(refusedParams($render(['atts' => ['display' => 2, 'hide' => array_fill(0, Limits::ITEMS + 1, 'date')]])))->toBe('atts')
+        ->and($render(['atts' => ['display' => 2, 'hide' => array_fill(0, Limits::ITEMS, 'date')]])->get_status())->toBe(200)
+        ->and(refusedParams($render(['atts' => ['display' => 2, 'hide' => ['date' => ['deep' => 'x']]]])))->toBe('atts'); // an attribute holds a scalar or a list of scalars
+    expect(refusedParams($one(['form' => str_repeat('f', Limits::SLUG + 1)])))->toBe('form')
+        ->and($one(['form' => str_repeat('f', Limits::SLUG)])->get_status())->toBe(200)
+        ->and(refusedParams($one(['theme' => str_repeat('t', Limits::SLUG + 1)])))->toBe('theme')
+        ->and(refusedParams($one(['verified' => str_repeat('v', Limits::KEY + 1)])))->toBe('verified')
+        ->and($one(['verified' => str_repeat('v', Limits::KEY)])->get_data()['code'])->toBe('glsr_invalid_token'); // at the maximum the route reads it
+});
+
+test('the submission route refuses a form over its maximums and takes one at them', function () {
+    releaseMutexLock();
+    $submit = fn (array $fields) => restRequest('POST', '/site-reviews/v1/submissions', [glsr()->id => $fields]);
+    $base = restSubmission($this->request(['content' => 'Within the maximums.', 'email' => 'jane@example.org', 'name' => 'Jane', 'rating' => 5, 'terms' => 1, 'title' => 'Fine']));
+    $fields = fn (int $count) => array_fill_keys(array_map(fn ($n) => "f{$n}", range(1, $count)), 'x');
+    $attributes = array_fill_keys(array_map(fn ($n) => "a{$n}", range(1, Limits::ATTRIBUTES + 1)), 'x');
+
+    expect(refusedParams($submit($base + $fields(Limits::PROPERTIES))))->toBe(glsr()->id) // the base has fields of its own, so this is over
+        ->and(refusedParams($submit(['content' => str_repeat('c', Limits::TEXT + 1)] + $base)))->toBe(glsr()->id)
+        ->and(refusedParams($submit(['sizes' => array_fill(0, Limits::ITEMS + 1, 's')] + $base)))->toBe(glsr()->id)
+        ->and(refusedParams($submit(['_reviews_atts' => $attributes] + $base)))->toBe(glsr()->id)
+        ->and(refusedParams($submit(['_summary_atts' => ['class' => str_repeat('c', Limits::TEXT_LINE + 1)]] + $base)))->toBe(glsr()->id)
+        ->and(refusedParams($submit(['_pagination_atts' => ['page' => 1, 'url' => str_repeat('u', Limits::URL + 1)]] + $base)))->toBe(glsr()->id)
+        ->and($submit(['_pagination_atts' => ['page' => 1, 'url' => str_repeat('u', Limits::URL)], 'sizes' => ['s', 'm'], 'images' => [['caption' => 'One', 'file' => 'a-token']]] + $base)->get_status())->toBe(201);
+    releaseMutexLock();
+    $atMost = $submit(['content' => str_repeat('c', Limits::TEXT)] + $base); // at the maximum the form's own length rule answers
+    expect($atMost->get_status())->toBe(400)
+        ->and($atMost->get_data()['code'] ?? '')->toBe('')
+        ->and($atMost->get_data()['errors'])->toHaveKey('content');
+    releaseMutexLock();
+    $overByOne = $submit(['email' => str_repeat('e', 101), 'name' => str_repeat('n', 251)] + $base); // the field limits are the keys' ceilings: refused, not cut
+    expect($overByOne->get_status())->toBe(400)
+        ->and(array_keys($overByOne->get_data()['errors']))->toEqualCanonicalizing(['email', 'name']);
+});
+
+test('the captcha token is held to its maximum once the captcha is on', function () {
+    glsr(OptionManager::class)->set('settings.forms.captcha.integration', 'turnstile');
+    glsr(OptionManager::class)->set('settings.forms.captcha.usage', 'all');
+    glsr(OptionManager::class)->set('settings.forms.turnstile.key', 'a-key');
+    glsr(OptionManager::class)->set('settings.forms.turnstile.secret', 'a-secret');
+    $GLOBALS['wp_rest_server'] = new WP_REST_Server(); // the route is registered with the captcha on
+    do_action('rest_api_init', $GLOBALS['wp_rest_server']);
+    releaseMutexLock();
+    interceptHttp(['body' => (string) wp_json_encode(['success' => true])]);
+    $submit = fn (string $token) => restRequest('POST', '/site-reviews/v1/submissions', [
+        glsr()->id => restSubmission($this->request(['content' => 'Challenged.', 'email' => 'jane@example.org', 'name' => 'Jane', 'rating' => 5, 'terms' => 1, 'title' => 'Fine'])),
+        'cf-turnstile-response' => $token,
+    ]);
+
+    expect(refusedParams($submit(str_repeat('t', Limits::TOKEN + 1))))->toBe('cf-turnstile-response')
+        ->and($submit(str_repeat('t', Limits::TOKEN))->get_status())->toBe(201);
 });
 
 /*

@@ -50,6 +50,24 @@ test('prints the schema of a reviews shortcode', function () {
         ->toContain('aggregateRating');
 });
 
+test('the schema sends the review and the settings as plain text decoded once, and the print escapes the brackets', function () {
+    $setting = fn () => ['default' => 'custom', 'custom' => 'A &amp; B &lt;3']; // as a stored row of an earlier version reads
+    add_filter('site-reviews/option/schema/name', $setting);
+    createReview(['content' => 'Love "it" <3 & more', 'name' => "O'Neil & Co", 'rating' => 5, 'title' => 'Tom & Jerry <3']);
+    do_shortcode('[site_reviews schema=true]');
+    $footer = renderFooter();
+    remove_filter('site-reviews/option/schema/name', $setting);
+    preg_match('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', $footer, $match);
+    $schema = json_decode($match[1] ?? '', true);
+    $review = $schema['review'][0] ?? $schema[0]['review'][0] ?? [];
+
+    expect($review['name'] ?? null)->toBe('Tom & Jerry <3')
+        ->and($review['reviewBody'] ?? null)->toBe('Love "it" <3 & more')
+        ->and($review['author']['name'] ?? null)->toBe("O'Neil & Co")
+        ->and($schema['name'] ?? $schema[0]['name'] ?? null)->toBe('A & B <3') // the reviewed thing's name, from the setting
+        ->and($match[1])->not->toContain('<')->not->toContain('&amp;'); // the print's JSON_HEX_TAG and JSON_HEX_AMP
+});
+
 test('prints the schema of a summary shortcode', function () {
     createReview(['rating' => 5]);
     do_shortcode('[site_reviews_summary schema=true]');
@@ -291,3 +309,41 @@ test('content that asks for nothing gets nothing', function () {
     pageWithContent('[site_reviews][site_reviews_summary]');
     expect($parser->generate())->toBe([]);
 });
+
+test('the schema holds the text of a review as it is stored', function () {
+    createReview(['content' => 'Fish & Chips > all, 5 < 6, I <3 it', 'rating' => 5, 'title' => 'Fish & Chips > all, 5 < 6, I <3 it']);
+    do_shortcode('[site_reviews schema=true]');
+    preg_match('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', renderFooter(), $matches);
+    $schema = json_decode($matches[1] ?? '', true);
+    $review = $schema['review'][0] ?? $schema[0]['review'][0] ?? [];
+    expect($review['name'] ?? null)->toBe('Fish & Chips > all, 5 < 6, I <3 it') // a JSON string is text, decoded once
+        ->and($review['reviewBody'] ?? null)->toBe('Fish & Chips > all, 5 < 6, I <3 it');
+});
+
+test('a hostile review reaches the schema with no tag', function () {
+    createReview(['content' => '<img src=x onerror=alert(1)>x &lt;b&gt; <a href="javascript:alert(1)">l</a> <script>alert(2)</script> & <3', 'rating' => 1, 'title' => '<img src=x onerror=alert(1)>x &lt;b&gt; <a href="javascript:alert(1)">l</a> <script>alert(2)</script> & <3']);
+    do_shortcode('[site_reviews schema=true]');
+    preg_match('#<script type="application/ld\\+json"[^>]*>(.*?)</script>#s', renderFooter(), $matches);
+    $json = $matches[1] ?? '';
+    $review = json_decode($json, true)['review'][0] ?? json_decode($json, true)[0]['review'][0] ?? [];
+
+    expect($json)->not->toContain('<') // JSON_HEX_TAG: no bracket reaches the script block
+        ->and($review['reviewBody'] ?? '')->not->toMatch('/<[a-z\/!]/i') // no tag, the typed <3 is text
+        ->and($review['reviewBody'] ?? '')->toContain('x b> l alert(2) & <3'); // the bracket of a tag typed as entities goes
+});
+
+test('a tag typed as entities starts no tag in the schema, however an SEO plugin prints it', function (string $typed) {
+    createReview(['content' => $typed, 'name' => $typed, 'rating' => 1, 'title' => $typed]);
+    do_shortcode('[site_reviews schema=true]');
+    $review = glsr(Schema::class)->retrieve()[0]['review'][0] ?? [];
+    $printed = (string) wp_json_encode($review, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); // as Yoast SEO 25.8 prints its graph
+
+    expect($review)->toHaveKeys(['author', 'name', 'reviewBody'])
+        ->and($printed)->not->toMatch('~<[a-zA-Z/!?]~');
+})->with([
+    'a script closer' => ['&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;'],
+    'a script closer in numeric references' => ['&#60;/script&#62;&#x3c;script&#x3e;alert(1)'],
+    'a comment' => ['&lt;!--&lt;script&gt; x'],
+    'halves two dropped tags leave' => ['<<b>/script><<b>script>alert(1)'],
+]);
+

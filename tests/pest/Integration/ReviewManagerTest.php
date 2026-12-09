@@ -2,6 +2,7 @@
 
 use Faker\Factory;
 use GeminiLabs\SiteReviews\Commands\CreateReview;
+use GeminiLabs\SiteReviews\Commands\UpdateReview;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Request;
@@ -147,7 +148,7 @@ test('create with empty name and email', function () {
     expect($review->isValid())->toBeTrue();
     expect($review->author_id)->toEqual($user1->ID);
     expect($review->email)->toEqual($user1->user_email);
-    expect($review->author)->toEqual('testuser1');
+    expect($review->author)->toEqual('test_user_1');
     // User 2 - fallback to user_nicename
     $user2 = createUserAndGet([
         'user_email' => 'test_user_2@mail.com',
@@ -185,7 +186,7 @@ test('create with empty name and email', function () {
     expect($review->isValid())->toBeTrue();
     expect($review->author_id)->toEqual($user4->ID);
     expect($review->email)->toEqual($user4->user_email);
-    expect($review->author)->toEqual('testuser4');
+    expect($review->author)->toEqual('test_user_4');
 });
 
 test('create with rejected terms', function () {
@@ -456,7 +457,7 @@ test('an update can change the review and its assignments in one call', function
     $postId = createPost();
     $userId = createUser();
 
-    $updated = glsr(ReviewManager::class)->update($review->ID, [
+    $updated = updateTestReview($review->ID, [
         'assigned_posts' => [$postId],
         'assigned_terms' => [$termId],
         'assigned_users' => [$userId],
@@ -478,14 +479,13 @@ test('an update is refused when the rating row cannot be written', function () {
         }
     };
 
-    $result = withFakeDatabase($fake, fn () => glsr(ReviewManager::class)
-        ->update($review->ID, ['rating' => 3]));
+    $result = withFakeDatabase($fake, fn () => updateTestReview($review->ID, ['rating' => 3]));
 
     expect($result)->toBeFalse();
 });
 
 test('an update is refused on a post that is not a review', function () {
-    expect(glsr(ReviewManager::class)->update(createPost(), ['title' => 'Not a review']))->toBeFalse();
+    expect(updateTestReview(createPost(), ['title' => 'Not a review']))->toBeFalse();
 });
 
 test('updates with nothing relevant to say change nothing', function () {
@@ -495,6 +495,17 @@ test('updates with nothing relevant to say change nothing', function () {
     expect($manager->updateRating($review->ID, ['irrelevant' => 'x']))->toBe(0);
     expect($manager->updateReview($review->ID, ['irrelevant' => 'x']))->toBe(0);
     expect($manager->updateResponse($review->ID, ['response' => '']))->toBe(0); // no response before or after
+});
+
+test('a response is cut at the length a textarea allows, with a line break counted as one character', function () {
+    $review = createTestReview();
+    $manager = glsr(ReviewManager::class);
+
+    $manager->updateResponse($review->ID, ['response' => str_repeat('ab ', 4000)]); // 12,000 characters
+    expect(mb_strlen(glsr_get_review($review->ID)->response))->toBe(10000);
+
+    $manager->updateResponse($review->ID, ['response' => str_repeat("abc\r\n", 2500)]); // 10,000 as a textarea counts them
+    expect(substr_count(glsr_get_review($review->ID)->response, 'abc'))->toBe(2500);
 });
 
 test('a review update that wordpress refuses is an error, not a lie', function () {
@@ -561,6 +572,15 @@ function reviewRequest(array $overrides = [])
     return $request;
 }
 
+/**
+ * @return Review|false
+ */
+function updateTestReview(int $reviewId, array $values)
+{
+    $request = new Request(array_merge($values, ['review_id' => $reviewId]));
+    return glsr(ReviewManager::class)->update(new UpdateReview($request, false)); // not a form submission
+}
+
 test('a custom field with an invalid name is refused', function () {
     // The name comes from the request and becomes a meta key. A name that sanitize_key()
     // changes is refused, not renamed: only a-z, 0-9, underscores and dashes are valid.
@@ -605,13 +625,13 @@ test('an update names the responder when it carries response_by', function () {
     $moderator = createUser();
     wp_set_current_user($moderator);
 
-    glsr(ReviewManager::class)->update($review->ID, ['response' => 'On their behalf', 'response_by' => $responder]);
+    updateTestReview($review->ID, ['response' => 'On their behalf', 'response_by' => $responder]);
     expect(get_post_meta($review->ID, '_response_by', true))->toBe((string) $responder);
 
-    glsr(ReviewManager::class)->update($review->ID, ['response' => 'By the moderator']);
+    updateTestReview($review->ID, ['response' => 'By the moderator']);
     expect(get_post_meta($review->ID, '_response_by', true))->toBe((string) $moderator);
 
-    glsr(ReviewManager::class)->update($review->ID, ['response' => 'Nobody', 'response_by' => 0]);
+    updateTestReview($review->ID, ['response' => 'Nobody', 'response_by' => 0]);
     expect(get_post_meta($review->ID, '_response_by', true))->toBe((string) $moderator);
 });
 

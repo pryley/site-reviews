@@ -225,9 +225,9 @@ function seedPendingMigration(): void
     $stored = (array) get_option($migrationsKey);
     $stored[array_key_last($stored)] = false;
     update_option($migrationsKey, $stored);
-    $settings = (array) get_option(OptionManager::databaseKey());
+    $settings = (array) get_option(glsr(OptionManager::class)->optionKey());
     $settings['version_upgraded_from'] = '8.0.0';
-    update_option(OptionManager::databaseKey(), $settings);
+    update_option(glsr(OptionManager::class)->optionKey(), $settings);
     // an upgrade arrives with no recent run; bootstrap's just-ran timestamp
     // would otherwise hold the migration/cooldown closed
     delete_option(glsr()->prefix.'last_migration_run');

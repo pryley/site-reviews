@@ -8,6 +8,7 @@ use GeminiLabs\SiteReviews\Modules\Console;
 use GeminiLabs\SiteReviews\Modules\Notice;
 
 use function GeminiLabs\SiteReviews\Tests\createUser;
+use function GeminiLabs\SiteReviews\Tests\protectedMethod;
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 
 /*
@@ -53,7 +54,7 @@ test('the settings are registered with the sanitizer as their callback', functio
 
     glsr(SettingsController::class)->registerSettings();
 
-    $registered = $wp_registered_settings[OptionManager::databaseKey()] ?? [];
+    $registered = $wp_registered_settings[glsr(OptionManager::class)->optionKey()] ?? [];
     [$object, $method] = $registered['sanitize_callback'];
 
     expect($registered['type'])->toBe('array')
@@ -353,6 +354,139 @@ test('a string with no original is dropped', function () {
 /*
  * The sanitizers, which are named per setting in config/settings.php.
  */
+
+/**
+ * The hostile and ordinary values every configured key is read with.
+ *
+ * @return string[]
+ */
+function settingsCorpus(): array
+{
+    return [
+        '<script>alert(1)</script>x',
+        'Tom & Jerry <3',
+        '5 < 6 and 7 > 3',
+        '<a href="javascript:x" onclick="y">l</a>',
+        '<!-- wp:paragraph --><p>p</p><!-- /wp:paragraph -->',
+        '&star; &Abreve; &LT; &#150;',
+        "line1\r\nline2",
+        '<div class="wrap">[site_reviews]</div>',
+        'rgb(1,2,3)',
+        '42',
+        'yes',
+    ];
+}
+
+test('every configured key reads back as kses of its key, from a stored key output or a raw row, and is a fixed point after one write', function () {
+    $normalizer = glsr(\GeminiLabs\SiteReviews\Database\OptionNormalizer::class);
+    $all = glsr(OptionManager::class)->all();
+    $checked = 0;
+    foreach (glsr()->settings() as $path => $setting) {
+        foreach (settingsCorpus() as $x) {
+            $keyed = (new \GeminiLabs\SiteReviews\Modules\Sanitizer(['v' => $x], ['v' => $setting['sanitizer']]))->run()['v'];
+            $expected = is_string($keyed) && !in_array($path, OptionManager::RAW_PATHS, true) ? wp_kses($keyed, wp_kses_allowed_html('post')) : $keyed;
+            $fromKeyed = Arr::get($normalizer->normalize(Arr::set($all, $path, $keyed)), $path);
+            $fromRaw = Arr::get($normalizer->normalize(Arr::set($all, $path, $x)), $path);
+            $written = Arr::get($normalizer->normalize(Arr::set($all, $path, $fromRaw)), $path); // the read, persisted by one write
+            expect($fromKeyed)->toEqual($expected, "{$path} stored as the key's output: ".json_encode($x))
+                ->and($fromRaw)->toEqual($expected, "{$path} stored raw: ".json_encode($x))
+                ->and(Arr::get($normalizer->normalize(Arr::set($all, $path, $written)), $path))->toEqual($written, "{$path} fixed point after one write");
+            ++$checked;
+        }
+    }
+    expect($checked)->toBeGreaterThan(1000);
+});
+
+test('a sanitizer callback that reads a setting while the keys run gets the kses read, and a settings/sanitize callback\'s markup meets the key', function () {
+    $reads = 0;
+    $reader = function (string $class) use (&$reads) {
+        ++$reads;
+        glsr_get_option('general.style'); // a read inside the pass
+        return $class;
+    };
+    $path = array_key_first(array_filter(glsr()->settings(), fn (array $setting) => 'text' === $setting['sanitizer'])); // a key the text sanitizer reads
+    add_filter('site-reviews/sanitizer/text', $reader);
+    try {
+        expect(glsr(OptionManager::class)->set($path, 'A changed value'))->toBeTrue()
+            ->and($reads)->toBeGreaterThan(0)
+            ->and(glsr(OptionManager::class)->get($path))->toBe('A changed value');
+    } finally {
+        remove_filter('site-reviews/sanitizer/text', $reader);
+    }
+    $markup = fn (array $options) => Arr::set($options, 'settings.general.notification_message', '<p onclick="x">Hi <a href="https://x.test/" title="t">there</a> <script>y</script></p>');
+    add_filter('site-reviews/settings/sanitize', $markup);
+    try {
+        $saved = postedSettings(['general' => ['notification_message' => 'typed']]);
+    } finally {
+        remove_filter('site-reviews/settings/sanitize', $markup);
+    }
+    $stored = Arr::get($saved, 'settings.general.notification_message');
+    expect($stored)->toContain('<a href="https://x.test/" title="t">there</a>')
+        ->not->toContain('onclick')
+        ->not->toContain('<script');
+});
+
+test('the Custom Text strings of a raw row read through their rule and throw nothing', function () {
+    $strings = [
+        ['id' => 'a', 's1' => 'Original', 's2' => '<a href="https://x.test/" onclick="y" class="c">link</a> <b>bold</b>'],
+        ['id' => 'b', 's1' => 'Plural one', 'p1' => 'Plural many', 's2' => ['an', 'array'], 'p2' => 42],
+        ['id' => 'c', 's1' => ['not', 'a', 'string']],
+        'not an array',
+        ['id' => ['x'], 's1' => 'Kept', 's2' => 'fine'],
+    ];
+    $rule = glsr(\GeminiLabs\SiteReviews\Database\OptionNormalizer::class)->sanitizeStrings($strings);
+    expect($rule)->toHaveCount(3)
+        ->and($rule[0]['s2'])->toBe('<a href="https://x.test/" class="c">link</a> bold')
+        ->and($rule[1]['s2'])->toBe('')
+        ->and($rule[1]['p2'])->toBe('42')
+        ->and($rule[2]['id'])->toBe('');
+    update_option(glsr(OptionManager::class)->optionKey(), Arr::set(glsr(OptionManager::class)->all(), 'settings.strings', $strings));
+    $translation = new \GeminiLabs\SiteReviews\Modules\Translation();
+    $read = $translation->strings();
+    expect(array_column($read, 's2'))->toContain('<a href="https://x.test/" class="c">link</a> bold')
+        ->and(count($read))->toBe(2); // the entry with no id is dropped by the shaping, as today
+});
+
+test('the settings read costs at most 2.5 times per doubling of its text, its block openers, its Blacklist and its strings', function () {
+    $normalizer = glsr(\GeminiLabs\SiteReviews\Database\OptionNormalizer::class);
+    $all = glsr(OptionManager::class)->all();
+    $time = function (callable $run): float {
+        $best = PHP_FLOAT_MAX;
+        for ($i = 0; $i < 5; ++$i) {
+            $started = hrtime(true);
+            $run();
+            $best = min($best, (hrtime(true) - $started) / 1e6);
+        }
+        return $best;
+    };
+    $rows = [
+        'every string key' => fn (int $n) => (function () use ($all, $n) {
+            $row = $all;
+            foreach (glsr()->settings() as $path => $setting) {
+                if (is_string($setting['default'])) {
+                    $row = Arr::set($row, $path, str_repeat('ab ', intdiv($n, 3)));
+                }
+            }
+            return $row;
+        })(),
+        'openers at the notification message' => fn (int $n) => Arr::set($all, 'settings.general.notification_message', str_repeat("<!-- wp:paragraph -->\n", $n)),
+        'Blacklist entries' => fn (int $n) => Arr::set($all, 'settings.forms.blacklist.entries', implode("\n", array_map(fn ($i) => "spam{$i}.example", range(1, $n)))),
+    ];
+    $sizes = ['every string key' => [512, 1024], 'openers at the notification message' => [1000, 2000], 'Blacklist entries' => [25000, 50000]];
+    foreach ($rows as $name => $row) {
+        $times = array_map(fn (int $n) => $time(fn () => $normalizer->normalize($row($n))), $sizes[$name]);
+        expect($times[1] / max($times[0], 0.05))->toBeLessThan(2.5, "{$name}: ".implode(', ', array_map(fn ($t) => round($t, 2), $times)).' ms');
+    }
+    // the Custom Text rule as Translation::strings() runs it on the raw row
+    $strings = [
+        'strings' => fn (int $n) => array_map(fn ($i) => ['id' => "s{$i}", 's1' => "Original {$i}", 's2' => "Custom {$i}"], range(1, $n)),
+    ];
+    $sizes = ['strings' => [800, 1600]];
+    foreach ($strings as $name => $row) {
+        $times = array_map(fn (int $n) => $time(fn () => $normalizer->sanitizeStrings($row($n))), $sizes[$name]);
+        expect($times[1] / max($times[0], 0.05))->toBeLessThan(2.5, "{$name}: ".implode(', ', array_map(fn ($t) => round($t, 2), $times)).' ms');
+    }
+});
 
 test('every setting is put through the sanitizer its own config names', function () {
     $options = postedSettings([
