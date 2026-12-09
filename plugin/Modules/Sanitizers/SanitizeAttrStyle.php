@@ -27,6 +27,7 @@ class SanitizeAttrStyle extends StringSanitizer
     {
         add_filter('safecss_filter_attr_allow_css', [$this, 'allowColorFunctions'], 10, 2);
         // decode a style that was sanitized before
+        // @phpstan-ignore siteReviews.decodedText (a style attribute, filtered by safecss_filter_attr())
         $css = safecss_filter_attr(\WP_HTML_Decoder::decode_attribute($this->value()));
         remove_filter('safecss_filter_attr_allow_css', [$this, 'allowColorFunctions'], 10);
         if ('' === $css) {

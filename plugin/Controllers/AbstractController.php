@@ -22,6 +22,7 @@ abstract class AbstractController implements ControllerContract
             nocache_headers();
             header('Content-Type: text/plain');
             header("Content-Disposition: attachment; filename=\"{$filename}\"");
+            // @phpstan-ignore siteReviews.decodedText (a text/plain download)
             echo wp_specialchars_decode($content);
             glsr_exit();
         }

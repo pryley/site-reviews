@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Controllers;
 
 use GeminiLabs\SiteReviews\Addons\UpdateNotice;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Licensing\LicenseServer;
 use GeminiLabs\SiteReviews\Modules\UpdateLock;
 
@@ -280,7 +281,7 @@ class UpdateController extends AbstractController
             return '';
         }
         $notice = UpdateNotice::fromUpdate($item);
-        $name = html_entity_decode((string) ($failed->name ?? $item->plugin));
+        $name = Text::decode((string) ($failed->name ?? $item->plugin));
         return sprintf('- %s: %s %s', $name, $notice->text(), $notice->url());
     }
 }

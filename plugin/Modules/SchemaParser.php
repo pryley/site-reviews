@@ -87,6 +87,7 @@ class SchemaParser
 
     public function parseShortcodes(string $content, string $name = 'site_reviews'): array
     {
+        // @phpstan-ignore siteReviews.decodedText (post content, read for a shortcode's attributes)
         $content = wp_specialchars_decode($content, \ENT_QUOTES);
         if (false === strpos($content, '[')) {
             return [];
