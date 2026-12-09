@@ -8,13 +8,31 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Modules\Date;
-use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Rating;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Review;
 
 class TemplateTags
 {
+    /** @var string[] the tags whose value is markup */
+    public const HTML_TAGS = [
+        'review_assigned_links',
+        'review_link',
+        'review_response',
+    ];
+
+    /** @var string[] the tags whose value is typed text */
+    public const TEXT_TAGS = [
+        'review_assigned_posts',
+        'review_assigned_terms',
+        'review_assigned_users',
+        'review_author',
+        'review_categories',
+        'review_content',
+        'review_response',
+        'review_title',
+    ];
+
     /**
      * The title and the address of each post the review is assigned to, keyed by post id.
      *
@@ -179,7 +197,10 @@ class TemplateTags
             $content = ''; // remove the tag description first!
             $method = Helper::buildMethodName('tag', $tag);
             if (method_exists($this, $method)) {
-                $content = call_user_func([$this, $method], $review);
+                $content = Cast::toString(call_user_func([$this, $method], $review));
+            }
+            if (empty($args['raw'])) {
+                $content = $this->written($tag, $content);
             }
             $content = glsr()->filterString("notification/tag/{$tag}", $content, $review, $args);
         });
@@ -213,5 +234,19 @@ class TemplateTags
     public function tagVerifyUrl(Review $review): string
     {
         return $review->verifyUrl();
+    }
+
+    /**
+     * The value of a tag as an email prints it.
+     */
+    protected function written(string $tag, string $value): string
+    {
+        if (in_array($tag, static::TEXT_TAGS, true)) {
+            $value = wptexturize($value); // do this before esc_html()
+        }
+        if (in_array($tag, static::HTML_TAGS, true)) {
+            return $value;
+        }
+        return esc_html($value);
     }
 }
