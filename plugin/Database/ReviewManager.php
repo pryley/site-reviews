@@ -11,6 +11,7 @@ use GeminiLabs\SiteReviews\Defaults\UpdateReviewDefaults;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
+use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Queue;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Request;
@@ -358,6 +359,8 @@ class ReviewManager
             return 0;
         }
         $response = Arr::getAs('string', $values, 'response');
+        $response = str_replace("\r\n", "\n", $response); // count a line break as one character
+        $response = mb_substr($response, 0, Limits::FIELD_TEXTAREA, 'UTF-8');
         $response = glsr(Sanitizer::class)->sanitizeTextHtml($response, 'a');
         $review = glsr_get_review($reviewId);
         if (empty($response) && empty($review->response)) {
