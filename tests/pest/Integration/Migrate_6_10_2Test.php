@@ -16,11 +16,11 @@ beforeEach(fn () => resetPluginState());
 test('a site with no v6 settings is left alone', function () {
     expect((new Migrate_6_10_2())->run())->toBeTrue();
 
-    expect(get_option(OptionManager::databaseKey(6)))->toBeFalse();
+    expect(get_option(glsr(OptionManager::class)->optionKey(6)))->toBeFalse();
 });
 
 test('the schema integration types are removed, and nothing else is', function () {
-    update_option(OptionManager::databaseKey(6), [
+    update_option(glsr(OptionManager::class)->optionKey(6), [
         'settings' => [
             'schema' => [
                 'integration' => [
@@ -34,7 +34,7 @@ test('the schema integration types are removed, and nothing else is', function (
 
     expect((new Migrate_6_10_2())->run())->toBeTrue();
 
-    $settings = get_option(OptionManager::databaseKey(6));
+    $settings = get_option(glsr(OptionManager::class)->optionKey(6));
     expect($settings['settings']['schema']['integration'])->toBe(['woocommerce' => 'yes'])
         ->and(Arr::get($settings, 'settings.schema.type.default'))->toBe('LocalBusiness');
 });

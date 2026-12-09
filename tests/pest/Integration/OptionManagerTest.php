@@ -1,6 +1,7 @@
 <?php
 
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Database\OptionNormalizer;
 use GeminiLabs\SiteReviews\Premium\Host\Application as PremiumHostAddon;
 use GeminiLabs\SiteReviews\Premium\HostedThing\Application as PremiumHostedAddon;
 
@@ -32,7 +33,7 @@ test('the magic getX methods reject a name that is not a real cast', function ()
 
 test('a version with no settings key returns an empty string', function () {
     // version 0 never existed, so it maps to no option name.
-    expect(OptionManager::databaseKey(0))->toBe('');
+    expect(glsr(OptionManager::class)->optionKey(0))->toBe('');
 });
 
 test('replacing the settings with nothing is refused', function () {
@@ -40,7 +41,7 @@ test('replacing the settings with nothing is refused', function () {
 });
 
 test('all() rebuilds the settings when the in-memory copy has been emptied', function () {
-    glsr()->store('settings', []); // as if nothing were loaded yet
+    glsr(OptionManager::class)->forget(); // as if nothing were loaded yet
 
     expect(glsr(OptionManager::class)->all())
         ->toBeArray()
@@ -48,13 +49,13 @@ test('all() rebuilds the settings when the in-memory copy has been emptied', fun
 });
 
 test('reset() clears an empty settings option rather than leaving a blank row behind', function () {
-    delete_option(OptionManager::databaseKey());
+    delete_option(glsr(OptionManager::class)->optionKey());
 
-    $settings = glsr(OptionManager::class)->reset();
+    $settings = glsr(OptionManager::class)->reload();
 
     expect($settings)->toBeArray();
     // the blank option is removed rather than left as an empty row for every query to read
-    expect(get_option(OptionManager::databaseKey()))->toBeFalse();
+    expect(get_option(glsr(OptionManager::class)->optionKey()))->toBeFalse();
 });
 
 test('previous() finds the settings a site was running before this version', function () {
@@ -68,7 +69,7 @@ test('previous() finds the settings a site was running before this version', fun
 test('normalize() fills the defaults of a subtree saved as an empty array, and keeps an empty list', function () {
     // A fresh premium install saves each feature's settings as an empty array. Arr::flatten() turns
     // it into one key with an empty value, and wp_parse_args() then skips every default under that key.
-    $normalized = glsr(OptionManager::class)->normalize([
+    $normalized = glsr(OptionNormalizer::class)->normalize([
         'settings' => [
             'forms' => ['required' => []],
             'general' => [],
@@ -82,7 +83,7 @@ test('normalize() fills the defaults of a subtree saved as an empty array, and k
 test('mergeDefaults folds a newly introduced setting into what is already saved', function () {
     // The update path: a new plugin version ships a setting the saved options have never seen, and it
     // has to appear with its default rather than read as empty forever.
-    glsr(OptionManager::class)->mergeDefaults([
+    glsr(OptionNormalizer::class)->mergeDefaults([
         'settings' => ['general' => ['a_brand_new_setting' => 'a-default-value']],
     ]);
 
@@ -91,17 +92,17 @@ test('mergeDefaults folds a newly introduced setting into what is already saved'
 
 test('mergeDefaults keeps the settings and the licence of an addon that is not registered', function () {
     // The defaults do not know the keys of a deactivated or shelved addon.
-    $key = OptionManager::databaseKey();
+    $key = glsr(OptionManager::class)->optionKey();
     $saved = (array) get_option($key);
     $saved['settings']['addons']['a-deactivated-addon'] = ['enabled' => 'yes'];
     $saved['settings']['integrations']['a-dead-integration'] = ['on' => 'yes'];
     $saved['settings']['licenses']['a-dead-addon'] = 'a-licence-key';
     update_option($key, $saved);
-    OptionManager::flushSettingsCache();
+    glsr(OptionManager::class)->flushCache();
     $defaults = glsr()->defaults();
     $defaults['settings']['general']['a_brand_new_setting'] = 'a-default-value';
 
-    glsr(OptionManager::class)->mergeDefaults($defaults);
+    glsr(OptionNormalizer::class)->mergeDefaults($defaults);
 
     $stored = (array) get_option($key);
     expect($stored['settings']['general']['a_brand_new_setting'] ?? null)->toBe('a-default-value')
@@ -114,7 +115,7 @@ test('clean() keeps the settings of an addon whose defaults are not currently lo
     // clean() flattens the submitted settings against the defaults, which would drop anything the
     // defaults do not know about — so restoreOrphanedSettings puts the addon/integration/licence
     // settings back, because a deactivated addon must not lose its configuration.
-    $cleaned = glsr(OptionManager::class)->clean([
+    $cleaned = glsr(OptionNormalizer::class)->clean([
         'settings' => [
             'general' => ['require' => ['approval' => 'no']],           // a real setting, kept as-is
             'addons' => ['a-deactivated-addon' => ['enabled' => 'yes']], // orphaned addon
@@ -137,7 +138,7 @@ test('clean() keeps a host\'s stored values when their feature is disabled', fun
     glsr()->register(PremiumHostAddon::class);
     glsr()->register(PremiumHostedAddon::class, glsr(PremiumHostAddon::class));
     try {
-        $cleaned = glsr(OptionManager::class)->clean([
+        $cleaned = glsr(OptionNormalizer::class)->clean([
             'settings' => [
                 'premium-host' => ['hosted-thing' => ['color' => 'red', 'is_enabled' => 'no']],
             ],

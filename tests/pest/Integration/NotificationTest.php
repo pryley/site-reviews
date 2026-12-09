@@ -242,6 +242,35 @@ test('a discord notification carries the review, and where to act on it', functi
     expect($links)->toContain('Approve Review')->toContain('Edit Review');
 });
 
+test('a discord notification escapes the markdown of what a visitor typed and pings nobody', function () {
+    notifyBy(['discord']);
+    discordWebhook();
+    $post = createPost(['post_title' => 'Post](https://evil.example) [click']);
+    $review = createReview([
+        'assigned_posts' => [$post],
+        'content' => '*bold* _it_ ~s~ `code` ||spoiler|| # heading - list > quote @everyone <@U123> [x](https://evil.example)',
+        'name' => 'Jane *Doe* _x_ ~y~',
+        'title' => '__Title__ ~~gone~~',
+    ]);
+    $http = interceptHttp();
+
+    (new SendNotification($review))->handle();
+
+    $payload = sentJson($http);
+    $embed = $payload['embeds'][0];
+    $fields = array_column($embed['fields'], 'value', 'name');
+    $parts = explode("\n\n", $embed['description']);
+    $content = end($parts);
+    expect($payload['allowed_mentions'])->toBe(['parse' => []])
+        ->and($embed['title'])->toBe('\_\_Title\_\_ \~\~gone\~\~')
+        ->and($content)->toBe('\*bold\* \_it\_ \~s\~ \`code\` \|\|spoiler\|\| \# heading \- list \> quote @everyone <@U123\> \[x\]\(https://evil.example\)')
+        ->and($embed['description'])->toContain('Review of [Post\]\(https://evil.example\) \[click]('.get_permalink($post).')')
+        ->and($fields['Name'])->toBe('Jane \*Doe\* \_x\_ \~y\~');
+    foreach (['title' => $embed['title'], 'content' => $content, 'name' => $fields['Name']] as $what => $text) {
+        expect(preg_replace('/\\\\./', '', $text))->not->toMatch('/[\\\\*_~`|#\-\[\]()>]/', $what); // every markdown character is escaped
+    }
+});
+
 test('an approved review is not offered for approval again', function () {
     notifyBy(['discord']);
     discordWebhook();
@@ -338,6 +367,20 @@ test('a slack notification carries the review, and where to act on it', function
     expect(array_column($blocks[4]['elements'], 'url'))->toHaveCount(2); // approve and edit
 });
 
+test('a slack link to the reviewed post keeps the title as text, whatever it holds', function () {
+    notifyBy(['slack']);
+    slackWebhook();
+    $post = createPost(['post_title' => 'Post|x > y']);
+    $review = createReview(['assigned_posts' => [$post], 'content' => 'Fine.']);
+    $http = interceptHttp();
+
+    (new SendNotification($review))->handle();
+
+    $blocks = sentJson($http)['blocks'];
+    expect($blocks[2]['text']['text'])->toBe('Review of <'.get_permalink($post).'|Post&#124;x &gt; y>')
+        ->and(Slack::escaped('a & b < c > d | e'))->toBe('a &amp; b &lt; c &gt; d &#124; e');
+});
+
 test('a slack notification leaves out the blocks it has nothing to put in', function () {
     // Slack rejects a section with an empty text field, so a review with no content
     // must not produce an empty content section — the block is dropped instead.
@@ -418,3 +461,45 @@ test('the webhooks are composed for the review they are about, and not the one b
     expect(sentJson($http, 0)['embeds'][0]['title'])->toBe('The first');
     expect(sentJson($http, 1)['embeds'][0]['title'])->toBe('The second');
 });
+
+test('slack is sent the stored text of a review and discord the text as the reviewer typed it', function () {
+    // Slack decodes the three characters the stored value encodes (&, < and >) and reads a raw
+    // bracket as a control sequence; Discord shows the characters it is sent, its markdown escaped.
+    $typed = 'Fish & Chips > all, 5 < 6, I <3 it';
+    $stored = 'Fish &amp; Chips &gt; all, 5 &lt; 6, I &lt;3 it';
+    notifyBy(['discord', 'slack']);
+    discordWebhook();
+    slackWebhook();
+    $review = createReview(['content' => $typed, 'rating' => 4, 'title' => $typed]);
+    $http = interceptHttp();
+
+    (new SendNotification($review))->handle();
+
+    expect($http)->toHaveCount(2);
+    $discord = wp_json_encode(sentJson($http, 0), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    $slack = wp_json_encode(sentJson($http, 1), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    expect(sentJson($http, 0)['embeds'][0]['title'])->toBe(Discord::escaped($typed))
+        ->and(sentJson($http, 0)['embeds'][0]['description'])->toContain(Discord::escaped($typed))
+        ->and($discord)->not->toContain('&amp;')
+        ->and(substr_count($slack, $stored))->toBe(2)
+        ->and($slack)->not->toContain('<3');
+});
+
+test('a hostile review reaches slack and discord with no tag', function () {
+    notifyBy(['discord', 'slack']);
+    discordWebhook();
+    slackWebhook();
+    $review = createReview(['content' => '<img src=x onerror=alert(1)>x &lt;b&gt; <a href="javascript:alert(1)">l</a> <script>alert(2)</script> & <3', 'rating' => 1, 'title' => '<img src=x onerror=alert(1)>x &lt;b&gt; <a href="javascript:alert(1)">l</a> <script>alert(2)</script> & <3']);
+    $http = interceptHttp();
+
+    (new SendNotification($review))->handle();
+
+    $payloads = wp_json_encode([sentJson($http, 0), sentJson($http, 1)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    expect($http)->toHaveCount(2)
+        ->and($payloads)->not->toContain('<img')
+        ->and($payloads)->not->toContain('<a ')
+        ->and($payloads)->not->toContain('<script')
+        ->and($payloads)->toContain('x &lt;b&gt; l alert(2)') // Slack: the words of the tags, and the tag typed as entities as text
+        ->and($payloads)->toContain('x <b\\\\> l alert\\\\(2\\\\)'); // Discord: the same, its markdown escaped
+});
+

@@ -57,7 +57,7 @@ test('the settings export carries the licence keys and the captcha secrets', fun
     glsr(OptionManager::class)->set('settings.licenses.site-reviews-images', 'a-real-licence-key');
     glsr(OptionManager::class)->set('settings.forms.turnstile.secret', 'a-real-captcha-secret');
 
-    $json = glsr(OptionManager::class)->json();
+    $json = glsr(OptionManager::class)->toJson();
 
     expect($json)->toContain('a-real-licence-key')
         ->and($json)->toContain('a-real-captcha-secret');

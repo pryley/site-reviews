@@ -20,11 +20,11 @@ test('all', function () {
 });
 
 test('database key', function () {
-    expect(OptionManager::databaseKey())->toEqual('site_reviews');
+    expect(glsr(OptionManager::class)->optionKey())->toEqual('site_reviews');
 });
 
 test('database keys', function () {
-    expect(OptionManager::databaseKeys())->toEqual([
+    expect(glsr(OptionManager::class)->optionKeys())->toEqual([
         9 => "site_reviews",
         8 => "site_reviews",
         7 => "site_reviews",

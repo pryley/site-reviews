@@ -178,6 +178,32 @@ test('a field the fields/all filter adds is skipped by the dependency pass', fun
     }
 });
 
+test('a textarea setting that holds characters shows a stored row decoded once, and a raw one as stored', function () {
+    glsr(GeminiLabs\SiteReviews\Database\OptionManager::class)->set('settings.forms.blacklist.entries', "spam.example\n<b>bold</b> &amp; Tom");
+    $form = new SettingForm(['forms' => 'Forms']);
+
+    expect($form->build())->toContain('>'.esc_textarea("spam.example\n<b>bold</b> &amp; Tom").'</textarea>'); // text-raw: as stored, encoded once for the page
+
+    $decoded = fn (string $name, string $value) => protectedMethod(SettingForm::class, 'textareaValue')->invoke($form, $form->field($name, ['type' => 'textarea']), $value);
+    expect($decoded('settings.general.style', 'Tom &amp; Jerry &lt;3'))->toBe('Tom & Jerry <3') // a text setting: decoded once
+        ->and($decoded('settings.forms.blacklist.entries', 'Tom &amp; Jerry &lt;3'))->toBe('Tom &amp; Jerry &lt;3');
+});
+
+test('a text setting prints its key\'s ceiling as its maxlength, unless the field has a smaller one', function () {
+    $form = new SettingForm(['general' => 'General']);
+    $setting = fn (string $sanitizer, string $type) => array_key_first(array_filter(glsr()->settings(), fn ($field) => $sanitizer === $field['sanitizer'] && $type === ($field['type'] ?? '')));
+    $text = $setting('text', 'text');
+    $html = $setting('text-html:a', 'textarea');
+    $raw = $setting('text-raw', 'textarea');
+
+    expect($form->field($text, ['type' => 'text'])->maxlength)->toBe(1000)
+        ->and($form->field($html, ['type' => 'textarea'])->maxlength)->toBe(20000)
+        ->and($form->field($raw, ['type' => 'textarea'])->maxlength)->toBeNull() // a key that isn't limited
+        ->and($form->field($text, ['maxlength' => 50, 'type' => 'text'])->maxlength)->toBe(50)
+        ->and($form->field('settings.general.require.approval', ['type' => 'yes_no'])->maxlength)->toBeNull()
+        ->and($form->build())->toContain('maxlength="20000"');
+});
+
 test('a field that is not a setting field is left visible', function () {
     // normalizeFieldIsHidden() reads depends_on, which only a SettingField has. It runs
     // from field(), so the form's own fields always qualify — this is the guard for a

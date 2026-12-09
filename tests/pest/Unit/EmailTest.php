@@ -45,6 +45,25 @@ test('composes and sends an email from a template', function () {
     expect($mail[0]['message'])->toContain('A review by ')->not->toContain('{review_author}');
 });
 
+test('the From name is the site name with nothing that could end the header or the address', function () {
+    $blogname = fn () => "Evil &lt;evil@x.test&gt;\r\nBcc: spy@x.test &amp; Co";
+    add_filter('pre_option_blogname', $blogname);
+    $review = reviewValues();
+    glsr(Email::class)->compose([
+        'to' => 'test@wordpress.dev',
+        'subject' => 'Test Email',
+        'template' => 'default',
+        'message' => 'A review by {review_author}.',
+        'template-tags' => ['review_author' => $review['name']],
+    ])->send();
+
+    remove_filter('pre_option_blogname', $blogname);
+    $headers = implode("\n", (array) (sentMail()[0]['headers'] ?? []));
+    expect(strtolower($headers))->toContain('from: evil evil@x.testbcc: spy@x.test & co <')
+        ->and($headers)->not->toContain("\r\nBcc")
+        ->and(substr_count($headers, '<'))->toBe(2); // the From and Reply-To addresses
+});
+
 test('does not send an email it cannot validate', function () {
     // No recipient: send() bails before wp_mail() is ever reached.
     $sent = glsr(Email::class)->compose([
@@ -69,6 +88,23 @@ test('an email with nothing in the body is not sent', function () {
 
     expect($sent)->toBeFalse();
     expect(sentMail())->toBeEmpty();
+});
+
+test('the plain text of an email is kept when a regex fails on it', function () {
+    $email = glsr(Email::class)->compose([
+        'message' => 'About the review.',
+        'subject' => 'Test Email',
+        'template' => 'default',
+        'to' => 'test@wordpress.dev',
+    ]);
+    $mailer = (object) [
+        'AltBody' => '',
+        'Body' => 'Before '.str_repeat('<a href="x">', 834).' after', // too long for the link regex
+        'ContentType' => 'text/html',
+    ];
+    $email->buildPlainTextMessage($mailer);
+
+    expect($mailer->AltBody)->toBe('Before  after');
 });
 
 /**

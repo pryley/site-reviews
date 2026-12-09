@@ -17,15 +17,15 @@ beforeEach(fn () => resetPluginState());
 test('a site with no v6 settings is left alone', function () {
     expect((new Migrate_6_2_0())->run())->toBeTrue();
 
-    expect(get_option(OptionManager::databaseKey(6)))->toBeFalse();
+    expect(get_option(glsr(OptionManager::class)->optionKey(6)))->toBeFalse();
 });
 
 test('a site without the woocommerce addon settings is left alone', function () {
-    update_option(OptionManager::databaseKey(6), ['settings' => ['general' => ['style' => 'default']]]);
+    update_option(glsr(OptionManager::class)->optionKey(6), ['settings' => ['general' => ['style' => 'default']]]);
 
     expect((new Migrate_6_2_0())->run())->toBeTrue();
 
-    expect(get_option(OptionManager::databaseKey(6)))
+    expect(get_option(glsr(OptionManager::class)->optionKey(6)))
         ->toBe(['settings' => ['general' => ['style' => 'default']]]);
 });
 
@@ -38,15 +38,15 @@ test('a site that already has woocommerce integration settings is left alone', f
             'integrations' => ['woocommerce' => ['wp_comments' => 'no']],
         ],
     ];
-    update_option(OptionManager::databaseKey(6), $settings);
+    update_option(glsr(OptionManager::class)->optionKey(6), $settings);
 
     expect((new Migrate_6_2_0())->run())->toBeTrue();
 
-    expect(get_option(OptionManager::databaseKey(6)))->toBe($settings);
+    expect(get_option(glsr(OptionManager::class)->optionKey(6)))->toBe($settings);
 });
 
 test('an active wp_comments experiment becomes the setting, and the experiment goes', function () {
-    update_option(OptionManager::databaseKey(6), [
+    update_option(glsr(OptionManager::class)->optionKey(6), [
         'settings' => [
             'addons' => [
                 'woocommerce' => [
@@ -60,12 +60,12 @@ test('an active wp_comments experiment becomes the setting, and the experiment g
 
     expect((new Migrate_6_2_0())->run())->toBeTrue();
 
-    expect(Arr::get(get_option(OptionManager::databaseKey(6)), 'settings.addons.woocommerce'))
+    expect(Arr::get(get_option(glsr(OptionManager::class)->optionKey(6)), 'settings.addons.woocommerce'))
         ->toBe(['enabled' => 'yes', 'wp_comments' => 'yes']);
 });
 
 test('an experiment that was never switched on leaves no setting behind', function () {
-    update_option(OptionManager::databaseKey(6), [
+    update_option(glsr(OptionManager::class)->optionKey(6), [
         'settings' => [
             'addons' => [
                 'woocommerce' => [
@@ -79,6 +79,6 @@ test('an experiment that was never switched on leaves no setting behind', functi
 
     expect((new Migrate_6_2_0())->run())->toBeTrue();
 
-    expect(Arr::get(get_option(OptionManager::databaseKey(6)), 'settings.addons.woocommerce'))
+    expect(Arr::get(get_option(glsr(OptionManager::class)->optionKey(6)), 'settings.addons.woocommerce'))
         ->toBe(['enabled' => 'yes']);
 });

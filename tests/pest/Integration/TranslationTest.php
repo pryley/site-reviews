@@ -281,7 +281,7 @@ test('the settings screen renders every saved string, with its context as the de
 
     $html = $translation->renderAll();
     expect($html)->toContain('the owner')
-        ->toContain(OptionManager::databaseKey()) // the input names save back into the option
+        ->toContain(glsr(OptionManager::class)->optionKey()) // the input names save back into the option
         ->toContain('is-invalid'); // the never-shipped string carries its warning
 });
 

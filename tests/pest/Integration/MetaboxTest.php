@@ -3,6 +3,9 @@
 use GeminiLabs\SiteReviews\Controllers\DashboardController;
 use GeminiLabs\SiteReviews\Controllers\MetaboxController;
 use GeminiLabs\SiteReviews\Database\Cache;
+use GeminiLabs\SiteReviews\Database\PostMeta;
+use GeminiLabs\SiteReviews\Database\ReviewManager;
+use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Metaboxes\AssignedPostsMetabox;
 use GeminiLabs\SiteReviews\Metaboxes\AssignedUsersMetabox;
 use GeminiLabs\SiteReviews\Metaboxes\AuthorMetabox;
@@ -203,6 +206,56 @@ test('the response box carries a nonce of its own', function () {
 
     expect($html)->toContain('Sorry to hear that.')
         ->toContain('_nonce-response');
+});
+
+/*
+ * Decision 3: the response box prints its HTML source exactly (esc_textarea()), and posting that
+ * text back keeps the stored row byte for byte; a changed response stores text-html:a of it.
+ */
+
+/**
+ * The response rows of 9.0 and 8.3.8 the box may show.
+ *
+ * @return string[]
+ */
+function storedResponses(): array
+{
+    return [
+        'Thanks &amp; see you &lt;3 <a href="https://x.test/?a=1&amp;b=2" title="&quot;menu&quot;">our menu</a>',
+        "Line one\nLine two &amp; three",
+        'Tom &amp; Jerry &quot;ok&quot; it&#039;s', // an 8.3.8 row
+        'Tom & Jerry <b>bold</b> <em>fine</em>',
+        'See <a href="https://example.com/?a=1&amp;b=2">the menu</a>',
+        'Great stay &#x1f600; would return',
+    ];
+}
+
+test('the response box shows the stored response as its source, and an edit is stored through its key', function () {
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    foreach (storedResponses() as $stored) {
+        $review = createReview();
+        glsr(PostMeta::class)->set($review->ID, '_response', $stored); // past the key, as a row of any version
+
+        $html = renderedMetabox(glsr(ResponseMetabox::class), get_post($review->ID));
+        preg_match('~<textarea[^>]*name="response"[^>]*>(.*?)</textarea>~s', $html, $box);
+        $shown = html_entity_decode($box[1] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8'); // what a browser shows in the box
+        $sanitized = glsr(Sanitizer::class)->sanitizeTextHtml($stored, 'a');
+        expect($shown)->toBe($sanitized, $stored); // the key's form of the row, as source
+
+        glsr(ReviewManager::class)->updateResponse($review->ID, ['response' => $shown.' edited <script>x()</script>']);
+        expect(get_post_meta($review->ID, '_response', true))->toBe(glsr(Sanitizer::class)->sanitizeTextHtml($shown.' edited <script>x()</script>', 'a'), $stored);
+    }
+});
+
+test('the details box shows a stored answer as it was typed', function () {
+    $review = createReview(['name' => 'Tom & Jerry']);
+    $GLOBALS['post'] = get_post($review->ID);
+    set_current_screen(glsr()->post_type);
+
+    $html = (new MetaboxForm($review, ['editable' => true]))->build();
+    expect($html)->toContain('value="Tom &amp; Jerry"') // esc_attr() of the typed name, so the input shows Tom & Jerry
+        ->and($html)->not->toContain('&amp;amp;');
+    unset($GLOBALS['post']);
 });
 
 test('a pinned review says so in the publish box', function () {

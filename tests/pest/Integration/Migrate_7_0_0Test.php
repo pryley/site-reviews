@@ -22,12 +22,12 @@ use function GeminiLabs\SiteReviews\Tests\withTablesAnswering;
 beforeEach(fn () => resetPluginState());
 
 test('the v5 settings and the cloudflare cache are dropped', function () {
-    update_option(OptionManager::databaseKey(5), ['settings' => ['general' => []]]);
+    update_option(glsr(OptionManager::class)->optionKey(5), ['settings' => ['general' => []]]);
     set_transient(glsr()->prefix.'cloudflare_ips', ['1.2.3.4']);
 
     expect((new Migrate_7_0_0())->run())->toBeTrue();
 
-    expect(get_option(OptionManager::databaseKey(5)))->toBeFalse()
+    expect(get_option(glsr(OptionManager::class)->optionKey(5)))->toBeFalse()
         ->and(get_transient(glsr()->prefix.'cloudflare_ips'))->toBeFalse();
 });
 
@@ -82,23 +82,23 @@ test('a refused ALTER is logged and the database version is not stamped', functi
 test('the migration bookkeeping is taken out of the settings', function () {
     // It moved to an option of its own; left where it was, it would be exported
     // and imported as though it were a setting.
-    $settings = get_option(OptionManager::databaseKey());
+    $settings = get_option(glsr(OptionManager::class)->optionKey());
     $settings['last_migration_run'] = 1600000000;
-    update_option(OptionManager::databaseKey(), $settings);
+    update_option(glsr(OptionManager::class)->optionKey(), $settings);
 
     expect((new Migrate_7_0_0())->run())->toBeTrue();
 
-    expect(get_option(OptionManager::databaseKey()))->not->toHaveKey('last_migration_run');
+    expect(get_option(glsr(OptionManager::class)->optionKey()))->not->toHaveKey('last_migration_run');
 });
 
 test('the notification message tags catch up with the ones the plugin replaces', function () {
-    $settings = get_option(OptionManager::databaseKey());
+    $settings = get_option(glsr(OptionManager::class)->optionKey());
     $settings['settings']['general']['notification_message'] =
         "{review_author}  - {review_ip}\n{review_link}\n{review_content}";
-    update_option(OptionManager::databaseKey(), $settings);
+    update_option(glsr(OptionManager::class)->optionKey(), $settings);
 
     expect((new Migrate_7_0_0())->run())->toBeTrue();
 
-    expect(get_option(OptionManager::databaseKey())['settings']['general']['notification_message'])
+    expect(get_option(glsr(OptionManager::class)->optionKey())['settings']['general']['notification_message'])
         ->toBe("{review_author} ({review_email}) - {review_ip}\n<a href=\"{edit_url}\">Edit Review</a>\n{review_content}");
 });

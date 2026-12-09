@@ -84,6 +84,14 @@ test('a review the lookup never ran against shows nothing at all', function () {
  * The region, which is only meaningful in one country.
  */
 
+test('a looked-up city, region and country are encoded where the tag prints them', function () {
+    $review = reviewFromLocation(['city' => 'Paris <b>x</b> & co', 'country' => 'US', 'region' => 'Ile <i>de</i>']);
+
+    expect(locationTag($review, 'city_region'))->toContain('Paris x &amp; co, Ile de') // the key reads the characters, the print encodes them
+        ->and(locationTag($review, 'country'))->toContain('>US<')
+        ->and(locationTag(reviewFromLocation(['city' => 'x', 'country' => '<svg onload=alert(1)>', 'region' => '']), 'country'))->not->toContain('<svg');
+});
+
 test('a US reviewer is shown their city and state', function () {
     $review = reviewFromLocation(['country' => 'US', 'region' => 'CA', 'city' => 'San Francisco']);
 
@@ -189,6 +197,10 @@ test('a title curls its quotes, and an empty title still reads "No Title"', func
         ->toContain('A &#8220;great&#8221; product');
     expect((new ReviewTitleTag('title'))->handleFor('review', '', $review))
         ->toContain('No Title');
+});
+
+test('a title of 0 prints 0', function () {
+    expect((new ReviewTitleTag('title'))->handleFor('review', '0', createReview()))->toContain('>0<');
 });
 
 test('a review with no response prints nothing, not an empty box', function () {

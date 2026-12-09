@@ -19,6 +19,7 @@ const TESTS = {
     notices: 'notices.mjs',
     plugins: 'plugins.mjs',
     'review-editor': 'review-editor.mjs',
+    'review-text': 'review-text.mjs',
     'reviews-list': 'reviews-list.mjs',
     settings: 'settings.mjs',
     tools: 'tools.mjs',

@@ -67,22 +67,21 @@ test('the tab renders the plugin\'s summary, reviews and form', function () {
         ->toContain('<form');
 });
 
-test('a product keeps its shortcodes and the HTML allowed in a post', function () {
+test('a product\'s own shortcode keeps its markup, and loses what a post can\'t hold', function () {
     $product = wooProduct();
-    createReview(['assigned_posts' => $product->get_id(), 'content' => 'Boils fast.']);
-    $product->update_meta_data('site_reviews', '[site_reviews assigned_posts="post_id" class="my-class" hide="title,rating"]');
-    $product->update_meta_data('site_reviews_summary', '<p class="intro">Hello</p><img src="x" onerror="alert(1)"><script>alert(2)</script>');
+    $markup = '<h2 class="heading">Our reviews</h2><div class="reviews"><span style="color:red">New</span> <a href="/all">All</a> [site_reviews assigned_posts="post_id"]</div>';
+    $product->update_meta_data('site_reviews', $markup.'<img src="x" onerror="alert(1)"><script>alert(2)</script><iframe src="https://e.test"></iframe>'); // as the REST API stores it
     $product->save();
+    createReview(['assigned_posts' => $product->get_id(), 'content' => 'Sturdy, arrived early.']);
     wooSetupProductData($product);
 
     $html = wooRenderedReviewsTab();
 
-    expect($html)
-        ->toContain('Boils fast.')
-        ->toContain('my-class')
-        ->toContain('<p class="intro">Hello</p>')
-        ->not->toContain('onerror');
-    expect($html)->not->toContain('<script>alert(2)');
+    expect($html)->toContain('<h2 class="heading">Our reviews</h2><div class="reviews"><span style="color:red">New</span> <a href="/all">All</a> ')
+        ->toContain('Sturdy, arrived early.')
+        ->and($html)->not->toContain('onerror')
+        ->and($html)->not->toContain('<script>alert')
+        ->and($html)->not->toContain('<iframe');
 });
 
 test('a visitor who has not bought the product sees the verification notice, not the form', function () {

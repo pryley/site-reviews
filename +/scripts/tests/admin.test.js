@@ -48,7 +48,7 @@ test('GLSR.addons holds what an 8.x filter wrote', () => {
 
 test('the admin script has its two modules and no tippy library', () => {
     const { GLSR } = loadAdmin({ compat: false }).window;
-    assert.deepEqual(Object.keys(GLSR.Notice).sort(), ['add', 'error', 'notice'])
+    assert.deepEqual(Object.keys(GLSR.Notice).sort(), ['add', 'error', 'render'])
     assert.deepEqual(Object.keys(GLSR.Rating).sort(), ['destroy', 'init', 'rebuild'])
     assert.equal(GLSR.lib.tippy, undefined)
 });
