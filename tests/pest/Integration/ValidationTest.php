@@ -422,6 +422,17 @@ test('a field the form hides is still limited when it is posted anyway', functio
         ->and($refused->data->errors->title[0])->toBe('This field is too long.');
 });
 
+test('a value the form has no field for is not saved as a custom field', function () {
+    $accepted = $this->submitValues(['_junk' => 'underscored', 'junk' => 'plain', 'custom_more' => 'more']);
+
+    expect($accepted->success)->toBeTrue();
+    $review = glsr_get_review($accepted->data->review->ID);
+    expect($review->custom()->toArray())->toBe([])
+        ->and(get_post_meta($review->ID, '_custom_junk', true))->toBe('')
+        ->and(get_post_meta($review->ID, '_custom__junk', true))->toBe('')
+        ->and(get_post_meta($review->ID, '_custom_more', true))->toBe('');
+});
+
 test('a list is allowed only where the field takes one, with at most one item per option', function () {
     add_filter('site-reviews/config/forms/review-form', fn (array $config) => $config + [
         'topics' => ['label' => 'Topics', 'options' => ['price' => 'Price', 'service' => 'Service', 'staff' => 'Staff'], 'type' => 'checkbox'],
