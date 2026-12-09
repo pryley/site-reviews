@@ -122,7 +122,8 @@ class SendNotification extends AbstractCommand
 
     protected function subject(bool $withPostAssignment = false): string
     {
-        $siteTitle = wp_specialchars_decode(glsr(OptionManager::class)->wp('blogname'), \ENT_QUOTES);
+        // @phpstan-ignore siteReviews.decodedText (the site's title, not a visitor's text)
+        $siteTitle = wp_specialchars_decode(get_bloginfo('name'), \ENT_QUOTES);
         /* translators: %s: star rating */
         $title = sprintf(__('New %s-star review', 'site-reviews'), $this->review->rating);
         if ($withPostAssignment) {

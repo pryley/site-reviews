@@ -8,6 +8,36 @@ rules:
   - GeminiLabs\SiteReviews\PhpStan\SlashedWriteRule
 services:
   -
+    class: GeminiLabs\SiteReviews\PhpStan\DecodedTextRule
+    arguments:
+      attributeFiles: # each writes the value back with set_attribute()
+        - plugin/Helpers/Svg.php
+        - plugin/Integrations/Elementor/Widgets/ElementorWidget.php
+      decodeFiles: # none prints the text in a page without an escape
+        - plugin/Commands/CreateReview.php
+        - plugin/Commands/SendNotification.php
+        - plugin/Controllers/Api/Version1/RestRenderController.php
+        - plugin/Controllers/Api/Version1/RestSearchController.php
+        - plugin/Controllers/Api/Version1/RestShortcodeController.php
+        - plugin/Controllers/EditorController.php
+        - plugin/Controllers/ReviewController.php
+        - plugin/Controllers/UpdateController.php
+        - plugin/Database/Sql.php
+        - plugin/Modules/Avatars/InitialsAvatar.php
+        - plugin/Modules/Discord.php
+        - plugin/Modules/Email.php
+        - plugin/Modules/Html/Excerpt.php
+        - plugin/Modules/Html/HtmlParser.php
+        - plugin/Modules/Html/MetaboxForm.php
+        - plugin/Modules/Html/SettingForm.php
+        - plugin/Modules/Schema.php
+        - plugin/Modules/SystemInfo.php
+        - plugin/Modules/Translation.php
+        - plugin/Modules/Translator.php
+        - plugin/Overrides/ReviewsListTable.php
+        - plugin/Shortcodes/Shortcode.php
+    tags: [phpstan.rules.rule]
+  -
     class: GeminiLabs\SiteReviews\PhpStan\ArrGetAsReturnTypeExtension
     tags: [phpstan.broker.dynamicStaticMethodReturnTypeExtension]
   -
@@ -74,6 +104,7 @@ parameters:
     - vendor/php-stubs/wp-cli-stubs/wp-cli-commands-stubs.php
     - vendor/php-stubs/wp-cli-stubs/wp-cli-i18n-stubs.php
     - vendor/php-stubs/wp-cli-stubs/wp-cli-tools-stubs.php
+    - vendors/symfony/polyfill-mbstring/bootstrap80.php
     - vendors/woocommerce/action-scheduler/functions.php
   universalObjectCratesClasses:
     - GeminiLabs\SiteReviews\Arguments

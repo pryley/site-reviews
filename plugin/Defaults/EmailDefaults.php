@@ -67,6 +67,7 @@ class EmailDefaults extends DefaultsAbstract
             if (empty($email)) {
                 $email = get_bloginfo('admin_email');
             }
+            // @phpstan-ignore siteReviews.decodedText (the site's title, for the From header)
             $from = wp_specialchars_decode(get_bloginfo('name'), \ENT_QUOTES);
             $from = str_replace(['<', '>', "\r", "\n"], '', $from); // these break the From header
             $values['from'] = sprintf('%s <%s>', $from, $email);
