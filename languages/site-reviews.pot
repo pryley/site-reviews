@@ -318,7 +318,7 @@ msgstr ""
 #: plugin/Defaults/RevisionFieldsDefaults.php:11
 #: plugin/Integrations/Bricks/Elements/BricksSiteReviewsSummary.php:42
 #: plugin/Integrations/Elementor/Widgets/ElementorWidget.php:98
-#: plugin/Integrations/GamiPress/Controller.php:134
+#: plugin/Integrations/GamiPress/Controller.php:135
 #: plugin/Integrations/ProfilePress/RatingField.php:24
 #: assets/blocks/site_review/index.js:2
 #: assets/blocks/site_reviews/index.js:4
@@ -332,7 +332,7 @@ msgstr ""
 #: config/forms/metabox-fields.php:18
 #: config/settings.php:777
 #: config/settings.php:792
-#: plugin/Controllers/PrivacyController.php:122
+#: plugin/Controllers/PrivacyController.php:123
 #: plugin/Defaults/PostTypeColumnDefaults.php:15
 #: plugin/Defaults/RevisionFieldsDefaults.php:13
 msgctxt "admin-text"
@@ -342,7 +342,7 @@ msgstr ""
 #: config/forms/metabox-fields.php:22
 #: config/settings.php:778
 #: config/settings.php:793
-#: plugin/Controllers/PrivacyController.php:123
+#: plugin/Controllers/PrivacyController.php:124
 #: plugin/Defaults/PostTypeColumnDefaults.php:16
 #: plugin/Defaults/RevisionFieldsDefaults.php:14
 msgctxt "admin-text"
@@ -350,7 +350,7 @@ msgid "Email"
 msgstr ""
 
 #: config/forms/metabox-fields.php:26
-#: plugin/Controllers/PrivacyController.php:124
+#: plugin/Controllers/PrivacyController.php:125
 #: plugin/Defaults/PostTypeColumnDefaults.php:17
 #: plugin/Defaults/RevisionFieldsDefaults.php:15
 msgctxt "admin-text"
@@ -372,7 +372,7 @@ msgid "Terms"
 msgstr ""
 
 #: config/forms/metabox-fields.php:35
-#: plugin/Controllers/PrivacyController.php:125
+#: plugin/Controllers/PrivacyController.php:126
 msgctxt "admin-text"
 msgid "Terms Accepted"
 msgstr ""
@@ -1440,7 +1440,7 @@ msgstr ""
 
 #: config/settings.php:427
 msgctxt "admin-text"
-msgid "Set the excerpt word length."
+msgid "Set the excerpt length."
 msgstr ""
 
 #. translators: %s: the default fallback text
@@ -1472,7 +1472,7 @@ msgid "Display the fallback text when there are no reviews to display. This can 
 msgstr ""
 
 #: config/settings.php:440
-#: helpers.php:127
+#: helpers.php:128
 #: plugin/Controllers/MenuController.php:183
 msgctxt "admin-text"
 msgid "Strings"
@@ -2281,51 +2281,51 @@ msgctxt "admin-text"
 msgid "Enable this setting to enable debug mode, this will log additional information on the %s page and in the browser console. Turn this on when you troubleshoot a problem and turn it off when you are done."
 msgstr ""
 
-#: helpers.php:109
+#: helpers.php:110
 #: plugin/Controllers/MenuController.php:123
 #: plugin/Controllers/MenuController.php:186
 msgctxt "admin-text"
 msgid "Addons"
 msgstr ""
 
-#: helpers.php:110
+#: helpers.php:111
 #: plugin/Controllers/MenuController.php:121
 msgctxt "admin-text"
 msgid "API"
 msgstr ""
 
-#: helpers.php:111
+#: helpers.php:112
 #: plugin/Controllers/MenuController.php:215
 msgctxt "admin-text"
 msgid "Console"
 msgstr ""
 
-#: helpers.php:112
+#: helpers.php:113
 #: plugin/Controllers/MenuController.php:68
 msgctxt "admin-text"
 msgid "Help & Support"
 msgstr ""
 
-#: helpers.php:113
+#: helpers.php:114
 #: plugin/Commands/DetectIpAddress.php:14
 #: plugin/Controllers/MenuController.php:117
 msgctxt "admin-text"
 msgid "FAQ"
 msgstr ""
 
-#: helpers.php:114
+#: helpers.php:115
 #: plugin/Controllers/MenuController.php:181
 msgctxt "admin-text"
 msgid "Forms"
 msgstr ""
 
-#: helpers.php:115
+#: helpers.php:116
 #: plugin/Controllers/MenuController.php:120
 msgctxt "admin-text"
 msgid "Functions"
 msgstr ""
 
-#: helpers.php:116
+#: helpers.php:117
 #: plugin/Controllers/MenuController.php:179
 #: plugin/Controllers/MenuController.php:213
 #: plugin/Integrations/Avada/Defaults/ControlDefaults.php:46
@@ -2338,26 +2338,26 @@ msgctxt "admin-text"
 msgid "General"
 msgstr ""
 
-#: helpers.php:117
+#: helpers.php:118
 #: plugin/Controllers/MenuController.php:119
 msgctxt "admin-text"
 msgid "Hooks"
 msgstr ""
 
-#: helpers.php:118
+#: helpers.php:119
 #: plugin/Controllers/MenuController.php:122
 #: plugin/Controllers/MenuController.php:184
 msgctxt "admin-text"
 msgid "Integrations"
 msgstr ""
 
-#: helpers.php:119
+#: helpers.php:120
 #: plugin/Controllers/MenuController.php:188
 msgctxt "admin-text"
 msgid "Licenses"
 msgstr ""
 
-#: helpers.php:120
+#: helpers.php:121
 #: plugin/Controllers/MenuController.php:124
 #: plugin/Controllers/MenuController.php:187
 #: views/pages/premium/index.php:33
@@ -2365,9 +2365,9 @@ msgctxt "admin-text"
 msgid "Premium"
 msgstr ""
 
-#: helpers.php:122
+#: helpers.php:123
 #: plugin/Controllers/MenuController.php:180
-#: plugin/Controllers/PrivacyController.php:138
+#: plugin/Controllers/PrivacyController.php:139
 #: plugin/Defaults/PostTypeLabelDefaults.php:29
 #: plugin/Integrations/Elementor/Widgets/ElementorWidget.php:95
 #: plugin/Integrations/SureCart/Controllers/ProductController.php:158
@@ -2377,13 +2377,13 @@ msgctxt "admin-text"
 msgid "Reviews"
 msgstr ""
 
-#: helpers.php:123
+#: helpers.php:124
 #: plugin/Controllers/MenuController.php:214
 msgctxt "admin-text"
 msgid "Scheduled Actions"
 msgstr ""
 
-#: helpers.php:124
+#: helpers.php:125
 #: plugin/Controllers/MenuController.php:182
 #: plugin/Integrations/Breakdance/Transformer.php:132
 #: plugin/Integrations/Bricks/Controller.php:37
@@ -2393,7 +2393,7 @@ msgctxt "admin-text"
 msgid "Schema"
 msgstr ""
 
-#: helpers.php:125
+#: helpers.php:126
 #: plugin/Addons/Controller.php:45
 #: plugin/Controllers/AdminController.php:67
 #: plugin/Controllers/MenuController.php:66
@@ -2405,13 +2405,13 @@ msgctxt "admin-text"
 msgid "Settings"
 msgstr ""
 
-#: helpers.php:126
+#: helpers.php:127
 #: plugin/Controllers/MenuController.php:118
 msgctxt "admin-text"
 msgid "Shortcodes"
 msgstr ""
 
-#: helpers.php:128
+#: helpers.php:129
 #: plugin/Addons/Controller.php:274
 #: plugin/Controllers/MenuController.php:116
 #: plugin/Controllers/WelcomeController.php:66
@@ -2419,71 +2419,71 @@ msgctxt "admin-text"
 msgid "Support"
 msgstr ""
 
-#: helpers.php:130
+#: helpers.php:131
 #: plugin/Controllers/MenuController.php:216
 msgctxt "admin-text"
 msgid "System Info"
 msgstr ""
 
-#: helpers.php:131
+#: helpers.php:132
 #: plugin/Controllers/MenuController.php:67
 msgctxt "admin-text"
 msgid "Tools"
 msgstr ""
 
-#: helpers.php:145
+#: helpers.php:146
 msgctxt "admin-text"
 msgid "All Reviews"
 msgstr ""
 
-#: helpers.php:269
+#: helpers.php:270
 msgctxt "admin-text"
 msgid "License Keys"
 msgstr ""
 
-#: helpers.php:270
+#: helpers.php:271
 msgctxt "admin-text"
 msgid "Review Actions"
 msgstr ""
 
-#: helpers.php:271
+#: helpers.php:272
 msgctxt "admin-text"
 msgid "Review Alerts"
 msgstr ""
 
-#: helpers.php:272
+#: helpers.php:273
 msgctxt "admin-text"
 msgid "Review Authors"
 msgstr ""
 
-#: helpers.php:273
+#: helpers.php:274
 msgctxt "admin-text"
 msgid "Review Filters"
 msgstr ""
 
-#: helpers.php:274
+#: helpers.php:275
 msgctxt "admin-text"
 msgid "Review Forms"
 msgstr ""
 
-#: helpers.php:275
+#: helpers.php:276
 msgctxt "admin-text"
 msgid "Review Images"
 msgstr ""
 
-#: helpers.php:276
+#: helpers.php:277
 msgctxt "admin-text"
 msgid "Review Notifications"
 msgstr ""
 
-#: helpers.php:277
+#: helpers.php:278
 #: plugin/Licensing/LicenseRow.php:161
 #: views/partials/settings/premium-license.php:4
 msgctxt "admin-text"
 msgid "Site Reviews Premium"
 msgstr ""
 
-#: helpers.php:278
+#: helpers.php:279
 msgctxt "admin-text"
 msgid "Review Themes"
 msgstr ""
@@ -2500,20 +2500,20 @@ msgctxt "admin-text"
 msgid "Visit premium customer support"
 msgstr ""
 
-#: plugin/Addons/UpdateNotice.php:73
-#: plugin/Addons/UpdateNotice.php:103
+#: plugin/Addons/UpdateNotice.php:74
+#: plugin/Addons/UpdateNotice.php:104
 msgctxt "admin-text"
 msgid "license key"
 msgstr ""
 
 #. translators: %s: link with the text "license key"
-#: plugin/Addons/UpdateNotice.php:75
+#: plugin/Addons/UpdateNotice.php:76
 #, php-format
 msgctxt "admin-text"
 msgid "A valid %s is required to update this plugin."
 msgstr ""
 
-#: plugin/Addons/UpdateNotice.php:79
+#: plugin/Addons/UpdateNotice.php:80
 #: plugin/Licensing/Commands/ValidateLicenseKeys.php:64
 #: plugin/Licensing/LicenseRow.php:279
 msgctxt "admin-text"
@@ -2521,58 +2521,58 @@ msgid "contact support"
 msgstr ""
 
 #. translators: %s: link with the text "contact support"
-#: plugin/Addons/UpdateNotice.php:81
+#: plugin/Addons/UpdateNotice.php:82
 #, php-format
 msgctxt "admin-text"
 msgid "Your license has been disabled. Please %s to update this plugin."
 msgstr ""
 
-#: plugin/Addons/UpdateNotice.php:85
+#: plugin/Addons/UpdateNotice.php:86
 msgctxt "admin-text"
 msgid "Renew it"
 msgstr ""
 
 #. translators: %s: link with the text "Renew it"
-#: plugin/Addons/UpdateNotice.php:87
+#: plugin/Addons/UpdateNotice.php:88
 #, php-format
 msgctxt "admin-text"
 msgid "Your license has expired. %s to update this plugin."
 msgstr ""
 
-#: plugin/Addons/UpdateNotice.php:91
-#: plugin/Addons/UpdateNotice.php:97
+#: plugin/Addons/UpdateNotice.php:92
+#: plugin/Addons/UpdateNotice.php:98
 msgctxt "admin-text"
 msgid "Check it"
 msgstr ""
 
 #. translators: %s: link with the text "Check it"
-#: plugin/Addons/UpdateNotice.php:93
+#: plugin/Addons/UpdateNotice.php:94
 #, php-format
 msgctxt "admin-text"
 msgid "Your license key was not recognized. %s to update this plugin."
 msgstr ""
 
 #. translators: %s: link with the text "Check it"
-#: plugin/Addons/UpdateNotice.php:99
+#: plugin/Addons/UpdateNotice.php:100
 #, php-format
 msgctxt "admin-text"
 msgid "Your license key is for a different plugin. %s to update this plugin."
 msgstr ""
 
 #. translators: %s: link with the text "license key"
-#: plugin/Addons/UpdateNotice.php:105
+#: plugin/Addons/UpdateNotice.php:106
 #, php-format
 msgctxt "admin-text"
 msgid "Enter your %s to update this plugin."
 msgstr ""
 
-#: plugin/Addons/UpdateNotice.php:109
+#: plugin/Addons/UpdateNotice.php:110
 msgctxt "admin-text"
 msgid "Activate it"
 msgstr ""
 
 #. translators: %s: link with the text "Activate it"
-#: plugin/Addons/UpdateNotice.php:111
+#: plugin/Addons/UpdateNotice.php:112
 #, php-format
 msgctxt "admin-text"
 msgid "Your license is not activated for this site. %s to update this plugin."
@@ -2594,7 +2594,7 @@ msgid "Something went wrong, check the %s page for errors."
 msgstr ""
 
 #. translators: %1$s: opening link tag to edit the review, %2$s: closing link tag
-#: plugin/Commands/ApproveReview.php:49
+#: plugin/Commands/ApproveReview.php:44
 #, php-format
 msgctxt "admin-text"
 msgid "The %1$sreview%2$s was approved successfully."
@@ -2667,17 +2667,17 @@ msgctxt "admin-text"
 msgid "The <code>%s</code> table was successfully converted to InnoDB."
 msgstr ""
 
-#: plugin/Commands/CreateReview.php:226
+#: plugin/Commands/CreateReview.php:274
 #: views/pages/documentation/support/common-problems-and-solutions.php:94
 msgid "Your review could not be submitted and the error has been logged. Please notify the site administrator."
 msgstr ""
 
-#: plugin/Commands/CreateReview.php:230
+#: plugin/Commands/CreateReview.php:278
 #: plugin/Controllers/PublicController.php:82
 msgid "Your review has been submitted!"
 msgstr ""
 
-#: plugin/Commands/CreateReview.php:231
+#: plugin/Commands/CreateReview.php:279
 #: plugin/Controllers/PublicController.php:83
 msgid "Your review has been submitted and is pending approval."
 msgstr ""
@@ -2717,146 +2717,146 @@ msgctxt "admin-text"
 msgid "The %1$s header is ignored because this request came from %2$s which is not in Trusted Proxies."
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:67
+#: plugin/Commands/DownloadCsvTemplate.php:66
 msgctxt "admin-text"
 msgid "The Post ID or \"post_type:slug\" of the page that the review is assigned to (separate multiple values with a comma)"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:68
+#: plugin/Commands/DownloadCsvTemplate.php:67
 msgctxt "admin-text"
 msgid "The Term ID or \"slug\" of the category that the review is assigned to (separate multiple values with a comma)"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:69
+#: plugin/Commands/DownloadCsvTemplate.php:68
 msgctxt "admin-text"
 msgid "The User ID or \"username\" of the user that the review is assigned to (separate multiple values with a comma)"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:70
+#: plugin/Commands/DownloadCsvTemplate.php:69
 msgctxt "admin-text"
 msgid "The User ID or \"username\" of the reviewer"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:71
+#: plugin/Commands/DownloadCsvTemplate.php:70
 msgctxt "admin-text"
 msgid "The avatar URL of the reviewer"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:72
+#: plugin/Commands/DownloadCsvTemplate.php:71
 msgctxt "admin-text"
 msgid "The review text"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:73
+#: plugin/Commands/DownloadCsvTemplate.php:72
 msgctxt "admin-text"
 msgid "The review date"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:74
+#: plugin/Commands/DownloadCsvTemplate.php:73
 msgctxt "admin-text"
 msgid "The review GMT date"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:75
+#: plugin/Commands/DownloadCsvTemplate.php:74
 msgctxt "admin-text"
 msgid "The reviewer's email"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:76
+#: plugin/Commands/DownloadCsvTemplate.php:75
 msgctxt "admin-text"
 msgid "The city name"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:77
+#: plugin/Commands/DownloadCsvTemplate.php:76
 msgctxt "admin-text"
 msgid "The two-letter continent code"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:78
+#: plugin/Commands/DownloadCsvTemplate.php:77
 msgctxt "admin-text"
 msgid "The two-letter country code (ISO 3166-1 alpha-2)"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:79
+#: plugin/Commands/DownloadCsvTemplate.php:78
 msgctxt "admin-text"
 msgid "The region/state short code (FIPS or ISO)"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:80
+#: plugin/Commands/DownloadCsvTemplate.php:79
 msgctxt "admin-text"
 msgid "The IP address of the reviewer"
 msgstr ""
 
 #. translators: %1$s: TRUE, %2$s: FALSE
+#: plugin/Commands/DownloadCsvTemplate.php:81
 #: plugin/Commands/DownloadCsvTemplate.php:82
 #: plugin/Commands/DownloadCsvTemplate.php:83
-#: plugin/Commands/DownloadCsvTemplate.php:84
-#: plugin/Commands/DownloadCsvTemplate.php:89
+#: plugin/Commands/DownloadCsvTemplate.php:88
 #, php-format
 msgctxt "admin-text"
 msgid "%1$s or %2$s"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:85
+#: plugin/Commands/DownloadCsvTemplate.php:84
 msgctxt "admin-text"
 msgid "The reviewer's name"
 msgstr ""
 
 #. translators: %1$d: minimum rating, %2$d: maximum rating
-#: plugin/Commands/DownloadCsvTemplate.php:87
+#: plugin/Commands/DownloadCsvTemplate.php:86
 #, php-format
 msgctxt "admin-text"
 msgid "A number from %1$d-%2$d"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:88
+#: plugin/Commands/DownloadCsvTemplate.php:87
 msgctxt "admin-text"
 msgid "The review response"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:90
+#: plugin/Commands/DownloadCsvTemplate.php:89
 msgctxt "admin-text"
 msgid "The title of the review"
 msgstr ""
 
 #. translators: %s: link to the DeepL supported languages
-#: plugin/Commands/DownloadCsvTemplate.php:94
+#: plugin/Commands/DownloadCsvTemplate.php:93
 #, php-format
 msgctxt "admin-text"
 msgid "The ISO 639-1 language code of the review. See %s for a list of all supported languages."
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:95
+#: plugin/Commands/DownloadCsvTemplate.php:94
 msgctxt "admin-text"
 msgid "The number of times the review was upvoted."
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:98
+#: plugin/Commands/DownloadCsvTemplate.php:97
 msgctxt "admin-text"
 msgid "The value of a custom review field (replace the asterisk <code>*</code> of the column name with the name of your custom field)."
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:99
+#: plugin/Commands/DownloadCsvTemplate.php:98
 msgctxt "admin-text"
 msgid "The Post ID or slug of the Review Form used to submit the review"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:102
+#: plugin/Commands/DownloadCsvTemplate.php:101
 msgctxt "admin-text"
 msgid "The URLs of the review images (separate multiple URLs with a pipe \"|\" character or comma)"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:105
+#: plugin/Commands/DownloadCsvTemplate.php:104
 msgctxt "admin-text"
 msgid "The lowercase name of the platform that the review was exported from (only use this if the review was exported from another review platform, i.e. google, tripadvisor, etc.)"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:106
+#: plugin/Commands/DownloadCsvTemplate.php:105
 msgctxt "admin-text"
 msgid "The review URL (only use this if the review was exported from another review platform, i.e. google, tripadvisor, etc.)"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:117
+#: plugin/Commands/DownloadCsvTemplate.php:116
 #: plugin/Controllers/ListTableColumns/ColumnValueResponse.php:14
 #: plugin/Integrations/Avada/Transformer.php:47
 #: plugin/Integrations/Elementor/Controls/MultiSwitcher.php:53
@@ -2873,7 +2873,7 @@ msgctxt "admin-text"
 msgid "Yes"
 msgstr ""
 
-#: plugin/Commands/DownloadCsvTemplate.php:118
+#: plugin/Commands/DownloadCsvTemplate.php:117
 #: plugin/Controllers/ListTableColumns/ColumnValueResponse.php:13
 #: plugin/Integrations/Avada/Transformer.php:46
 #: plugin/Integrations/Elementor/Controls/MultiSwitcher.php:52
@@ -2890,7 +2890,7 @@ msgid "No"
 msgstr ""
 
 #. translators: %s: link to the addon page
-#: plugin/Commands/DownloadCsvTemplate.php:122
+#: plugin/Commands/DownloadCsvTemplate.php:121
 #, php-format
 msgctxt "link to addon page (admin-text)"
 msgid "%s required."
@@ -2958,7 +2958,7 @@ msgid "Site Reviews was unable to fetch the System Info because your server thre
 msgstr ""
 
 #: plugin/Commands/EnqueueAdminAssets.php:44
-#: plugin/Controllers/Api/Version1/RestPluginController.php:172
+#: plugin/Controllers/Api/Version1/RestPluginController.php:173
 msgctxt "admin-text"
 msgid "Unable to fetch the System Info."
 msgstr ""
@@ -3088,104 +3088,117 @@ msgctxt "admin-text"
 msgid "One or more warnings were triggered during import: %s"
 msgstr ""
 
-#: plugin/Commands/ImportSettings.php:27
+#: plugin/Commands/ImportSettings.php:31
 msgctxt "admin-text"
 msgid "Settings imported."
 msgstr ""
 
-#: plugin/Commands/MigratePlugin.php:24
+#. translators: %s: the labels of the settings
+#: plugin/Commands/ImportSettings.php:55
+#, php-format
+msgctxt "admin-text"
+msgid "The file could not be imported. These settings are too long: %s"
+msgstr ""
+
+#: plugin/Commands/MigratePlugin.php:25
 msgctxt "admin-text"
 msgid "You do not have permission to migrate the plugin."
 msgstr ""
 
-#. translators: %s: link to reload the page
-#: plugin/Commands/MigratePlugin.php:35
-#, php-format
-msgctxt "admin-text"
-msgid "All plugin migrations have been run successfully, please %s the page."
-msgstr ""
-
-#: plugin/Commands/MigratePlugin.php:36
-#: plugin/Commands/MigratePlugin.php:43
+#: plugin/Commands/MigratePlugin.php:33
 msgctxt "(admin-text) e.g. please reload the page"
 msgid "reload"
 msgstr ""
 
 #. translators: %s: link to reload the page
-#: plugin/Commands/MigratePlugin.php:42
+#: plugin/Commands/MigratePlugin.php:40
+#, php-format
+msgctxt "admin-text"
+msgid "All plugin migrations have been run successfully, please %s the page."
+msgstr ""
+
+#. translators: %s: link to reload the page
+#: plugin/Commands/MigratePlugin.php:47
 #, php-format
 msgctxt "admin-text"
 msgid "The plugin has been migrated sucessfully, please %s the page."
 msgstr ""
 
-#: plugin/Commands/ProcessCsvFile.php:82
+#: plugin/Commands/ProcessCsvFile.php:96
 msgctxt "admin-text"
 msgid "Another import is already running. Please try again in a couple of minutes."
 msgstr ""
 
-#: plugin/Commands/ProcessCsvFile.php:128
+#: plugin/Commands/ProcessCsvFile.php:142
 msgctxt "admin-text"
 msgid "The CSV file could not be imported. Please verify the following details and try again:"
 msgstr ""
 
-#: plugin/Commands/ProcessCsvFile.php:148
+#: plugin/Commands/ProcessCsvFile.php:161
 msgctxt "admin-text"
 msgid "Duplicate row"
 msgstr ""
 
-#: plugin/Commands/ProcessCsvFile.php:160
+#: plugin/Commands/ProcessCsvFile.php:173
 msgctxt "admin-text"
 msgid "Unable to process a row in the CSV document:"
 msgstr ""
 
-#: plugin/Commands/ProcessCsvFile.php:165
+#: plugin/Commands/ProcessCsvFile.php:178
 msgctxt "admin-text"
 msgid "Does the CSV file include all required columns?"
 msgstr ""
 
-#: plugin/Commands/ProcessCsvFile.php:166
+#: plugin/Commands/ProcessCsvFile.php:179
 msgctxt "admin-text"
 msgid "Have you named all of the columns in the CSV file?"
 msgstr ""
 
-#: plugin/Commands/ProcessCsvFile.php:167
+#: plugin/Commands/ProcessCsvFile.php:180
 msgctxt "admin-text"
 msgid "Have you removed all empty columns from the CSV file?"
 msgstr ""
 
-#: plugin/Commands/ProcessCsvFile.php:168
+#: plugin/Commands/ProcessCsvFile.php:181
 msgctxt "admin-text"
 msgid "Have you selected the correct delimiter?"
 msgstr ""
 
-#: plugin/Commands/ProcessCsvFile.php:169
+#: plugin/Commands/ProcessCsvFile.php:182
 msgctxt "admin-text"
 msgid "Is the CSV file encoded as UTF-8?"
 msgstr ""
 
-#: plugin/Commands/ProcessCsvFile.php:188
+#: plugin/Commands/ProcessCsvFile.php:202
 msgctxt "admin-text"
 msgid "Cannot detect the delimiter used in the CSV file (supported delimiters are comma and semicolon)."
 msgstr ""
 
 #. translators: %s: detected mime type
-#: plugin/Commands/ProcessCsvFile.php:228
+#: plugin/Commands/ProcessCsvFile.php:242
 #, php-format
 msgctxt "admin-text"
 msgid "The import file does not look like a valid CSV file (detected: %s). If this is incorrect, make sure that your server is configured to detect mime types."
 msgstr ""
 
-#: plugin/Commands/ProcessCsvFile.php:247
+#. translators: %s: column name
+#: plugin/Commands/ProcessCsvFile.php:259
+#, php-format
+msgctxt "admin-text"
+msgid "The %s is too long"
+msgstr ""
+
+#: plugin/Commands/ProcessCsvFile.php:276
 msgctxt "admin-text"
 msgid "Incorrect date format"
 msgstr ""
 
-#: plugin/Commands/ProcessCsvFile.php:248
+#: plugin/Commands/ProcessCsvFile.php:277
 msgctxt "admin-text"
 msgid "Empty or invalid rating"
 msgstr ""
 
-#: plugin/Commands/RegisterUserMeta.php:16
+#: plugin/Commands/RegisterUserMeta.php:17
 msgctxt "admin-text"
 msgid "The filters shown above the reviews table."
 msgstr ""
@@ -3226,13 +3239,13 @@ msgid "The assigned meta values have been reset."
 msgstr ""
 
 #. translators: %s: star rating
-#: plugin/Commands/SendNotification.php:117
+#: plugin/Commands/SendNotification.php:128
 #, php-format
 msgid "New %s-star review"
 msgstr ""
 
 #. translators: %1$s: star rating, %2$s: assigned post titles
-#: plugin/Commands/SendNotification.php:122
+#: plugin/Commands/SendNotification.php:133
 #, php-format
 msgid "New %1$s-star review of %2$s"
 msgstr ""
@@ -3284,7 +3297,7 @@ msgctxt "admin-text"
 msgid "Review unpinned."
 msgstr ""
 
-#: plugin/Commands/ToggleStatus.php:66
+#: plugin/Commands/ToggleStatus.php:62
 #: views/partials/editor/pinned.php:9
 #: views/partials/editor/verified.php:10
 msgctxt "admin-text"
@@ -3292,7 +3305,7 @@ msgid "Edit"
 msgstr ""
 
 #. translators: %s: number of approved reviews
-#: plugin/Commands/ToggleStatus.php:79
+#: plugin/Commands/ToggleStatus.php:75
 #: plugin/Controllers/TranslationController.php:153
 #, php-format
 msgctxt "admin-text"
@@ -3302,7 +3315,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of unapproved reviews
-#: plugin/Commands/ToggleStatus.php:88
+#: plugin/Commands/ToggleStatus.php:84
 #: plugin/Controllers/TranslationController.php:149
 #, php-format
 msgctxt "admin-text"
@@ -3322,19 +3335,19 @@ msgid "Review unverified."
 msgstr ""
 
 #. translators: %s: the missing placeholder tag
-#: plugin/Commands/ValidateSettings.php:129
+#: plugin/Commands/ValidateSettings.php:122
 #, php-format
 msgctxt "admin-text"
 msgid "You forgot to include the %s placeholder tags in your Custom Text."
 msgstr ""
 
-#: plugin/Compat/Controllers/AjaxController.php:65
-#: plugin/Controllers/Api/Version1/RestRenderController.php:103
+#: plugin/Compat/Controllers/V9Controller.php:75
+#: plugin/Controllers/Api/Version1/RestRenderController.php:109
 msgid "Thank you, your review has been verified."
 msgstr ""
 
-#: plugin/Compat/Controllers/AjaxController.php:66
-#: plugin/Controllers/Api/Version1/RestRenderController.php:104
+#: plugin/Compat/Controllers/V9Controller.php:76
+#: plugin/Controllers/Api/Version1/RestRenderController.php:110
 msgid "Thank you, your review has been verified and is awaiting approval."
 msgstr ""
 
@@ -3372,145 +3385,155 @@ msgctxt "admin-text"
 msgid "Import"
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/AbstractRestController.php:62
+#: plugin/Controllers/Api/Version1/AbstractRestController.php:61
 #: plugin/Router.php:243
 #: views/pages/documentation/support/common-problems-and-solutions.php:62
 msgid "The form could not be submitted. Please notify the site administrator."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/AbstractRestController.php:80
-#: plugin/Controllers/Api/Version1/RestPluginController.php:61
+#: plugin/Controllers/Api/Version1/AbstractRestController.php:79
+#: plugin/Controllers/Api/Version1/RestPluginController.php:62
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:13
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:13
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:14
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:14
 msgctxt "admin-text"
 msgid "Limit result set to reviews published after a given ISO8601 compliant date."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:19
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:19
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:21
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:21
 msgctxt "admin-text"
 msgid "Limit result set to reviews assigned to specific posts of any public post type."
 msgstr ""
 
 #. translators: %s: taxonomy name
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:28
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:27
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:32
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:31
 #, php-format
 msgctxt "admin-text"
 msgid "Limit result set to reviews assigned to specific terms in the %s taxonomy."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:36
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:35
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:42
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:41
 msgctxt "admin-text"
 msgid "Limit result set to reviews assigned to specific users."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:43
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:42
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:51
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:50
 msgctxt "admin-text"
 msgid "Limit result set to reviews published before a given ISO8601 compliant date."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:48
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:47
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:57
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:56
 msgctxt "admin-text"
 msgid "Limit result set to reviews published on a given ISO8601 compliant date."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:53
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:52
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:63
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:62
 msgctxt "admin-text"
 msgid "Limit result set to reviews containing a given email address."
-msgstr ""
-
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:59
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:58
-msgctxt "admin-text"
-msgid "Ensure result set excludes specific review IDs."
-msgstr ""
-
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:65
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:64
-msgctxt "admin-text"
-msgid "Limit result set to specific review IDs."
 msgstr ""
 
 #: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:70
 #: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:69
 msgctxt "admin-text"
+msgid "Ensure result set excludes specific review IDs."
+msgstr ""
+
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:77
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:76
+msgctxt "admin-text"
+msgid "Limit result set to specific review IDs."
+msgstr ""
+
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:83
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:82
+msgctxt "admin-text"
 msgid "Limit result set to reviews submitted from a given IP address."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:75
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:89
 msgctxt "admin-text"
 msgid "Offset the result set by a specific number of items."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:80
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:94
 msgctxt "admin-text"
 msgid "Order sort attribute ascending or descending."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:86
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:100
 msgctxt "admin-text"
 msgid "Sort collection by object attribute."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:92
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:106
 msgctxt "admin-text"
 msgid "Current page of the collection."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:99
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:113
 msgctxt "admin-text"
 msgid "Maximum number of items to be returned in result set."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:108
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:76
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:122
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:90
 msgctxt "admin-text"
 msgid "Limit result set to reviews containing a given minimum rating."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:115
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:83
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:129
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:97
 msgctxt "admin-text"
 msgid "Limit result set to reviews containing a given status."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:120
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:88
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:134
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:102
 msgctxt "admin-text"
 msgid "Limit result set to reviews submitted with terms accepted."
-msgstr ""
-
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:124
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:92
-msgctxt "admin-text"
-msgid "Limit result set to reviews containing a given review type."
-msgstr ""
-
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:130
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:98
-msgctxt "admin-text"
-msgid "Limit result set to reviews authored by specific users."
 msgstr ""
 
 #: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:138
 #: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:106
 msgctxt "admin-text"
+msgid "Limit result set to reviews containing a given review type."
+msgstr ""
+
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:144
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:112
+msgctxt "admin-text"
+msgid "Limit result set to reviews authored by specific users."
+msgstr ""
+
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:154
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:122
+msgctxt "admin-text"
 msgid "Ensure result set excludes reviews authored by specific users."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:145
-#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:113
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:163
+#: plugin/Controllers/Api/Version1/Parameters/SummaryParameters.php:131
 msgctxt "admin-text"
 msgid "Limit result set to verified status."
+msgstr ""
+
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:180
+msgctxt "admin-text"
+msgid "The parts to hide in the rendered HTML, joined by commas."
+msgstr ""
+
+#: plugin/Controllers/Api/Version1/Parameters/ReviewParameters.php:187
+msgctxt "admin-text"
+msgid "Whether to answer with the rendered HTML instead of the data."
 msgstr ""
 
 #: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:19
@@ -3537,8 +3560,8 @@ msgstr ""
 #: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:46
 #: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:69
 #: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:122
-#: plugin/Controllers/Api/Version1/RestReviewPartsController.php:35
-#: plugin/Controllers/Api/Version1/RestReviewPartsController.php:47
+#: plugin/Controllers/Api/Version1/RestReviewPartsController.php:36
+#: plugin/Controllers/Api/Version1/RestReviewPartsController.php:48
 msgctxt "admin-text"
 msgid "Invalid review ID."
 msgstr ""
@@ -3579,48 +3602,48 @@ msgctxt "admin-text"
 msgid "Sorry, you are not allowed to update the review as this user."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestPluginController.php:64
+#: plugin/Controllers/Api/Version1/RestPluginController.php:65
 msgctxt "admin-text"
 msgid "Invalid notice."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestPluginController.php:84
+#: plugin/Controllers/Api/Version1/RestPluginController.php:85
 msgctxt "admin-text"
 msgid "You do not have permission to rollback the plugin."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestPluginController.php:90
+#: plugin/Controllers/Api/Version1/RestPluginController.php:91
 #: views/pages/tools/general/rollback-plugin.php:21
 msgctxt "admin-text"
 msgid "Rollback is unavailable because the Site Reviews folder is a git repository."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestPluginController.php:153
+#: plugin/Controllers/Api/Version1/RestPluginController.php:154
 msgctxt "admin-text"
 msgid "Console reloaded."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestPluginController.php:346
+#: plugin/Controllers/Api/Version1/RestPluginController.php:355
 msgctxt "admin-text"
 msgid "reload the page"
 msgstr ""
 
 #. translators: %s: a link with the text "reload the page"
-#: plugin/Controllers/Api/Version1/RestPluginController.php:350
+#: plugin/Controllers/Api/Version1/RestPluginController.php:359
 #, php-format
 msgctxt "admin-text"
 msgid "The permissions have been repaired, please %s for them to take effect."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestRenderController.php:80
+#: plugin/Controllers/Api/Version1/RestRenderController.php:85
 msgid "The review verification token is invalid."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestRenderController.php:87
+#: plugin/Controllers/Api/Version1/RestRenderController.php:92
 msgid "The review does not exist."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestReviewController.php:38
+#: plugin/Controllers/Api/Version1/RestReviewController.php:39
 msgctxt "admin-text"
 msgid "Review creation failed, please check the Site Reviews console log for more details."
 msgstr ""
@@ -3663,34 +3686,34 @@ msgctxt "admin-text"
 msgid "Review update failed, please check the Site Reviews console log for more details."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestReviewPartsController.php:71
+#: plugin/Controllers/Api/Version1/RestReviewPartsController.php:72
 msgctxt "admin-text"
 msgid "Verification is not enabled on this site."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestReviewPartsController.php:90
+#: plugin/Controllers/Api/Version1/RestReviewPartsController.php:91
 msgctxt "admin-text"
 msgid "Nothing can be imported from this source."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestReviewPartsController.php:100
+#: plugin/Controllers/Api/Version1/RestReviewPartsController.php:101
 msgctxt "admin-text"
 msgid "The import failed."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestReviewPartsController.php:262
+#: plugin/Controllers/Api/Version1/RestReviewPartsController.php:264
 msgctxt "admin-text"
 msgid "The status could not be changed."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestSearchController.php:97
+#: plugin/Controllers/Api/Version1/RestSearchController.php:102
 #: plugin/Database.php:247
 #: plugin/Database/Search/SearchPosts.php:23
 msgctxt "admin-text"
 msgid "(no title)"
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestShortcodeController.php:25
+#: plugin/Controllers/Api/Version1/RestShortcodeController.php:27
 msgctxt "admin-text"
 msgid "Invalid shortcode."
 msgstr ""
@@ -3700,164 +3723,164 @@ msgctxt "admin-text"
 msgid "Sorry, you are not allowed to view rating summaries."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:32
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:34
 msgctxt "admin-text"
 msgid "The current user can publish this review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:46
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:48
 msgctxt "admin-text"
 msgid "The current user can post unfiltered HTML markup and JavaScript."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:59
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:61
 msgctxt "admin-text"
 msgid "The current user can change the author on this review."
 msgstr ""
 
 #. translators: %s: taxonomy name
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:73
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:75
 #, php-format
 msgctxt "admin-text"
 msgid "The current user can assign terms in the %s taxonomy."
 msgstr ""
 
 #. translators: %s: taxonomy name
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:88
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:90
 #, php-format
 msgctxt "admin-text"
 msgid "The current user can create terms in the %s taxonomy."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:119
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:121
 msgctxt "admin-text"
 msgid "The posts assigned to the review of any public post type."
 msgstr ""
 
 #. translators: %s: taxonomy name
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:128
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:132
 #, php-format
 msgctxt "admin-text"
 msgid "The terms assigned to the review in the %s taxonomy."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:136
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:142
 msgctxt "admin-text"
 msgid "The users assigned to the review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:144
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:152
 msgctxt "admin-text"
 msgid "The ID for the author of the review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:149
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:157
 msgctxt "admin-text"
 msgid "The avatar of the person who submitted the review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:154
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:163
 msgctxt "admin-text"
 msgid "The content of the review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:163
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:173
 msgctxt "admin-text"
 msgid "Custom fields."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:168
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:179
 msgctxt "admin-text"
 msgid "The date the review was published."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:174
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:186
 msgctxt "admin-text"
 msgid "The date the review was published, in the site's timezone."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:180
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:193
 msgctxt "admin-text"
 msgid "The email of the person who submitted the review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:185
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:199
 msgctxt "admin-text"
 msgid "Unique identifier for the review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:191
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:205
 msgctxt "admin-text"
 msgid "The IP address of the person who submitted the review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:197
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:212
 msgctxt "admin-text"
 msgid "If the review has an approved status."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:203
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:218
 msgctxt "admin-text"
 msgid "If the review has been modified."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:209
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:224
 msgctxt "admin-text"
 msgid "If the review has been pinned."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:214
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:229
 msgctxt "admin-text"
 msgid "If the review has been verified."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:220
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:235
 msgctxt "admin-text"
 msgid "The date the review was last modified, in the site's timezone."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:227
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:242
 msgctxt "admin-text"
 msgid "The date the review was last modified, as GMT."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:234
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:249
 msgctxt "admin-text"
 msgid "The name of the person who submitted the review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:239
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:255
 msgctxt "admin-text"
 msgid "The rating of the review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:244
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:260
 msgctxt "admin-text"
 msgid "The response given to the review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:249
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:266
 msgctxt "admin-text"
 msgid "The popularity score of the review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:254
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:271
 msgctxt "admin-text"
 msgid "If the terms were accepted when the review was submitted."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:259
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:276
 #: plugin/Defaults/ReviewTagsDefaults.php:173
 msgctxt "admin-text"
 msgid "The title of the review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:264
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:282
 msgctxt "admin-text"
 msgid "Type of Review for the object."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:270
+#: plugin/Controllers/Api/Version1/Schema/ReviewSchema.php:288
 msgctxt "admin-text"
 msgid "The external URL of the review when the review source is from a third-party."
 msgstr ""
@@ -3887,7 +3910,7 @@ msgctxt "admin-text"
 msgid "The total number of reviews for each rating level from zero to maximum rating."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Schema/SummarySchema.php:55
+#: plugin/Controllers/Api/Version1/Schema/SummarySchema.php:56
 msgctxt "admin-text"
 msgid "The total number of reviews used to calculate the average."
 msgstr ""
@@ -3948,7 +3971,7 @@ msgid "Other Reason"
 msgstr ""
 
 #. translators: %s: the review type
-#: plugin/Controllers/EditorController.php:109
+#: plugin/Controllers/EditorController.php:156
 #, php-format
 msgctxt "admin-text"
 msgid "Publicly responding to third-party %s reviews is disabled."
@@ -4082,7 +4105,7 @@ msgid "%s star rating"
 msgstr ""
 
 #: plugin/Controllers/ListTableColumns/ColumnFilterRating.php:32
-#: plugin/Integrations/GamiPress/Controller.php:298
+#: plugin/Integrations/GamiPress/Controller.php:299
 msgctxt "admin-text"
 msgid "Any rating"
 msgstr ""
@@ -4126,69 +4149,79 @@ msgid "Unknown"
 msgstr ""
 
 #. translators: %s: user's name
-#: plugin/Controllers/ListTableController.php:38
-#: plugin/Controllers/ListTableController.php:53
+#: plugin/Controllers/ListTableController.php:39
+#: plugin/Controllers/ListTableController.php:54
 #, php-format
 msgctxt "admin-text"
 msgid "%s is currently editing"
 msgstr ""
 
-#: plugin/Controllers/ListTableController.php:88
+#: plugin/Controllers/ListTableController.php:89
 msgctxt "admin-text"
 msgid "Submitted"
 msgstr ""
 
-#: plugin/Controllers/ListTableController.php:170
+#: plugin/Controllers/ListTableController.php:171
 msgctxt "admin-text"
 msgid "Approve this review"
 msgstr ""
 
-#: plugin/Controllers/ListTableController.php:173
+#: plugin/Controllers/ListTableController.php:174
 #: plugin/Controllers/TranslationController.php:178
 msgctxt "admin-text"
 msgid "Approve"
 msgstr ""
 
-#: plugin/Controllers/ListTableController.php:176
+#: plugin/Controllers/ListTableController.php:177
 msgctxt "admin-text"
 msgid "Unapprove this review"
 msgstr ""
 
-#: plugin/Controllers/ListTableController.php:179
+#: plugin/Controllers/ListTableController.php:180
 msgctxt "admin-text"
 msgid "Unapprove"
 msgstr ""
 
 #. translators: %s: review title
-#: plugin/Controllers/ListTableController.php:186
+#: plugin/Controllers/ListTableController.php:187
 #, php-format
 msgctxt "admin-text"
 msgid "Respond inline to &#8220;%s&#8221;"
 msgstr ""
 
-#: plugin/Controllers/ListTableController.php:188
+#: plugin/Controllers/ListTableController.php:189
 msgctxt "admin-text"
 msgid "Respond"
 msgstr ""
 
-#: plugin/Controllers/ListTableController.php:268
+#: plugin/Controllers/ListTableController.php:277
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to respond to this review."
 msgstr ""
 
-#: plugin/Controllers/ListTableController.php:271
+#: plugin/Controllers/ListTableController.php:280
 msgctxt "admin-text"
 msgid "Someone"
 msgstr ""
 
 #. translators: %s: user's name
-#: plugin/Controllers/ListTableController.php:277
+#: plugin/Controllers/ListTableController.php:286
 #, php-format
 msgctxt "admin-text"
 msgid "Saving is disabled: %s is currently editing this review."
 msgstr ""
 
-#: plugin/Controllers/MainController.php:178
+#: plugin/Controllers/MainController.php:148
+msgctxt "admin-text"
+msgid "Site Reviews Icons"
+msgstr ""
+
+#: plugin/Controllers/MainController.php:149
+msgctxt "admin-text"
+msgid "Icons provided by Site Reviews."
+msgstr ""
+
+#: plugin/Controllers/MainController.php:192
 msgctxt "admin-text"
 msgid "Local Review"
 msgstr ""
@@ -4209,22 +4242,22 @@ msgctxt "admin-text"
 msgid "Manage Reviews"
 msgstr ""
 
-#: plugin/Controllers/PrivacyController.php:27
+#: plugin/Controllers/PrivacyController.php:28
 msgctxt "admin-text"
 msgid "The email and associated name and IP address has been removed from all reviews, but the reviews themselves were not removed."
 msgstr ""
 
-#: plugin/Controllers/PrivacyController.php:120
+#: plugin/Controllers/PrivacyController.php:121
 msgctxt "admin-text"
 msgid "Review Title"
 msgstr ""
 
-#: plugin/Controllers/PrivacyController.php:121
+#: plugin/Controllers/PrivacyController.php:122
 msgctxt "admin-text"
 msgid "Review Content"
 msgstr ""
 
-#: plugin/Controllers/SettingsController.php:47
+#: plugin/Controllers/SettingsController.php:49
 msgctxt "admin-text"
 msgid "Settings updated."
 msgstr ""
@@ -4355,20 +4388,20 @@ msgctxt "admin-text"
 msgid "Approved on:"
 msgstr ""
 
-#: plugin/Controllers/UpdateController.php:44
+#: plugin/Controllers/UpdateController.php:45
 msgctxt "admin-text"
 msgid "The following Site Reviews addons did not update because their license does not allow it:"
 msgstr ""
 
 #. translators: %s: plugin name
-#: plugin/Controllers/UpdateController.php:214
+#: plugin/Controllers/UpdateController.php:215
 #, php-format
 msgctxt "admin-text"
 msgid "Updates are turned off for %s because its folder is a git repository."
 msgstr ""
 
 #. translators: %s: plugin name
-#: plugin/Controllers/UpdateController.php:242
+#: plugin/Controllers/UpdateController.php:243
 #, php-format
 msgctxt "admin-text"
 msgid "%s was not updated because its folder is a git repository."
@@ -5109,23 +5142,19 @@ msgid "This field requires a valid telephone number."
 msgstr ""
 
 #: plugin/Defaults/ValidationStringsDefaults.php:34
-msgid "This field requires a valid website URL (make sure it starts with http or https)."
+msgid "This field is too long."
 msgstr ""
 
 #: plugin/Defaults/ValidationStringsDefaults.php:35
+msgid "This field requires a valid website URL (make sure it starts with http or https)."
+msgstr ""
+
+#: plugin/Defaults/ValidationStringsDefaults.php:36
 msgid "The review could not be submitted because this browser is too old. Please try again with a modern browser."
 msgstr ""
 
 #: plugin/Helpers/Str.php:104
 msgid "and"
-msgstr ""
-
-#: plugin/Helpers/Text.php:224
-msgid "Show less"
-msgstr ""
-
-#: plugin/Helpers/Text.php:225
-msgid "Show more"
 msgstr ""
 
 #: plugin/Integrations/Avada/Defaults/ControlDefaults.php:45
@@ -5252,7 +5281,7 @@ msgid "Hide"
 msgstr ""
 
 #: plugin/Integrations/Avada/Transformer.php:38
-#: plugin/Integrations/Avada/Transformer.php:79
+#: plugin/Integrations/Avada/Transformer.php:83
 #: plugin/Integrations/Breakdance/Transformer.php:250
 #: plugin/Integrations/Flatsome/Transformer.php:41
 #: plugin/Integrations/Flatsome/Transformer.php:71
@@ -5263,7 +5292,7 @@ msgctxt "admin-text"
 msgid "Select..."
 msgstr ""
 
-#: plugin/Integrations/Avada/Transformer.php:62
+#: plugin/Integrations/Avada/Transformer.php:66
 #: assets/blocks/site_reviews/index.js:4
 #: assets/blocks/site_reviews_form/index.js:3
 #: assets/blocks/site_reviews_summary/index.js:4
@@ -5271,7 +5300,7 @@ msgctxt "admin-text"
 msgid "Search Pages..."
 msgstr ""
 
-#: plugin/Integrations/Avada/Transformer.php:65
+#: plugin/Integrations/Avada/Transformer.php:69
 #: assets/blocks/site_reviews/index.js:4
 #: assets/blocks/site_reviews_form/index.js:3
 #: assets/blocks/site_reviews_summary/index.js:4
@@ -5279,7 +5308,7 @@ msgctxt "admin-text"
 msgid "Search Categories..."
 msgstr ""
 
-#: plugin/Integrations/Avada/Transformer.php:68
+#: plugin/Integrations/Avada/Transformer.php:72
 #: assets/blocks/site_reviews/index.js:4
 #: assets/blocks/site_reviews_form/index.js:3
 #: assets/blocks/site_reviews_summary/index.js:4
@@ -5287,17 +5316,17 @@ msgctxt "admin-text"
 msgid "Search Users..."
 msgstr ""
 
-#: plugin/Integrations/Avada/Transformer.php:71
+#: plugin/Integrations/Avada/Transformer.php:75
 msgctxt "admin-text"
 msgid "Search User..."
 msgstr ""
 
-#: plugin/Integrations/Avada/Transformer.php:74
+#: plugin/Integrations/Avada/Transformer.php:78
 msgctxt "admin-text"
 msgid "Search Review..."
 msgstr ""
 
-#: plugin/Integrations/Avada/Transformer.php:91
+#: plugin/Integrations/Avada/Transformer.php:95
 #: views/partials/listtable/filter.php:24
 #: assets/blocks/site_review/index.js:1
 #: assets/blocks/site_reviews/index.js:2
@@ -5309,22 +5338,22 @@ msgctxt "admin-text"
 msgid "Search..."
 msgstr ""
 
-#: plugin/Integrations/Avada/Transformer.php:105
+#: plugin/Integrations/Avada/Transformer.php:109
 msgctxt "admin-text"
 msgid "Add an ID to the wrapping HTML element."
 msgstr ""
 
-#: plugin/Integrations/Avada/Transformer.php:106
+#: plugin/Integrations/Avada/Transformer.php:110
 msgctxt "admin-text"
 msgid "Custom CSS ID"
 msgstr ""
 
-#: plugin/Integrations/Avada/Transformer.php:109
+#: plugin/Integrations/Avada/Transformer.php:113
 msgctxt "admin-text"
 msgid "Add a class to the wrapping HTML element."
 msgstr ""
 
-#: plugin/Integrations/Avada/Transformer.php:110
+#: plugin/Integrations/Avada/Transformer.php:114
 msgctxt "admin-text"
 msgid "Custom CSS Class"
 msgstr ""
@@ -5394,12 +5423,12 @@ msgctxt "admin-text"
 msgid "The recommended way to change these values is to use the Site Reviews → Settings → Strings page."
 msgstr ""
 
-#: plugin/Integrations/DuplicatePage/Controller.php:27
+#: plugin/Integrations/DuplicatePage/Controller.php:28
 msgctxt "admin-text"
 msgid "Unauthorized Access."
 msgstr ""
 
-#: plugin/Integrations/DuplicatePage/Controller.php:30
+#: plugin/Integrations/DuplicatePage/Controller.php:31
 msgctxt "admin-text"
 msgid "Invalid review."
 msgstr ""
@@ -5461,32 +5490,32 @@ msgctxt "admin-text"
 msgid "Flatsome does not support multiple checkboxes here so use the dropdown to select fields that you want to hide."
 msgstr ""
 
-#: plugin/Integrations/GamiPress/Controller.php:132
+#: plugin/Integrations/GamiPress/Controller.php:133
 msgctxt "admin-text"
 msgid "The rating of the review which triggered this event."
 msgstr ""
 
-#: plugin/Integrations/GamiPress/Controller.php:140
+#: plugin/Integrations/GamiPress/Controller.php:141
 msgctxt "admin-text"
 msgid "The ID of the review which triggered this event."
 msgstr ""
 
-#: plugin/Integrations/GamiPress/Controller.php:142
+#: plugin/Integrations/GamiPress/Controller.php:143
 msgctxt "admin-text"
 msgid "Review ID"
 msgstr ""
 
-#: plugin/Integrations/GamiPress/Controller.php:299
+#: plugin/Integrations/GamiPress/Controller.php:300
 msgctxt "admin-text"
 msgid "Exact rating of"
 msgstr ""
 
-#: plugin/Integrations/GamiPress/Controller.php:300
+#: plugin/Integrations/GamiPress/Controller.php:301
 msgctxt "admin-text"
 msgid "Minimum rating of"
 msgstr ""
 
-#: plugin/Integrations/GamiPress/Controller.php:314
+#: plugin/Integrations/GamiPress/Controller.php:315
 msgctxt "admin-text"
 msgid "star(s)"
 msgstr ""
@@ -5774,42 +5803,42 @@ msgctxt "admin-text"
 msgid "Update %1$s to version %2$s or higher to enable the integration with Site Reviews."
 msgstr ""
 
-#: plugin/Integrations/LPFW/Controller.php:21
+#: plugin/Integrations/LPFW/Controller.php:22
 msgctxt "(loyalty-program-for-woocommerce) admin-text"
 msgid "Leaving a product review"
 msgstr ""
 
-#: plugin/Integrations/LPFW/Controller.php:25
+#: plugin/Integrations/LPFW/Controller.php:26
 msgctxt "(loyalty-program-for-woocommerce) admin-text"
 msgid "View Review"
 msgstr ""
 
-#: plugin/Integrations/LPFW/Controller.php:26
+#: plugin/Integrations/LPFW/Controller.php:27
 msgctxt "(loyalty-program-for-woocommerce) admin-text"
 msgid "View Product"
 msgstr ""
 
-#: plugin/Integrations/MultilingualPress/Controllers/Controller.php:70
+#: plugin/Integrations/MultilingualPress/Controllers/Controller.php:71
 msgctxt "multilingualpress text (admin-text)"
 msgid "Overwrite the content of the translated review with the content of the source review."
 msgstr ""
 
-#: plugin/Integrations/MultilingualPress/Controllers/Controller.php:71
+#: plugin/Integrations/MultilingualPress/Controllers/Controller.php:72
 msgctxt "multilingualpress text (admin-text)"
 msgid "Review Slug:"
 msgstr ""
 
-#: plugin/Integrations/MultilingualPress/Controllers/Controller.php:72
+#: plugin/Integrations/MultilingualPress/Controllers/Controller.php:73
 msgctxt "multilingualpress text (admin-text)"
 msgid "Review Status:"
 msgstr ""
 
-#: plugin/Integrations/MultilingualPress/Controllers/Controller.php:73
+#: plugin/Integrations/MultilingualPress/Controllers/Controller.php:74
 msgctxt "multilingualpress text (admin-text)"
 msgid "Review Title:"
 msgstr ""
 
-#: plugin/Integrations/MultilingualPress/ServiceProvider.php:96
+#: plugin/Integrations/MultilingualPress/ServiceProvider.php:97
 msgctxt "admin-text"
 msgid "Enable Site Reviews Support for MultilingualPress."
 msgstr ""
@@ -5979,7 +6008,7 @@ msgid "managed by Site Reviews"
 msgstr ""
 
 #. translators: %d: number of reviews
-#: plugin/Integrations/WooCommerce/Controllers/ProductController.php:205
+#: plugin/Integrations/WooCommerce/Controllers/ProductController.php:203
 #, php-format
 msgid "Reviews (%d)"
 msgstr ""
@@ -6250,8 +6279,8 @@ msgctxt "admin-text"
 msgid "Install Premium"
 msgstr ""
 
-#: plugin/Licensing/Controllers/RestController.php:21
-#: plugin/Licensing/Controllers/RestController.php:44
+#: plugin/Licensing/Controllers/RestController.php:22
+#: plugin/Licensing/Controllers/RestController.php:45
 msgid "You must be logged in to do this."
 msgstr ""
 
@@ -6436,9 +6465,9 @@ msgid "Your license subscription is %s and will not automatically renew."
 msgstr ""
 
 #: plugin/Metaboxes/AssignedPostsMetabox.php:28
-#: plugin/Modules/Discord.php:162
-#: plugin/Modules/Html/TemplateTags.php:77
-#: plugin/Modules/Slack.php:198
+#: plugin/Modules/Discord.php:172
+#: plugin/Modules/Html/TemplateTags.php:111
+#: plugin/Modules/Slack.php:207
 msgid "(no title)"
 msgstr ""
 
@@ -6495,7 +6524,7 @@ msgctxt "admin-text"
 msgid "Console is empty"
 msgstr ""
 
-#: plugin/Modules/Console.php:302
+#: plugin/Modules/Console.php:303
 msgctxt "admin-text"
 msgid "Console was automatically cleared (512KB maximum size)"
 msgstr ""
@@ -6697,25 +6726,33 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: links to the posts the review is assigned to
-#: plugin/Modules/Discord.php:91
+#: plugin/Modules/Discord.php:101
 #: plugin/Modules/Html/Tags/ReviewAssignedLinksTag.php:21
 #: plugin/Modules/Html/Tags/ReviewAssignedPostsTag.php:20
 #: plugin/Modules/Html/Tags/ReviewAssignedTermsTag.php:18
 #: plugin/Modules/Html/Tags/ReviewAssignedUsersTag.php:25
-#: plugin/Modules/Slack.php:90
+#: plugin/Modules/Slack.php:99
 #, php-format
 msgid "Review of %s"
 msgstr ""
 
-#: plugin/Modules/Discord.php:143
-#: plugin/Modules/Slack.php:155
+#: plugin/Modules/Discord.php:153
+#: plugin/Modules/Slack.php:164
 msgid "Approve Review"
 msgstr ""
 
-#: plugin/Modules/Discord.php:145
-#: plugin/Modules/Html/TemplateTags.php:173
-#: plugin/Modules/Slack.php:164
+#: plugin/Modules/Discord.php:155
+#: plugin/Modules/Html/TemplateTags.php:210
+#: plugin/Modules/Slack.php:173
 msgid "Edit Review"
+msgstr ""
+
+#: plugin/Modules/Html/Excerpt.php:200
+msgid "Show less"
+msgstr ""
+
+#: plugin/Modules/Html/Excerpt.php:201
+msgid "Show more"
 msgstr ""
 
 #: plugin/Modules/Html/FieldElements/Range.php:18
@@ -6734,14 +6771,14 @@ msgctxt "admin-text"
 msgid "Hide value"
 msgstr ""
 
-#: plugin/Modules/Html/FieldElements/Textarea.php:71
-#: plugin/Modules/Html/FieldElements/Textarea.php:77
+#: plugin/Modules/Html/FieldElements/Textarea.php:72
+#: plugin/Modules/Html/FieldElements/Textarea.php:78
 msgctxt "admin-text"
 msgid "Reset value to default"
 msgstr ""
 
-#: plugin/Modules/Html/FieldElements/Textarea.php:88
-#: plugin/Modules/Html/FieldElements/Textarea.php:90
+#: plugin/Modules/Html/FieldElements/Textarea.php:89
+#: plugin/Modules/Html/FieldElements/Textarea.php:91
 msgctxt "admin-text"
 msgid "Insert a tag"
 msgstr ""
@@ -6762,20 +6799,20 @@ msgstr ""
 msgid "Submitting, please wait..."
 msgstr ""
 
-#: plugin/Modules/Html/Partials/Pagination.php:38
+#: plugin/Modules/Html/Partials/Pagination.php:39
 msgid "Loading, please wait..."
 msgstr ""
 
-#: plugin/Modules/Html/Partials/Pagination.php:40
+#: plugin/Modules/Html/Partials/Pagination.php:41
 msgctxt "screen reader text"
 msgid "Load more reviews"
 msgstr ""
 
-#: plugin/Modules/Html/Partials/Pagination.php:41
+#: plugin/Modules/Html/Partials/Pagination.php:42
 msgid "Load more"
 msgstr ""
 
-#: plugin/Modules/Html/Partials/Pagination.php:51
+#: plugin/Modules/Html/Partials/Pagination.php:52
 msgctxt "screen reader text"
 msgid "Site Reviews navigation"
 msgstr ""
@@ -6797,14 +6834,10 @@ msgid "Submit Review"
 msgstr ""
 
 #. translators: %s: the name of the site
-#: plugin/Modules/Html/Tags/ReviewResponseTag.php:14
+#: plugin/Modules/Html/Tags/ReviewResponseTag.php:19
 #: views/pages/documentation/faq/change-response-name.php:11
 #, php-format
 msgid "Response from %s"
-msgstr ""
-
-#: plugin/Modules/Html/Tags/ReviewTitleTag.php:17
-msgid "No Title"
 msgstr ""
 
 #: plugin/Modules/Html/Tags/ReviewVerifiedTag.php:20
@@ -6818,7 +6851,7 @@ msgid_plural "{rating} out of {max} stars (based on {num} reviews)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: plugin/Modules/Html/TemplateTags.php:133
+#: plugin/Modules/Html/TemplateTags.php:167
 msgctxt "admin-text"
 msgid "View the review in WordPress &rarr;"
 msgstr ""
@@ -6830,7 +6863,7 @@ msgctxt "admin-text"
 msgid "More information about %s"
 msgstr ""
 
-#: plugin/Modules/Notice.php:133
+#: plugin/Modules/Notice.php:146
 msgctxt "admin-text"
 msgid "Show more details"
 msgstr ""
@@ -6896,7 +6929,7 @@ msgstr ""
 msgid "This review has been flagged as possible spam and cannot be submitted."
 msgstr ""
 
-#: plugin/Modules/Validator/BlacklistValidator.php:30
+#: plugin/Modules/Validator/BlacklistValidator.php:31
 #: views/pages/documentation/support/common-problems-and-solutions.php:76
 msgid "Your review cannot be submitted at this time."
 msgstr ""
@@ -6915,7 +6948,7 @@ msgid "The review submission failed. Please notify the site administrator."
 msgstr ""
 
 #: plugin/Modules/Validator/DefaultValidator.php:28
-#: plugin/Modules/Validator/LengthValidator.php:38
+#: plugin/Modules/Validator/LengthValidator.php:58
 msgid "Please fix the form errors."
 msgstr ""
 
@@ -6975,7 +7008,7 @@ msgctxt "admin-text"
 msgid "Update %s"
 msgstr ""
 
-#: plugin/Overrides/ReviewsListTable.php:81
+#: plugin/Overrides/ReviewsListTable.php:84
 #: views/integrations/woocommerce/bulk-edit.php:8
 #: views/partials/screen/inline-edit.php:68
 #: views/partials/screen/inline-edit.php:88
@@ -6984,7 +7017,7 @@ msgctxt "admin-text"
 msgid "No Change"
 msgstr ""
 
-#: plugin/Overrides/ReviewsListTable.php:88
+#: plugin/Overrides/ReviewsListTable.php:91
 msgctxt "admin-text"
 msgid "No Author"
 msgstr ""
@@ -7243,7 +7276,7 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewShortcode.php:65
 #: plugin/Shortcodes/SiteReviewsShortcode.php:149
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:174
-#: plugin/Widgets/Widget.php:51
+#: plugin/Widgets/Widget.php:52
 #: assets/blocks/site_review/index.js:2
 #: assets/blocks/site_reviews/index.js:4
 #: assets/blocks/site_reviews_form/index.js:3
@@ -7256,7 +7289,7 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewShortcode.php:67
 #: plugin/Shortcodes/SiteReviewsShortcode.php:151
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:176
-#: plugin/Widgets/Widget.php:52
+#: plugin/Widgets/Widget.php:53
 #: assets/blocks/site_review/index.js:2
 #: assets/blocks/site_reviews/index.js:4
 #: assets/blocks/site_reviews_form/index.js:3
@@ -7269,7 +7302,7 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewShortcode.php:71
 #: plugin/Shortcodes/SiteReviewsShortcode.php:155
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:180
-#: plugin/Widgets/Widget.php:56
+#: plugin/Widgets/Widget.php:57
 msgctxt "admin-text"
 msgid "Separate multiple classes with spaces."
 msgstr ""
@@ -7278,7 +7311,7 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewShortcode.php:73
 #: plugin/Shortcodes/SiteReviewsShortcode.php:157
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:182
-#: plugin/Widgets/Widget.php:57
+#: plugin/Widgets/Widget.php:58
 msgctxt "admin-text"
 msgid "Additional CSS classes"
 msgstr ""
@@ -7695,12 +7728,12 @@ msgctxt "admin-text"
 msgid "Enter the Post ID of the review you want to display."
 msgstr ""
 
-#: plugin/Widgets/Widget.php:37
+#: plugin/Widgets/Widget.php:38
 msgctxt "admin-text"
 msgid "This is a legacy widget with limited options, consider switching to the shortcode or block."
 msgstr ""
 
-#: plugin/Widgets/Widget.php:45
+#: plugin/Widgets/Widget.php:46
 msgctxt "admin-text"
 msgid "Widget Title"
 msgstr ""
