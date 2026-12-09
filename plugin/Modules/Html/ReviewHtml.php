@@ -84,7 +84,8 @@ class ReviewHtml extends \ArrayObject
             'assigned_terms' => $review->assigned_terms,
             'assigned_users' => $review->assigned_users,
         ]);
-        $templateTags['assigned_data'] = wp_json_encode($assignedTag);
+        // the template prints it in an attribute
+        $templateTags['assigned_data'] = esc_attr((string) wp_json_encode($assignedTag));
         $templateTags['assigned'] = $templateTags['assigned_data']; // @compat v8.1
         $values = $review->toArray();
         foreach ($values as $key => $value) {
