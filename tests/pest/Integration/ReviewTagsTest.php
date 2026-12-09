@@ -190,13 +190,13 @@ test('a response curls its quotes as the review text does, and so does its label
         ->toContain('Response from Paul&#8217;s &#8220;Shop&#8221; &#8212; est. 1999');
 });
 
-test('a title curls its quotes, and an empty title still reads "No Title"', function () {
+test('a title curls its quotes, and an empty title prints nothing', function () {
     $review = createReview();
 
     expect((new ReviewTitleTag('title'))->handleFor('review', 'A "great" product', $review))
         ->toContain('A &#8220;great&#8221; product');
-    expect((new ReviewTitleTag('title'))->handleFor('review', '', $review))
-        ->toContain('No Title');
+    expect((new ReviewTitleTag('title'))->handleFor('review', '', $review))->toBe('')
+        ->and((new ReviewTitleTag('title'))->handleFor('review', '   ', $review))->toBe('');
 });
 
 test('a title of 0 prints 0', function () {

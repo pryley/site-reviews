@@ -16,7 +16,6 @@ $sections = [ // order is intentional
     trailingslashit(__DIR__).'faq/create-review.php',
     trailingslashit(__DIR__).'faq/customise-stars.php',
     trailingslashit(__DIR__).'faq/custom-post-status.php',
-    trailingslashit(__DIR__).'faq/hide-empty-review-titles.php',
     trailingslashit(__DIR__).'faq/hide-form-after-submission.php',
     trailingslashit(__DIR__).'faq/limit-review-length.php',
     trailingslashit(__DIR__).'faq/order-query_loop.php',

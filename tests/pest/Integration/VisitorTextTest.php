@@ -100,7 +100,11 @@ test('a review shows what a visitor typed as text', function (string $typed, str
             'rating' => 5,
             'terms' => 1,
             'title' => 'A title',
-            $field => 'content' === $field ? "{$value} {$words}" : $value, // a title and a name hold 500 characters
+            $field => match ($field) {
+                'content' => "{$value} {$words}",
+                'title' => "{$value} word", // an empty title prints no heading
+                default => $value, // the words don't fit in a name
+            },
         ]);
         unset($values['form_id']);
         $values[glsr(Honeypot::class)->hash('')] = '';

@@ -16,6 +16,6 @@ class ReviewTitleTag extends ReviewTag
 
     protected function value(): string
     {
-        return Helper::isEmpty($this->value) ? __('No Title', 'site-reviews') : wptexturize((string) $this->value);
+        return Helper::isEmpty($this->value) ? '' : wptexturize((string) $this->value);
     }
 }
