@@ -28,6 +28,8 @@ class HtmlParser
         $html = preg_replace('/<!(?!--)[^<>]*>/', '', $html) ?? $html;
         // normalize line breaks typed as a reference
         $html = preg_replace('/&#(?:0*1[03]|x0*[ad]);/i', "\n", $html) ?? $html;
+        // normalize no-break spaces typed as a reference
+        $html = preg_replace('/&(?:nbsp|#0*160|#[xX]0*[aA]0);/', "\u{00A0}", $html) ?? $html;
         // convert < to an entity if it doesn't start a tag
         $html = preg_replace('/<(?!\/?[a-zA-Z]|\?)/', '&lt;', $html) ?? $html;
         $html = wp_kses($html, $allowedHtml);
