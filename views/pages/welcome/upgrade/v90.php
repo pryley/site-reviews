@@ -75,6 +75,27 @@ echo '&lt;/div&gt;';</code></pre>
             </li>
         </ol>
 
+        <h2>Changes to sanitizers</h2>
+        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <ol>
+            <li>
+                <p><strong>The <code>text-html</code> sanitizer keeps fewer tags and attributes.</strong></p>
+                <p>It keeps <code>em</code>, <code>mark</code> and <code>strong</code>, and the tags that you add to its name. Links are no longer kept unless you add them with <code>text-html:a</code>. A link keeps its <code>href</code>, <code>rel</code>, <code>target</code> and <code>title</code> attributes, and the other tags keep no attributes.</p>
+            </li>
+            <li>
+                <p><strong>The <code>text-multiline</code> sanitizer has been removed.</strong></p>
+                <p>Use <code>text:multiline</code> instead.</p>
+            </li>
+            <li>
+                <p><strong>The <code>site-reviews/sanitize/allowed-html</code> filter hook has one argument.</strong></p>
+                <p>The second argument has been removed. A tag or an attribute that WordPress does not allow in a post is ignored.</p>
+            </li>
+            <li>
+                <p><strong>The <code>site-reviews/notification/tag/{tag}</code> filter hook receives a value that is already escaped.</strong></p>
+                <p>The value of every tag except <code>{review_assigned_links}</code>, <code>{review_link}</code> and <code>{review_response}</code> is escaped for HTML before the hook runs. If your code snippet returns its own text, escape it with <code>esc_html()</code>.</p>
+            </li>
+        </ol>
+
         <h2>Changes to Javascript events</h2>
         <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
         <ol>

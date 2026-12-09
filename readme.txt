@@ -213,79 +213,53 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 
 = 9.0.0 (unreleased) =
 
-- Added a [CODE SNIPPET] label to Console entries caused by custom code in the theme or a code snippet plugin
-- Added a "Compatibility Mode" setting that keeps add-ons and code snippets written for earlier versions of Site Reviews working, and blocks saved before version 8.0 (enabled by default)
-- Added a confirmation popup to the Rollback Plugin tool
-- Added a "Debug Mode" setting that writes information about Site Reviews to the browser console, and warns when custom code uses an older Javascript name
-- Added a Javascript API for developers (the `GLSR` object), see the Upgrade Guide for what has changed
-- Added a label slot and a notice slot to every review tag, filled through the `site-reviews/review/label/{tag}` and `site-reviews/review/notice/{tag}` filters: the label names the value, the notice is a message to the person viewing the review
-- Added a "License Key" setting at the top of the General tab: a license that includes Site Reviews Premium is verified and activated there, and the plugin is then installed from our website with one click
-- Added a notice and an "Install Premium" menu label for a site whose saved license includes Site Reviews Premium
-- Added a notice when the chosen multilingual plugin is missing, inactive, or out of date
-- Added a review's custom field values to the translation MultilingualPress creates for it
-- Added an "Advanced" tab to the settings
-- Added the `site-reviews/assets/config` filter hook to change the values that are passed to the plugin scripts
-- Added the `site-reviews/enqueue/public/modules` filter hook to add a script module to the import map
-- Added the `site-reviews/stylesheet/url` filter hook to point a stylesheet at your own file
-- Added the `site-reviews/rest-api/routes` filter hook to name the REST API route that a form is submitted to
-- Added the `site-reviews/review/value`, `site-reviews/review/label` and `site-reviews/review/notice` filters for developers, which run on every tag before the per-tag ones
-- Added the `site-reviews/router/admin/capabilities` filter hook to name the capability of an admin route added by custom code; a route that names none is not run
-- Changed the browser console: a request the server declines is logged as a warning and a fault as an error
-- Changed the Contact Form 7 style's field template to use the `{{ field_id }}` and `{{ field_label }}` template tags instead of PHP
-- Changed the HTML builder to keep the attributes of the current HTML standard (for example `popover`, `popovertarget` and `inert`) and to print the value of attributes such as `spellcheck` and `draggable`; `contextmenu`, `dropzone` and a form's `accept` are no longer printed
-- Changed the Licenses tab: a license key that has been disabled is reported as disabled, with a link to support, instead of as invalid
-- Changed the Licenses tab: it is shown only while a standalone addon is active
+- Added a "Compatibility Mode" setting that keeps older add-ons, code snippets and blocks working (enabled by default)
+- Added a "Debug Mode" setting to help with troubleshooting
+- Added a "License Key" setting to activate Site Reviews Premium and install it with one click
+- Changed reviews without a title to no longer show "No Title"
+- Changed scripts and styles to only load on pages that use them
+- Changed the Licenses tab to only show when a standalone addon is active
 - Changed the minimum required WordPress version to 7.1
-- Changed the names of the Javascript events, the previous names keep working while Compatibility Mode is enabled
-- Changed the plugin script into a small loader: a page only loads the parts it uses (the review lists, the form, the captcha, the modal), when it uses them, and a page without reviews loads none of them
-- Changed the search fields of the blocks: a multi-select field shows the selected items above its search, the arrow keys move between them and the Backspace or Delete key removes one; a single-select field is a button that opens its search and results
-- Changed the review form to allow at most 250 characters in a text field, 10,000 in a textarea, 100 in an email field and 250 in a URL field, and to save only the fields of the form
-- Changed how the plugin stylesheet loads: each reviews list, form and summary loads the styles it uses beside itself, once per page, and a page without reviews loads none; the `site-reviews` stylesheet handle is gone and the `site-reviews/assets/css` filter hook turns the stylesheets off
-- Changed Compatibility Mode to no longer keep the Javascript names that only the add-ons of earlier versions used (`GLSR.addons`, `GLSR.forms`, `GLSR.pagination`), since those add-ons do not run on this version
-- Changed the website address sent to the license server by a sub-site of a network with its own domain: it is now the sub-site's address instead of the network's, and its saved licenses are activated for it once
-- Fixed a license with unlimited site activations being refused when it was not yet activated for the website
-- Fixed a PHP warning when a text field of the review form is submitted as a list
-- Fixed a relative `src` address being given a `http://` scheme by the HTML builder
-- Fixed a revision restore removing the backslashes from a review's name
-- Fixed a template tag that has no value being printed as text in a custom template
-- Fixed backslashes being removed from the text of a review when it is shown
-- Fixed backslashes being removed from the title, content, custom fields and response of a review when it is saved
-- Fixed braces in a review not being shown as they were typed on a page built with Bricks
-- Fixed cached API responses adding to a list in the database that is never cleaned up
-- Fixed colors saved as rgb, rgba or hsl being removed from a shortcode's style
-- Fixed duplicate custom field values not being removed when the migrations are run with the SQLite Database Integration plugin
-- Fixed MultilingualPress copying review images outside of the "site-reviews" uploads folder
-- Fixed MultilingualPress leaving out the categories of a review submitted by a visitor when it is copied to the review's translations
-- Fixed the block editor leaving out the assignments, hidden fields and schema setting of a block saved before version 8.0
-- Fixed the Contact Form 7 style's inputs missing the classes Contact Form 7 gives each input type
-- Fixed the default settings of an addon not applying until its settings are saved
-- Fixed the "Enable Session Storage" setting being applied to the Review Form block's preview in the block editor
-- Fixed the Hide option of the Site Reviews elements showing Yes and No instead of a list in the Avada Builder backend editor
-- Fixed the license key of a deactivated addon being removed when the settings are saved
-- Fixed the MultilingualPress integration so that a review's metadata is also copied to the review's translations
-- Fixed the location shown on Console entries logged from a hook callback
-- Fixed the next page of reviews and the response to a submitted review being in the site's default language on a Polylang page
-- Fixed the plugin requirement notice not finding a plugin whose folder was renamed
-- Fixed the Repair Review Relations tool, the Remove button of the Geolocate Reviews tool and the Migrate Product Ratings tool not removing anything with the SQLite Database Integration plugin
-- Fixed the schema setting of a Latest Reviews or Rating Summary block saved before version 8.0 being ignored
-- Fixed the search fields of the blocks not searching for an ID that is a single digit
-- Fixed the search fields of the blocks opening their results whenever they took the focus, and the results pushing the settings below them down
-- Fixed the search in a block's assignment fields being ignored when it was typed before the field had finished loading
-- Fixed the sliders of the Site Reviews elements not saving their value in the Avada Builder backend editor
-- Fixed the submit and load more button block styles
-- Improved the searchable dropdowns in the admin, they now search using the REST API
-- Improved the tabs on the settings pages, they are shown as buttons when they do not fit on one line
-- Improved the tooltips in the admin: the help of a setting opens with the keyboard and stays open when it is clicked
-- Removed the option to combine the plugin's stylesheets and scripts with its addons' into one file; the `site-reviews/optimize/css` and `site-reviews/optimize/js` filter hooks are deprecated and do nothing
-- Removed the fallbacks for the hook names and template tags that version 5.0 replaced: `site-reviews/review/response`, `site-reviews/reviews/reviews-wrapper`, `site-reviews/review-table/filter`, `site-reviews/config/forms/submission-form`, `site-reviews/submission-form/order`, `{{ review_id }}` and `{{ assigned_to }}`, and the `site-reviews/support/deprecated/v5` filter hook
-- Removed the names that version 5.0 replaced from the shortcode options, the review form fields and the arguments of the helper functions: `assign_to`, `assigned_to`, `category` and `user`; use `assigned_posts`, `assigned_terms` and `assigned_users`
-- Removed the `glsr_calculate_ratings` and `glsr_get_rating` helper functions that version 5.0 deprecated; use `glsr_get_ratings` in place of `glsr_get_rating`
-- Removed the `site-reviews/pagination/popstate` Javascript event, use the `popstate` event of the browser instead
-- Removed the unused `escFieldsForInsert` and `escValuesForInsert` methods of the `Database\Query` class
-- Removed the unused `join` method of the `Helpers\Str` class
-- Removed the unused `{{ assigned_to }}`, `{{ category }}` and `{{ id }}` template tags of the reviews template
-- Removed the tippy.js library from the admin script: the tooltips use the Popover API of the browser, and `GLSR.Tippy` has no replacement
-- Renamed the `Compatibility` PHP class to `Helpers\Hook`
+- Fixed a PHP warning in the review form
+- Fixed an addon's default settings not applying until its settings were saved
+- Fixed an apostrophe being added to imported reviews
+- Fixed backslashes being removed from review values
+- Fixed cached API responses slowly filling up the database
+- Fixed categories, custom fields and images not copying properly to MultilingualPress translations
+- Fixed Console entries logged from a hook showing the wrong location
+- Fixed empty template tags showing in custom templates
+- Fixed HTML around a shortcode being removed from the WooCommerce, ProfilePress and Ultimate Member settings
+- Fixed imported settings not being cleaned up the same way as saved settings
+- Fixed license activation using the network's address on network sites with their own domain
+- Fixed migrations and tools not removing data with the SQLite Database Integration plugin
+- Fixed missing field classes in the Contact Form 7 style
+- Fixed missing length limits in the review form, CSV import and REST API
+- Fixed plugins in a renamed folder not being found by the plugin requirement notice
+- Fixed relative `src` addresses getting an `http://` prefix
+- Fixed reviews being able to change the formatting, links or mentions in Discord and Slack notifications
+- Fixed rgb, rgba and hsl colors being removed from shortcode styles
+- Fixed shortcodes and smilies typed in a review not showing as typed
+- Fixed shortcodes running in widget titles
+- Fixed special characters in reviews not showing as typed
+- Fixed template tags in email links not working with Avada Builder
+- Fixed the Blacklist and whitelists not matching some entries
+- Fixed the block styles of the submit and load more buttons
+- Fixed the "Enable Session Storage" setting being used in the block editor
+- Fixed the encoding of review values in the REST API and helper functions
+- Fixed the escaping of admin notices, emails, custom review templates and form validation messages
+- Fixed the Hide option and sliders of the Site Reviews elements in Avada Builder
+- Fixed the next page of reviews and the submission response using the default language on Polylang pages
+- Fixed the permission checks for the reviewer email, IP address and the `debug` shortcode option
+- Fixed the search fields in blocks ignoring some searches and opening their results when focused
+- Fixed the settings of blocks saved before version 8.0 being ignored
+- Improved review excerpts, they now work better with Chinese, Japanese and Thai text
+- Improved the notice shown for missing integration plugins
+- Improved the Rollback Plugin tool
+- Improved the search fields in the admin and blocks
+- Improved the tabs and help tooltips on the settings pages
+- Removed hook names and shortcode options deprecated since version 5.0
+- Removed template tags deprecated since v5.0: `{{ assigned_to }}`, `{{ category }}` and `{{ id }}`
+- Removed the option to combine the plugin's stylesheets and scripts with those of its addons
 
 = 8.3.8 (2026-11-15) =
 
