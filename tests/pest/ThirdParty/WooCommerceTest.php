@@ -1,6 +1,7 @@
 <?php
 
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\Controller as WooCommerceController;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\ExperimentsController;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\OrderReviewsController;
@@ -145,6 +146,26 @@ test('enabling the integration without woocommerce is refused', function () {
     $result = glsr(WooCommerceController::class)->filterSettingsCallback($settings, $settings);
 
     expect($result['settings']['integrations']['woocommerce']['enabled'])->toBe('no');
+});
+
+test('a save of another tab keeps the three templates, a save with markup stores what a post keeps, and a stored wrapper reads back', function () {
+    $templates = [
+        'form' => '<div class="wrap"><h3>Write one</h3>[site_reviews_form assigned_posts="post_id"]</div>',
+        'reviews' => '<section>[site_reviews assigned_posts="post_id" display="5"]</section>',
+        'summary' => '[site_reviews_summary assigned_posts="post_id"]',
+    ];
+    foreach ($templates as $key => $template) {
+        glsr(OptionManager::class)->set("settings.integrations.woocommerce.{$key}", $template);
+    }
+    $saved = glsr(\GeminiLabs\SiteReviews\Controllers\SettingsController::class)->sanitizeSettingsCallback(['settings' => ['general' => ['require' => ['approval' => 'yes']]]]); // the General tab
+    foreach ($templates as $key => $template) {
+        expect(Arr::get($saved, "settings.integrations.woocommerce.{$key}"))->toBe($template, $key)
+            ->and(glsr_get_option("integrations.woocommerce.{$key}"))->toBe($template, $key); // the stored wrapper reads back
+    }
+    $saved = glsr(\GeminiLabs\SiteReviews\Controllers\SettingsController::class)->sanitizeSettingsCallback(['settings' => ['integrations' => ['woocommerce' => [
+        'reviews' => '<div class="wrap" onclick="x"><script>y</script>[site_reviews display="3"]</div>',
+    ]]]]);
+    expect(Arr::get($saved, 'settings.integrations.woocommerce.reviews'))->toBe('<div class="wrap">y[site_reviews assigned_posts="post_id" display="3"]</div>'); // what a post keeps (kses leaves a script's text), with the assignment added
 });
 
 test('saving settings never disables an enabled integration', function () {

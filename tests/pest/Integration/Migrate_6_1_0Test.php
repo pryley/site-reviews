@@ -20,24 +20,24 @@ beforeEach(fn () => resetPluginState());
 
 test('the cleanup does not run on a plugin that is no longer a v6', function () {
     $settings = ['settings' => ['general' => ['gone_in_v7' => 'kept']]];
-    update_option(OptionManager::databaseKey(6), $settings);
+    update_option(glsr(OptionManager::class)->optionKey(6), $settings);
 
     expect((new Migrate_6_1_0())->run())->toBeTrue();
 
-    expect(get_option(OptionManager::databaseKey(6)))->toBe($settings);
+    expect(get_option(glsr(OptionManager::class)->optionKey(6)))->toBe($settings);
 });
 
 test('a site with no v6 settings has nothing to clean', function () {
     atVersion6(function () {
         expect((new Migrate_6_1_0())->run())->toBeTrue();
 
-        expect(get_option(OptionManager::databaseKey(6)))->toBeFalse();
+        expect(get_option(glsr(OptionManager::class)->optionKey(6)))->toBeFalse();
     });
 });
 
 test('a setting the plugin no longer declares is dropped', function () {
     atVersion6(function () {
-        update_option(OptionManager::databaseKey(6), [
+        update_option(glsr(OptionManager::class)->optionKey(6), [
             'settings' => [
                 'general' => [
                     'style' => 'twentysixteen', // declared in config/settings.php
@@ -49,7 +49,7 @@ test('a setting the plugin no longer declares is dropped', function () {
 
         expect((new Migrate_6_1_0())->run())->toBeTrue();
 
-        $settings = get_option(OptionManager::databaseKey(6));
+        $settings = get_option(glsr(OptionManager::class)->optionKey(6));
         expect($settings['settings']['general'])->toBe(['style' => 'twentysixteen'])
             ->and($settings['version'])->toBe('6.0.0');
     });
@@ -59,7 +59,7 @@ test('addon, licence and translation settings are kept without being declared', 
     // They belong to an addon or to the translator, so the plugin's own defaults
     // cannot list them, and dropping them would be dropping somebody else's data.
     atVersion6(function () {
-        update_option(OptionManager::databaseKey(6), [
+        update_option(glsr(OptionManager::class)->optionKey(6), [
             'settings' => [
                 'addons' => ['woocommerce' => ['enabled' => 'yes']],
                 'licenses' => ['site-reviews-filters' => 'a-licence-key'],
@@ -69,7 +69,7 @@ test('addon, licence and translation settings are kept without being declared', 
 
         expect((new Migrate_6_1_0())->run())->toBeTrue();
 
-        expect(get_option(OptionManager::databaseKey(6))['settings'])->toBe([
+        expect(get_option(glsr(OptionManager::class)->optionKey(6))['settings'])->toBe([
             'addons' => ['woocommerce' => ['enabled' => 'yes']],
             'licenses' => ['site-reviews-filters' => 'a-licence-key'],
             'strings' => [['id' => 'abc123', 's1' => 'Write a Review']],
@@ -82,11 +82,11 @@ test('settings that are all unrecognised are left alone rather than emptied', fu
     // the migration leaves the option as it found it.
     atVersion6(function () {
         $settings = ['settings' => ['general' => ['rebusify' => 'yes']]];
-        update_option(OptionManager::databaseKey(6), $settings);
+        update_option(glsr(OptionManager::class)->optionKey(6), $settings);
 
         expect((new Migrate_6_1_0())->run())->toBeTrue();
 
-        expect(get_option(OptionManager::databaseKey(6)))->toBe($settings);
+        expect(get_option(glsr(OptionManager::class)->optionKey(6)))->toBe($settings);
     });
 });
 

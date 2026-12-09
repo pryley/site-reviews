@@ -9,6 +9,7 @@ use function GeminiLabs\SiteReviews\Tests\interceptHttp;
 use function GeminiLabs\SiteReviews\Tests\licenseServer;
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 use function GeminiLabs\SiteReviews\Tests\restRequest;
+use GeminiLabs\SiteReviews\Limits;
 
 /*
  * The routes of the License Key row (premium/license) and of the install (premium/connect).
@@ -85,6 +86,20 @@ test('a user who cannot save license keys is refused without asking the server',
         ->and($response->get_data()['code'])->toBe('glsr_cannot_manage')
         ->and(deactivatePremium()->get_data()['code'])->toBe('glsr_cannot_manage')
         ->and($asked)->toHaveCount(0);
+});
+
+test('a key or a token over its maximum is refused before the route runs', function () {
+    $asked = licenseServer([]);
+    $verify = verifyPremium(str_repeat('k', Limits::KEY + 1));
+    expect($verify->get_status())->toBe(400)
+        ->and($verify->get_data()['code'])->toBe('rest_invalid_param')
+        ->and($asked)->toHaveCount(0);
+
+    wp_set_current_user(0);
+    $install = restRequest('POST', '/site-reviews/v1/premium/install', ['token' => str_repeat('t', Limits::KEY + 1)]);
+    expect($install->get_status())->toBe(400)
+        ->and($install->get_data()['code'])->toBe('rest_invalid_param')
+        ->and(restRequest('POST', '/site-reviews/v1/premium/install', ['token' => str_repeat('t', Limits::KEY)])->get_data()['code'])->not->toBe('rest_invalid_param'); // at the maximum the route reads it
 });
 
 test('an empty key is refused without asking the server', function () {

@@ -5,6 +5,7 @@ use GeminiLabs\SiteReviews\Modules\Assets\Stylesheets;
 use GeminiLabs\SiteReviews\Modules\Style;
 
 use function GeminiLabs\SiteReviews\Tests\createReview;
+use function GeminiLabs\SiteReviews\Tests\createUser;
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 
 /*
@@ -115,6 +116,7 @@ test('a star rating on its own prints the shared styles and its component once',
 });
 
 test('the debug stylesheet prints with the debug output, which only a shortcode renders', function () {
+    wp_set_current_user(createUser(['role' => 'administrator'])); // the debug output prints for a user who can edit others' reviews
     createReview();
 
     expect(do_shortcode('[site_reviews debug=1]'))->toContain('id="glsr-css-debug"')

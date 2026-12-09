@@ -6,6 +6,13 @@ use GeminiLabs\SiteReviews\Modules\Html\Builder;
 
 uses()->group('plugin');
 
+test('an event attribute is never printed, and the data, aria and item attributes still are', function () {
+    expect(builder()->p(['aria-label' => 'a', 'data-x' => '1', 'itemprop' => 'name', 'onclick' => 'x()', 'onmouseover' => 'y()', 'text' => 'p']))
+        ->toBe('<p aria-label="a" data-x="1" itemprop="name">p</p>');
+    expect(builder()->input(['name' => 'n', 'onfocus' => 'x()', 'type' => 'text', 'value' => 'v']))->not->toContain('onfocus')
+        ->and(builder()->a(['href' => 'https://x.test', 'onclick' => 'x()', 'text' => 'l']))->not->toContain('onclick');
+});
+
 test('build html element', function () {
     expect(builder()->span())->toEqual('<span></span>');
     expect(builder()->span('foo'))->toEqual('<span>foo</span>');

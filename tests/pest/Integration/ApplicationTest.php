@@ -162,29 +162,27 @@ test('an addon that needs a newer Site Reviews is refused, and one the parent ou
     expect(glsr()->addon(GeminiLabs\SiteReviews\GateTooNew\Application::ID))->toBeNull();
 });
 
-test('an addon another addon declares it replaces is shelved, not started', function () {
+test('an addon another addon declares it replaces is not started', function () {
     // When Site Reviews Premium is installed it declares the standalones its modules replace; a
     // standalone copy left active must stand down — two live copies of one addon is a fatal on the
     // second class load. ($this->addons survives between tests on the singleton, so the replaced
-    // addon is unregistered first and the shelved list, which is per-test storage, is asserted too.)
+    // addon is unregistered first.)
     unregisterAddons(PlainAddon::ID);
 
     glsr()->register(ReplacingAddon::class);
     glsr()->register(PlainAddon::class);
 
     expect(glsr()->addon(ReplacingAddon::ID))->toBe(ReplacingAddon::class)
-        ->and(glsr()->addon(PlainAddon::ID))->toBeNull()
-        ->and(glsr()->retrieveAs('array', 'replaced'))->toBe([PlainAddon::class]);
+        ->and(glsr()->addon(PlainAddon::ID))->toBeNull();
 });
 
-test('a shelved addon gets no licence field', function () {
+test('a replaced addon gets no licence field', function () {
     // The Licenses tab is drawn for any addon in the licensed list. A shelved standalone is about
     // to be deactivated by the plugin that replaces it, and must not leave a key field behind.
     glsr()->register(ReplacingAddon::class);
     glsr()->register(TestAddon::class);
 
-    expect(glsr()->retrieveAs('array', 'replaced'))->toBe([TestAddon::class])
-        ->and(glsr()->retrieveAs('array', 'licensed', []))->not->toHaveKey(TestAddon::ID);
+    expect(glsr()->retrieveAs('array', 'licensed', []))->not->toHaveKey(TestAddon::ID);
 });
 
 test('every REPLACES list is read before any addon starts, whatever order the plugins hooked in', function () {
@@ -198,11 +196,10 @@ test('every REPLACES list is read before any addon starts, whatever order the pl
     ]);
 
     expect(glsr()->addon(PlainAddon::ID))->toBeNull()
-        ->and(glsr()->addon(ReplacingAddon::ID))->toBe(ReplacingAddon::class)
-        ->and(glsr()->retrieveAs('array', 'replaced'))->toBe([PlainAddon::class]);
+        ->and(glsr()->addon(ReplacingAddon::ID))->toBe(ReplacingAddon::class);
 });
 
-test('a shelved addon\'s own REPLACES list counts for nothing', function () {
+test('a replaced addon\'s own REPLACES list counts for nothing', function () {
     // The host fixture replaces the replacing addon, which replaces the plain addon. Only a started
     // addon's list is read, so the plain addon starts: a stale zip of a replaced standalone left on
     // a site cannot shelve what it names.
@@ -216,11 +213,10 @@ test('a shelved addon\'s own REPLACES list counts for nothing', function () {
 
     expect(glsr()->addon(HostAddon::ID))->toBe(HostAddon::class)
         ->and(glsr()->addon(ReplacingAddon::ID))->toBeNull()
-        ->and(glsr()->addon(PlainAddon::ID))->toBe(PlainAddon::class)
-        ->and(glsr()->retrieveAs('array', 'replaced'))->toBe([ReplacingAddon::class]);
+        ->and(glsr()->addon(PlainAddon::ID))->toBe(PlainAddon::class);
 });
 
-test('a refused addon\'s REPLACES list shelves nothing', function () {
+test('a refused addon\'s REPLACES list replaces nothing', function () {
     // The too-new gate fixture names the plain addon. It never starts, so its list is never read.
     require_once glsr()->path('tests/pest/fixtures/site-reviews-gate-too-new/plugin/Application.php');
     unregisterAddons(PlainAddon::ID);
@@ -231,8 +227,7 @@ test('a refused addon\'s REPLACES list shelves nothing', function () {
     ]);
 
     expect(glsr()->addon(GeminiLabs\SiteReviews\GateTooNew\Application::ID))->toBeNull()
-        ->and(glsr()->addon(PlainAddon::ID))->toBe(PlainAddon::class)
-        ->and(glsr()->retrieveAs('array', 'replaced', []))->toBe([]);
+        ->and(glsr()->addon(PlainAddon::ID))->toBe(PlainAddon::class);
 });
 
 /*
@@ -356,7 +351,7 @@ test('init installs, adopts the previous version\'s settings, and schedules the 
     global $wpdb;
     $dbVersionKey = glsr()->prefix.'db_version';
     $originalDbVersion = get_option($dbVersionKey);
-    $originalSettings = get_option(OptionManager::databaseKey());
+    $originalSettings = get_option(glsr(OptionManager::class)->optionKey());
     try {
         // while installing, init does nothing at all
         wp_installing(true);
@@ -364,16 +359,16 @@ test('init installs, adopts the previous version\'s settings, and schedules the 
         wp_installing(false);
 
         delete_option($dbVersionKey);
-        delete_option(OptionManager::databaseKey());
-        update_option(OptionManager::databaseKey(6), [
+        delete_option(glsr(OptionManager::class)->optionKey());
+        update_option(glsr(OptionManager::class)->optionKey(6), [
             'settings' => ['general' => ['require' => ['approval' => 'yes']]],
         ]);
-        OptionManager::flushSettingsCache();
+        glsr(OptionManager::class)->flushCache();
 
         glsr()->init();
 
         expect(get_option($dbVersionKey))->not->toBeEmpty(); // Install ran
-        expect(get_option(OptionManager::databaseKey()))->toBe([
+        expect(get_option(glsr(OptionManager::class)->optionKey()))->toBe([
             'settings' => ['general' => ['require' => ['approval' => 'yes']]],
         ]); // the previous version's settings were adopted
 
@@ -382,10 +377,10 @@ test('init installs, adopts the previous version\'s settings, and schedules the 
         glsr()->init();
     } finally {
         wp_installing(false);
-        update_option(OptionManager::databaseKey(), $originalSettings);
+        update_option(glsr(OptionManager::class)->optionKey(), $originalSettings);
         update_option($dbVersionKey, $originalDbVersion);
-        delete_option(OptionManager::databaseKey(6));
-        OptionManager::flushSettingsCache();
+        delete_option(glsr(OptionManager::class)->optionKey(6));
+        glsr(OptionManager::class)->flushCache();
         $wpdb->query('COMMIT'); // the restore must outlive the teardown rollback
     }
 });

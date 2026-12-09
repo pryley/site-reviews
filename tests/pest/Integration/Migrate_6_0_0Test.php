@@ -25,16 +25,16 @@ beforeEach(fn () => resetPluginState());
 
 test('the settings of every version older than v5 are thrown away', function () {
     foreach ([1, 2, 3, 4] as $version) {
-        update_option(OptionManager::databaseKey($version), ['settings' => []]);
+        update_option(glsr(OptionManager::class)->optionKey($version), ['settings' => []]);
     }
-    update_option(OptionManager::databaseKey(5), ['settings' => ['general' => []]]);
+    update_option(glsr(OptionManager::class)->optionKey(5), ['settings' => ['general' => []]]);
 
     expect((new Migrate_6_0_0())->run())->toBeTrue();
 
     foreach ([1, 2, 3, 4] as $version) {
-        expect(get_option(OptionManager::databaseKey($version)))->toBeFalse();
+        expect(get_option(glsr(OptionManager::class)->optionKey($version)))->toBeFalse();
     }
-    expect(get_option(OptionManager::databaseKey(5)))->toBe(['settings' => ['general' => []]]);
+    expect(get_option(glsr(OptionManager::class)->optionKey(5)))->toBe(['settings' => ['general' => []]]);
 });
 
 test('a database that already has both columns is stamped with the version', function () {
@@ -114,12 +114,12 @@ test('the term capabilities follow the ones wordpress already grants', function 
 test('a site with no v5 settings gains no v6 settings', function () {
     (new Migrate_6_0_0())->migrateSettings();
 
-    expect(get_option(OptionManager::databaseKey(6)))->toBeFalse();
+    expect(get_option(glsr(OptionManager::class)->optionKey(6)))->toBeFalse();
 });
 
 test('the submission settings become the form settings', function () {
-    update_option(OptionManager::databaseKey(5), ['settings' => ['general' => []]]);
-    update_option(OptionManager::databaseKey(6), [
+    update_option(glsr(OptionManager::class)->optionKey(5), ['settings' => ['general' => []]]);
+    update_option(glsr(OptionManager::class)->optionKey(6), [
         'settings' => [
             'general' => ['style' => 'bootstrap_4'],
             'submissions' => ['required' => ['rating'], 'captcha' => ['integration' => 'hcaptcha']],
@@ -128,7 +128,7 @@ test('the submission settings become the form settings', function () {
 
     (new Migrate_6_0_0())->migrateSettings();
 
-    $settings = get_option(OptionManager::databaseKey(6));
+    $settings = get_option(glsr(OptionManager::class)->optionKey(6));
     expect(Arr::get($settings, 'settings.forms'))
         ->toBe(['required' => ['rating'], 'captcha' => ['integration' => 'hcaptcha']])
         ->and($settings['settings'])->not->toHaveKey('submissions')
@@ -137,13 +137,13 @@ test('the submission settings become the form settings', function () {
 });
 
 test('a style that was never a bootstrap 4 one is left as it is', function () {
-    update_option(OptionManager::databaseKey(5), ['settings' => ['general' => []]]);
-    update_option(OptionManager::databaseKey(6), [
+    update_option(glsr(OptionManager::class)->optionKey(5), ['settings' => ['general' => []]]);
+    update_option(glsr(OptionManager::class)->optionKey(6), [
         'settings' => ['general' => ['style' => 'twentysixteen']],
     ]);
 
     (new Migrate_6_0_0())->migrateSettings();
 
-    expect(Arr::get(get_option(OptionManager::databaseKey(6)), 'settings.general.style'))
+    expect(Arr::get(get_option(glsr(OptionManager::class)->optionKey(6)), 'settings.general.style'))
         ->toBe('twentysixteen');
 });

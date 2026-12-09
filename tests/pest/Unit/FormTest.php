@@ -139,6 +139,38 @@ test('a choice field is re-checked from the session, when the session can say', 
     expect($unchecked['accept']->checked)->toBeFalsy();
 });
 
+test('an option, a checkbox and a condition whose value holds markup characters are matched as typed', function () {
+    // The compared values are characters on both sides (text, never text-plain), so a browser's
+    // submission of Tom & Jerry meets the option key Tom & Jerry with ===.
+    $options = ['Tom & Jerry' => 'Tom & Jerry', 'a <3 b "quoted"' => 'a <3 b "quoted"', 'plain' => 'Plain']; // a < before a letter is a tag start to text, so a value can't hold one
+    $config = [
+        'pick' => ['type' => 'select', 'options' => $options],
+        'many' => ['type' => 'checkbox', 'options' => $options],
+        'accept' => ['type' => 'checkbox', 'value' => 'I <3 it & more'],
+        'dependent' => ['type' => 'text', 'conditions' => 'all|pick:equals:a <3 b "quoted"'],
+        'contains' => ['type' => 'text', 'conditions' => 'all|many:contains:Tom & Jerry'],
+    ];
+    $form = new Form([], ['accept' => 'I <3 it & more', 'many' => ['Tom & Jerry'], 'pick' => 'a <3 b "quoted"'], $config);
+
+    expect($form['accept']->checked)->toBeTrue()
+        ->and($form['dependent']->is_hidden)->toBeFalsy()
+        ->and($form['contains']->is_hidden)->toBeFalsy();
+    $html = $form->build();
+    expect($html)->toContain('<option selected value="a &lt;3 b &quot;quoted&quot;">')
+        ->and($html)->toContain('checked name="site-reviews[many][]" value="Tom &amp; Jerry"')
+        ->and($html)->toContain('<option value="Tom &amp; Jerry">');
+
+    $other = new Form([], ['pick' => 'Tom & Jerry'], $config);
+    expect($other['dependent']->is_hidden)->toBeTrue();
+});
+
+test('the loading text of the submit button is text in an attribute, whatever the setting holds', function () {
+    $html = buildForm(['button_text' => 'Send', 'button_text_loading' => 'Wait "ok" <span>x</span> & more']);
+
+    expect($html)->toContain('data-loading="Wait &quot;ok&quot; x &amp; more"')
+        ->and($html)->not->toContain('<span>x</span>');
+});
+
 test('a hidden field keeps the value the form gave it after a failed submission', function () {
     glsr()->sessionSet('form_invalid', true);
     glsr()->sessionSet('form_values', ['assigned_posts' => '99', 'title' => 'My title']);

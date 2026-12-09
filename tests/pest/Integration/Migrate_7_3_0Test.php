@@ -14,27 +14,27 @@ use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 beforeEach(fn () => resetPluginState());
 
 test('the badge position is taken from the position setting', function () {
-    update_option(OptionManager::databaseKey(), captchaSettings('bottomright'));
+    update_option(glsr(OptionManager::class)->optionKey(), captchaSettings('bottomright'));
 
     expect((new Migrate_7_3_0())->run())->toBeTrue();
 
-    expect(Arr::get(get_option(OptionManager::databaseKey()), 'settings.forms.captcha.badge'))
+    expect(Arr::get(get_option(glsr(OptionManager::class)->optionKey()), 'settings.forms.captcha.badge'))
         ->toBe('bottomright');
 });
 
 test('inline becomes the lower of the two inline placements', function () {
-    update_option(OptionManager::databaseKey(), captchaSettings('inline'));
+    update_option(glsr(OptionManager::class)->optionKey(), captchaSettings('inline'));
 
     expect((new Migrate_7_3_0())->run())->toBeTrue();
 
-    expect(Arr::get(get_option(OptionManager::databaseKey()), 'settings.forms.captcha.badge'))
+    expect(Arr::get(get_option(glsr(OptionManager::class)->optionKey()), 'settings.forms.captcha.badge'))
         ->toBe('inline_below');
 });
 
 test('a site that never chose a position keeps the badge it has', function () {
     expect((new Migrate_7_3_0())->run())->toBeTrue();
 
-    expect(Arr::get(get_option(OptionManager::databaseKey()), 'settings.forms.captcha.badge'))
+    expect(Arr::get(get_option(glsr(OptionManager::class)->optionKey()), 'settings.forms.captcha.badge'))
         ->toBe('bottomleft'); // the default, untouched
 });
 
@@ -43,7 +43,7 @@ test('a site that never chose a position keeps the badge it has', function () {
  */
 function captchaSettings(string $position): array
 {
-    $settings = get_option(OptionManager::databaseKey());
+    $settings = get_option(glsr(OptionManager::class)->optionKey());
     $settings['settings']['forms']['captcha']['position'] = $position;
     return $settings;
 }

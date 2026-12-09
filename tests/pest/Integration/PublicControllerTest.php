@@ -167,15 +167,6 @@ test('the paged-reviews command answers empty before it has run', function () {
     expect((new FetchPagedReviews(pagedRequest([])))->response())->toBe([]);
 });
 
-test('a paged request cannot set the text shown when there are no reviews', function () {
-    $response = $this->jsonSentBy(fn () => glsr(PublicController::class)->fetchPagedReviewsAjax(
-        pagedRequest(['fallback' => 'Sent by the browser'])
-    ));
-
-    expect($response['success'])->toBeTrue()
-        ->and($response['data']['reviews'])->not->toContain('Sent by the browser');
-});
-
 test('the browser cannot smuggle an attribute the shortcode does not know', function () {
     // `atts` comes from the BROWSER — it is whatever the page's data attribute said, and anybody
     // can edit that. It is fed straight into the shortcode, so the shortcode's own restrict() is

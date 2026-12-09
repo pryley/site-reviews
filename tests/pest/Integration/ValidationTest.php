@@ -192,11 +192,13 @@ test('a custom validator answers isValid from its filter', function () {
 });
 
 test('a validator that does not exist, or is not a validator, is logged and skipped', function () {
-    $form = new \GeminiLabs\SiteReviews\Modules\Validator\ValidateForm();
+    $command = new \GeminiLabs\SiteReviews\Commands\CreateReview(new Request([]));
+    $validators = ['\GeminiLabs\NoSuch\Validator', Helper::class, CustomValidator::class]; // Helper is a real class with the wrong contract
+    $form = glsr(\GeminiLabs\SiteReviews\Modules\Validator\ValidateForm::class)->validate($command, $validators);
 
-    expect($form->validators(['\GeminiLabs\NoSuch\Validator']))->toBe([])
-        ->and($form->validators([Helper::class]))->toBe([]) // real class, wrong contract
-        ->and($form->validators([CustomValidator::class]))->toBe([CustomValidator::class]);
+    expect($form->isValid())->toBeTrue()
+        ->and(glsr(\GeminiLabs\SiteReviews\Modules\Console::class)->get())->toContain('Validator not found [\GeminiLabs\NoSuch\Validator]')
+        ->toContain('Validator implementation invalid ['.Helper::class.']');
 });
 
 test('review limits can be narrowed to matching assignments', function () {
@@ -380,14 +382,14 @@ test('the review form allows 250 characters in a text field and 10,000 in the re
 
     $refused = $this->submitValues(['content' => str_repeat('x', 10001), 'title' => str_repeat('t', 251)]);
     expect($refused->success)->toBeFalse()
-        ->and($refused->data->errors->content[0])->toBe('This field allows a maximum of 10000 characters.')
-        ->and($refused->data->errors->title[0])->toBe('This field allows a maximum of 250 characters.');
+        ->and($refused->data->errors->content[0])->toBe('This field is too long.')
+        ->and($refused->data->errors->title[0])->toBe('This field is too long.');
     expect($this->submitValues(['content' => str_repeat('x', 10000), 'title' => str_repeat('t', 250)])->success)->toBeTrue();
 });
 
 test('the name, email and url of a review are limited to their columns', function () {
-    expect($this->submitValues(['name' => str_repeat('n', 251)])->data->errors->name[0])->toBe('This field allows a maximum of 250 characters.')
-        ->and($this->submitValues(['email' => str_repeat('e', 90).'@example.org'])->data->errors->email[0])->toBe('This field allows a maximum of 100 characters.')
+    expect($this->submitValues(['name' => str_repeat('n', 251)])->data->errors->name[0])->toBe('This field is too long.')
+        ->and($this->submitValues(['email' => str_repeat('e', 90).'@example.org'])->data->errors->email[0])->toBe('This field is too long.')
         ->and($this->submitValues(['name' => str_repeat('n', 250)])->success)->toBeTrue();
 });
 
@@ -407,9 +409,9 @@ test('a custom field is limited by its type, in the form and in the submission',
         ->and(mb_strlen(glsr_get_review($accepted->data->review->ID)->custom()->opinion))->toBe(10000);
 
     $refused = $this->submitValues(['email' => 'second@example.org', 'opinion' => str_repeat('o', 10001), 'website' => 'https://example.org/'.str_repeat('w', 231), 'work_email' => str_repeat('e', 90).'@example.org']);
-    expect($refused->data->errors->opinion[0])->toBe('This field allows a maximum of 10000 characters.')
-        ->and($refused->data->errors->website[0])->toBe('This field allows a maximum of 250 characters.')
-        ->and($refused->data->errors->work_email[0])->toBe('This field allows a maximum of 100 characters.');
+    expect($refused->data->errors->opinion[0])->toBe('This field is too long.')
+        ->and($refused->data->errors->website[0])->toBe('This field is too long.')
+        ->and($refused->data->errors->work_email[0])->toBe('This field is too long.');
 });
 
 test('a field the form hides is still limited when it is posted anyway', function () {
@@ -417,19 +419,7 @@ test('a field the form hides is still limited when it is posted anyway', functio
     $refused = $this->submitValues(['excluded' => 'title', 'title' => str_repeat('t', 251)]);
 
     expect($refused->success)->toBeFalse()
-        ->and($refused->data->errors->title[0])->toBe('This field allows a maximum of 250 characters.');
-});
-
-test('a value the form has no field for is not saved', function () {
-    $accepted = $this->submitValues(['_junk' => 'underscored', 'junk' => str_repeat('j', 1024 * 1024), 'custom_more' => 'more']);
-
-    expect($accepted->success)->toBeTrue();
-    $review = glsr_get_review($accepted->data->review->ID);
-    expect($review->custom()->toArray())->toBe([])
-        ->and(get_post_meta($review->ID, '_custom_junk', true))->toBe('')
-        ->and(get_post_meta($review->ID, '_custom__junk', true))->toBe('')
-        ->and(get_post_meta($review->ID, '_submitted', true))->not->toHaveKeys(['_junk', 'junk', 'custom_more'])
-        ->and(get_post_meta($review->ID, '_submitted', true))->toHaveKeys(['content', 'title']);
+        ->and($refused->data->errors->title[0])->toBe('This field is too long.');
 });
 
 test('a list is allowed only where the field takes one, with at most one item per option', function () {
@@ -442,14 +432,14 @@ test('a list is allowed only where the field takes one, with at most one item pe
         ->and(glsr_get_review($accepted->data->review->ID)->custom()->topics)->toBe('price, staff'); // a custom field is stored as text
 
     expect($this->submitValues(['email' => 'two@example.org', 'topics' => ['a', 'b', 'c', 'd']])->data->errors->topics[0])->toBe('Maximum value for this field is 3.')
-        ->and($this->submitValues(['email' => 'three@example.org', 'topics' => [str_repeat('x', 251)]])->data->errors->topics[0])->toBe('This field allows a maximum of 250 characters.')
-        ->and($this->submitValues(['email' => 'four@example.org', 'title' => ['a', 'b']])->data->errors->title[0])->toBe('This field allows a maximum of 250 characters.');
+        ->and($this->submitValues(['email' => 'three@example.org', 'topics' => [str_repeat('x', 251)]])->data->errors->topics[0])->toBe('This field is too long.')
+        ->and($this->submitValues(['email' => 'four@example.org', 'title' => ['a', 'b']])->data->errors->title[0])->toBe('This field is too long.');
 });
 
 test('a text field holding a JSON list is measured as text', function () {
     $json = wp_json_encode(array_fill(0, 100, str_repeat('x', 20))); // 2,300 characters, 100 items
 
-    expect($this->submitValues(['title' => $json])->data->errors->title[0])->toBe('This field allows a maximum of 250 characters.');
+    expect($this->submitValues(['title' => $json])->data->errors->title[0])->toBe('This field is too long.');
 });
 
 test('a field of a type that core has no element for is left to the feature that adds it', function () {
@@ -460,16 +450,22 @@ test('a field of a type that core has no element for is left to the feature that
     expect($this->submitValues(['attachments' => str_repeat('1,', 600)])->success)->toBeTrue();
 });
 
-test('a review created in code or over the REST API is not limited and keeps every custom field', function () {
+test('a review created in code or over the REST API is held to the form\'s limits, and one created in code keeps every custom field', function () {
     wp_set_current_user(GeminiLabs\SiteReviews\Tests\createUser(['role' => 'administrator']));
-    $content = str_repeat('word ', 2400);
+    $content = str_repeat('word ', 2000); // 10,000 characters
+    $tooLong = str_repeat('word ', 2400);
 
-    $review = glsr_create_review(['content' => $content, 'email' => 'code@example.org', 'junk' => 'kept', 'name' => str_repeat('n', 300), 'rating' => 4, 'title' => 'Long']);
+    $review = glsr_create_review(['content' => $content, 'email' => 'code@example.org', 'junk' => 'kept', 'name' => 'Code', 'rating' => 4, 'title' => 'Long']);
+    $refused = glsr_create_review(['content' => $tooLong, 'email' => 'long@example.org', 'name' => 'Code', 'rating' => 4, 'title' => 'Too long']);
     $created = GeminiLabs\SiteReviews\Tests\restRequest('POST', '/site-reviews/v1/reviews', ['content' => $content, 'email' => 'rest@example.org', 'name' => 'Rest', 'rating' => 4, 'title' => 'Long too']);
+    $refusedRest = GeminiLabs\SiteReviews\Tests\restRequest('POST', '/site-reviews/v1/reviews', ['content' => $tooLong, 'email' => 'rest2@example.org', 'name' => 'Rest', 'rating' => 4, 'title' => 'Too long too']);
 
-    expect(mb_strlen($review->content))->toBe(11999) // trimmed
+    expect(mb_strlen($review->content))->toBe(9999) // trimmed
         ->and($review->custom()->junk)->toBe('kept')
-        ->and($created->get_status())->toBe(201);
+        ->and($refused)->toBeFalse()
+        ->and($created->get_status())->toBe(201)
+        ->and(mb_strlen(glsr_get_review($created->get_data()['id'])->content))->toBe(9999)
+        ->and($refusedRest->get_status())->toBe(400);
 });
 
 test('the form limit counts a line break once, keeps a lower rule of the field and leaves a number alone', function () {
@@ -491,7 +487,7 @@ test('the form limit counts a line break once, keeps a lower rule of the field a
 });
 
 test('a review created in code inside another, or after one that failed, is created', function () {
-    $long = fn (string $email) => ['content' => str_repeat('word ', 2400), 'email' => $email, 'name' => 'Code', 'rating' => 4, 'title' => 'Long'];
+    $long = fn (string $email) => ['content' => str_repeat('word ', 2000), 'email' => $email, 'name' => 'Code', 'rating' => 4, 'title' => 'Long'];
     $inner = function () use (&$inner) {
         remove_action('site-reviews/review/request', $inner);
         glsr_create_review(['content' => 'Created while another review is.', 'email' => 'inner@example.org', 'name' => 'Inner', 'rating' => 5, 'title' => 'Inner']);

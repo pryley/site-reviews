@@ -115,6 +115,21 @@ test('a widget title cannot put anything into the sidebar but words', function (
         ->not->toContain('<script');
 });
 
+test('a shortcode in a widget title is text where WordPress runs shortcodes over the widget', function (string $title, string $shown) {
+    add_shortcode('glsr_title_probe', fn () => 'RAN');
+    $html = renderedWidget(new SiteReviewsWidget(), ['title' => $title]);
+    $area = apply_filters('widget_block_content', $html, [], new WP_Widget_Block());
+    remove_shortcode('glsr_title_probe');
+
+    expect($area)->not->toContain('RAN')
+        ->and($area)->not->toContain('<img')
+        ->and($area)->toContain($shown);
+})->with([
+    'a shortcode' => ['Our [glsr_title_probe] reviews', 'Our &#091;glsr_title_probe&#093; reviews'],
+    'a shortcode typed as entities' => ['Our &#91;glsr_title_probe&#93; reviews', 'Our &#091;glsr_title_probe&#093; reviews'],
+    'a tag a shortcode completes' => ['<[glsr_title_probe]img src=x onerror=alert(1)>', '&#091;glsr_title_probe&#093;img src=x onerror=alert(1)&gt;'],
+]);
+
 test('a theme can filter a widget title, as it can any other', function () {
     // widget_title is WordPress's own hook, and a theme that rewrites every widget heading
     // on the site expects this one to come through it as well.

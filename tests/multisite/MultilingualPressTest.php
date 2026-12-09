@@ -1,6 +1,7 @@
 <?php
 
 use GeminiLabs\SiteReviews\Commands\CreateReview;
+use GeminiLabs\SiteReviews\Commands\UpdateReview;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Integrations\MultilingualPress\Controllers\RelationController;
 use GeminiLabs\SiteReviews\Integrations\MultilingualPress\RelationSaveHelper;
@@ -18,7 +19,8 @@ use function Inpsyde\MultilingualPress\translationIds;
  * sites (tests/multisite/setup-multilingualpress.sh). Site 1 is en-US and the second site
  * de-DE. Without the plugin every test here skips so a fork and a plain run still pass.
  *
- * A review is submitted the front-end way with CreateReview and ReviewManager::create().
+ * A review is submitted the front-end way with CreateReview and ReviewManager::create()
+ * and edited with UpdateReview and ReviewManager::update().
  * The listeners that copy and sync skip glsr_create_review() and glsr_update_review().
  * Each test deletes the reviews it made on both sites.
  *
@@ -73,6 +75,12 @@ function mlpSubmitReview(array $values = []): Review
         throw new RuntimeException('Review not created.');
     }
     return $review;
+}
+
+function mlpUpdateReview(Review $review, array $values): void
+{
+    $request = new Request(array_merge($values, ['review_id' => $review->ID]));
+    glsr(ReviewManager::class)->update(new UpdateReview($request));
 }
 
 function mlpCopyId(Review $review): int
@@ -195,7 +203,7 @@ test('a visitor\'s review reaches its translation with the related category, and
         $copyTerms = fn () => mlpOnSecondSite(fn () => wp_get_object_terms($copyId, glsr()->taxonomy, ['fields' => 'ids']));
         expect($copyTerms())->toBe([$terms[2][1]]);
 
-        glsr(ReviewManager::class)->update($review->ID, ['assigned_terms' => [$terms[1][1]]]);
+        mlpUpdateReview($review, ['assigned_terms' => [$terms[1][1]]]);
         expect($copyTerms())->toBe([$terms[2][2]]);
     } finally {
         foreach ($terms[1] as $termId) {
@@ -217,7 +225,7 @@ test('a front-end edit moves the rating and leaves the translation\'s title, con
         update_post_meta($copyId, '_custom_note', 'ihre Worte');
     });
 
-    glsr(ReviewManager::class)->update($review->ID, [
+    mlpUpdateReview($review, [
         'content' => 'The edited source content.',
         'note' => 'their edited words',
         'pick' => 'no',
@@ -241,7 +249,7 @@ test('a listener on the sync-review filter lets a custom field value follow the 
         return $values;
     }, 10, 3);
 
-    glsr(ReviewManager::class)->update($review->ID, ['note' => 'their edited words', 'pick' => 'no']);
+    mlpUpdateReview($review, ['note' => 'their edited words', 'pick' => 'no']);
 
     expect(mlpCopy($review)->custom()->toArray())->toBe(['note' => 'their words', 'pick' => 'no']);
 });

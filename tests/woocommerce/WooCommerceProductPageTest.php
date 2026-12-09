@@ -67,6 +67,23 @@ test('the tab renders the plugin\'s summary, reviews and form', function () {
         ->toContain('<form');
 });
 
+test('a product\'s own shortcode keeps its markup, and loses what a post can\'t hold', function () {
+    $product = wooProduct();
+    $markup = '<h2 class="heading">Our reviews</h2><div class="reviews"><span style="color:red">New</span> <a href="/all">All</a> [site_reviews assigned_posts="post_id"]</div>';
+    $product->update_meta_data('site_reviews', $markup.'<img src="x" onerror="alert(1)"><script>alert(2)</script><iframe src="https://e.test"></iframe>'); // as the REST API stores it
+    $product->save();
+    createReview(['assigned_posts' => $product->get_id(), 'content' => 'Sturdy, arrived early.']);
+    wooSetupProductData($product);
+
+    $html = wooRenderedReviewsTab();
+
+    expect($html)->toContain('<h2 class="heading">Our reviews</h2><div class="reviews"><span style="color:red">New</span> <a href="/all">All</a> ')
+        ->toContain('Sturdy, arrived early.')
+        ->and($html)->not->toContain('onerror')
+        ->and($html)->not->toContain('<script>alert')
+        ->and($html)->not->toContain('<iframe');
+});
+
 test('a visitor who has not bought the product sees the verification notice, not the form', function () {
     update_option('woocommerce_review_rating_verification_required', 'yes');
     $product = wooProduct();

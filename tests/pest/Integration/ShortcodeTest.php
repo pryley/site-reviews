@@ -22,7 +22,7 @@ use function GeminiLabs\SiteReviews\Tests\resetPluginState;
  * (see config/styles), and pinning it byte-for-byte would make every CSS tweak a failure.
  *
  * Note the two field-name prefixes: the review form uses glsr()->id ("site-reviews", from
- * Field::namePrefix), the settings form uses OptionManager::databaseKey() ("site_reviews", from
+ * Field::namePrefix), the settings form uses glsr(OptionManager::class)->optionKey() ("site_reviews", from
  * SettingField::namePrefix).
  */
 
@@ -461,15 +461,31 @@ test('a class is put on the element it belongs on', function () {
     expect(strpos($html, 'is-large'))->toBeLessThan(strpos($html, 'my-styling'));
 });
 
-test('a shortcode can be asked to explain itself', function () {
+test('a shortcode can be asked to explain itself, by a user who may edit others\' reviews', function () {
     // debug=true, and only from an actual shortcode — a block or a function call must
-    // never print it (Shortcode::debug checks $this->from).
-    createReview();
+    // never print it (Shortcode::debug checks $this->from). The dump holds a reviewer's email
+    // and IP address, so it shows only to a user with the plugin's edit_others capability.
+    createReview(['title' => 'Tom &amp; Jerry', 'content' => 'Fish &amp; Chips &lt;3']);
 
-    expect(do_shortcode('[site_reviews debug=true]'))->toContain('glsr-debug');
+    foreach (['editor', 'administrator'] as $role) {
+        wp_set_current_user(createUser(['role' => $role]));
+        $html = do_shortcode('[site_reviews debug=true]');
+        expect($html)->toContain('glsr-debug');
+        expect(glsr()->shortcode('site_reviews')->build(['debug' => true], 'function'))->not->toContain('glsr-debug');
+    }
+    foreach (['author', 'contributor', 'subscriber'] as $role) {
+        wp_set_current_user(createUser(['role' => $role]));
+        expect(do_shortcode('[site_reviews debug=true]'))->not->toContain('glsr-debug');
+    }
+    wp_set_current_user(0);
+    expect(do_shortcode('[site_reviews debug=true]'))->not->toContain('glsr-debug');
 
-    expect(glsr()->shortcode('site_reviews')->build(['debug' => true], 'function'))
-        ->not->toContain('glsr-debug');
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    $review = glsr_get_reviews(['per_page' => 1])->reviews[0];
+    $dump = do_shortcode('[site_review post_id="'.$review->ID.'" debug=true]');
+    expect($dump)->toContain('glsr-debug')
+        ->and(html_entity_decode(wp_strip_all_tags($dump), ENT_QUOTES | ENT_HTML5, 'UTF-8'))->toContain('Fish & Chips <3') // the dump is plain text: decoded once
+        ->and($review->content)->toBe('Fish &amp; Chips &lt;3'); // the review itself is untouched
 });
 
 test('a brace typed in a review is printed as an entity', function () {
@@ -482,3 +498,17 @@ test('a brace typed in a review is printed as an entity', function () {
         ->and($html)->toContain('A &#123;probe&#125; title')
         ->and($html)->not->toContain('{probe}');
 });
+
+test('a shortcode attribute written as entities is read as it was typed', function (string $attribute, string $shown) {
+    $html = do_shortcode(sprintf('[site_reviews assigned_posts="999999" fallback="%s"]', $attribute));
+
+    expect($html)->toContain("<p class=\"glsr-no-margins\">{$shown}</p>")
+        ->and($html)->not->toContain('onerror');
+})->with([
+    'a link, as esc_attr() writes it' => ['&lt;a href=&quot;/x&quot;&gt;Be first&lt;/a&gt;', '<a href="/x">Be first</a>'],
+    'emphasis, as the visual editor writes it' => ['&lt;strong&gt;No reviews&lt;/strong&gt; yet', '<strong>No reviews</strong> yet'],
+    'emphasis, as it is' => ['<strong>No reviews</strong> yet', '<strong>No reviews</strong> yet'],
+    'an ampersand and a bracket' => ['Fish &amp; chips &lt;3', 'Fish &amp; chips &lt;3'],
+    'a tag the key refuses' => ['&lt;img src=x onerror=alert(1)&gt;No reviews', 'No reviews'],
+    'a script address' => ['&lt;a href=&quot;javascript:alert(1)&quot;&gt;x&lt;/a&gt;', '<a href="alert(1)">x</a>'],
+]);

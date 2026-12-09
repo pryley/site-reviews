@@ -9,6 +9,7 @@ use GeminiLabs\SiteReviews\Controllers\ToolsController;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Database\Tables;
+use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Modules\Notice;
 use GeminiLabs\SiteReviews\Request;
 
@@ -327,7 +328,7 @@ test('a version-crossing import does not re-flag its strings once per migration 
     // to include the %s placeholder tags" error — once per write, five for an
     // 8.1.1 file. Migration writes now run behind the persist guard, and the
     // flawed string still imports (kept-with-advisory is the settings-page
-    // behaviour too).
+    // behaviour too): the import's own validation raises the advisory once.
     commitsTransaction(); // see above
     glsr(SettingsController::class)->registerSettings(); // the admin_init wiring
     importSettings([
@@ -337,7 +338,7 @@ test('a version-crossing import does not re-flag its strings once per migration 
         'version' => '8.1.1',
     ]);
 
-    expect(glsr(Notice::class)->get())->not->toContain('placeholder tags');
+    expect(substr_count(glsr(Notice::class)->get(), 'placeholder tags'))->toBe(1);
     $strings = glsr(OptionManager::class)->get('settings.strings');
     expect($strings)->toHaveCount(1)
         ->and($strings[0]['s2'])->toBe('Response from staff');
@@ -455,6 +456,107 @@ test('the settings import fails cleanly when no file was uploaded', function () 
 
     expect($command->successful())->toBeFalse()
         ->and(glsr(Notice::class)->get())->toContain('No file was uploaded');
+});
+
+test('a file with a list, a keyed array or markup at every key imports without an error, and every text setting reads back as a string', function () {
+    commitsTransaction();
+    foreach ([['a', 'list'], ['keyed' => 'array'], '<script>alert(1)</script><b>bold</b> & more'] as $value) {
+        $data = ['settings' => []];
+        foreach (array_keys(glsr()->settings()) as $path) {
+            $data = Arr::set($data, $path, $value);
+        }
+        $data['settings']['strings'] = [['id' => 'x', 's1' => ['not', 'a', 'string']], ['id' => 'y', 's1' => 'Original', 's2' => ['an', 'array']]];
+        importSettings($data);
+        foreach (glsr()->settings() as $path => $setting) {
+            if (is_string($setting['default'])) {
+                expect(glsr(OptionManager::class)->get($path))->toBeString($path.' after '.json_encode($value));
+            }
+        }
+    }
+    expect(glsr_get_option('general.style'))->toBeString(); // and no exception reached here
+});
+
+test('a custom date format imported, saved or stored raw renders no element in a review\'s date', function () {
+    commitsTransaction();
+    $formats = ['\<\s\c\r\i\p\t\>F j, Y', '\<\i\m\g \s\r\c=x \o\n\e\r\r\o\r=1\>', '&lt;\i\m\g \s\r\c=x&gt; Y', '&lt;\s\c\r\i\p\t&gt;F', '< b>F< /b> j', 'Y< bR>M'];
+    foreach ($formats as $format) {
+        importSettings(['settings' => ['reviews' => ['date' => ['custom' => $format, 'format' => 'custom']]]]);
+        $review = createReview();
+        expect($review->date())->not->toMatch('/<[a-z\/!]/i', "imported {$format}");
+        glsr(OptionManager::class)->set('settings.reviews.date.custom', $format);
+        expect(glsr_get_review($review->ID)->date())->not->toMatch('/<[a-z\/!]/i', "saved {$format}");
+        update_option(glsr(OptionManager::class)->optionKey(), Arr::set(glsr(OptionManager::class)->all(), 'settings.reviews.date.custom', $format)); // a raw row
+        glsr(OptionManager::class)->reload();
+        expect(glsr(\GeminiLabs\SiteReviews\Database\ReviewManager::class)->get($review->ID, true)->date())->not->toMatch('/<[a-z\/!]/i', "raw {$format}");
+    }
+});
+
+test('an imported text value reads as the same value saved through the settings form reads after one more write', function () {
+    commitsTransaction();
+    importSettings(['settings' => ['general' => ['style' => '5 < 6 and 7 > 3']]]);
+    $imported = glsr_get_option('general.style');
+    glsr(SettingsController::class)->sanitizeSettingsCallback(['settings' => ['general' => ['style' => '5 < 6 and 7 > 3']]]);
+    glsr(OptionManager::class)->set('settings.general.style', glsr_get_option('general.style'));
+    expect($imported)->toBe(glsr_get_option('general.style'));
+});
+
+test('a file that lacks a checkbox list keeps the stored list, stores its licenses as they are, and a refused integration stores no', function () {
+    commitsTransaction();
+    glsr(OptionManager::class)->set('settings.forms.autofill', ['email', 'name']);
+    $requests = 0;
+    $counter = function () use (&$requests) {
+        ++$requests;
+        return new WP_Error('blocked', 'test');
+    };
+    add_filter('pre_http_request', $counter, 1);
+    importSettings(['settings' => [
+        'forms' => ['required' => ['content', 'rating']],
+        'integrations' => ['woocommerce' => ['enabled' => 'yes']],
+        'licenses' => ['site-reviews-premium' => 'KEY-FROM-FILE'],
+    ], 'version' => '7.2.0']);
+    remove_filter('pre_http_request', $counter, 1);
+
+    expect(glsr_get_option('forms.autofill'))->toBe(['email', 'name'])
+        ->and(glsr_get_option('licenses.site-reviews-premium'))->toBe('KEY-FROM-FILE')
+        ->and($requests)->toBe(0)
+        ->and(glsr_get_option('integrations.woocommerce.enabled'))->toBe('no'); // WooCommerce isn't active here, so the gate refuses
+});
+
+test('a settings file with a value past its key\'s ceiling is refused whole, and the notice names the setting', function () {
+    $path = tempnam(sys_get_temp_dir(), 'glsr').'.json';
+    file_put_contents($path, (string) wp_json_encode([
+        'settings' => ['general' => ['notification_message' => str_repeat('a', 20001), 'require' => ['approval' => 'no'], 'style' => str_repeat('s', 1001)]],
+    ]));
+    register_shutdown_function(fn () => @unlink($path));
+    $upload = new GeminiLabs\SiteReviews\UploadedFile([
+        'error' => \UPLOAD_ERR_OK,
+        'name' => 'settings.json',
+        'size' => filesize($path),
+        'tmp_name' => $path,
+        'type' => 'application/json',
+    ]);
+    $command = new class($upload) extends ImportSettings {
+        private GeminiLabs\SiteReviews\UploadedFile $upload;
+
+        public function __construct(GeminiLabs\SiteReviews\UploadedFile $upload)
+        {
+            $this->upload = $upload;
+        }
+
+        protected function getImportFile(string $expectedMimeType): ?GeminiLabs\SiteReviews\UploadedFile
+        {
+            return $this->upload;
+        }
+    };
+    glsr(OptionManager::class)->set('settings.general.require.approval', 'yes');
+    glsr(Notice::class)->clear();
+
+    $command->handle();
+
+    expect($command->successful())->toBeFalse()
+        ->and(glsr(Notice::class)->get())->toContain('The file could not be imported. These settings are too long: Plugin Style and Notification Template') // in the settings' order
+        ->and(glsr(Notice::class)->get())->not->toContain('Settings imported')
+        ->and(glsr_get_option('general.require.approval'))->toBe('yes'); // nothing was written
 });
 
 test('a row the writer refuses fails the export with the reason logged', function () {
