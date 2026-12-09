@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Helpers;
 
-use GeminiLabs\SiteReviews\Modules\Html\Builder;
+use GeminiLabs\SiteReviews\Modules\Html\Excerpt;
 use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeTextHtml;
 use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeTextPlain;
 
@@ -72,19 +72,13 @@ class Text
     }
 
     /**
+     * Get the excerpt of the text.
+     *
      * @param string[] $allowedTags
      */
     public static function excerpt(?string $text, int $limit = 55, bool $splitWords = true, array $allowedTags = []): string
     {
-        [$text, $map] = static::replaceTags(static::normalize($text, $allowedTags));
-        $excerptLength = $limit;
-        if ($splitWords) {
-            $excerpt = static::words(static::decode($text), $limit);
-            $excerptLength = mb_strlen($excerpt);
-        }
-        $paragraphs = static::extractParagraphs($text, $excerptLength);
-        $text = implode(\PHP_EOL, $paragraphs);
-        return static::restoreTags($text, $map);
+        return (new Excerpt($text, $limit, $splitWords, $allowedTags))->html();
     }
 
     /**
@@ -163,179 +157,21 @@ class Text
     }
 
     /**
+     * The text as HTML paragraphs.
+     *
+     * @param string[] $allowedTags
+     */
+    public static function paragraphs(?string $text, array $allowedTags = []): string
+    {
+        return wpautop(static::normalize($text, $allowedTags));
+    }
+
+    /**
      * Get the text with line breaks and extra spaces removed.
      */
     public static function singleline(string $text): string
     {
         $text = preg_replace('/(?:[\t ]|\R)+/u', ' ', $text) ?? $text;
         return mb_trim($text, null, 'UTF-8');
-    }
-
-    /**
-     * Normalize the text and wrap it in paragraph tags.
-     *
-     * @param string[] $allowedTags
-     */
-    public static function text(?string $text, array $allowedTags = []): string
-    {
-        return wpautop(static::normalize($text, $allowedTags));
-    }
-
-    public static function wordCount(?string $text): int
-    {
-        $text = wp_strip_all_tags((string) $text, true);
-        $iterator = static::iterator($text);
-        if (empty($iterator)) {
-            return count(preg_split('/[^\p{L}\p{N}\']+/u', $text));
-        }
-        $wordCount = 0;
-        while (\IntlBreakIterator::DONE !== $iterator->next()) {
-            if (\IntlBreakIterator::WORD_NONE !== $iterator->getRuleStatus()) {
-                ++$wordCount;
-            }
-        }
-        return $wordCount;
-    }
-
-    public static function words(?string $text, int $limit = 0): string
-    {
-        $stringLength = static::excerptIntlSplit((string) $text, $limit);
-        return mb_substr((string) $text, 0, $stringLength);
-    }
-
-    /**
-     * The length in $text of its first $length characters as decode() counts them.
-     */
-    protected static function encodedLength(string $text, int $length): int
-    {
-        if ($length < 1) {
-            return 0;
-        }
-        preg_match_all('/&(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);|./isu', $text, $matches);
-        $encoded = 0;
-        $decoded = 0;
-        foreach ($matches[0] as $unit) {
-            $encoded += mb_strlen($unit);
-            $decoded += mb_strlen(static::decode($unit));
-            if ($decoded >= $length) {
-                break;
-            }
-        }
-        return $encoded;
-    }
-
-    protected static function excerptIntlSplit(string $text, int $limit): int
-    {
-        $iterator = static::iterator($text);
-        if (empty($iterator)) {
-            return static::excerptSplit((string) $text, $limit);
-        }
-        $stringLength = 0;
-        $wordCount = 0;
-        foreach ($iterator->getPartsIterator() as $part) {
-            $stringLength += mb_strlen($part);
-            if (\IntlBreakIterator::WORD_NONE === $iterator->getRuleStatus()) {
-                continue;
-            }
-            if (++$wordCount === $limit) {
-                break;
-            }
-        }
-        return $stringLength;
-    }
-
-    protected static function excerptSplit(string $text, int $limit): int
-    {
-        $length = mb_strlen($text);
-        if ($limit < 1) {
-            return $length;
-        }
-        preg_match('/^\s*+(?:\S++\s*+){1,'.$limit.'}/u', $text, $matches);
-        $match = $matches[0] ?? '';
-        if ($length === mb_strlen($match)) {
-            return $length;
-        }
-        return mb_strlen(rtrim($match));
-    }
-
-    protected static function extractParagraphs(string $text, int $length): array
-    {
-        $paragraphs = preg_split('/\R+/um', $text);
-        $paragraphs = array_map('trim', $paragraphs);
-        $lastIndex = count($paragraphs) - 1;
-        foreach ($paragraphs as $index => &$paragraph) {
-            $paragraphLength = mb_strlen(static::decode($paragraph));
-            if ($length > $paragraphLength || ($length === $paragraphLength && $index === $lastIndex)) {
-                $paragraph = sprintf('<p>%s</p>', $paragraph);
-                $length -= $paragraphLength;
-                continue;
-            }
-            if ($length > 0) {
-                $cut = static::encodedLength($paragraph, $length);
-                $hidden = mb_substr($paragraph, $cut);
-                $visible = mb_substr($paragraph, 0, $cut);
-                $paragraph = glsr(Builder::class)->p([
-                    'class' => 'glsr-hidden-text',
-                    'data-show-less' => __('Show less', 'site-reviews'),
-                    'data-show-more' => __('Show more', 'site-reviews'),
-                    'data-trigger' => glsr_get_option('reviews.excerpts_action') ?: 'expand',
-                    'text' => sprintf('%s<span class="glsr-hidden">%s</span>', $visible, $hidden),
-                ]);
-                $length = 0;
-                continue;
-            }
-            $paragraph = glsr(Builder::class)->p([
-                'class' => 'glsr-hidden',
-                'text' => $paragraph,
-            ]);
-        }
-        return $paragraphs;
-    }
-
-    /**
-     * @return \IntlRuleBasedBreakIterator|null
-     */
-    protected static function iterator(string $text)
-    {
-        if (!extension_loaded('intl')) {
-            return null;
-        }
-        $iterator = \IntlRuleBasedBreakIterator::createWordInstance('');
-        if (!$iterator instanceof \IntlRuleBasedBreakIterator) { // has getRuleStatus()
-            return null;
-        }
-        $normalizedText = \Normalizer::normalize($text);
-        if (empty($normalizedText)) {
-            return null;
-        }
-        if (!$iterator->setText($normalizedText)) {
-            return null;
-        }
-        return $iterator;
-    }
-
-    protected static function replaceTags(string $text): array
-    {
-        $map = [];
-        $text = str_replace('⍈', '&#x2348;', $text); // a ⍈ in the text is not a placeholder
-        $result = preg_replace_callback('|<([a-z]+)[^>]*?>.*?</\\1>|siu', function ($matches) use (&$map) {
-            $map[] = $matches[0];
-            return '⍈';
-        }, $text);
-        return is_null($result)
-            ? [$text, []]
-            : [$result, $map];
-    }
-
-    protected static function restoreTags(string $text, array $map = []): string
-    {
-        if (empty($map)) {
-            return $text;
-        }
-        $i = 0;
-        $result = preg_replace_callback('|⍈|u', function ($matches) use (&$i, $map) {
-            return $map[$i++] ?? '';
-        }, $text);
-        return $result ?? $text;
     }
 }
