@@ -28,14 +28,20 @@ class SanitizeJson extends ArraySanitizer
     {
         $result = $this->value;
         if (is_scalar($this->value) && !Helper::isEmpty($this->value)) {
-            $result = trim(Cast::toString($this->value));
-            if (mb_strlen($result, 'UTF-8') > static::MAX_LENGTH) {
+            $json = trim(Cast::toString($this->value));
+            if (mb_strlen($json, 'UTF-8') > static::MAX_LENGTH) {
                 glsr_log()->error(sprintf('JSON Error: The value is longer than %d characters', static::MAX_LENGTH));
                 return [];
             }
-            $result = html_entity_decode($result, \ENT_QUOTES, 'UTF-8'); // &amp;lt => &lt;
-            $result = wp_specialchars_decode($result); // &lt; => <
-            $result = json_decode($result, true); // associative array!
+            $result = json_decode($json, true); // associative array!
+            // decode a value that was sent encoded
+            if (\JSON_ERROR_NONE !== json_last_error()) {
+                // @phpstan-ignore siteReviews.decodedText (JSON, decoded before it is parsed)
+                $json = html_entity_decode($json, \ENT_QUOTES, 'UTF-8'); // &amp;lt => &lt;
+                // @phpstan-ignore siteReviews.decodedText (JSON, decoded before it is parsed)
+                $json = wp_specialchars_decode($json); // &lt; => <
+                $result = json_decode($json, true);
+            }
             $error = json_last_error();
             if (array_key_exists($error, static::ERROR_CODES)) {
                 glsr_log()->error(static::ERROR_CODES[$error])->debug($this->value);

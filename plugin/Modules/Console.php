@@ -81,7 +81,8 @@ class Console
 
     public function getRaw(): string
     {
-        return htmlspecialchars_decode($this->get(), \ENT_QUOTES);
+        // @phpstan-ignore siteReviews.decodedText (the log, read as text)
+        return wp_specialchars_decode($this->get(), \ENT_QUOTES);
     }
 
     public function getLevel(): int

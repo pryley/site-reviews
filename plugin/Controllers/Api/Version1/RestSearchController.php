@@ -5,6 +5,7 @@ namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Modules\Translation;
@@ -137,7 +138,7 @@ class RestSearchController extends AbstractRestController
      */
     protected function text(string $title): string
     {
-        return html_entity_decode($title, \ENT_QUOTES, 'UTF-8');
+        return Text::decode($title);
     }
 
     protected function users(array $results): array

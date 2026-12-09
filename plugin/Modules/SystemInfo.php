@@ -10,6 +10,7 @@ use GeminiLabs\SiteReviews\Geolocation;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Helpers\Text;
 
 class SystemInfo implements \Stringable
 {
@@ -275,12 +276,12 @@ class SystemInfo implements \Stringable
     {
         $strings = ['['.strtoupper($title).']'];
         $padding = max(static::PAD, ...array_map(
-            fn ($key) => mb_strlen(html_entity_decode($key, \ENT_HTML5), 'UTF-8'),
+            fn ($key) => mb_strlen(Text::decode((string) $key), 'UTF-8'),
             array_keys($details)
         ));
         ksort($details);
         foreach ($details as $key => $value) {
-            $key = html_entity_decode((string) $key, \ENT_HTML5);
+            $key = Text::decode((string) $key);
             $pad = $padding - (mb_strlen($key, 'UTF-8') - strlen($key)); // handle unicode character lengths
             $label = str_pad($key, $pad, '.');
             $strings[] = "{$label} : {$value}";
