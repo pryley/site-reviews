@@ -21,7 +21,7 @@
                             <div class="inline-edit-col">
                                 <label>
                                     <span class=""><?php echo _x('Your Response', 'admin-text', 'site-reviews'); ?></span>
-                                    <textarea cols="22" rows="1" name="_response" class="ptitle"></textarea>
+                                    <textarea cols="22" rows="1" name="_response" class="ptitle" maxlength="<?php echo (int) GeminiLabs\SiteReviews\Limits::FIELD_TEXTAREA; ?>"></textarea>
                                 </label>
                             </div>
                         </fieldset>
