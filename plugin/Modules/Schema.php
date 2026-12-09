@@ -170,12 +170,15 @@ class Schema
     {
         $schema = $this->getSchemaType('Review')
             ->doIf(!in_array('title', $this->args['hide']), function ($schema) use ($review) {
-                $schema->name(Text::decode($review->title));
+                // decode the title and remove a tag's <
+                $schema->name(glsr(Sanitizer::class)->sanitizeText($review->title));
             })
             ->doIf(!in_array('excerpt', $this->args['hide']), function ($schema) use ($review) {
-                $schema->reviewBody(Text::decode($review->content));
+                // decode the content and remove a tag's <
+                $schema->reviewBody(glsr(Sanitizer::class)->sanitizeText($review->content, 'multiline'));
             })
             ->datePublished(new \DateTime($review->date))
+            // decode the &amp; in the name
             ->author($this->getSchemaType('Person')->name(Text::decode($review->author())))
             // ->url($this->getSchemaOptionValue('url')."#review-{$review->ID}")
             ->itemReviewed($this->getSchemaType()->name($this->getSchemaOptionValue('name')));
