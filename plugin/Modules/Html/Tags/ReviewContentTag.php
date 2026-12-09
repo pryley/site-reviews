@@ -32,7 +32,7 @@ class ReviewContentTag extends ReviewTag
         }
         $useExcerpts = glsr_get_option('reviews.excerpts', false, 'bool');
         if ($this->isRaw() || !$useExcerpts) {
-            return Text::text($this->value, $this->allowedTags());
+            return Text::paragraphs($this->value, $this->allowedTags());
         }
         $limit = glsr_get_option('reviews.excerpts_length', 55, 'int');
         return Text::excerpt($this->value, $limit, true, $this->allowedTags());
