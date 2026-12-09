@@ -498,6 +498,16 @@ test('text keeps a no-break space inside a value, removes one at either end, and
         ->and($sanitize('0'))->toBe('0');
 });
 
+test('a no-break space typed as a reference is the character, so plain text removes one at either end', function (string $reference) {
+    $sanitize = fn (string $key, string $text) => (new Sanitizer(['v' => $text], ['v' => $key]))->run()['v'];
+
+    expect($sanitize('text-plain', $reference))->toBe('')
+        ->and($sanitize('text-plain', "{$reference}a{$reference}b{$reference}"))->toBe("a\u{A0}b")
+        ->and($sanitize('text-plain:multiline', "{$reference}a{$reference}b{$reference}"))->toBe("a\u{A0}b")
+        ->and($sanitize('text', "{$reference}a{$reference}b{$reference}"))->toBe("a\u{A0}b")
+        ->and($sanitize('text-plain', '&amp;nbsp;'))->toBe('&amp;nbsp;'); // typed to be shown
+})->with(['&nbsp;', '&#160;', '&#0160;', '&#xA0;', '&#x00a0;', '&#XA0;']);
+
 test('a link keeps an unusual but harmless href and loses a harmful one, in every spelling', function (string $href, string $kept) {
     $sanitized = glsr(Sanitizer::class)->sanitizeTextHtml('<a href="'.$href.'" rel="nofollow noopener" target="_self">l</a>', 'a');
 
