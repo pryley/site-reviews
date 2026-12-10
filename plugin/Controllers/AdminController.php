@@ -2,10 +2,10 @@
 
 namespace GeminiLabs\SiteReviews\Controllers;
 
-use GeminiLabs\SiteReviews\Commands\ApproveReview;
 use GeminiLabs\SiteReviews\Commands\EnqueueAdminAssets;
-use GeminiLabs\SiteReviews\Commands\ExportRatings;
-use GeminiLabs\SiteReviews\Commands\ImportRatings;
+use GeminiLabs\SiteReviews\Commands\Import\ExportRatings;
+use GeminiLabs\SiteReviews\Commands\Import\ImportRatings;
+use GeminiLabs\SiteReviews\Commands\Review\ApproveReview;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Svg;

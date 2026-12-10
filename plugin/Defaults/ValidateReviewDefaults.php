@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class ValidateReviewDefaults extends DefaultsAbstract
+class ValidateReviewDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

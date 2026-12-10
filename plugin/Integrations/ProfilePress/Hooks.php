@@ -2,13 +2,13 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\ProfilePress;
 
-use GeminiLabs\SiteReviews\Integrations\IntegrationHooks;
+use GeminiLabs\SiteReviews\Integrations\AbstractHooks;
 use GeminiLabs\SiteReviews\Integrations\ProfilePress\Controllers\AccountController;
 use GeminiLabs\SiteReviews\Integrations\ProfilePress\Controllers\Controller;
 use GeminiLabs\SiteReviews\Integrations\ProfilePress\Controllers\DirectoryController;
 use GeminiLabs\SiteReviews\Integrations\ProfilePress\Controllers\ProfileController;
 
-class Hooks extends IntegrationHooks
+class Hooks extends AbstractHooks
 {
     public function run(): void
     {

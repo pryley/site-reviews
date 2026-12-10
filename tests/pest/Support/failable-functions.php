@@ -243,6 +243,10 @@ if (!function_exists(__NAMESPACE__.'\class_exists')) {
     }
 }
 
+namespace GeminiLabs\SiteReviews\Concerns;
+
+use function GeminiLabs\SiteReviews\Tests\functionFails;
+
 if (!function_exists(__NAMESPACE__.'\error_get_last')) {
     /**
      * Armed, the process just died of a fatal error inside the plugin — the

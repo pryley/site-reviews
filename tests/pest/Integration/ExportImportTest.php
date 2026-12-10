@@ -1,9 +1,9 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\ExportRatings;
-use GeminiLabs\SiteReviews\Commands\ExportReviews;
-use GeminiLabs\SiteReviews\Commands\ImportRatings;
-use GeminiLabs\SiteReviews\Commands\ImportSettings;
+use GeminiLabs\SiteReviews\Commands\Import\ExportRatings;
+use GeminiLabs\SiteReviews\Commands\Import\ExportReviews;
+use GeminiLabs\SiteReviews\Commands\Import\ImportRatings;
+use GeminiLabs\SiteReviews\Commands\Import\ImportSettings;
 use GeminiLabs\SiteReviews\Controllers\SettingsController;
 use GeminiLabs\SiteReviews\Controllers\ToolsController;
 use GeminiLabs\SiteReviews\Database\OptionManager;

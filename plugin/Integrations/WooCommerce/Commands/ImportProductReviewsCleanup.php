@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\WooCommerce\Commands;
 
-use GeminiLabs\SiteReviews\Commands\ImportReviewsCleanup;
+use GeminiLabs\SiteReviews\Commands\Import\ImportReviewsCleanup;
 use GeminiLabs\SiteReviews\Modules\Queue;
 
 class ImportProductReviewsCleanup extends ImportReviewsCleanup

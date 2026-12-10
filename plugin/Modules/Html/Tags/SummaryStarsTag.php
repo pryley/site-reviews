@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Html\Tags;
 
 use GeminiLabs\SiteReviews\Modules\Rating;
 
-class SummaryStarsTag extends SummaryTag
+class SummaryStarsTag extends AbstractSummaryTag
 {
     protected function handle(): string
     {

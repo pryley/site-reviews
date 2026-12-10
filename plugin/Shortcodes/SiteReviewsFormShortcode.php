@@ -7,7 +7,7 @@ use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
 use GeminiLabs\SiteReviews\Modules\Html\Template;
 
-class SiteReviewsFormShortcode extends Shortcode
+class SiteReviewsFormShortcode extends AbstractShortcode
 {
     public function buildTemplate(): string
     {

@@ -21,7 +21,7 @@
             <directory suffix=".php">../../plugin/Integrations/Bricks</directory>
             <directory suffix=".php">../../plugin/Integrations/BuddyBoss</directory>
             <directory suffix=".php">../../plugin/Integrations/Cache</directory>
-            <directory suffix=".php">../../plugin/Integrations/CloudFlare</directory>
+            <directory suffix=".php">../../plugin/Integrations/Cloudflare</directory>
             <directory suffix=".php">../../plugin/Integrations/Divi</directory>
             <directory suffix=".php">../../plugin/Integrations/DuplicatePage</directory>
             <directory suffix=".php">../../plugin/Integrations/DuplicatePost</directory>
@@ -29,7 +29,6 @@
             <directory suffix=".php">../../plugin/Integrations/Flatsome</directory>
             <directory suffix=".php">../../plugin/Integrations/Flywheel</directory>
             <directory suffix=".php">../../plugin/Integrations/GamiPress</directory>
-            <directory suffix=".php">../../plugin/Integrations/Gutenberg</directory>
             <directory suffix=".php">../../plugin/Integrations/JetWooBuilder</directory>
             <directory suffix=".php">../../plugin/Integrations/LPFW</directory>
             <directory suffix=".php">../../plugin/Integrations/MultilingualPress</directory>
@@ -46,7 +45,7 @@
             <directory suffix=".php">../../plugin/Integrations/WPBakery</directory>
             <directory suffix=".php">../../plugin/Integrations/WPLoyalty</directory>
             <directory suffix=".php">../../plugin/Integrations/YoastSEO</directory>
-            <file>../../plugin/Integrations/IntegrationHooks.php</file>
+            <file>../../plugin/Integrations/AbstractHooks.php</file>
             <file>../../plugin/Integrations/IntegrationShortcode.php</file>
         </exclude>
     </source>

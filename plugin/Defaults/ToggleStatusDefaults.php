@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class ToggleStatusDefaults extends DefaultsAbstract
+class ToggleStatusDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

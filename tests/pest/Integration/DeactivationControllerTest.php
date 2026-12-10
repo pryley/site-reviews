@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\DeactivatePlugin;
+use GeminiLabs\SiteReviews\Commands\Tools\DeactivatePlugin;
 use GeminiLabs\SiteReviews\Controllers\DeactivationController;
 use GeminiLabs\SiteReviews\Request;
 

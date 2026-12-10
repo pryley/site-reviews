@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\UpdateReviewDetails;
+use GeminiLabs\SiteReviews\Commands\Review\UpdateReviewDetails;
 use GeminiLabs\SiteReviews\Controllers\ReviewController;
 use GeminiLabs\SiteReviews\Database\Cache;
 use GeminiLabs\SiteReviews\Database\OptionManager;
@@ -714,7 +714,7 @@ test('a broken taxonomy while assigning terms is logged, not fatal', function ()
     // review must still be created; the failed assignment is a log line.
     global $wp_taxonomies;
     $postId = wp_insert_post(['post_type' => glsr()->post_type, 'post_title' => 'x', 'post_status' => 'publish']);
-    $command = new \GeminiLabs\SiteReviews\Commands\CreateReview(new \GeminiLabs\SiteReviews\Request(['rating' => 4]));
+    $command = new \GeminiLabs\SiteReviews\Commands\Review\CreateReview(new \GeminiLabs\SiteReviews\Request(['rating' => 4]));
     $taxonomy = $wp_taxonomies[glsr()->taxonomy];
     unset($wp_taxonomies[glsr()->taxonomy]);
     try {

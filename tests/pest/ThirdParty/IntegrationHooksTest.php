@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Integrations\IntegrationHooks;
+use GeminiLabs\SiteReviews\Integrations\AbstractHooks;
 use GeminiLabs\SiteReviews\Modules\Notice;
 
 use function GeminiLabs\SiteReviews\Tests\protectedMethod;
@@ -24,7 +24,7 @@ use function GeminiLabs\SiteReviews\Tests\protectedMethod;
  * A concrete integration whose reported versions the test controls. The two
  * methods it overrides are the only two the version gate reads.
  */
-class VersionGatedHooks extends IntegrationHooks
+class VersionGatedHooks extends AbstractHooks
 {
     public string $installed = '';
     public string $required = '';

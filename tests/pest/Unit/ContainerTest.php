@@ -5,7 +5,7 @@ use GeminiLabs\SiteReviews\Exceptions\BindingResolutionException;
 uses()->group('plugin');
 
 /*
- * The DI container (Container.php, which the Application extends). Everything here resolves
+ * The DI container (Concerns/Container.php, which the Application uses). Everything here resolves
  * through glsr() — the real container — with fixture classes declared below, the same way
  * AddonTest declares its fixtures: a container is only provably wrong at its edges, and the
  * edges are the refusals.

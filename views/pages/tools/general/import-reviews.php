@@ -49,7 +49,7 @@
                 </tr>
             </thead>
             <tbody>
-                <?php foreach (glsr('Commands\DownloadCsvTemplate')->tableData() as $name => $data) { ?>
+                <?php foreach (glsr('Commands\Import\DownloadCsvTemplate')->tableData() as $name => $data) { ?>
                     <tr>
                         <td>
                             <p><strong><?php echo esc_html($name); ?></strong></p>

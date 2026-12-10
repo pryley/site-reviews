@@ -2,9 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\Divi\Defaults;
 
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
-class ModuleScriptDataDefaults extends DefaultsAbstract
+class ModuleScriptDataDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

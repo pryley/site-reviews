@@ -2,18 +2,18 @@
 
 namespace GeminiLabs\SiteReviews\Controllers;
 
-use GeminiLabs\SiteReviews\Commands\ChangeLogLevel;
-use GeminiLabs\SiteReviews\Commands\ClearConsole;
-use GeminiLabs\SiteReviews\Commands\ConfigureIpAddressProxy;
-use GeminiLabs\SiteReviews\Commands\ConvertTableEngine;
-use GeminiLabs\SiteReviews\Commands\DetectIpAddress;
-use GeminiLabs\SiteReviews\Commands\DownloadCsvTemplate;
-use GeminiLabs\SiteReviews\Commands\ExportReviews;
-use GeminiLabs\SiteReviews\Commands\ImportSettings;
-use GeminiLabs\SiteReviews\Commands\MigratePlugin;
-use GeminiLabs\SiteReviews\Commands\RepairPermissions;
-use GeminiLabs\SiteReviews\Commands\RepairReviewRelations;
-use GeminiLabs\SiteReviews\Commands\ResetAssignedMeta;
+use GeminiLabs\SiteReviews\Commands\Import\DownloadCsvTemplate;
+use GeminiLabs\SiteReviews\Commands\Import\ExportReviews;
+use GeminiLabs\SiteReviews\Commands\Import\ImportSettings;
+use GeminiLabs\SiteReviews\Commands\Tools\ChangeLogLevel;
+use GeminiLabs\SiteReviews\Commands\Tools\ClearConsole;
+use GeminiLabs\SiteReviews\Commands\Tools\ConfigureIpAddressProxy;
+use GeminiLabs\SiteReviews\Commands\Tools\ConvertTableEngine;
+use GeminiLabs\SiteReviews\Commands\Tools\DetectIpAddress;
+use GeminiLabs\SiteReviews\Commands\Tools\MigratePlugin;
+use GeminiLabs\SiteReviews\Commands\Tools\RepairPermissions;
+use GeminiLabs\SiteReviews\Commands\Tools\RepairReviewRelations;
+use GeminiLabs\SiteReviews\Commands\Tools\ResetAssignedMeta;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Modules\Console;
 use GeminiLabs\SiteReviews\Modules\Notice;

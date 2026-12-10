@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Controllers;
 use GeminiLabs\SiteReviews\Database\ListTableClauses;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Database\UserMeta;
-use GeminiLabs\SiteReviews\Defaults\ListtableFiltersDefaults;
+use GeminiLabs\SiteReviews\Defaults\ListTableFiltersDefaults;
 use GeminiLabs\SiteReviews\Defaults\SqlClauseDefaults;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
@@ -200,7 +200,7 @@ class ListTableController extends AbstractController
     {
         if ('edit-'.glsr()->post_type === $screen->id) {
             $userId = get_current_user_id();
-            $filters = glsr(ListtableFiltersDefaults::class)->defaults();
+            $filters = glsr(ListTableFiltersDefaults::class)->defaults();
             if (count(glsr()->retrieveAs('array', 'review_types')) < 2) {
                 unset($filters['type']);
             }
@@ -304,7 +304,7 @@ class ListTableController extends AbstractController
     public function renderColumnFilters(string $postType): void
     {
         if (glsr()->post_type === $postType) {
-            $filters = glsr(ListtableFiltersDefaults::class)->defaults();
+            $filters = glsr(ListTableFiltersDefaults::class)->defaults();
             $enabledFilters = Arr::consolidate(
                 glsr(UserMeta::class)->get(get_current_user_id(), 'edit_'.glsr()->post_type.'_filters')
             );

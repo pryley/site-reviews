@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class GeolocationDefaults extends DefaultsAbstract
+class GeolocationDefaults extends AbstractDefaults
 {
     /**
      * The values that should be constrained after sanitization is run.

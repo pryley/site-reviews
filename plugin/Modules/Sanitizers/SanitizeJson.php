@@ -7,7 +7,7 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Limits;
 
-class SanitizeJson extends ArraySanitizer
+class SanitizeJson extends AbstractArraySanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_JSON;
 

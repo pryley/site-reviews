@@ -9,7 +9,7 @@ use GeminiLabs\SiteReviews\Modules\Rating;
 use GeminiLabs\SiteReviews\Modules\Schema;
 use GeminiLabs\SiteReviews\Reviews;
 
-class SiteReviewsShortcode extends Shortcode
+class SiteReviewsShortcode extends AbstractShortcode
 {
     public function buildReviewsHtml(): ReviewsHtml
     {

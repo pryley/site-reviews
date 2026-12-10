@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules\Html\Tags;
 use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeTextHtml;
 
-class ReviewContentTag extends ReviewTag
+class ReviewContentTag extends AbstractReviewTag
 {
     protected array $valueAttributes = ['data-expanded' => 'false'];
 

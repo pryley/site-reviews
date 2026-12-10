@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Modules\Rating;
 
-class SanitizeRating extends IntSanitizer
+class SanitizeRating extends AbstractIntSanitizer
 {
     public function run(): int
     {

@@ -1,7 +1,7 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\CreateReview;
-use GeminiLabs\SiteReviews\Commands\UpdateReview;
+use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
+use GeminiLabs\SiteReviews\Commands\Review\UpdateReview;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Integrations\MultilingualPress\Controllers\RelationController;
 use GeminiLabs\SiteReviews\Integrations\MultilingualPress\RelationSaveHelper;

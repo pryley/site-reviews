@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules\Html\Tags;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Rating;
 
-class SummaryPercentagesTag extends SummaryTag
+class SummaryPercentagesTag extends AbstractSummaryTag
 {
     protected function handle(): string
     {

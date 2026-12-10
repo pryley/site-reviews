@@ -97,7 +97,7 @@ test('a template shows its brackets as text', function () {
             return '<span>[probe]</span><a href="/?a=[probe]">Link</a>';
         }
 
-        public function defaults(): GeminiLabs\SiteReviews\Defaults\DefaultsAbstract
+        public function defaults(): GeminiLabs\SiteReviews\Defaults\AbstractDefaults
         {
             return glsr(GeminiLabs\SiteReviews\Defaults\SiteReviewsSummaryDefaults::class);
         }

@@ -2,9 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
-class RatingSchemaTypeDefaults extends DefaultsAbstract
+class RatingSchemaTypeDefaults extends AbstractDefaults
 {
     /**
      * All supported schema.org types which can potentially trigger rich results in search.

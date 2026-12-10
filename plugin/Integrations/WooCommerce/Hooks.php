@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\WooCommerce;
 
-use GeminiLabs\SiteReviews\Integrations\IntegrationHooks;
+use GeminiLabs\SiteReviews\Integrations\AbstractHooks;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\Controller;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\ExperimentsController;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\ImportController;
@@ -12,7 +12,7 @@ use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\OrderReviewsCont
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\ProductController;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\RestApiController;
 
-class Hooks extends IntegrationHooks
+class Hooks extends AbstractHooks
 {
     public function run(): void
     {

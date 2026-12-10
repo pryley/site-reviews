@@ -1,8 +1,8 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\GeolocateReview;
-use GeminiLabs\SiteReviews\Commands\RemoveLocationData;
-use GeminiLabs\SiteReviews\Commands\VerifyReview;
+use GeminiLabs\SiteReviews\Commands\Geolocation\GeolocateReview;
+use GeminiLabs\SiteReviews\Commands\Geolocation\RemoveLocationData;
+use GeminiLabs\SiteReviews\Commands\Verification\VerifyReview;
 use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\Tables;
 use GeminiLabs\SiteReviews\Modules\Notice;

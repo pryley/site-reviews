@@ -3,8 +3,8 @@
 use GeminiLabs\SiteReviews\Application;
 use GeminiLabs\SiteReviews\Arguments;
 use GeminiLabs\SiteReviews\BlackHole;
-use GeminiLabs\SiteReviews\Commands\CreateReview;
-use GeminiLabs\SiteReviews\Commands\UpdateReview;
+use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
+use GeminiLabs\SiteReviews\Commands\Review\UpdateReview;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\RatingManager;
 use GeminiLabs\SiteReviews\Database\ReviewManager;

@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Integrations\Flatsome\Shortcodes;
 
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewShortcode;
 
-class FlatsomeSiteReview extends FlatsomeShortcode
+class FlatsomeSiteReview extends AbstractShortcode
 {
     public function icon(): string
     {

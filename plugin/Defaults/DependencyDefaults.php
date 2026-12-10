@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class DependencyDefaults extends DefaultsAbstract
+class DependencyDefaults extends AbstractDefaults
 {
     /**
      * The values that should be sanitized.

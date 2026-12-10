@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class FlagDefaults extends DefaultsAbstract
+class FlagDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

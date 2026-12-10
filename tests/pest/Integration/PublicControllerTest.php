@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\FetchPagedReviews;
+use GeminiLabs\SiteReviews\Commands\Review\FetchPagedReviews;
 use GeminiLabs\SiteReviews\Compat\Controllers\V9Controller;
 use GeminiLabs\SiteReviews\Controllers\PublicController;
 use GeminiLabs\SiteReviews\Database\OptionManager;

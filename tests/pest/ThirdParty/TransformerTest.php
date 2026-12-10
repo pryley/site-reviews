@@ -14,9 +14,9 @@ use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsShortcode;
  * stubs are below the required version, Flatsome is a theme), none registering a hook here. The
  * transformers are called directly, with the real control arrays their callers pass:
  *
- *   FusionElement::elementParameters()  -> new Avada\Transformer($name, $control, $tag)
- *   FlatsomeShortcode::options()        -> new Flatsome\Transformer($name, $control, $tag)
- *   VcShortcode::params()               -> new WPBakery\Transformer($name, $control, $tag)
+ *   Avada's AbstractElement::elementParameters() -> new Avada\Transformer($name, $control, $tag)
+ *   Flatsome's AbstractShortcode::options()      -> new Flatsome\Transformer($name, $control, $tag)
+ *   WPBakery's AbstractShortcode::params()       -> new WPBakery\Transformer($name, $control, $tag)
  *
  * The controls used below are one of each shape the config produces: an option-less (ajax) select, a
  * single-value select, a number, a checkbox with options, a checkbox without, and a text field.

@@ -64,7 +64,7 @@ namespace GeminiLabs\SiteReviews\Modules\Schema;
  * @method static workLocation(ContactPoint|ContactPoint[]|Place|Place[] $workLocation)
  * @method static worksFor(Organization|Organization[] $worksFor)
  */
-class Person extends BaseType
+class Person extends AbstractType
 {
     /**
      * @var array

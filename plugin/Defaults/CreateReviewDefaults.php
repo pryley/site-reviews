@@ -18,7 +18,7 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
  * - response_by
  * - type.
  */
-class CreateReviewDefaults extends DefaultsAbstract
+class CreateReviewDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

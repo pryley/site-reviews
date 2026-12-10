@@ -2,9 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\Elementor\Defaults;
 
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
-class QueryAjaxDefaults extends DefaultsAbstract
+class QueryAjaxDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

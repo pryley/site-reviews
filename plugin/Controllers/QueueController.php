@@ -2,8 +2,8 @@
 
 namespace GeminiLabs\SiteReviews\Controllers;
 
-use GeminiLabs\SiteReviews\Commands\GeolocateReview;
-use GeminiLabs\SiteReviews\Commands\GeolocateReviews;
+use GeminiLabs\SiteReviews\Commands\Geolocation\GeolocateReview;
+use GeminiLabs\SiteReviews\Commands\Geolocation\GeolocateReviews;
 use GeminiLabs\SiteReviews\Commands\SendNotification;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\CountManager;

@@ -7,7 +7,7 @@ namespace GeminiLabs\SiteReviews\Contracts;
  * @property string                            $tag
  * @property mixed                             $with
  *
- * @phpstan-require-extends \GeminiLabs\SiteReviews\Modules\Html\Tags\Tag
+ * @phpstan-require-extends \GeminiLabs\SiteReviews\Modules\Html\Tags\AbstractTag
  */
 interface TagContract
 {

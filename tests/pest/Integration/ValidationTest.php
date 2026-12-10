@@ -4,13 +4,13 @@ use Faker\Factory;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Modules\Honeypot;
-use GeminiLabs\SiteReviews\Modules\Validator\BlacklistValidator;
-use GeminiLabs\SiteReviews\Modules\Validator\CustomValidator;
-use GeminiLabs\SiteReviews\Modules\Validator\DefaultValidator;
-use GeminiLabs\SiteReviews\Modules\Validator\DuplicateValidator;
-use GeminiLabs\SiteReviews\Modules\Validator\HoneypotValidator;
-use GeminiLabs\SiteReviews\Modules\Validator\PermissionValidator;
-use GeminiLabs\SiteReviews\Modules\Validator\ReviewLimitsValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\BlacklistValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\CustomValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\DefaultValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\DuplicateValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\HoneypotValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\PermissionValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\ReviewLimitsValidator;
 use GeminiLabs\SiteReviews\Request;
 
 use function GeminiLabs\SiteReviews\Tests\createUser;
@@ -192,9 +192,9 @@ test('a custom validator answers isValid from its filter', function () {
 });
 
 test('a validator that does not exist, or is not a validator, is logged and skipped', function () {
-    $command = new \GeminiLabs\SiteReviews\Commands\CreateReview(new Request([]));
+    $command = new \GeminiLabs\SiteReviews\Commands\Review\CreateReview(new Request([]));
     $validators = ['\GeminiLabs\NoSuch\Validator', Helper::class, CustomValidator::class]; // Helper is a real class with the wrong contract
-    $form = glsr(\GeminiLabs\SiteReviews\Modules\Validator\ValidateForm::class)->validate($command, $validators);
+    $form = glsr(\GeminiLabs\SiteReviews\Modules\Validators\ValidateForm::class)->validate($command, $validators);
 
     expect($form->isValid())->toBeTrue()
         ->and(glsr(\GeminiLabs\SiteReviews\Modules\Console::class)->get())->toContain('Validator not found [\GeminiLabs\NoSuch\Validator]')
@@ -245,9 +245,9 @@ test('a limit keyed on a value the visitor left blank lets the review through', 
 
 test('the akismet request body drops what akismet cannot read', function () {
     // buildUrlQuery: booleans become 0/1, arrays and blanks are dropped entirely.
-    $validator = new \GeminiLabs\SiteReviews\Modules\Validator\AkismetValidator(new Request([]));
+    $validator = new \GeminiLabs\SiteReviews\Modules\Validators\AkismetValidator(new Request([]));
     $query = \GeminiLabs\SiteReviews\Tests\protectedMethod(
-        \GeminiLabs\SiteReviews\Modules\Validator\AkismetValidator::class, 'buildUrlQuery'
+        \GeminiLabs\SiteReviews\Modules\Validators\AkismetValidator::class, 'buildUrlQuery'
     )->invoke($validator, ['flag' => false, 'list' => ['a'], 'blank' => '', 'ok' => 'yes']);
 
     expect($query)->toContain('flag=0')

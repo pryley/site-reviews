@@ -8,7 +8,7 @@ use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Modules\Multilingual;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
-class ReviewsDefaults extends DefaultsAbstract
+class ReviewsDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

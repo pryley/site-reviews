@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class SlackDefaults extends DefaultsAbstract
+class SlackDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

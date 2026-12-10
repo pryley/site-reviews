@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Limits;
 
-class SanitizeEmails extends StringSanitizer
+class SanitizeEmails extends AbstractStringSanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_EMAILS;
 

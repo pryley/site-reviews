@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class DashboardDataDefaults extends DefaultsAbstract
+class DashboardDataDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

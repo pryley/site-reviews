@@ -12,6 +12,7 @@ use GeminiLabs\SiteReviews\Integrations\Bricks\Commands\SearchAssignedTerms;
 use GeminiLabs\SiteReviews\Integrations\Bricks\Commands\SearchAssignedUsers;
 use GeminiLabs\SiteReviews\Integrations\Bricks\Commands\SearchAuthor;
 use GeminiLabs\SiteReviews\Integrations\Bricks\Commands\SearchPostId;
+use GeminiLabs\SiteReviews\Integrations\Bricks\Elements\AbstractElement;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 class Controller extends AbstractController
@@ -76,7 +77,7 @@ class Controller extends AbstractController
      */
     public function filterSettingsClass(array $settings, \Bricks\Element $element): array
     {
-        if (!$element instanceof BricksElement) {
+        if (!$element instanceof AbstractElement) {
             return $settings;
         }
         $classes = [];
@@ -112,7 +113,7 @@ class Controller extends AbstractController
      */
     public function filterSettingsMultiCheckbox(array $settings, \Bricks\Element $element): array
     {
-        if (!$element instanceof BricksElement) {
+        if (!$element instanceof AbstractElement) {
             return $settings;
         }
         foreach ($element->elementConfig() as $key => $control) {
@@ -137,7 +138,7 @@ class Controller extends AbstractController
      */
     public function filterSettingsPrefixedId(array $settings, \Bricks\Element $element): array
     {
-        if (!$element instanceof BricksElement) {
+        if (!$element instanceof AbstractElement) {
             return $settings;
         }
         foreach ($settings as $key => $value) {

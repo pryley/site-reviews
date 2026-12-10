@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Html\Tags;
 
 use GeminiLabs\SiteReviews\Modules\Avatar;
 
-class ReviewAvatarTag extends ReviewTag
+class ReviewAvatarTag extends AbstractReviewTag
 {
     public function regenerateAvatar(string $avatarUrl): string
     {

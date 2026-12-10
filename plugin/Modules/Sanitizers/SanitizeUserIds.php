@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 
-class SanitizeUserIds extends ArraySanitizer
+class SanitizeUserIds extends AbstractArraySanitizer
 {
     public function run(): array
     {

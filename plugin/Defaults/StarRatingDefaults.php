@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 use GeminiLabs\SiteReviews\Modules\Rating;
 
-class StarRatingDefaults extends DefaultsAbstract
+class StarRatingDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

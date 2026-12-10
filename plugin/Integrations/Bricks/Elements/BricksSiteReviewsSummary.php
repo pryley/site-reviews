@@ -3,10 +3,9 @@
 namespace GeminiLabs\SiteReviews\Integrations\Bricks\Elements;
 
 use GeminiLabs\SiteReviews\Helpers\Arr;
-use GeminiLabs\SiteReviews\Integrations\Bricks\BricksElement;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsSummaryShortcode;
 
-class BricksSiteReviewsSummary extends BricksElement
+class BricksSiteReviewsSummary extends AbstractElement
 {
     public function designConfig(): array
     {

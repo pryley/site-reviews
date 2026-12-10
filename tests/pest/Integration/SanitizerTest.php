@@ -3,11 +3,11 @@
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Modules\Html\Kses;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
-use GeminiLabs\SiteReviews\Modules\Sanitizers\ArraySanitizer;
+use GeminiLabs\SiteReviews\Modules\Sanitizers\AbstractArraySanitizer;
+use GeminiLabs\SiteReviews\Modules\Sanitizers\AbstractStringSanitizer;
 use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeAttrStyle;
 use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeConditions;
 use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeTextPlain;
-use GeminiLabs\SiteReviews\Modules\Sanitizers\StringSanitizer;
 
 use function GeminiLabs\SiteReviews\Tests\createPosts;
 use function GeminiLabs\SiteReviews\Tests\createTerms;
@@ -2178,22 +2178,22 @@ test('every sanitizer reads at most its ceiling on a 1 MB string and a long list
         $class = 'GeminiLabs\\SiteReviews\\Modules\\Sanitizers\\'.basename($file, '.php');
         $args = sanitizerArgs()[Str::dashCase(substr(basename($file, '.php'), 8))] ?? [];
         $sanitizer = new $class('', $args);
-        if (!$sanitizer instanceof StringSanitizer && !$sanitizer instanceof ArraySanitizer) {
+        if (!$sanitizer instanceof AbstractStringSanitizer && !$sanitizer instanceof AbstractArraySanitizer) {
             continue; // an integer key reads a number
         }
         $sanitizer = new $class($string, $args);
         $output = $sanitizer->run();
-        if ($sanitizer instanceof StringSanitizer && $class::MAX_LENGTH < 1) {
+        if ($sanitizer instanceof AbstractStringSanitizer && $class::MAX_LENGTH < 1) {
             expect($output)->toBe($string, $class) // a key that isn't limited keeps the value whole
                 ->and($sanitizer->isOverLimit())->toBeFalse($class);
             continue;
         }
-        if ($sanitizer instanceof StringSanitizer) {
+        if ($sanitizer instanceof AbstractStringSanitizer) {
             expect(mb_strlen(html_entity_decode((string) $output, ENT_QUOTES | ENT_HTML5, 'UTF-8'), 'UTF-8'))->toBeLessThanOrEqual($class::MAX_LENGTH, $class)
                 ->and($sanitizer->isOverLimit())->toBeTrue($class)
                 ->and((new $class('ab', $args))->isOverLimit())->toBeFalse($class);
         }
-        if ($sanitizer instanceof ArraySanitizer) {
+        if ($sanitizer instanceof AbstractArraySanitizer) {
             expect(count((new $class($list, $args))->run()))->toBeLessThanOrEqual($class::MAX_ITEMS, $class)
                 ->and((new $class($list, $args))->isOverLimit())->toBeTrue($class)
                 ->and((new $class([7], $args))->isOverLimit())->toBeFalse($class);

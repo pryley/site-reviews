@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\ImportReviewsAttachments;
+use GeminiLabs\SiteReviews\Commands\Import\ImportReviewsAttachments;
 use GeminiLabs\SiteReviews\Request;
 
 use function GeminiLabs\SiteReviews\Tests\definesWpImporting;

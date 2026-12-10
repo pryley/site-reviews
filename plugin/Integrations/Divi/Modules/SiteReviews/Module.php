@@ -6,11 +6,11 @@ use ET\Builder\FrontEnd\Module\Style;
 use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
 use GeminiLabs\SiteReviews\Integrations\Divi\Defaults\ModuleClassnamesDefaults;
 use GeminiLabs\SiteReviews\Integrations\Divi\Defaults\ModuleStylesDefaults;
-use GeminiLabs\SiteReviews\Integrations\Divi\Modules\DiviModule;
+use GeminiLabs\SiteReviews\Integrations\Divi\Modules\AbstractModule;
 use GeminiLabs\SiteReviews\Integrations\Divi\StyleDeclarations;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsShortcode;
 
-class Module extends DiviModule
+class Module extends AbstractModule
 {
     public static function blockName(): string
     {

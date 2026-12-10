@@ -29,9 +29,9 @@ function resetPluginState(): void
     $GLOBALS['PHP_SELF'] = $_SERVER['PHP_SELF'] = referer();
     $defaults = Arr::unflatten(glsr()->defaults());
     glsr(OptionManager::class)->replace($defaults);
-    // The session is a plain array on the Application singleton (plugin/Session.php) — not a
+    // The session is a plain array on the Application singleton (plugin/Concerns/Session.php) — not a
     // transient or option — so the per-test transaction cannot touch it. It matters: a failed
-    // validation writes `form_invalid`, and ValidatorAbstract::validate() then SKIPS validation
+    // validation writes `form_invalid`, and AbstractValidator::validate() then SKIPS validation
     // entirely, so one failing submission leaves every validation test after it passing blind.
     glsr()->sessionClear();
     glsr(License::class)->reset(); // the status is memoised on the singleton
@@ -39,11 +39,11 @@ function resetPluginState(): void
 
 /**
  * The Application's STORAGE as it is once the plugin has booted — the state every real request,
- * and so every test, begins in. The Storage trait (plugin/Storage.php) is an Arguments object on
+ * and so every test, begins in. The Storage trait (plugin/Concerns/Storage.php) is an Arguments object on
  * the singleton, not a table/option/hook, so nothing else in teardown touches it, yet twenty
  * registers write to it and several leak dangerously between tests:
  *
- *   paged_handle        NormalizePaginationArgs reads `page` from it on every review query, so a
+ *   paged_handle        PaginationArgs reads `page` from it on every review query, so a
  *                       stale value makes every shortcode/block/widget think it is on page 2 —
  *                       they print "There are no reviews yet", in other files.
  *   review_types        the type dropdown appears once a site has more than one review kind, so a
@@ -327,7 +327,7 @@ function resetGlobalState(): void
     }
 
     // The plugin's in-memory state on the Application SINGLETON. The session is dangerous: a
-    // failed validation writes `form_invalid` and ValidatorAbstract::validate() then SKIPS
+    // failed validation writes `form_invalid` and AbstractValidator::validate() then SKIPS
     // validation, leaving every validation test after it green without validating.
     glsr()->sessionClear();
     glsr(\GeminiLabs\SiteReviews\Modules\Notice::class)->clear();

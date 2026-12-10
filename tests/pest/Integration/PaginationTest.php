@@ -93,7 +93,7 @@ test('over admin-ajax, the own url query of a paged request is not added to the 
 
 test('an empty stored request is no paged request, and the page url query is carried', function () {
     // CreateReview stores the form's pagination atts, which a form without them leaves empty;
-    // NormalizePaginationArgs treats that as absent, and Paginate must agree with it.
+    // PaginationArgs treats that as absent, and Paginate must agree with it.
     $requestUri = $_SERVER['REQUEST_URI'] ?? '';
     $_SERVER['REQUEST_URI'] = '/?foo=bar';
     glsr()->store(glsr()->paged_handle, []);

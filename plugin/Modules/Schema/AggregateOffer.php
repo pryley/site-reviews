@@ -13,7 +13,7 @@ namespace GeminiLabs\SiteReviews\Modules\Schema;
  * @method static offerCount(int|int[] $offerCount)
  * @method static offers(Offer|Offer[] $offers)
  */
-class AggregateOffer extends BaseType
+class AggregateOffer extends AbstractType
 {
     /**
      * @var array

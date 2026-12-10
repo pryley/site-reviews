@@ -7,7 +7,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
  * - allow ":" in class names
  * - ensure class name does not begin with a number
  */
-class SanitizeAttrClass extends StringSanitizer
+class SanitizeAttrClass extends AbstractStringSanitizer
 {
     public function run(): string
     {

@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 
-use GeminiLabs\SiteReviews\Commands\FetchPagedReviews;
+use GeminiLabs\SiteReviews\Commands\Review\FetchPagedReviews;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\Schema\ArgumentSchema;
 use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Limits;

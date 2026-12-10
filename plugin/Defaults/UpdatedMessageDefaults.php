@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class UpdatedMessageDefaults extends DefaultsAbstract
+class UpdatedMessageDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

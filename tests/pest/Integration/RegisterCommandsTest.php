@@ -1,11 +1,11 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\RegisterPostMeta;
-use GeminiLabs\SiteReviews\Commands\RegisterUserMeta;
-use GeminiLabs\SiteReviews\Commands\RegisterPostType;
-use GeminiLabs\SiteReviews\Commands\RegisterShortcodes;
-use GeminiLabs\SiteReviews\Commands\RegisterTaxonomy;
-use GeminiLabs\SiteReviews\Commands\RegisterWidgets;
+use GeminiLabs\SiteReviews\Commands\Main\RegisterPostMeta;
+use GeminiLabs\SiteReviews\Commands\Main\RegisterUserMeta;
+use GeminiLabs\SiteReviews\Commands\Main\RegisterPostType;
+use GeminiLabs\SiteReviews\Commands\Main\RegisterShortcodes;
+use GeminiLabs\SiteReviews\Commands\Main\RegisterTaxonomy;
+use GeminiLabs\SiteReviews\Commands\Main\RegisterWidgets;
 use GeminiLabs\SiteReviews\Database\CountManager;
 
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;

@@ -2,10 +2,10 @@
 
 namespace GeminiLabs\SiteReviews\Controllers;
 
+use GeminiLabs\SiteReviews\Concerns\HookProxy;
 use GeminiLabs\SiteReviews\Contracts\CommandContract;
 use GeminiLabs\SiteReviews\Contracts\ControllerContract;
 use GeminiLabs\SiteReviews\Contracts\PluginContract;
-use GeminiLabs\SiteReviews\HookProxy;
 
 abstract class AbstractController implements ControllerContract
 {

@@ -5,8 +5,8 @@ namespace GeminiLabs\SiteReviews\Modules;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Modules\Sanitizers\AbstractSanitizer;
+use GeminiLabs\SiteReviews\Modules\Sanitizers\AbstractStringSanitizer;
 use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeTextPlain;
-use GeminiLabs\SiteReviews\Modules\Sanitizers\StringSanitizer;
 
 class Sanitizer
 {
@@ -63,7 +63,7 @@ class Sanitizer
     {
         [$name, $args] = $this->parsed($sanitizer);
         $className = $this->classFor($name);
-        if (is_a($className, StringSanitizer::class, true)) {
+        if (is_a($className, AbstractStringSanitizer::class, true)) {
             return (new $className('', $args))->maxLength();
         }
         return 0;

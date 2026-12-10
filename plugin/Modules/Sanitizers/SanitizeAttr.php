@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
-class SanitizeAttr extends StringSanitizer
+class SanitizeAttr extends AbstractStringSanitizer
 {
     public function run(): string
     {

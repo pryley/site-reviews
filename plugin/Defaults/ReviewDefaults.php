@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 use GeminiLabs\SiteReviews\Helpers\Arr;
 
-class ReviewDefaults extends DefaultsAbstract
+class ReviewDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

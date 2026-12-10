@@ -121,6 +121,15 @@ if (!function_exists(__NAMESPACE__.'\filter_input')) {
     }
 }
 
+namespace GeminiLabs\SiteReviews\Commands\Review;
+
+if (!function_exists(__NAMESPACE__.'\filter_input')) {
+    function filter_input(int $type, string $key, int $filter = FILTER_DEFAULT, $options = 0)
+    {
+        return \GeminiLabs\SiteReviews\Tests\filterInputShadow($type, $key, $filter, $options);
+    }
+}
+
 namespace GeminiLabs\SiteReviews\Controllers;
 
 if (!function_exists(__NAMESPACE__.'\filter_input')) {
@@ -166,7 +175,7 @@ if (!function_exists(__NAMESPACE__.'\filter_input')) {
     }
 }
 
-namespace GeminiLabs\SiteReviews\Modules\Validator;
+namespace GeminiLabs\SiteReviews\Modules\Validators;
 
 if (!function_exists(__NAMESPACE__.'\filter_input')) {
     function filter_input(int $type, string $key, int $filter = FILTER_DEFAULT, $options = 0)
@@ -193,7 +202,7 @@ if (!function_exists(__NAMESPACE__.'\filter_input')) {
     }
 }
 
-namespace GeminiLabs\SiteReviews\Integrations\Gutenberg\Blocks;
+namespace GeminiLabs\SiteReviews\Blocks;
 
 if (!function_exists(__NAMESPACE__.'\filter_input')) {
     function filter_input(int $type, string $key, int $filter = FILTER_DEFAULT, $options = 0)

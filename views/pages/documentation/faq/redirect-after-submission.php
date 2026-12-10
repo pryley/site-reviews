@@ -19,7 +19,7 @@
  * 1. Uses the documented "redirect_to" meta_key for all reviews with a 4-5 star rating
  * 2. Uses a "redirect_if_bad_rating" meta_key for all reviews with a 1-3 star rating
  * @param string $redirectUrl This is the URL that you saved to the page with the "redirect_to" meta_key
- * @param \GeminiLabs\SiteReviews\Commands\CreateReview $command
+ * @param \GeminiLabs\SiteReviews\Commands\Review\CreateReview $command
  * @param \GeminiLabs\SiteReviews\Review $review
  * @return string
  */

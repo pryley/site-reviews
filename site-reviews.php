@@ -30,6 +30,6 @@ $app = GeminiLabs\SiteReviews\Application::load();
 $app->make('Provider')->register($app);
 $app->init();
 
-new GeminiLabs\SiteReviews\CLI();
+new GeminiLabs\SiteReviews\Cli();
 
 register_shutdown_function([$app, 'catchFatalError']);
