@@ -59,12 +59,13 @@ test('the plugin\'s own markup keeps its tags and attributes, and a detail or me
     $own = [
         glsr_admin_link('settings.general', 'the General tab'),
         glsr_admin_link('tools.console', 'the Console', 'glsr-console-expand'),
-        '<strong>Bold</strong> and <em>plain</em> with <code>code</code>, a <mark>mark</mark>,<br />a <span class="dashicons dashicons-yes"></span> and <a href="https://example.org/" target="_blank" rel="noopener">a link</a>.', // wpautop() writes the line break <br />, as today
+        '<strong>Bold</strong> and <em>plain</em> with <code>code</code>, a <mark>mark</mark>,<br />a <span class="dashicons dashicons-yes"></span> and <a href="https://example.org/" rel="noopener" target="_blank">a link</a>.', // wpautop() writes the line break <br />, as today
     ];
     glsr(Notice::class)->addSuccess($own, ['<mark>Duplicate row</mark> and <code>x</code>']);
     $html = glsr(Notice::class)->get();
+    $ampersand = fn (string $text) => str_replace(['&#038;', '&#38;'], '&amp;', $text); // WordPress 7.2 keeps the &#38; of a URL and WordPress 7.1 writes &amp;
     foreach ($own as $markup) {
-        expect($html)->toContain(str_replace('&#038;', '&amp;', $markup)); // kses spells the ampersand of a URL &amp;
+        expect($ampersand($html))->toContain($ampersand($markup));
     }
     glsr(Notice::class)->clear();
 

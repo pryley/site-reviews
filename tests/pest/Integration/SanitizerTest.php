@@ -1,6 +1,7 @@
 <?php
 
 use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Modules\Html\Kses;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Modules\Sanitizers\ArraySanitizer;
 use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeAttrStyle;
@@ -113,7 +114,7 @@ test('sanitize array string', function () {
         [],
         [],
         [],
-        ['var x = 23;'],
+        [''],
         ['This is a title!'],
         [";(nslookup hit-gx_wgukmocpc5c8dddd.com||perl -e gethostbyname('hissstgxwgukmocpc5c80.me'))"],
         ['June 13', '1989'],
@@ -131,8 +132,8 @@ test('sanitize array string', function () {
         ['https://wordpress.org'],
         ['-1'],
         ['Hello this is a link and a link'],
-        ['img src=x onerror=alert(55)>'],
-        ['script src=https://attackersite.com/test.js>'],
+        ['c=x onerror=alert(55)>'],
+        [''],
         ['img src=x alert(55)>'],
         ['&lt;script src=https://attackersite.com/test.js&gt;'],
         ['&lt;iframe src=javascript:alert(1)&gt;'],
@@ -172,13 +173,13 @@ test('sanitize attr', function () {
         'www.wordpress.org',
         'https://wordpress.org',
         '-1',
-        '&lt;div&gt;&lt;span&gt;&lt;a id=&quot;xxx&quot; href=&quot;https://apple.com&quot; title=&quot;hello&quot; target=&quot;_blank&quot;&gt;&lt;span&gt;Hello&lt;/span&gt;&lt;/a&gt; this is &lt;em&gt;a link&lt;/em&gt; and a &lt;strong&gt;link&lt;/strong&gt;&lt;/span&gt;&lt;/div&gt;&lt;ul&gt;&lt;li&gt;&lt;/li&gt;&lt;/ul&gt;',
+        '&lt;div&gt;&lt;span&gt;&lt;a href=&quot;https://apple.com&quot; id=&quot;xxx&quot; target=&quot;_blank&quot; title=&quot;hello&quot;&gt;&lt;span&gt;Hello&lt;/span&gt;&lt;/a&gt; this is &lt;em&gt;a link&lt;/em&gt; and a &lt;strong&gt;link&lt;/strong&gt;&lt;/span&gt;&lt;/div&gt;&lt;ul&gt;&lt;li&gt;&lt;/li&gt;&lt;/ul&gt;',
         '&lt;img sr&lt;img src=&quot;x&quot;&gt;c=x onerror=alert(55)&gt;',
         '&lt;script sr&lt;img src=&quot;x&quot;&gt;c=https://attackersite.com/test.js&gt;',
         '&lt;img src=x alert(55)&gt;',
         '&amp;lt;script src=https://attackersite.com/test.js&amp;gt;',
         '&amp;lt;iframe src=javascript:alert(1)&amp;gt;',
-        '&lt;noscript&gt; &amp;lt;p title=&quot; &lt;/noscript&gt;&lt;style onload= alert(document.domain)//&quot;&gt; *{/*all*/color/*all*/:/*all*/#f78fb3/*all*/;} &lt;/style&gt;',
+        '&amp;lt;p title=&quot; &lt;/noscript&gt;&lt;style onload= alert(document.domain)//&quot;&gt; *{/*all*/color/*all*/:/*all*/#f78fb3/*all*/;} &lt;/style&gt;',
         '&amp;amp;amp;amp;amp;amp;amp;amp;lt;img src ooooonerror=nerror=nerror=nerror=nerror=alert(/XSS-Img/)&amp;amp;amp;amp;amp;amp;amp;amp;gt;',
         '&amp;amp;amp;amp;amp;amp;amp;amp;lt;iframe src=javascript:alert(/XSS-iFrame)&amp;amp;amp;amp;amp;amp;amp;amp;gt;',
     ]);
@@ -214,13 +215,13 @@ test('sanitize attr class', function () {
         'wwwwordpressorg',
         'https:wordpressorg',
         '-1',
-        'a and divspana ema hrefhttps:applecom idxxx is linkem stronglinkstrongspandivulliliul target_blankspanHellospana this titlehello',
+        'a and divspana ema hrefhttps:applecom idxxx is linkem stronglinkstrongspandivulliliul target_blank this titlehellospanHellospana',
         'img onerroralert55 srcxcx srimg',
         'script srcxchttps:attackersitecomtestjs srimg',
         'alert55gt ltimg srcx',
         'ampltscript srchttps:attackersitecomtestjsampgt',
         'ampltiframe srcjavascript:alert1ampgt',
-        'alertdocumentdomainquotgt allcolorall:allf78fb3all ampltp ltnoscriptgtltstyle ltstylegt noscript onload title',
+        'alertdocumentdomainquotgt allcolorall:allf78fb3all ampltp ltnoscriptgtltstyle ltstylegt onload title',
         'ampampampampampampampampltimg ooooonerrornerrornerrornerrornerroralertXSS-Imgampampampampampampampampgt src',
         'ampampampampampampampampltiframe srcjavascript:alertXSS-iFrameampampampampampampampampgt',
     ]);
@@ -484,7 +485,7 @@ test('sanitize id', function () {
         '',
         '',
         '',
-        'varx23',
+        '',
         'thisisatitle',
         'nslookuphit-gx_wgukmocpc5c8ddddc',
         'june131989',
@@ -502,8 +503,8 @@ test('sanitize id', function () {
         'httpswordpressorg',
         '-1',
         'hellothisisalinkandalink',
-        'imgsrcxonerroralert55',
-        'scriptsrchttpsattackersitecomtes',
+        'cxonerroralert55',
+        '',
         'imgsrcxalert55',
         'ltscriptsrchttpsattackersitecomt',
         'ltiframesrcjavascriptalert1gt',
@@ -528,7 +529,7 @@ test('sanitize id unique', function () {
     expect($sanitized[7])->toMatch($pattern);
     expect($sanitized[8])->toMatch($pattern);
     expect($sanitized[9])->toMatch($pattern);
-    expect($sanitized[10])->toBe('varx23');
+    expect($sanitized[10])->toMatch($pattern);
     expect($sanitized[11])->toBe('thisisatitle');
     expect($sanitized[12])->toBe('nslookuphit-gx_wgukmocpc5c8ddddc');
     expect($sanitized[13])->toBe('june131989');
@@ -546,8 +547,8 @@ test('sanitize id unique', function () {
     expect($sanitized[25])->toBe('httpswordpressorg');
     expect($sanitized[26])->toBe('-1');
     expect($sanitized[27])->toBe('hellothisisalinkandalink');
-    expect($sanitized[28])->toBe('imgsrcxonerroralert55');
-    expect($sanitized[29])->toBe('scriptsrchttpsattackersitecomtes');
+    expect($sanitized[28])->toBe('cxonerroralert55');
+    expect($sanitized[29])->toMatch($pattern);
     expect($sanitized[30])->toBe('imgsrcxalert55');
     expect($sanitized[31])->toBe('ltscriptsrchttpsattackersitecomt');
     expect($sanitized[32])->toBe('ltiframesrcjavascriptalert1gt');
@@ -680,7 +681,7 @@ test('sanitize key', function () {
         '',
         '1',
         '',
-        'varx23',
+        '',
         'thisisatitle',
         'nslookuphit_gx_wgukmocpc5c8ddddc',
         'june131989',
@@ -698,8 +699,8 @@ test('sanitize key', function () {
         'httpswordpressorg',
         '_1',
         'hellothisisalinkandalink',
-        'imgsrcxonerroralert55',
-        'scriptsrchttpsattackersitecomtes',
+        'cxonerroralert55',
+        '',
         'imgsrcxalert55',
         'ltscriptsrchttpsattackersitecomt',
         'ltiframesrcjavascriptalert1gt',
@@ -848,7 +849,7 @@ test('sanitize name', function () {
         '',
         '',
         '',
-        'varx',
+        '',
         'thisisatitle',
         'nslookuphit-gx_wgukmocpccddddcomperl-egethostbynamehissstgxwgukmocpccme',
         'june',
@@ -866,8 +867,8 @@ test('sanitize name', function () {
         'httpswordpressorg',
         '',
         'hellothisisalinkandalink',
-        'imgsrcxonerroralert',
-        'scriptsrchttpsattackersitecomtestjs',
+        'cxonerroralert',
+        '',
         'imgsrcxalert',
         'ltscriptsrchttpsattackersitecomtestjsgt',
         'ltiframesrcjavascriptalertgt',
@@ -1035,13 +1036,13 @@ test('sanitize regex', function () {
         'wwwwordpressorg',
         'httpswordpressorg',
         '-1',
-        'divspanaidxxxhrefhttpsapplecomtitlehellotarget_blankspanHellospanathisisemalinkemandastronglinkstrongspandivulliliul',
+        'divspanahrefhttpsapplecomidxxxtarget_blanktitlehellospanHellospanathisisemalinkemandastronglinkstrongspandivulliliul',
         'imgsrimgsrcxcxonerroralert55',
         'scriptsrimgsrcxchttpsattackersitecomtestjs',
         'ltimgsrcxalert55gt',
         'ampltscriptsrchttpsattackersitecomtestjsampgt',
         'ampltiframesrcjavascriptalert1ampgt',
-        'noscriptampltptitleltnoscriptgtltstyleonloadalertdocumentdomainquotgtallcolorallallf78fb3allltstylegt',
+        'ampltptitleltnoscriptgtltstyleonloadalertdocumentdomainquotgtallcolorallallf78fb3allltstylegt',
         'ampampampampampampampampltimgsrcooooonerrornerrornerrornerrornerroralertXSS-Imgampampampampampampampampgt',
         'ampampampampampampampampltiframesrcjavascriptalertXSS-iFrameampampampampampampampampgt',
     ]);
@@ -1060,7 +1061,7 @@ test('sanitize slug', function () {
         '',
         '1',
         '',
-        'var-x-23',
+        '',
         'this-is-a-title',
         'nslookup-hit-gx_wgukmocpc5c8dddd-comperl-e-gethostbynamehissstgxwgukmocpc5c80-me',
         'june-13-1989',
@@ -1078,8 +1079,8 @@ test('sanitize slug', function () {
         'https-wordpress-org',
         '1',
         'hello-this-is-a-link-and-a-link',
-        'img-srcx-onerroralert55',
-        'script-srchttps-attackersite-com-test-js',
+        'cx-onerroralert55',
+        '',
         'img-srcx-alert55',
         'script-srchttps-attackersite-com-test-js',
         'iframe-srcjavascriptalert1',
@@ -1136,7 +1137,7 @@ test('sanitize text', function () {
         '',
         '1',
         '',
-        'var x = 23;',
+        '',
         'This is a title!',
         ";(nslookup hit-gx_wgukmocpc5c8dddd.com||perl -e gethostbyname('hissstgxwgukmocpc5c80.me'))",
         'June 13, 1989',
@@ -1154,8 +1155,8 @@ test('sanitize text', function () {
         'https://wordpress.org',
         '-1',
         'Hello this is a link and a link',
-        'img src=x onerror=alert(55)>',
-        'script src=https://attackersite.com/test.js>',
+        'c=x onerror=alert(55)>',
+        '',
         'img src=x alert(55)>',
         '&lt;script src=https://attackersite.com/test.js&gt;',
         '&lt;iframe src=javascript:alert(1)&gt;',
@@ -1178,7 +1179,7 @@ test('sanitize text html', function () {
         '',
         '1',
         '',
-        'var x = 23;',
+        '',
         "This is a\n title!",
         ";(nslookup hit-gx_wgukmocpc5c8dddd.com||perl -e gethostbyname('hissstgxwgukmocpc5c80.me'))",
         'June 13, 1989',
@@ -1195,9 +1196,9 @@ test('sanitize text html', function () {
         'www.wordpress.org',
         'https://wordpress.org',
         '-1',
-        '<a href="https://apple.com" title="hello" target="_blank">Hello</a> this is <em>a link</em> and a <strong>link</strong>',
-        '&lt;img src=x onerror=alert(55)&gt;',
-        '&lt;script src=https://attackersite.com/test.js&gt;',
+        '<a href="https://apple.com" target="_blank" title="hello">Hello</a> this is <em>a link</em> and a <strong>link</strong>',
+        'c=x onerror=alert(55)&gt;',
+        '',
         '&lt;img src=x alert(55)&gt;',
         '&amp;lt;script src=https://attackersite.com/test.js&amp;gt;',
         '&amp;lt;iframe src=javascript:alert(1)&amp;gt;',
@@ -1206,9 +1207,9 @@ test('sanitize text html', function () {
         '&amp;amp;amp;amp;amp;amp;amp;amp;lt;iframe src=javascript:alert(/XSS-iFrame)&amp;amp;amp;amp;amp;amp;amp;amp;gt;',
     ]);
     $sanitized = sanitizeValues('text-html:a,img');
-    expect($sanitized[27])->toBe('<a href="https://apple.com" title="hello" target="_blank">Hello</a> this is <em>a link</em> and a <strong>link</strong>'); // a link keeps href, rel, target and title
-    expect($sanitized[28])->toBe('&lt;img sr<img />c=x onerror=alert(55)&gt;'); // a named tag keeps no attribute; the < before it starts no tag
-    expect($sanitized[29])->toBe('&lt;script sr<img />c=https://attackersite.com/test.js&gt;');
+    expect($sanitized[27])->toBe('<a href="https://apple.com" target="_blank" title="hello">Hello</a> this is <em>a link</em> and a <strong>link</strong>'); // a link keeps href, rel, target and title
+    expect($sanitized[28])->toBe('<img />c=x onerror=alert(55)&gt;'); // a named tag keeps no attribute; <img sr<img src="x"> is one tag
+    expect($sanitized[29])->toBe(''); // a script that never ends
 });
 
 test('sanitize text multiline', function () {
@@ -1224,7 +1225,7 @@ test('sanitize text multiline', function () {
         '',
         '1',
         '',
-        'var x = 23;',
+        '',
         "This is a\n\ntitle!",
         ";(nslookup hit-gx_wgukmocpc5c8dddd.com||perl -e gethostbyname('hissstgxwgukmocpc5c80.me'))",
         'June 13, 1989',
@@ -1242,8 +1243,8 @@ test('sanitize text multiline', function () {
         'https://wordpress.org',
         '-1',
         'Hello this is a link and a link',
-        'img src=x onerror=alert(55)>',
-        'script src=https://attackersite.com/test.js>',
+        'c=x onerror=alert(55)>',
+        '',
         'img src=x alert(55)>',
         '&lt;script src=https://attackersite.com/test.js&gt;',
         '&lt;iframe src=javascript:alert(1)&gt;',
@@ -1266,7 +1267,7 @@ test('sanitize text plain', function () {
         '',
         '1',
         '',
-        'var x = 23;',
+        '',
         'This is a title!',
         ";(nslookup hit-gx_wgukmocpc5c8dddd.com||perl -e gethostbyname('hissstgxwgukmocpc5c80.me'))",
         'June 13, 1989',
@@ -1284,8 +1285,8 @@ test('sanitize text plain', function () {
         'https://wordpress.org',
         '-1',
         'Hello this is a link and a link',
-        '&lt;img src=x onerror=alert(55)&gt;',
-        '&lt;script src=https://attackersite.com/test.js&gt;',
+        'c=x onerror=alert(55)&gt;',
+        '',
         '&lt;img src=x alert(55)&gt;',
         '&amp;lt;script src=https://attackersite.com/test.js&amp;gt;',
         '&amp;lt;iframe src=javascript:alert(1)&amp;gt;',
@@ -1308,7 +1309,7 @@ test('sanitize text template', function () {
         '',
         '1',
         '',
-        'var x = 23;',
+        '',
         "<h3>This is a\n title!</h3>",
         ";(nslookup hit-gx_wgukmocpc5c8dddd.com||perl -e gethostbyname('hissstgxwgukmocpc5c80.me'))",
         'June 13, 1989',
@@ -1325,13 +1326,13 @@ test('sanitize text template', function () {
         'www.wordpress.org',
         'https://wordpress.org',
         '-1',
-        '<div><span><a id="xxx" href="https://apple.com" title="hello" target="_blank"><span>Hello</span></a> this is <em>a link</em> and a <strong>link</strong></span></div><ul><li></li></ul>',
-        '&lt;img sr<img src="x">c=x onerror=alert(55)&gt;',
-        '&lt;script sr<img src="x">c=https://attackersite.com/test.js&gt;',
+        '<div><span><a href="https://apple.com" id="xxx" target="_blank" title="hello"><span>Hello</span></a> this is <em>a link</em> and a <strong>link</strong></span></div><ul><li></li></ul>',
+        '<img src="x">c=x onerror=alert(55)&gt;',
+        '',
         '&lt;img src=x alert(55)&gt;',
         '&amp;lt;script src=https://attackersite.com/test.js&amp;gt;',
         '&amp;lt;iframe src=javascript:alert(1)&amp;gt;',
-        ' &amp;lt;p title=" &lt;/noscript&gt;&lt;style onload= alert(document.domain)//&quot;&gt; *{/*all*/color/*all*/:/*all*/#f78fb3/*all*/;} &lt;/style&gt;',
+        '&amp;lt;p title=" &lt;/noscript&gt;&lt;style onload= alert(document.domain)//&quot;&gt; *{/*all*/color/*all*/:/*all*/#f78fb3/*all*/;} &lt;/style&gt;',
         '&amp;amp;amp;amp;amp;amp;amp;amp;lt;img src ooooonerror=nerror=nerror=nerror=nerror=alert(/XSS-Img/)&amp;amp;amp;amp;amp;amp;amp;amp;gt;',
         '&amp;amp;amp;amp;amp;amp;amp;amp;lt;iframe src=javascript:alert(/XSS-iFrame)&amp;amp;amp;amp;amp;amp;amp;amp;gt;',
     ]);
@@ -1392,7 +1393,7 @@ test('sanitize text template removes shortcodes and block comments, and keeps ot
     expect($ratios[intdiv(count($ratios), 2)])->toBeLessThan(3); // the median doubling ratio of a linear scan
 });
 
-test('sanitize text post is one kses pass with the post tags', function () {
+test('sanitize text post is one Kses pass with the post tags', function () {
     mt_srand(10);
     $parts = ['<p>', '</p>', '<script>', '</script>', '<a href="javascript:x()">', '<a href="https://x.test/?a=1&b=2">', '</a>', '[gallery]', '<!-- wp:paragraph -->', '<!-- /wp:paragraph -->', '&lt;', '&amp;', 'x', ' ', '<img src=x onerror=alert(1)>', '<em>', '{{ title }}', '"', '\\'];
     for ($i = 0; $i < 300; ++$i) {
@@ -1400,7 +1401,7 @@ test('sanitize text post is one kses pass with the post tags', function () {
         for ($j = mt_rand(1, 8); $j > 0; --$j) {
             $value .= $parts[mt_rand(0, count($parts) - 1)];
         }
-        expect(glsr(Sanitizer::class)->sanitizeTextPost($value))->toBe(wp_kses(trim($value), wp_kses_allowed_html('post')), $value);
+        expect(glsr(Sanitizer::class)->sanitizeTextPost($value))->toBe(glsr(Kses::class)->filter(trim($value), wp_kses_allowed_html('post')), $value);
     }
 });
 
@@ -1441,7 +1442,7 @@ test('the reviews fallback is cleaned as inline text with links and line breaks'
     $default = __('There are no reviews yet. Be the first one to write one.', 'site-reviews');
     $sentence = 'No reviews yet.<br>Be the <strong>first</strong> to <a href="https://x.test/review">write one</a>!';
 
-    expect($sanitize('<div><textarea>open'))->toBe('open')
+    expect($sanitize('<div><textarea>open'))->toBe('') // a textarea that never ends goes with its text
         ->and($sanitize('<em>open <a href="https://x.test">link'))->toBe('<em>open <a href="https://x.test">link</a></em>')
         ->and($sanitize($default))->toBe($default)
         ->and($sanitize($sentence))->toBe(str_replace('<br>', '<br />', $sentence)) // force_balance_tags() closes a void br
@@ -1450,9 +1451,9 @@ test('the reviews fallback is cleaned as inline text with links and line breaks'
 
 test('sanitize text template removes what a post may not hold', function () {
     expect(glsr(Sanitizer::class)->sanitizeTextTemplate('5 < 6 <script>x()</script><p onclick="x()">p</p>'))
-        ->toBe('5 &lt; 6 x()<p>p</p>');
+        ->toBe('5 &lt; 6 <p>p</p>');
     expect(glsr(Sanitizer::class)->sanitizeTextTemplate('<scr<script>ipt>x()</scr</script>ipt>'))
-        ->toBe('&lt;script&gt;x()&lt;/script&gt;');
+        ->toBe('ipt&gt;x()ipt&gt;'); // <scr<script> is one tag
 });
 
 test('sanitize url', function () {
@@ -1839,7 +1840,7 @@ test('sanitize user name', function () {
         '',
         '1',
         '',
-        'var x 23;',
+        '',
         'This is a title!',
         ";(nslookup hit-gx_wgukmocpc5c8dddd.com||perl -e gethostbyname('hissstgxwgukmocpc5c80.me'))",
         'June 13, 1989',
@@ -1857,8 +1858,8 @@ test('sanitize user name', function () {
         'https://wordpress.org',
         '-1',
         'Hello this is a link and a link',
-        'img src x onerror alert(55)',
-        'script src https://attackersite.com/test.js',
+        'c x onerror alert(55)',
+        '',
         'img src x alert(55)',
         '&amp;lt;script src https://attackersite.com/test.js&amp;gt;',
         '&amp;lt;iframe src javascript:alert(1)&amp;gt;',
@@ -1881,7 +1882,7 @@ test('sanitize user name', function () {
         $user->display_name,
         '1',
         $user->display_name,
-        'var x 23;',
+        $user->display_name,
         'This is a title!',
         ";(nslookup hit-gx_wgukmocpc5c8dddd.com||perl -e gethostbyname('hissstgxwgukmocpc5c80.me'))",
         'June 13, 1989',
@@ -1899,8 +1900,8 @@ test('sanitize user name', function () {
         'https://wordpress.org',
         '-1',
         'Hello this is a link and a link',
-        'img src x onerror alert(55)',
-        'script src https://attackersite.com/test.js',
+        'c x onerror alert(55)',
+        $user->display_name,
         'img src x alert(55)',
         '&amp;lt;script src https://attackersite.com/test.js&amp;gt;',
         '&amp;lt;iframe src javascript:alert(1)&amp;gt;',
@@ -2020,13 +2021,13 @@ function sanitizerTestValues(): array
         'www.wordpress.org',
         'https://wordpress.org',
         -1,
-        '<div><span><a id="xxx" href="https://apple.com" title="hello" target="_blank"><span>Hello</span></a> this is <em>a link</em> and a <strong>link</strong></span></div><ul><li></li></ul>',
+        '<div><span><a href="https://apple.com" id="xxx" target="_blank" title="hello"><span>Hello</span></a> this is <em>a link</em> and a <strong>link</strong></span></div><ul><li></li></ul>',
         '<img sr<img src="x">c=x onerror=alert(55)>',
         '<script sr<img src="x">c=https://attackersite.com/test.js>',
         '&lt;img src=x alert(55)&gt;',
         '&amp;lt;script src=https://attackersite.com/test.js&amp;gt;',
         '&amp;lt;iframe src=javascript:alert(1)&amp;gt;',
-        '<noscript> &amp;lt;p title=" &lt;/noscript&gt;&lt;style onload= alert(document.domain)//&quot;&gt; *{/*all*/color/*all*/:/*all*/#f78fb3/*all*/;} &lt;/style&gt;',
+        '&amp;lt;p title=" &lt;/noscript&gt;&lt;style onload= alert(document.domain)//&quot;&gt; *{/*all*/color/*all*/:/*all*/#f78fb3/*all*/;} &lt;/style&gt;',
         '&amp;amp;amp;amp;amp;amp;amp;amp;lt;img src ooooonerror=nerror=nerror=nerror=nerror=alert(/XSS-Img/)&amp;amp;amp;amp;amp;amp;amp;amp;gt;',
         '&amp;amp;amp;amp;amp;amp;amp;amp;lt;iframe src=javascript:alert(/XSS-iFrame)&amp;amp;amp;amp;amp;amp;amp;amp;gt;',
     ];

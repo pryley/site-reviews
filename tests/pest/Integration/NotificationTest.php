@@ -499,7 +499,8 @@ test('a hostile review reaches slack and discord with no tag', function () {
         ->and($payloads)->not->toContain('<img')
         ->and($payloads)->not->toContain('<a ')
         ->and($payloads)->not->toContain('<script')
-        ->and($payloads)->toContain('x &lt;b&gt; l alert(2)') // Slack: the words of the tags, and the tag typed as entities as text
-        ->and($payloads)->toContain('x <b\\\\> l alert\\\\(2\\\\)'); // Discord: the same, its markdown escaped
+        ->and($payloads)->not->toContain('alert') // a script goes with its words
+        ->and($payloads)->toContain('x &lt;b&gt; l &amp; &lt;3') // Slack: the words of the tags, and the tag typed as entities as text
+        ->and($payloads)->toContain('x <b\\\\> l & <3'); // Discord: the same, its markdown escaped
 });
 

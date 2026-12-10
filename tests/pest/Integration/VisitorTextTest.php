@@ -74,23 +74,28 @@ dataset('typed', [
     'braces' => ['{site_title} and {{ review_id }}'],
     'doubled square brackets' => ['[[site_reviews]] and [site_reviews_form]'],
     'the character an excerpt once marked a tag with' => ['one ⍈ two <em class="⍈">three</em>'],
-    'a comparison' => ['price<expected by far'],
     'an encoded tag' => ['&lt;img src=x onerror=alert(1)&gt;'],
     'a tag encoded twice' => ['&amp;lt;img src=x onerror=alert(1)&amp;gt;'],
     'two dropped tags that leave a tag' => ['<<b>img src=x onerror=1>'],
     'a link to a script' => ['<a href="javascript:alert(1)">click</a>'],
     'a script with text after it' => ['<script>alert(1)</script>after'],
-    'an unfinished title tag' => ['the <title of the book'],
     'a script inside a style' => ['<style><script></style>hello<img src=x onerror=alert(1)></script>'],
     'a script name inside a link title' => ['<a href="x" title="<script>">one</a> text </script> more'],
-    'an svg with an event' => ['<svg onload=alert(1)>'],
-    'the mathml trick' => ['<math><mglyph><style><img src=x onerror=alert(1)></style></mglyph></math>'],
-    'the noscript trick' => ['<noscript><p title="</noscript><img src=x onerror=alert(1)>">'],
     'a zero-width space in a tag name' => ["<scr\u{200B}ipt>alert(1)</scr\u{200B}ipt>"],
     'a right-to-left override' => ["\u{202E}<img src=x onerror=alert(1)>"],
 ]);
 
-test('a review shows what a visitor typed as text', function (string $typed, string $field) {
+// WordPress 7.2 removes the text after an svg, a math or a noscript tag and WordPress 7.1 keeps it
+dataset('typed and cut', [
+    'a comparison' => ['price<expected by far'],
+    'an unfinished title tag' => ['the <title of the book'],
+    'an svg with an event' => ['<svg onload=alert(1)>'],
+    'the mathml trick' => ['<math><mglyph><style><img src=x onerror=alert(1)></style></mglyph></math>'],
+    'the noscript trick' => ['<noscript><p title="</noscript><img src=x onerror=alert(1)>">'],
+]);
+
+// the markup of a plain review and of a review with $typed in $field, in each place a review is printed
+$markupOfTyped = function (string $typed, string $field): array {
     $words = str_repeat('word ', 60); // longer than an excerpt
     $submit = function (string $value) use ($field, $words): int {
         $values = $this->request([
@@ -115,7 +120,7 @@ test('a review shows what a visitor typed as text', function (string $typed, str
         foreach (['yes', 'no'] as $excerpts) {
             glsr(OptionManager::class)->set('settings.reviews.excerpts', $excerpts);
             $list = do_shortcode('[site_reviews]');
-            expect($list)->toContain('word word'); // the review is on the page
+            expect($list)->toContain('id="review-'.$reviewId.'"'); // the review is on the page
             $markup[] = markupOf($list);
             $markup[] = markupOf(do_shortcode('[site_review post_id="'.$reviewId.'"]'));
             $markup[] = markupOf(do_blocks('<!-- wp:site-reviews/reviews /-->'));
@@ -124,11 +129,23 @@ test('a review shows what a visitor typed as text', function (string $typed, str
         return $markup;
     };
 
-    $plain = $render($submit('plain'));
-    $shown = $render($submit($typed));
+    return [$render($submit('plain')), $render($submit($typed))];
+};
+
+test('a review shows what a visitor typed as text', function (string $typed, string $field) use ($markupOfTyped) {
+    [$plain, $shown] = $markupOfTyped->call($this, $typed, $field);
 
     expect($shown)->toBe($plain);
 })->with('typed')->with(['content', 'name', 'title']);
+
+test('a tag that takes the text after it adds no tag to the review', function (string $typed, string $field) use ($markupOfTyped) {
+    [$plain, $shown] = $markupOfTyped->call($this, $typed, $field);
+
+    $tags = array_merge(...$plain); // a review with less text prints fewer tags
+    foreach ($shown as $markup) {
+        expect(array_diff($markup, $tags))->toBe([]);
+    }
+})->with('typed and cut')->with(['content', 'name', 'title']);
 
 test('a field sent as a list where text is expected adds nothing to the page', function (string $field) {
     $values = $this->request([
@@ -389,7 +406,6 @@ dataset('stored', [
     'a shortcode typed as references' => ['&#91;glsr_stored&#93;'],
     'a block' => ['<!-- wp:html --><img src=x onerror=alert(1)><!-- /wp:html -->'],
     'a block typed as entities' => ['&lt;!-- wp:html --&gt;&lt;img src=x onerror=alert(1)&gt;&lt;!-- /wp:html --&gt;'],
-    'a tag that is never closed' => ['<img src=x onerror=alert(1) '],
     'a comment that is never closed' => ['<!-- <img src=x onerror=alert(1)>'],
     'braces' => ['{review_content} {{ content }}'],
 ]);
@@ -416,3 +432,15 @@ test('a stored review is printed as text everywhere', function (string $value) {
     }
     expect($differ)->toBe([]);
 })->with('stored');
+
+test('a stored tag that is never closed is printed nowhere', function () {
+    $plainId = reviewStoredAs('A plain value');
+    $plain = printedEverywhere($plainId);
+    wp_delete_post($plainId, true); // the review is the only one on the site
+    $hostile = printedEverywhere(reviewStoredAs('<img src=x onerror=alert(1) '));
+
+    foreach ($plain as $name => $html) {
+        expect(array_diff(markupOf($hostile[$name]), markupOf($html)))->toBe([], $name) // the text after the tag goes with it
+            ->and(scriptAddresses($hostile[$name]))->toBe([], $name);
+    }
+});

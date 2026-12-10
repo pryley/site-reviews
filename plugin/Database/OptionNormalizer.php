@@ -5,6 +5,7 @@ namespace GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Addons\AddonSettings;
 use GeminiLabs\SiteReviews\Addons\Registry;
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Modules\Html\Kses;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 /**
@@ -123,7 +124,7 @@ class OptionNormalizer
             }
             foreach (['p2', 's2'] as $key) {
                 if (isset($string[$key])) {
-                    $string[$key] = wp_kses($string[$key], static::ALLOWED_HTML);
+                    $string[$key] = glsr(Kses::class)->filter($string[$key], static::ALLOWED_HTML);
                 }
             }
             $sanitized[] = $string;
@@ -132,14 +133,14 @@ class OptionNormalizer
     }
 
     /**
-     * Run each string setting through wp_kses() with the tags allowed in a post.
+     * Keep only the tags allowed in a post in each string setting.
      */
     protected function kses(array $data): array
     {
         $data = Arr::flatten($data);
         array_walk($data, function (&$value, $path) {
             if (is_string($value) && !in_array($path, OptionManager::RAW_PATHS, true)) {
-                $value = wp_kses($value, wp_kses_allowed_html('post'));
+                $value = glsr(Kses::class)->filter($value, wp_kses_allowed_html('post'));
             }
         });
         $data = Arr::unflatten($data);

@@ -1084,8 +1084,8 @@ test('a hostile csv row becomes a review of text, encoded for a page', function 
 
     $review = glsr_get_reviews(['display' => 1])->reviews[0] ?? null;
     expect($review)->not->toBeNull()
-        ->and($review->content)->toBe('x &lt;b&gt; l alert(2) &amp; I &lt;3 it') // a tag typed as entities is text
-        ->and($review->title)->toBe('x &lt;b&gt; l alert(2) &amp; I &lt;3 it')
+        ->and($review->content)->toBe('x &lt;b&gt; l &amp; I &lt;3 it') // a tag typed as entities is text, a script goes with its words
+        ->and($review->title)->toBe('x &lt;b&gt; l &amp; I &lt;3 it')
         ->and($review->author)->toBe('Alice')
         ->and(do_shortcode('[site_review post_id="'.$review->ID.'"]'))->not->toContain('<img src=x');
 });

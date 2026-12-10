@@ -58,7 +58,7 @@ test('an entry is stored as typed by its own tab\'s save, another tab\'s save, s
 
     $kses = protectedMethod(\GeminiLabs\SiteReviews\Database\OptionNormalizer::class, 'kses');
     expect($kses->invoke(glsr(\GeminiLabs\SiteReviews\Database\OptionNormalizer::class), ['settings' => ['forms' => ['blacklist' => ['entries' => '<script>a</script>'], 'limit_whitelist' => ['email' => '<b>x</b>']], 'general' => ['style' => '<script>a</script>']]]))
-        ->toBe(['settings' => ['forms' => ['blacklist' => ['entries' => '<script>a</script>'], 'limit_whitelist' => ['email' => '<b>x</b>']], 'general' => ['style' => 'a']]]);
+        ->toBe(['settings' => ['forms' => ['blacklist' => ['entries' => '<script>a</script>'], 'limit_whitelist' => ['email' => '<b>x</b>']], 'general' => ['style' => '']]]); // a script goes with its words
 });
 
 test('each entry matches a review that holds it as typed, case apart', function () {
