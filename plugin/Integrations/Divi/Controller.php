@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Contracts\BuilderContract;
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
-use GeminiLabs\SiteReviews\Modules\Paginate;
+use GeminiLabs\SiteReviews\Modules\Html\Pagination;
 
 class Controller extends AbstractController
 {
@@ -186,7 +186,7 @@ class Controller extends AbstractController
         }
         $args = wp_parse_args(['end_size' => 0, 'mid_size' => 2], $args);
         add_filter('site-reviews/paginate_link', [$this, 'filterPaginationLink'], 10, 3);
-        $links = (new Paginate($args))->links();
+        $links = (new Pagination($args))->links();
         remove_filter('site-reviews/paginate_link', [$this, 'filterPaginationLink']);
         $links = array_filter(wp_list_pluck($links, 'link'));
         return implode("\n", $links);

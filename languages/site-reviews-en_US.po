@@ -30,7 +30,7 @@ msgstr[1] "%s stars or less"
 #: plugin/Integrations/ProfilePress/Controllers/ProfileController.php:83
 #: plugin/Integrations/UltimateMember/Controllers/AccountController.php:54
 #: plugin/Integrations/UltimateMember/Controllers/ProfileController.php:65
-#: plugin/Modules/Html/ReviewsHtml.php:110
+#: plugin/Modules/Html/ReviewsHtml.php:111
 msgid "There are no reviews yet. Be the first one to write one."
 msgstr "There are no reviews yet. Be the first one to write one."
 
@@ -267,7 +267,7 @@ msgstr "Edit Review"
 msgid "New %s-star review"
 msgstr "New %s-star review"
 
-#: plugin/Modules/Paginate.php:67
+#: plugin/Modules/Html/Pagination.php:79
 msgid "&hellip;"
 msgstr "&hellip;"
 
@@ -560,11 +560,11 @@ msgstr "No"
 msgid "Yes"
 msgstr "Yes"
 
-#: plugin/Modules/Html/Partials/Pagination.php:39
+#: plugin/Modules/Html/Pagination.php:146
 msgid "Loading, please wait..."
 msgstr "Loading, please wait..."
 
-#: plugin/Modules/Html/Partials/Pagination.php:42
+#: plugin/Modules/Html/Pagination.php:149
 msgid "Load more"
 msgstr "Load more"
 
@@ -7812,12 +7812,12 @@ msgctxt "multilingualpress text (admin-text)"
 msgid "Review Title:"
 msgstr "Review Title:"
 
-#: plugin/Modules/Html/Partials/Pagination.php:41
+#: plugin/Modules/Html/Pagination.php:148
 msgctxt "screen reader text"
 msgid "Load more reviews"
 msgstr "Load more reviews"
 
-#: plugin/Modules/Html/Partials/Pagination.php:52
+#: plugin/Modules/Html/Pagination.php:161
 msgctxt "screen reader text"
 msgid "Site Reviews navigation"
 msgstr "Site Reviews navigation"
@@ -8273,13 +8273,13 @@ msgid "Update %1$s to version %2$s or higher to enable the integration with Site
 msgstr ""
 
 #. translators: %1$s: average rating, %2$s: maximum rating, %3$s: number of ratings
-#: plugin/Modules/Html/Partials/StarRating.php:42
+#: plugin/Modules/Html/StarRating.php:40
 #, php-format
 msgid "Rated %1$s out of %2$s stars based on %3$s ratings"
 msgstr ""
 
 #. translators: %1$s: average rating, %2$s: maximum rating
-#: plugin/Modules/Html/Partials/StarRating.php:44
+#: plugin/Modules/Html/StarRating.php:42
 #, php-format
 msgid "Rated %1$s out of %2$s stars"
 msgstr ""

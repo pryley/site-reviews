@@ -48,6 +48,7 @@
 - Improved the tabs and help tooltips on the settings pages
 - Removed hook names and shortcode options deprecated since version 5.0
 - Removed template tags deprecated since v5.0: `{{ assigned_to }}`, `{{ category }}` and `{{ id }}`
+- Removed the filter hooks of the template partials
 - Removed the option to combine the plugin's stylesheets and scripts with those of its addons
 
 = 8.3.8 (2026-11-15) =
