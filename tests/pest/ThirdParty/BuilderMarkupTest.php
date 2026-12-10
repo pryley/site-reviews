@@ -56,6 +56,11 @@ function renderedElementorWidget(string $shortcodeClass): string
         {
             return static::$shortcode;
         }
+
+        public static function shortcodeInstance(): ShortcodeContract
+        {
+            return glsr(static::$shortcode); // the trait keeps one shortcode per class
+        }
     };
     ob_start();
     (new ReflectionMethod($widget, 'render'))->invoke($widget);
@@ -90,6 +95,11 @@ function bricksElementForTest(string $shortcodeClass = SiteReviewsFormShortcode:
         public static function shortcodeClass(): string
         {
             return static::$shortcode;
+        }
+
+        public static function shortcodeInstance(): ShortcodeContract
+        {
+            return glsr(static::$shortcode); // the trait keeps one shortcode per class
         }
     };
 }

@@ -4,14 +4,14 @@ namespace GeminiLabs\SiteReviews\Integrations\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
+use GeminiLabs\SiteReviews\Concerns\HasShortcode;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Integrations\Elementor\Defaults\ControlDefaults;
-use GeminiLabs\SiteReviews\Integrations\IntegrationShortcode;
 use GeminiLabs\SiteReviews\Licensing\License;
 
 abstract class AbstractWidget extends Widget_Base
 {
-    use IntegrationShortcode;
+    use HasShortcode;
 
     protected bool $hide_if_all_fields_hidden = true;
 

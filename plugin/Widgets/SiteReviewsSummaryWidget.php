@@ -2,12 +2,16 @@
 
 namespace GeminiLabs\SiteReviews\Widgets;
 
-use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
 use GeminiLabs\SiteReviews\Modules\Rating;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsSummaryShortcode;
 
 class SiteReviewsSummaryWidget extends AbstractWidget
 {
+    public static function shortcodeClass(): string
+    {
+        return SiteReviewsSummaryShortcode::class;
+    }
+
     protected function widgetConfig(): array
     {
         return [
@@ -51,10 +55,5 @@ class SiteReviewsSummaryWidget extends AbstractWidget
                 'type' => 'checkbox',
             ],
         ];
-    }
-
-    protected function widgetShortcode(): ShortcodeContract
-    {
-        return glsr(SiteReviewsSummaryShortcode::class);
     }
 }

@@ -2,15 +2,15 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\Bricks\Elements;
 
+use GeminiLabs\SiteReviews\Concerns\HasShortcode;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
-use GeminiLabs\SiteReviews\Integrations\IntegrationShortcode;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 abstract class AbstractElement extends \Bricks\Element
 {
-    use IntegrationShortcode;
+    use HasShortcode;
 
     public $category;
     public $controls;

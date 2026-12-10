@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Widgets;
 
 use GeminiLabs\SiteReviews\Arguments;
+use GeminiLabs\SiteReviews\Concerns\HasShortcode;
 use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Helpers\Str;
@@ -13,11 +14,13 @@ use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 abstract class AbstractWidget extends \WP_Widget
 {
+    use HasShortcode;
+
     public ShortcodeContract $shortcode;
 
     public function __construct()
     {
-        $this->shortcode = $this->widgetShortcode();
+        $this->shortcode = static::shortcodeInstance();
         $baseId = glsr()->prefix.Str::dashCase($this->shortcode->tag);
         $description = $this->shortcode->description ?: $this->shortcode->name;
         parent::__construct($baseId, $this->shortcode->name, [
@@ -131,8 +134,6 @@ abstract class AbstractWidget extends \WP_Widget
     }
 
     abstract protected function widgetConfig(): array;
-
-    abstract protected function widgetShortcode(): ShortcodeContract;
 
     /**
      * The widget title is not a shortcode argument so it is taken from the

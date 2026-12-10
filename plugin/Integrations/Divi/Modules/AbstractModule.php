@@ -12,8 +12,7 @@ use ET\Builder\Packages\Module\Options\Element\ElementComponents;
 use ET\Builder\Packages\Module\Options\Element\ElementScriptData;
 use ET\Builder\Packages\Module\Options\Text\TextClassnames;
 use ET\Builder\Packages\ModuleLibrary\ModuleRegistration;
-use GeminiLabs\SiteReviews\Contracts\PluginContract;
-use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
+use GeminiLabs\SiteReviews\Concerns\HasShortcode;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Integrations\Divi\Defaults\ModuleClassnamesDefaults;
 use GeminiLabs\SiteReviews\Integrations\Divi\Defaults\ModuleScriptDataDefaults;
@@ -21,10 +20,7 @@ use GeminiLabs\SiteReviews\Integrations\Divi\Defaults\ModuleStylesDefaults;
 
 abstract class AbstractModule implements DependencyInterface
 {
-    public function app(): PluginContract
-    {
-        return glsr();
-    }
+    use HasShortcode;
 
     public function load(): void
     {
@@ -178,8 +174,6 @@ abstract class AbstractModule implements DependencyInterface
         $props = glsr()->filterArray('divi/module_edit', $props, $args);
         return Module::render($props);
     }
-
-    abstract public static function shortcodeInstance(): ShortcodeContract;
 
     /**
      * The directory holding the module's json.
