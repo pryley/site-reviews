@@ -2,12 +2,12 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\Flatsome\Shortcodes;
 
+use GeminiLabs\SiteReviews\Concerns\HasShortcode;
 use GeminiLabs\SiteReviews\Integrations\Flatsome\Transformer;
-use GeminiLabs\SiteReviews\Integrations\IntegrationShortcode;
 
 abstract class AbstractShortcode
 {
-    use IntegrationShortcode;
+    use HasShortcode;
 
     abstract public function icon(): string;
 

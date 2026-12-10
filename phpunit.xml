@@ -47,7 +47,6 @@
             <directory suffix=".php">plugin/Integrations/WooRewards</directory>
             <directory suffix=".php">plugin/Integrations/YoastSEO</directory>
             <file>plugin/Integrations/AbstractHooks.php</file>
-            <file>plugin/Integrations/IntegrationShortcode.php</file>
         </exclude>
     </source>
     <testsuites>

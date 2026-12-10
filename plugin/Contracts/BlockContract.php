@@ -14,5 +14,5 @@ interface BlockContract
 
     public function render(array $attributes): string;
 
-    public function shortcodeInstance(): ShortcodeContract;
+    public static function shortcodeInstance(): ShortcodeContract;
 }

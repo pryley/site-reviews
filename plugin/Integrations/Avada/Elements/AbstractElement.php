@@ -2,12 +2,12 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\Avada\Elements;
 
+use GeminiLabs\SiteReviews\Concerns\HasShortcode;
 use GeminiLabs\SiteReviews\Integrations\Avada\Transformer;
-use GeminiLabs\SiteReviews\Integrations\IntegrationShortcode;
 
 abstract class AbstractElement extends \Fusion_Element
 {
-    use IntegrationShortcode;
+    use HasShortcode;
 
     public function add_css_files()
     {
