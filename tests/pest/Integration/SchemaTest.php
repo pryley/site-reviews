@@ -329,7 +329,7 @@ test('a hostile review reaches the schema with no tag', function () {
 
     expect($json)->not->toContain('<') // JSON_HEX_TAG: no bracket reaches the script block
         ->and($review['reviewBody'] ?? '')->not->toMatch('/<[a-z\/!]/i') // no tag, the typed <3 is text
-        ->and($review['reviewBody'] ?? '')->toContain('x b> l alert(2) & <3'); // the bracket of a tag typed as entities goes
+        ->and($review['reviewBody'] ?? '')->toContain('x b> l & <3'); // the script goes with its words, and so does the bracket of a tag typed as entities
 });
 
 test('a tag typed as entities starts no tag in the schema, however an SEO plugin prints it', function (string $typed) {

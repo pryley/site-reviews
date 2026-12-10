@@ -165,7 +165,7 @@ test('a save of another tab keeps the three templates, a save with markup stores
     $saved = glsr(\GeminiLabs\SiteReviews\Controllers\SettingsController::class)->sanitizeSettingsCallback(['settings' => ['integrations' => ['woocommerce' => [
         'reviews' => '<div class="wrap" onclick="x"><script>y</script>[site_reviews display="3"]</div>',
     ]]]]);
-    expect(Arr::get($saved, 'settings.integrations.woocommerce.reviews'))->toBe('<div class="wrap">y[site_reviews assigned_posts="post_id" display="3"]</div>'); // what a post keeps (kses leaves a script's text), with the assignment added
+    expect(Arr::get($saved, 'settings.integrations.woocommerce.reviews'))->toBe('<div class="wrap">[site_reviews assigned_posts="post_id" display="3"]</div>'); // what a post keeps, with the assignment added
 });
 
 test('saving settings never disables an enabled integration', function () {

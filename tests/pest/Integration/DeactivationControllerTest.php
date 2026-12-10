@@ -117,7 +117,7 @@ test('the dialog has the REST nonce, and offers the six reasons in the order the
     glsr(DeactivationController::class)->enqueueAssets();
 
     $data = localizedDeactivateData();
-    preg_match('/window\.GLSR\.config = window\.GLSR\.config \|\| (.*);$/', (string) wp_scripts()->get_data('site-reviews/deactivate-plugin', 'before')[1], $matches);
+    preg_match('/window\.GLSR\.config = window\.GLSR\.config \|\| (.*);$/', implode('', (array) wp_scripts()->get_data('site-reviews/deactivate-plugin', 'before')), $matches);
     $config = json_decode($matches[1] ?? '[]', true);
 
     expect(wp_verify_nonce($config['request']['nonce'], 'wp_rest'))->not->toBeFalse();

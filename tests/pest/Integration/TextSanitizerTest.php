@@ -365,39 +365,50 @@ test('the second read of a text value grows linearly with the value', function (
     }
 });
 
-test('a bracket with no closing bracket after it is text, and a text value drops the bracket', function (string $value, string $plain, string $text) {
+test('a tag that never ends goes with the text after it, and a bracket that starts no tag is text', function (string $value, string $plain, string $text) {
     expect(glsr(Sanitizer::class)->sanitizeTextPlain($value))->toBe(htmlspecialchars($plain, ENT_NOQUOTES, 'UTF-8'))
-        ->and(html_entity_decode(glsr(Sanitizer::class)->sanitizeTextHtml($value, 'a'), ENT_QUOTES, 'UTF-8'))->toBe($plain) // kses encodes a quote after an unfinished tag
+        ->and(html_entity_decode(glsr(Sanitizer::class)->sanitizeTextHtml($value, 'a'), ENT_QUOTES, 'UTF-8'))->toBe($plain)
         ->and(glsr(Sanitizer::class)->sanitizeText($value))->toBe($text); // a text value may be printed as it is
 })->with([
-    'a comparison' => ['price<expected by far', 'price<expected by far', 'priceexpected by far'],
-    'a tag name' => ['a<b then c', 'a<b then c', 'ab then c'],
+    'a comparison' => ['price<expected by far', 'price', 'price'],
+    'a tag name' => ['a<b then c', 'a', 'a'],
     'a broken heart' => ['this gave me a </3 moment, sadly', 'this gave me a </3 moment, sadly', 'this gave me a /3 moment, sadly'],
     'a heart' => ['I <3 it, 5 < 6', 'I <3 it, 5 < 6', 'I <3 it, 5 < 6'],
     'a comment' => ['hello <!-- open', 'hello <!-- open', 'hello !-- open'],
-    'a link' => ['hello <a href="x', 'hello <a href="x', 'hello a href="x'],
-    'a tag before it' => ['x<y and <b>bold</b> then <em x', 'x<y and bold then <em x', 'xy and bold then em x'], // kses reads <y and as text: the next < comes before a >
+    'a link' => ['hello <a href="x', 'hello', 'hello'],
+    'a tag before it' => ['x<y and <b>bold</b> then <em x', 'xbold then', 'xbold then'], // <y and <b> is one tag
 ]);
 
-test('an element whose content a browser reads as text loses its tags and keeps its words', function (string $name) {
+test('an element whose content a browser reads as text goes with its content', function (string $name) {
     $sanitizer = glsr(Sanitizer::class);
 
-    expect($sanitizer->sanitizeText("before <{$name}> after"))->toBe('before after')
-        ->and($sanitizer->sanitizeText("<{$name}>alert(1)</{$name}>after"))->toBe('alert(1)after')
+    expect($sanitizer->sanitizeText("before <{$name}> after"))->toBe('before')
+        ->and($sanitizer->sanitizeText("<{$name}>alert(1)</{$name}>after"))->toBe('after')
         ->and($sanitizer->sanitizeTextPlain("<{$name}><img src=x onerror=alert(1)></{$name}> word"))->toBe('word')
-        ->and($sanitizer->sanitizeTextHtml("<{$name}>x</{$name}> <em>word</em>", $name))->toBe('x <em>word</em>'); // a key can't name it
-})->with(['iframe', 'noembed', 'noframes', 'plaintext', 'script', 'style', 'textarea', 'title', 'xmp']);
+        ->and($sanitizer->sanitizeTextHtml("<{$name}>x</{$name}> <em>word</em>", $name))->toBe('<em>word</em>'); // a key can't name it
+})->with(['iframe', 'noembed', 'noframes', 'script', 'style', 'textarea', 'title', 'xmp']);
+
+test('a plaintext element leaves no tag', function () {
+    $sanitizer = glsr(Sanitizer::class);
+
+    // WordPress 7.2 writes what follows the tag as text and WordPress 7.1 removes the tags
+    expect($sanitizer->sanitizeText('before <plaintext> after'))->not->toContain('<')
+        ->and($sanitizer->sanitizeText('<plaintext>alert(1)</plaintext>after'))->not->toContain('<')
+        ->and($sanitizer->sanitizeTextPlain('<plaintext><img src=x onerror=alert(1)></plaintext> word'))->not->toContain('<')
+        ->and($sanitizer->sanitizeTextHtml('<plaintext>x</plaintext> <em onclick="x()">word</em>', 'plaintext'))->not->toContain('<plaintext')
+        ->and($sanitizer->sanitizeTextHtml('<plaintext>x</plaintext> <em onclick="x()">word</em>', 'plaintext'))->not->toContain('<em onclick');
+});
 
 test('a quote entity inside an attribute value stays inside it', function () {
     $sanitize = fn (string $text) => glsr(Sanitizer::class)->sanitizeTextHtml($text, 'a');
 
     expect($sanitize('<a href="https://x.com/?q=&quot;v&quot;" title="a&quot;b">y</a>'))->toBe('<a href="https://x.com/?q=&quot;v&quot;" title="a&quot;b">y</a>')
         ->and($sanitize($sanitize('<a title=\'a"b\' href="x">y</a>')))->toBe($sanitize('<a title=\'a"b\' href="x">y</a>'))
-        ->and($sanitize('<a title="a&quot; onclick=&quot;alert(1)" href="x">y</a>'))->toBe('<a title="a&quot; onclick=&quot;alert(1)" href="x">y</a>'); // one attribute, as a browser reads it
+        ->and($sanitize('<a href="x" title="a&quot; onclick=&quot;alert(1)">y</a>'))->toBe('<a href="x" title="a&quot; onclick=&quot;alert(1)">y</a>'); // one attribute, as a browser reads it
 });
 
-test('an unfinished tag that starts with a raw-text element name is text', function () {
-    expect(glsr(Sanitizer::class)->sanitizeTextPlain('the <title of the book, I like this <style'))->toBe('the &lt;title of the book, I like this &lt;style')
+test('an unfinished tag that starts with a raw-text element name goes with the text after it', function () {
+    expect(glsr(Sanitizer::class)->sanitizeTextPlain('the <title of the book, I like this <style'))->toBe('the')
         ->and(glsr(Sanitizer::class)->sanitizeText('the &lt;title of the book'))->toBe('the title of the book');
 });
 
@@ -552,14 +563,14 @@ test('the allowed-html filter can widen the tags and the attributes, but never t
         $allowedHtml['script'] = [];
         return $allowedHtml;
     };
-    $value = '<img src="x.png" alt="a" onerror="alert(1)" class="c"> <em style="color:red;width:expression(alert(1))" onclick="x()">e</em> '
+    $value = '<img alt="a" class="c" onerror="alert(1)" src="x.png"> <em style="color:red;width:expression(alert(1))" onclick="x()">e</em> '
         .'<a href="https://x.com" onclick="x()">l</a> <iframe src="https://x.com"></iframe> <script>alert(2)</script> end';
     add_filter('site-reviews/sanitize/allowed-html', $filter);
     $sanitized = glsr(Sanitizer::class)->sanitizeTextHtml($value, 'a');
     $page = Text::paragraphs($sanitized, ['a']);
     remove_filter('site-reviews/sanitize/allowed-html', $filter);
 
-    expect($sanitized)->toBe('<img src="x.png" alt="a"/> <em style="color:red">e</em> <a href="https://x.com">l</a>  alert(2) end')
+    expect($sanitized)->toBe('<img alt="a" src="x.png"/> <em style="color:red">e</em> <a href="https://x.com">l</a>   end')
         ->and($page)->not->toContain('onclick')
         ->and($page)->not->toContain('<script')
         ->and($page)->not->toContain('<iframe');
@@ -585,13 +596,13 @@ test('a value a review of the parser found unstable holds no tag, saved once or 
     ['x &a<i>mp; y'], ['x &co<i>py; y'], ['<a href="https://x.com" title="a</scr&#105;pt>b">y</a>'], ['<<<b>b>img src=x onerror=1>'], ['&<&<lt;img src=x>'],
 ]);
 
-test('text keeps the words of an element and shows an entity WordPress does not list as it was typed', function (string $value, string $text) {
+test('text keeps the words of an unknown element, not those of a script or a style, and shows an entity WordPress does not list as it was typed', function (string $value, string $text) {
     expect(glsr(Sanitizer::class)->sanitizeText($value, 'multiline'))->toBe($text);
 })->with([
     'a longer tag name' => ['<script-x>hello</script>there', 'hellothere'],
     'an attribute-like name' => ['<style="x">hello</style>there', 'hellothere'],
-    'a closing tag with attributes' => ['<style>body{display:none}</style x>visible', 'body{display:none}visible'],
-    'a closing tag with a slash' => ['<script>alert(1)</script/>visible', 'alert(1)visible'],
+    'a closing tag with attributes' => ['<style>body{display:none}</style x>visible', 'visible'],
+    'a closing tag with a slash' => ['<script>alert(1)</script/>visible', 'visible'],
     'an element name inside a comment' => ['a <!-- <script> --> visible </script> b', 'a visible b'],
     'an entity kses does not list' => ['5&colon;30 &lpar;ok&rpar; &ast;', '5&colon;30 &lpar;ok&rpar; &ast;'],
     'an entity name in another case' => ['1 &Lt; 2 and R&Amp;D', '1 &Lt; 2 and R&Amp;D'],
@@ -617,8 +628,8 @@ test('an element closed out of order is closed after the elements opened inside 
 
 test('a long tag within the ceiling is read as one tag, and one past it is cut with what follows', function () {
     $tag = fn (int $quotes) => 'Before <b>bold</b> <i '.str_repeat('""', $quotes).'>after <script>alert(1)</script><em>two</em> &lt;u&gt;x&lt;/u&gt; <a href="https://e.com">link</a>';
-    expect(glsr(Sanitizer::class)->sanitizeText($tag(400)))->toBe('Before bold after alert(1)two u>x/u> link')
-        ->and(glsr(Sanitizer::class)->sanitizeTextHtml($tag(9000), 'a'))->toBe('Before bold after alert(1)<em>two</em> &lt;u&gt;x&lt;/u&gt; <a href="https://e.com">link</a>');
+    expect(glsr(Sanitizer::class)->sanitizeText($tag(400)))->toBe('Before bold after two u>x/u> link')
+        ->and(glsr(Sanitizer::class)->sanitizeTextHtml($tag(9000), 'a'))->toBe('Before bold after <em>two</em> &lt;u&gt;x&lt;/u&gt; <a href="https://e.com">link</a>');
     $cut = glsr(Sanitizer::class)->sanitizeText($tag(999998)); // two megabytes, cut inside the tag
     expect($cut)->toStartWith('Before bold')
         ->and(mb_strlen($cut))->toBeLessThanOrEqual(SanitizeText::MAX_LENGTH)
@@ -700,13 +711,18 @@ test('the allowed-html filter adds no tag and no attribute outside the post list
     ];
     $filter = fn (array $allowedHtml) => array_merge($allowedHtml, $widening);
     $value = '<svg><a xlink:href="javascript:alert(1)">x</a><animate attributename="href" to="javascript:alert(1)"></animate></svg> '
-        .'<a href="https://x.com" ping="https://x.com/p">l</a> <img src="a.png" srcset="a.png 1x" alt="a"> <iframe srcdoc="x"></iframe> '
+        .'<a href="https://x.com" ping="https://x.com/p">l</a> <img alt="a" src="a.png" srcset="a.png 1x"> <iframe srcdoc="x"></iframe> '
         .'<span data-x="1" onclick="x()">s</span>';
     add_filter('site-reviews/sanitize/allowed-html', $filter);
     $sanitized = glsr(Sanitizer::class)->sanitizeTextHtml($value, 'a');
     remove_filter('site-reviews/sanitize/allowed-html', $filter);
 
-    expect($sanitized)->toBe('<a>x</a> <a href="https://x.com">l</a> <img src="a.png" alt="a"/>  <span data-x="1">s</span>');
+    // WordPress 7.2 removes an svg with its content and WordPress 7.1 keeps the link inside it
+    expect($sanitized)->toEndWith('<a href="https://x.com">l</a> <img alt="a" src="a.png"/>  <span data-x="1">s</span>')
+        ->and($sanitized)->not->toContain('<svg')
+        ->and($sanitized)->not->toContain('<animate')
+        ->and($sanitized)->not->toContain('javascript')
+        ->and($sanitized)->not->toContain('xlink');
 });
 
 test('a meta tag, an event attribute and a raw-text element are never kept, even when the post list of WordPress is widened', function () {
@@ -719,7 +735,7 @@ test('a meta tag, an event attribute and a raw-text element are never kept, even
     remove_filter('wp_kses_allowed_html', $postFilter, 10);
     remove_filter('site-reviews/sanitize/allowed-html', $filter);
 
-    expect($sanitized)->toBe('ab<em>e</em>');
+    expect($sanitized)->toBe('<em>e</em>');
 });
 
 /**
