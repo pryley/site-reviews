@@ -2333,7 +2333,7 @@ msgstr ""
 #: plugin/Integrations/Bricks/Elements/AbstractElement.php:127
 #: plugin/Integrations/Elementor/Widgets/AbstractWidget.php:80
 #: plugin/Integrations/Flatsome/Shortcodes/AbstractShortcode.php:23
-#: plugin/Integrations/WPBakery/Shortcodes/AbstractShortcode.php:48
+#: plugin/Integrations/WPBakery/Shortcodes/AbstractShortcode.php:43
 msgctxt "admin-text"
 msgid "General"
 msgstr ""
@@ -4254,7 +4254,7 @@ msgstr ""
 #: plugin/Integrations/Bricks/Elements/AbstractElement.php:131
 #: plugin/Integrations/Elementor/Widgets/AbstractWidget.php:78
 #: plugin/Integrations/Flatsome/Shortcodes/AbstractShortcode.php:29
-#: plugin/Integrations/WPBakery/Shortcodes/AbstractShortcode.php:50
+#: plugin/Integrations/WPBakery/Shortcodes/AbstractShortcode.php:45
 msgctxt "admin-text"
 msgid "Advanced"
 msgstr ""
@@ -5191,7 +5191,7 @@ msgstr ""
 #: plugin/Integrations/Bricks/Elements/AbstractElement.php:136
 #: plugin/Integrations/Elementor/Widgets/AbstractWidget.php:91
 #: plugin/Integrations/Flatsome/Shortcodes/AbstractShortcode.php:30
-#: plugin/Integrations/WPBakery/Shortcodes/AbstractShortcode.php:49
+#: plugin/Integrations/WPBakery/Shortcodes/AbstractShortcode.php:44
 msgctxt "admin-text"
 msgid "Design"
 msgstr ""
@@ -7219,7 +7219,7 @@ msgid "register"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsFormShortcode.php:147
-#: plugin/Widgets/SiteReviewsFormWidget.php:15
+#: plugin/Widgets/SiteReviewsFormWidget.php:19
 #: assets/blocks/site_reviews_form/index.js:3
 msgctxt "admin-text"
 msgid "Assign Reviews to Pages"
@@ -7233,7 +7233,7 @@ msgid "Select a Page..."
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsFormShortcode.php:154
-#: plugin/Widgets/SiteReviewsFormWidget.php:19
+#: plugin/Widgets/SiteReviewsFormWidget.php:23
 #: assets/blocks/site_reviews_form/index.js:3
 msgctxt "admin-text"
 msgid "Assign Reviews to Categories"
@@ -7247,7 +7247,7 @@ msgid "Select a Category..."
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsFormShortcode.php:161
-#: plugin/Widgets/SiteReviewsFormWidget.php:25
+#: plugin/Widgets/SiteReviewsFormWidget.php:29
 #: assets/blocks/site_reviews_form/index.js:3
 msgctxt "admin-text"
 msgid "Assign Reviews to Users"
@@ -7288,7 +7288,7 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewShortcode.php:65
 #: plugin/Shortcodes/SiteReviewsShortcode.php:149
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:174
-#: plugin/Widgets/AbstractWidget.php:52
+#: plugin/Widgets/AbstractWidget.php:55
 #: assets/blocks/site_review/index.js:2
 #: assets/blocks/site_reviews/index.js:4
 #: assets/blocks/site_reviews_form/index.js:3
@@ -7301,7 +7301,7 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewShortcode.php:67
 #: plugin/Shortcodes/SiteReviewsShortcode.php:151
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:176
-#: plugin/Widgets/AbstractWidget.php:53
+#: plugin/Widgets/AbstractWidget.php:56
 #: assets/blocks/site_review/index.js:2
 #: assets/blocks/site_reviews/index.js:4
 #: assets/blocks/site_reviews_form/index.js:3
@@ -7314,7 +7314,7 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewShortcode.php:71
 #: plugin/Shortcodes/SiteReviewsShortcode.php:155
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:180
-#: plugin/Widgets/AbstractWidget.php:57
+#: plugin/Widgets/AbstractWidget.php:60
 msgctxt "admin-text"
 msgid "Separate multiple classes with spaces."
 msgstr ""
@@ -7323,7 +7323,7 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewShortcode.php:73
 #: plugin/Shortcodes/SiteReviewsShortcode.php:157
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:182
-#: plugin/Widgets/AbstractWidget.php:58
+#: plugin/Widgets/AbstractWidget.php:61
 msgctxt "admin-text"
 msgid "Additional CSS classes"
 msgstr ""
@@ -7369,7 +7369,7 @@ msgid "Single Review"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewShortcode.php:53
-#: plugin/Widgets/SiteReviewWidget.php:15
+#: plugin/Widgets/SiteReviewWidget.php:19
 #: assets/blocks/site_review/index.js:2
 msgctxt "admin-text"
 msgid "Review Post ID"
@@ -7452,8 +7452,8 @@ msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:66
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:81
-#: plugin/Widgets/SiteReviewsSummaryWidget.php:16
-#: plugin/Widgets/SiteReviewsWidget.php:16
+#: plugin/Widgets/SiteReviewsSummaryWidget.php:20
+#: plugin/Widgets/SiteReviewsWidget.php:20
 #: assets/blocks/site_reviews/index.js:4
 #: assets/blocks/site_reviews_summary/index.js:4
 msgctxt "admin-text"
@@ -7462,16 +7462,16 @@ msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:73
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:88
-#: plugin/Widgets/SiteReviewsSummaryWidget.php:21
-#: plugin/Widgets/SiteReviewsWidget.php:21
+#: plugin/Widgets/SiteReviewsSummaryWidget.php:25
+#: plugin/Widgets/SiteReviewsWidget.php:25
 msgctxt "admin-text"
 msgid "Limit Reviews by Assigned Categories"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:80
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:95
-#: plugin/Widgets/SiteReviewsSummaryWidget.php:26
-#: plugin/Widgets/SiteReviewsWidget.php:26
+#: plugin/Widgets/SiteReviewsSummaryWidget.php:30
+#: plugin/Widgets/SiteReviewsWidget.php:30
 #: assets/blocks/site_reviews/index.js:4
 #: assets/blocks/site_reviews_summary/index.js:4
 msgctxt "admin-text"
@@ -7488,8 +7488,8 @@ msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:94
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:109
-#: plugin/Widgets/SiteReviewsSummaryWidget.php:30
-#: plugin/Widgets/SiteReviewsWidget.php:30
+#: plugin/Widgets/SiteReviewsSummaryWidget.php:34
+#: plugin/Widgets/SiteReviewsWidget.php:34
 #: assets/blocks/site_reviews/index.js:4
 #: assets/blocks/site_reviews_summary/index.js:4
 msgctxt "admin-text"
@@ -7506,8 +7506,8 @@ msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:101
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:116
-#: plugin/Widgets/SiteReviewsSummaryWidget.php:37
-#: plugin/Widgets/SiteReviewsWidget.php:37
+#: plugin/Widgets/SiteReviewsSummaryWidget.php:41
+#: plugin/Widgets/SiteReviewsWidget.php:41
 #: assets/blocks/site_reviews/index.js:4
 #: assets/blocks/site_reviews_summary/index.js:4
 msgctxt "admin-text"
@@ -7550,7 +7550,7 @@ msgid "No Pagination"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:123
-#: plugin/Widgets/SiteReviewsWidget.php:43
+#: plugin/Widgets/SiteReviewsWidget.php:47
 #: assets/blocks/site_reviews/index.js:4
 msgctxt "admin-text"
 msgid "Reviews Per Page"
@@ -7558,8 +7558,8 @@ msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:131
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:131
-#: plugin/Widgets/SiteReviewsSummaryWidget.php:43
-#: plugin/Widgets/SiteReviewsWidget.php:50
+#: plugin/Widgets/SiteReviewsSummaryWidget.php:47
+#: plugin/Widgets/SiteReviewsWidget.php:54
 #: assets/blocks/site_reviews/index.js:4
 #: assets/blocks/site_reviews_summary/index.js:4
 msgctxt "admin-text"
@@ -7696,44 +7696,44 @@ msgctxt "file error (admin-text)"
 msgid "File upload was stopped by a PHP extension."
 msgstr ""
 
-#: plugin/Widgets/AbstractWidget.php:38
+#: plugin/Widgets/AbstractWidget.php:41
 msgctxt "admin-text"
 msgid "This is a legacy widget with limited options, consider switching to the shortcode or block."
 msgstr ""
 
-#: plugin/Widgets/AbstractWidget.php:46
+#: plugin/Widgets/AbstractWidget.php:49
 msgctxt "admin-text"
 msgid "Widget Title"
 msgstr ""
 
-#: plugin/Widgets/SiteReviewsFormWidget.php:14
-#: plugin/Widgets/SiteReviewsSummaryWidget.php:15
-#: plugin/Widgets/SiteReviewsWidget.php:15
+#: plugin/Widgets/SiteReviewsFormWidget.php:18
+#: plugin/Widgets/SiteReviewsSummaryWidget.php:19
+#: plugin/Widgets/SiteReviewsWidget.php:19
 msgctxt "admin-text"
 msgid "Enter \"post_id\" to use the Post ID of the current page."
 msgstr ""
 
-#: plugin/Widgets/SiteReviewsFormWidget.php:20
-#: plugin/Widgets/SiteReviewsSummaryWidget.php:20
-#: plugin/Widgets/SiteReviewsWidget.php:20
+#: plugin/Widgets/SiteReviewsFormWidget.php:24
+#: plugin/Widgets/SiteReviewsSummaryWidget.php:24
+#: plugin/Widgets/SiteReviewsWidget.php:24
 msgctxt "admin-text"
 msgid "Enter the Term ID or slug of a category."
 msgstr ""
 
-#: plugin/Widgets/SiteReviewsFormWidget.php:24
-#: plugin/Widgets/SiteReviewsSummaryWidget.php:25
-#: plugin/Widgets/SiteReviewsWidget.php:25
+#: plugin/Widgets/SiteReviewsFormWidget.php:28
+#: plugin/Widgets/SiteReviewsSummaryWidget.php:29
+#: plugin/Widgets/SiteReviewsWidget.php:29
 msgctxt "admin-text"
 msgid "Enter \"user_id\" to use the ID of the logged-in user."
 msgstr ""
 
-#: plugin/Widgets/SiteReviewsSummaryWidget.php:32
-#: plugin/Widgets/SiteReviewsWidget.php:32
+#: plugin/Widgets/SiteReviewsSummaryWidget.php:36
+#: plugin/Widgets/SiteReviewsWidget.php:36
 msgctxt "admin-text"
 msgid "— Select —"
 msgstr ""
 
-#: plugin/Widgets/SiteReviewWidget.php:14
+#: plugin/Widgets/SiteReviewWidget.php:18
 msgctxt "admin-text"
 msgid "Enter the Post ID of the review you want to display."
 msgstr ""

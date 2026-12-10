@@ -3,7 +3,6 @@
 namespace GeminiLabs\SiteReviews\Integrations\Divi\Modules\SiteReview;
 
 use ET\Builder\FrontEnd\Module\Style;
-use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
 use GeminiLabs\SiteReviews\Integrations\Divi\Defaults\ModuleClassnamesDefaults;
 use GeminiLabs\SiteReviews\Integrations\Divi\Defaults\ModuleStylesDefaults;
 use GeminiLabs\SiteReviews\Integrations\Divi\Modules\AbstractModule;
@@ -64,12 +63,8 @@ class Module extends AbstractModule
         parent::module_styles($args);
     }
 
-    public static function shortcodeInstance(): ShortcodeContract
+    public static function shortcodeClass(): string
     {
-        static $shortcode;
-        if (empty($shortcode)) {
-            $shortcode = glsr(SiteReviewShortcode::class);
-        }
-        return $shortcode;
+        return SiteReviewShortcode::class;
     }
 }

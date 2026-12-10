@@ -74,6 +74,16 @@ test('a widget takes its name and its id from the shortcode it wraps', function 
     [SiteReviewsSummaryWidget::class, 'site_reviews_summary'],
 ]);
 
+test('the widgets of a class share one shortcode', function () {
+    $first = new SiteReviewsWidget();
+    $second = new SiteReviewsWidget();
+
+    expect($first->shortcode)->toBe($second->shortcode)
+        ->toBe(SiteReviewsWidget::shortcodeInstance())
+        ->and(SiteReviewWidget::shortcodeInstance())->not->toBe($first->shortcode)
+        ->and(SiteReviewWidget::shortcodeInstance()->tag)->toBe('site_review');
+});
+
 test('the reviews widget renders the reviews', function () {
     createReview(['content' => 'The pizza was excellent.']);
 

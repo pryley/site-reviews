@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsShortcode;
 
 class VcSiteReviews extends AbstractShortcode
 {
-    public static function vcShortcodeClass(): string
+    public static function shortcodeClass(): string
     {
         return SiteReviewsShortcode::class;
     }

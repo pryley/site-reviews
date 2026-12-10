@@ -2,15 +2,15 @@
 
 namespace GeminiLabs\SiteReviews\Blocks;
 
+use GeminiLabs\SiteReviews\Concerns\HasShortcode;
 use GeminiLabs\SiteReviews\Contracts\BlockContract;
 use GeminiLabs\SiteReviews\Helpers\Str;
-use GeminiLabs\SiteReviews\Integrations\IntegrationShortcode;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 abstract class AbstractBlock implements BlockContract
 {
-    use IntegrationShortcode;
+    use HasShortcode;
 
     public function register(): void
     {

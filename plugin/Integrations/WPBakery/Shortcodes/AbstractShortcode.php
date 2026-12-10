@@ -2,34 +2,29 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\WPBakery\Shortcodes;
 
-use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
+use GeminiLabs\SiteReviews\Concerns\HasShortcode;
 use GeminiLabs\SiteReviews\Integrations\WPBakery\Transformer;
 
 abstract class AbstractShortcode extends \WPBakeryShortCode
 {
+    use HasShortcode;
+
     /**
      * Override the "vc_map" data with the vc_element_settings_filter ($settings, $shortcode) filter hook.
      */
     public static function vcRegister(array $args = []): void
     {
         vc_map(wp_parse_args($args, [
-            'base' => static::vcShortcode()->tag,
+            'base' => static::shortcodeInstance()->tag,
             'category' => glsr()->name,
-            'description' => static::vcShortcode()->description,
+            'description' => static::shortcodeInstance()->description,
             'icon' => static::vcShortcodeIcon(),
-            'name' => static::vcShortcode()->name,
+            'name' => static::shortcodeInstance()->name,
             'params' => static::vcShortcodeSettings(),
             'php_class_name' => static::class,
             'show_settings_on_create' => false,
         ]));
     }
-
-    public static function vcShortcode(): ShortcodeContract
-    {
-        return glsr(static::vcShortcodeClass());
-    }
-
-    abstract public static function vcShortcodeClass(): string;
 
     abstract public static function vcShortcodeIcon(): string;
 
@@ -42,7 +37,7 @@ abstract class AbstractShortcode extends \WPBakeryShortCode
             static::vcSettingsConfig(),
             static::vcStyleConfig()
         );
-        $shortcode = static::vcShortcode();
+        $shortcode = static::shortcodeInstance();
         $controls = glsr()->filterArray('wpbakery/controls', $controls, $shortcode);
         $groups = [ // order is intentional
             'general' => esc_html_x('General', 'admin-text', 'site-reviews'),
@@ -75,7 +70,7 @@ abstract class AbstractShortcode extends \WPBakeryShortCode
                 'type' => 'hidden',
             ],
         ];
-        return array_merge(static::vcShortcode()->settings(), $hidden);
+        return array_merge(static::shortcodeInstance()->settings(), $hidden);
     }
 
     protected static function vcStyleConfig(): array
