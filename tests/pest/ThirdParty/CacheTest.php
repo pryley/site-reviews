@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\ApproveReview;
+use GeminiLabs\SiteReviews\Commands\Review\ApproveReview;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Integrations\Cache\Plugins\AbstractPlugin;
 

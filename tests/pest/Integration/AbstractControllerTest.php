@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\ToggleStatus;
+use GeminiLabs\SiteReviews\Commands\Review\ToggleStatus;
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
 use GeminiLabs\SiteReviews\Request;
 

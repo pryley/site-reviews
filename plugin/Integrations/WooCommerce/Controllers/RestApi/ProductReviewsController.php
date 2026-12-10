@@ -3,12 +3,12 @@
 namespace GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\RestApi;
 
 use Automattic\WooCommerce\StoreApi\Utilities\Pagination;
-use GeminiLabs\SiteReviews\Commands\UpdateReview;
+use GeminiLabs\SiteReviews\Commands\Review\UpdateReview;
 use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
-use GeminiLabs\SiteReviews\Modules\Validator\LengthValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\LengthValidator;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
 

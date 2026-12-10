@@ -310,7 +310,7 @@ test('dataAttributes json-encodes a changed value that is not scalar', function 
     // The data-attribute values feed strtr()/HTML attributes, so anything not scalar is JSON
     // encoded. Arrays are flattened to comma-strings before the diff, which leaves objects as
     // the non-scalar case — and the object must be diffable, hence __toString.
-    $defaults = new class extends GeminiLabs\SiteReviews\Defaults\DefaultsAbstract {
+    $defaults = new class extends GeminiLabs\SiteReviews\Defaults\AbstractDefaults {
         protected function defaults(): array
         {
             return ['options' => ''];

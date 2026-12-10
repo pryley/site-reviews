@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Modules\Honeypot;
 
-class CustomFieldsDefaults extends DefaultsAbstract
+class CustomFieldsDefaults extends AbstractDefaults
 {
     /**
      * The values that should be guarded.

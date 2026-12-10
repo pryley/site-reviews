@@ -12,9 +12,9 @@ services:
     arguments:
       attributeFiles: # each writes the value back with set_attribute()
         - plugin/Helpers/Svg.php
-        - plugin/Integrations/Elementor/Widgets/ElementorWidget.php
+        - plugin/Integrations/Elementor/Widgets/AbstractWidget.php
       decodeFiles: # none prints the text in a page without an escape
-        - plugin/Commands/CreateReview.php
+        - plugin/Commands/Review/CreateReview.php
         - plugin/Commands/SendNotification.php
         - plugin/Controllers/Api/Version1/RestRenderController.php
         - plugin/Controllers/Api/Version1/RestSearchController.php
@@ -22,7 +22,7 @@ services:
         - plugin/Controllers/EditorController.php
         - plugin/Controllers/ReviewController.php
         - plugin/Controllers/UpdateController.php
-        - plugin/Database/Sql.php
+        - plugin/Database/Concerns/Sql.php
         - plugin/Modules/Avatars/InitialsAvatar.php
         - plugin/Modules/Discord.php
         - plugin/Modules/Email.php
@@ -35,7 +35,7 @@ services:
         - plugin/Modules/Translation.php
         - plugin/Modules/Translator.php
         - plugin/Overrides/ReviewsListTable.php
-        - plugin/Shortcodes/Shortcode.php
+        - plugin/Shortcodes/AbstractShortcode.php
     tags: [phpstan.rules.rule]
   -
     class: GeminiLabs\SiteReviews\PhpStan\ArrGetAsReturnTypeExtension

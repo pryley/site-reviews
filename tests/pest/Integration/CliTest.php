@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\CLI;
+use GeminiLabs\SiteReviews\Cli;
 use GeminiLabs\SiteReviews\Database\CountManager;
 use GeminiLabs\SiteReviews\Helper;
 
@@ -33,19 +33,19 @@ beforeEach(function () {
 });
 
 test('the command is registered with wp-cli, once, at plugin load', function () {
-    // site-reviews.php line 34 does `new CLI()` unconditionally, and the constructor is what
+    // site-reviews.php does `new Cli()` unconditionally, and the constructor is what
     // registers it — gated on class_exists('WP_CLI') so that the ordinary web request, where
     // \WP_CLI::add_command() does not exist, is not a fatal on every page load.
     $registered = array_column(WP_CLI::$commands, 'callable', 'name');
 
     expect($registered)->toHaveKey(glsr()->id)
-        ->and($registered[glsr()->id])->toBe(CLI::class);
+        ->and($registered[glsr()->id])->toBe(Cli::class);
 });
 
 test('ip-address prints the address the server actually sees', function () {
     // The whole command. It is a one-liner and it is the most-used of the three, because it is the
     // answer to "why is every review coming from 172.70.x.x".
-    glsr(CLI::class)->ipAddress();
+    glsr(Cli::class)->ipAddress();
 
     expect(WP_CLI::successes())->toBe([Helper::clientIp()]);
 });
@@ -61,7 +61,7 @@ test('migrate runs the migrations and says so', function () {
     // is declared, because it MAY commit — which is exactly what the command does on a real site.
     commitsTransaction();
 
-    glsr(CLI::class)->migrate([], []);
+    glsr(Cli::class)->migrate([], []);
 
     expect(WP_CLI::successes())->toBe(['The plugin has been migrated.']);
 });
@@ -75,7 +75,7 @@ test('migrate --force resets every migration and runs them all, leaving the sche
     // (This is DDL, so it commits the test's transaction. Declared.)
     commitsTransaction();
 
-    glsr(CLI::class)->migrate([], ['force' => true]);
+    glsr(Cli::class)->migrate([], ['force' => true]);
 
     expect(WP_CLI::successes())->toBe(['All plugin migrations have been run.']);
 
@@ -87,7 +87,7 @@ test('migrate --force resets every migration and runs them all, leaving the sche
 test('repair recounts, cleans up, and puts the capabilities back', function () {
     // Three steps, three messages, in order — the person watching is meant to be able to tell
     // which of the three is the one that hung.
-    glsr(CLI::class)->repair([], []);
+    glsr(Cli::class)->repair([], []);
 
     expect(WP_CLI::successes())->toBe([
         'Assigned meta values have been repaired.',
@@ -109,7 +109,7 @@ test('repair recalculates the counts a page shows, from the reviews that are act
     delete_post_meta($postId, CountManager::META_AVERAGE); // …and then they went missing
     delete_post_meta($postId, CountManager::META_REVIEWS);
 
-    glsr(CLI::class)->repair([], []);
+    glsr(Cli::class)->repair([], []);
 
     expect((int) get_post_meta($postId, CountManager::META_REVIEWS, true))->toBe(2)
         ->and((float) get_post_meta($postId, CountManager::META_AVERAGE, true))->toBe(4.0);
@@ -132,7 +132,7 @@ test('repair --force removes the capabilities and puts them back, rather than on
     $before = $pluginCaps();
     expect($before)->not->toBeEmpty(); // otherwise the assertion below proves nothing
 
-    glsr(CLI::class)->repair([], ['force' => true]);
+    glsr(Cli::class)->repair([], ['force' => true]);
 
     expect(WP_CLI::successes())->toBe([
         'Assigned meta values have been repaired.',
@@ -148,7 +148,7 @@ test('an ordinary web request, where WP_CLI does not exist, registers nothing', 
     $before = count(WP_CLI::$commands);
     \GeminiLabs\SiteReviews\Tests\armFailingFunction('class_exists');
     try {
-        new CLI();
+        new Cli();
     } finally {
         \GeminiLabs\SiteReviews\Tests\disarmFailingFunctions();
     }

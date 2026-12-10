@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Compat\Controllers;
 
-use GeminiLabs\SiteReviews\Commands\UpdateReview;
+use GeminiLabs\SiteReviews\Commands\Review\UpdateReview;
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
 use GeminiLabs\SiteReviews\Review;
 

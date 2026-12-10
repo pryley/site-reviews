@@ -9,7 +9,7 @@ use GeminiLabs\SiteReviews\Limits;
  * Encoded text that allows em, mark, strong and the tags named in the key (i.e. text-html:a).
  * Returns unslashed data.
  */
-class SanitizeTextHtml extends StringSanitizer
+class SanitizeTextHtml extends AbstractStringSanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_TEXT_HTML;
 

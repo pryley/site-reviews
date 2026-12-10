@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class PostTypeColumnDefaults extends DefaultsAbstract
+class PostTypeColumnDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

@@ -3,7 +3,7 @@
 namespace GeminiLabs\SiteReviews\Controllers;
 
 use GeminiLabs\SiteReviews\Helpers\Svg;
-use GeminiLabs\SiteReviews\Modules\RequestConfig;
+use GeminiLabs\SiteReviews\Modules\Assets\RequestConfig;
 
 class DeactivationController extends AbstractController
 {

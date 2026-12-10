@@ -7,7 +7,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
  * restricted to this shape, so a descriptor written by hand cannot say
  * more than the shape allows.
  */
-class ReviewTagDefaults extends DefaultsAbstract
+class ReviewTagDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

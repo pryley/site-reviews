@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class RevisionFieldsDefaults extends DefaultsAbstract
+class RevisionFieldsDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

@@ -1,10 +1,10 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\CreateReview;
-use GeminiLabs\SiteReviews\Commands\ExportReviews;
-use GeminiLabs\SiteReviews\Commands\ImportReviews;
-use GeminiLabs\SiteReviews\Commands\ImportReviewsCleanup;
-use GeminiLabs\SiteReviews\Commands\ProcessCsvFile;
+use GeminiLabs\SiteReviews\Commands\Import\ExportReviews;
+use GeminiLabs\SiteReviews\Commands\Import\ImportReviews;
+use GeminiLabs\SiteReviews\Commands\Import\ImportReviewsCleanup;
+use GeminiLabs\SiteReviews\Commands\Import\ProcessCsvFile;
+use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
 use GeminiLabs\SiteReviews\Controllers\ImportController;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Cache;

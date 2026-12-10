@@ -2,8 +2,8 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\SureCart\Controllers;
 
+use GeminiLabs\SiteReviews\Concerns\HookProxy;
 use GeminiLabs\SiteReviews\Contracts\ControllerContract;
-use GeminiLabs\SiteReviews\HookProxy;
 use SureCart\Models\Model;
 
 class RestController implements ControllerContract

@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class StyleValidationDefaults extends DefaultsAbstract
+class StyleValidationDefaults extends AbstractDefaults
 {
     public function __construct()
     {

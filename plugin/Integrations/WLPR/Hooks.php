@@ -3,9 +3,9 @@
 namespace GeminiLabs\SiteReviews\Integrations\WLPR;
 
 use GeminiLabs\SiteReviews\Helpers\Arr;
-use GeminiLabs\SiteReviews\Integrations\IntegrationHooks;
+use GeminiLabs\SiteReviews\Integrations\AbstractHooks;
 
-class Hooks extends IntegrationHooks
+class Hooks extends AbstractHooks
 {
     public function run(): void
     {

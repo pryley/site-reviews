@@ -2,9 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Compat\Controllers;
 
-use GeminiLabs\SiteReviews\Commands\CreateReview;
-use GeminiLabs\SiteReviews\Commands\FetchPagedReviews;
-use GeminiLabs\SiteReviews\Commands\UpdateReview;
+use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
+use GeminiLabs\SiteReviews\Commands\Review\FetchPagedReviews;
+use GeminiLabs\SiteReviews\Commands\Review\UpdateReview;
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
 use GeminiLabs\SiteReviews\Modules\Encryption;
 use GeminiLabs\SiteReviews\Request;

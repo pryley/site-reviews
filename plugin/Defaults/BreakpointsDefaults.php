@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
 /**
  * The responsive scale for the addons
  */
-class BreakpointsDefaults extends DefaultsAbstract
+class BreakpointsDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

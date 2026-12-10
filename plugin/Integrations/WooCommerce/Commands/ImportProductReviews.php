@@ -3,7 +3,7 @@
 namespace GeminiLabs\SiteReviews\Integrations\WooCommerce\Commands;
 
 use GeminiLabs\SiteReviews\Commands\AbstractCommand;
-use GeminiLabs\SiteReviews\Commands\CreateReview;
+use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Database\ReviewManager;

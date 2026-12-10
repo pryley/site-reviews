@@ -8,7 +8,7 @@ use GeminiLabs\SiteReviews\Helpers\Str;
  * This allows lowercase alphannumeric characters, dashes, and underscores.
  * A unique value is generated if result is empty.
  */
-class SanitizeIdUnique extends StringSanitizer
+class SanitizeIdUnique extends AbstractStringSanitizer
 {
     public function run(): string
     {

@@ -3,6 +3,10 @@
 namespace GeminiLabs\SiteReviews;
 
 use GeminiLabs\SiteReviews\Addons\Registry;
+use GeminiLabs\SiteReviews\Concerns\Container;
+use GeminiLabs\SiteReviews\Concerns\Plugin;
+use GeminiLabs\SiteReviews\Concerns\Session;
+use GeminiLabs\SiteReviews\Concerns\Storage;
 use GeminiLabs\SiteReviews\Contracts\PluginContract;
 use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
 use GeminiLabs\SiteReviews\Database\OptionManager;
@@ -33,8 +37,9 @@ use GeminiLabs\SiteReviews\Modules\Queue;
  * @property string    $version
  * @property string    $testedTo;
  */
-final class Application extends Container implements PluginContract
+final class Application implements PluginContract
 {
+    use Container;
     use Plugin;
     use Session;
     use Storage;

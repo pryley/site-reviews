@@ -4,7 +4,7 @@ use GeminiLabs\SiteReviews\Contracts\FieldContract;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Modules\Html\FieldCondition;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
-use GeminiLabs\SiteReviews\Modules\Validator\DefaultValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\DefaultValidator;
 use GeminiLabs\SiteReviews\Request;
 
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;

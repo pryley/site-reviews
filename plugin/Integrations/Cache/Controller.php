@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\Cache;
 
-use GeminiLabs\SiteReviews\Commands\CreateReview;
+use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Integrations\Cache\Commands\Flush;

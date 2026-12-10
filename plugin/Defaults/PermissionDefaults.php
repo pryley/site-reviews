@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class PermissionDefaults extends DefaultsAbstract
+class PermissionDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

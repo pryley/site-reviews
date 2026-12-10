@@ -2,18 +2,18 @@
 
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 
-use GeminiLabs\SiteReviews\Commands\GeolocateReviews;
-use GeminiLabs\SiteReviews\Commands\ImportReviews;
-use GeminiLabs\SiteReviews\Commands\ImportReviewsAttachments;
-use GeminiLabs\SiteReviews\Commands\ImportReviewsCleanup;
-use GeminiLabs\SiteReviews\Commands\ProcessCsvFile;
-use GeminiLabs\SiteReviews\Commands\RemoveLocationData;
-use GeminiLabs\SiteReviews\Commands\RepairReviewRelations;
-use GeminiLabs\SiteReviews\Commands\ResetAssignedMeta;
-use GeminiLabs\SiteReviews\Commands\SendVerificationEmail;
-use GeminiLabs\SiteReviews\Commands\TogglePinned;
-use GeminiLabs\SiteReviews\Commands\ToggleStatus;
-use GeminiLabs\SiteReviews\Commands\ToggleVerified;
+use GeminiLabs\SiteReviews\Commands\Geolocation\GeolocateReviews;
+use GeminiLabs\SiteReviews\Commands\Geolocation\RemoveLocationData;
+use GeminiLabs\SiteReviews\Commands\Import\ImportReviews;
+use GeminiLabs\SiteReviews\Commands\Import\ImportReviewsAttachments;
+use GeminiLabs\SiteReviews\Commands\Import\ImportReviewsCleanup;
+use GeminiLabs\SiteReviews\Commands\Import\ProcessCsvFile;
+use GeminiLabs\SiteReviews\Commands\Review\TogglePinned;
+use GeminiLabs\SiteReviews\Commands\Review\ToggleStatus;
+use GeminiLabs\SiteReviews\Commands\Review\ToggleVerified;
+use GeminiLabs\SiteReviews\Commands\Tools\RepairReviewRelations;
+use GeminiLabs\SiteReviews\Commands\Tools\ResetAssignedMeta;
+use GeminiLabs\SiteReviews\Commands\Verification\SendVerificationEmail;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Limits;

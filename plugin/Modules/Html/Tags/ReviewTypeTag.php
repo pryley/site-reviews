@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Html\Tags;
 
-class ReviewTypeTag extends ReviewTag
+class ReviewTypeTag extends AbstractReviewTag
 {
     protected function handle(): string
     {

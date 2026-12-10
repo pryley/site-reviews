@@ -2,11 +2,11 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\Polylang;
 
-use GeminiLabs\SiteReviews\Integrations\IntegrationHooks;
+use GeminiLabs\SiteReviews\Integrations\AbstractHooks;
 use GeminiLabs\SiteReviews\Integrations\Polylang\Controllers\Controller;
 use GeminiLabs\SiteReviews\Modules\Multilingual;
 
-class Hooks extends IntegrationHooks
+class Hooks extends AbstractHooks
 {
     public function run(): void
     {

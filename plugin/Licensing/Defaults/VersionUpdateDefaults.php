@@ -3,10 +3,10 @@
 namespace GeminiLabs\SiteReviews\Licensing\Defaults;
 
 use GeminiLabs\SiteReviews\Addons\UpdateNotice;
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 use GeminiLabs\SiteReviews\Helper;
 
-class VersionUpdateDefaults extends DefaultsAbstract
+class VersionUpdateDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

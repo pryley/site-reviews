@@ -250,7 +250,7 @@ test('the summary hides the parts it is told to hide', function () {
         ->toContain('glsr-summary-percentages')
         ->toContain('glsr-summary-stars');
 
-    // and the hide keys are NOT the tag names — SummaryTag::hideOption() maps the `text`
+    // and the hide keys are NOT the tag names — AbstractSummaryTag::hideOption() maps the `text`
     // tag onto `summary` and the `percentages` tag onto `bars`, because those are the
     // words a person would use for them.
     $hidden = do_shortcode('[site_reviews_summary hide=summary,bars,stars]');

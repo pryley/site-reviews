@@ -2,8 +2,8 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers;
 
+use GeminiLabs\SiteReviews\Concerns\HookProxy;
 use GeminiLabs\SiteReviews\Contracts\ControllerContract;
-use GeminiLabs\SiteReviews\HookProxy;
 
 class IntegrationController implements ControllerContract
 {

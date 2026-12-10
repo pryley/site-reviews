@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Html\Tags;
 
 use GeminiLabs\SiteReviews\Helpers\Svg;
 
-class ReviewVerifiedTag extends ReviewTag
+class ReviewVerifiedTag extends AbstractReviewTag
 {
     protected function handle(): string
     {

@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\RestReviewController;
 use GeminiLabs\SiteReviews\Helpers\Svg;
 
-class PostTypeDefaults extends DefaultsAbstract
+class PostTypeDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

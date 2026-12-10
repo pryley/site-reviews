@@ -35,7 +35,7 @@ class QuerySqlRule implements Rule
             return [];
         }
         $callee = $scope->getType($node->var);
-        if (!in_array('GeminiLabs\SiteReviews\Database\Sql', $callee->getObjectClassNames(), true)
+        if (!in_array('GeminiLabs\SiteReviews\Database\Concerns\Sql', $callee->getObjectClassNames(), true)
             && !$callee->hasMethod('sqlHandle')->yes()) {
             return [];
         }

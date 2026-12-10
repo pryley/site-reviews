@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules\Html\Tags;
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
-class ReviewAssignedUsersTag extends ReviewTag
+class ReviewAssignedUsersTag extends AbstractReviewTag
 {
     protected function handle(): string
     {

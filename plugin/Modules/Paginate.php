@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Modules;
 
-use GeminiLabs\SiteReviews\Database\NormalizePaginationArgs;
+use GeminiLabs\SiteReviews\Database\PaginationArgs;
 use GeminiLabs\SiteReviews\Defaults\PaginationDefaults;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
 
@@ -16,7 +16,7 @@ class Paginate
         $args = wp_parse_args($args, compact('base'));
         $args = glsr(PaginationDefaults::class)->restrict($args);
         $parts = explode('?', $base);
-        if (wp_is_serving_rest_request() || !NormalizePaginationArgs::pagedRequest()->isEmpty()) {
+        if (wp_is_serving_rest_request() || !PaginationArgs::pagedRequest()->isEmpty()) {
             $parts = []; // this is an AJAX request
         }
         if ($parts[1] ?? false) {

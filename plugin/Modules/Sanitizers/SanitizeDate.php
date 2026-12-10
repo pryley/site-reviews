@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Date;
 
-class SanitizeDate extends StringSanitizer
+class SanitizeDate extends AbstractStringSanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_DATE;
 

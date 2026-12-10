@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 use GeminiLabs\SiteReviews\Helpers\Color;
 use GeminiLabs\SiteReviews\Limits;
 
-class SanitizeColor extends StringSanitizer
+class SanitizeColor extends AbstractStringSanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_COLOR;
 

@@ -37,7 +37,7 @@ namespace GeminiLabs\SiteReviews\Modules\Schema;
  * @method static specialOpeningHoursSpecification(OpeningHoursSpecification|OpeningHoursSpecification[] $specialOpeningHoursSpecification)
  * @method static telephone(string|string[] $telephone)
  */
-class Place extends BaseType
+class Place extends AbstractType
 {
     /**
      * @var array

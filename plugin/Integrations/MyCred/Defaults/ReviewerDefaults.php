@@ -2,9 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\MyCred\Defaults;
 
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
-class ReviewerDefaults extends DefaultsAbstract
+class ReviewerDefaults extends AbstractDefaults
 {
     /**
      * The values that should be sanitized.

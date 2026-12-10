@@ -11,7 +11,7 @@ namespace GeminiLabs\SiteReviews\Modules\Schema;
  * @method static ratingCount(int|int[] $ratingCount)
  * @method static reviewCount(int|int[] $reviewCount)
  */
-class AggregateRating extends BaseType
+class AggregateRating extends AbstractType
 {
     /**
      * @var array

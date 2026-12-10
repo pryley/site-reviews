@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\CountManager;
 use GeminiLabs\SiteReviews\Database\Tables;
 use GeminiLabs\SiteReviews\Modules\Console;
-use GeminiLabs\SiteReviews\Commands\DetectIpAddress;
+use GeminiLabs\SiteReviews\Commands\Tools\DetectIpAddress;
 use GeminiLabs\SiteReviews\Modules\Notice;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Role;

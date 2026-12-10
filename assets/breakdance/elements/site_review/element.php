@@ -4,8 +4,8 @@ namespace GLSR_Breakdance;
 
 use Breakdance\Elements\Element;
 use GeminiLabs\SiteReviews\Helpers\Svg;
-use GeminiLabs\SiteReviews\Integrations\Breakdance\ElementControlsTrait;
-use GeminiLabs\SiteReviews\Integrations\Breakdance\ElementTrait;
+use GeminiLabs\SiteReviews\Integrations\Breakdance\Concerns\ElementControlsTrait;
+use GeminiLabs\SiteReviews\Integrations\Breakdance\Concerns\ElementTrait;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewShortcode;
 
 class SiteReview extends Element

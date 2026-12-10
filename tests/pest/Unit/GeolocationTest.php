@@ -1,7 +1,7 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\GeolocateReviews;
-use GeminiLabs\SiteReviews\Geolocation;
+use GeminiLabs\SiteReviews\Commands\Geolocation\GeolocateReviews;
+use GeminiLabs\SiteReviews\Modules\Geolocation;
 use GeminiLabs\SiteReviews\Response;
 use WpOrg\Requests\Utility\CaseInsensitiveDictionary;
 

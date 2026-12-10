@@ -124,7 +124,7 @@ mu-plugin requires them on `muplugins_loaded`, before the plugins load, so by
 the time Site Reviews boots, `class_exists('WooCommerce')` and friends are all
 true and **every integration in `plugin/Integrations` is active while the tests
 run**. That is not theoretical — it is how the pre-init translation in
-`IntegrationHooks::notify()` was caught: the Breakdance stub made the
+`Integrations\AbstractHooks::notify()` was caught: the Breakdance stub made the
 integration look installed, its version check failed, and it translated on
 `plugins_loaded`.
 
@@ -193,8 +193,7 @@ tell you when a regenerated stub has changed the picture.
 
 `phpunit.xml`, gated at **80%** (`composer test:coverage`). It covers everything
 in `plugin/` except the third-party integrations, which its `<source>` block
-excludes. `Integrations/Gutenberg` is in: Gutenberg is WordPress, so every line
-of it runs on every site.
+excludes.
 
 The other 30 integrations are left out of the gate on purpose: ~8,000 statements
 of adapter code tested against signature-only stubs, which reach the hook

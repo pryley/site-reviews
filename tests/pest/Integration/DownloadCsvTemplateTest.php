@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\DownloadCsvTemplate;
+use GeminiLabs\SiteReviews\Commands\Import\DownloadCsvTemplate;
 use GeminiLabs\SiteReviews\Modules\Rating;
 
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;

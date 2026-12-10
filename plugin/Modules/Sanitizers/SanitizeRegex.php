@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 /**
  * The regex pattern is used for a search/replace.
  */
-class SanitizeRegex extends StringSanitizer
+class SanitizeRegex extends AbstractStringSanitizer
 {
     public function run(): string
     {

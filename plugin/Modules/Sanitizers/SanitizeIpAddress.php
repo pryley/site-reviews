@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Limits;
 
-class SanitizeIpAddress extends StringSanitizer
+class SanitizeIpAddress extends AbstractStringSanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_IP_ADDRESS;
 

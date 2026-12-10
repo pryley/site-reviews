@@ -1,9 +1,9 @@
 <?php
 
 use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
-use GeminiLabs\SiteReviews\Integrations\Bricks\BricksElement;
-use GeminiLabs\SiteReviews\Integrations\Breakdance\ElementTrait;
-use GeminiLabs\SiteReviews\Integrations\Elementor\Widgets\ElementorWidget;
+use GeminiLabs\SiteReviews\Integrations\Bricks\Elements\AbstractElement;
+use GeminiLabs\SiteReviews\Integrations\Breakdance\Concerns\ElementTrait;
+use GeminiLabs\SiteReviews\Integrations\Elementor\Widgets\AbstractWidget;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsFormShortcode;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsShortcode;
 
@@ -34,7 +34,7 @@ class BuilderMarkupParagraphShortcode extends SiteReviewsFormShortcode
  */
 function renderedElementorWidget(string $shortcodeClass): string
 {
-    $widget = new class($shortcodeClass) extends ElementorWidget {
+    $widget = new class($shortcodeClass) extends AbstractWidget {
         public static string $shortcode;
 
         public function __construct(string $shortcodeClass)
@@ -65,9 +65,9 @@ function renderedElementorWidget(string $shortcodeClass): string
 /**
  * @param class-string $shortcodeClass
  */
-function bricksElementForTest(string $shortcodeClass = SiteReviewsFormShortcode::class): BricksElement
+function bricksElementForTest(string $shortcodeClass = SiteReviewsFormShortcode::class): AbstractElement
 {
-    return new class($shortcodeClass) extends BricksElement {
+    return new class($shortcodeClass) extends AbstractElement {
         public static string $shortcode;
 
         public function __construct(string $shortcodeClass)

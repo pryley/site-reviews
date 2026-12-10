@@ -10,7 +10,7 @@ namespace GeminiLabs\SiteReviews\Contracts;
  * @property array $mapped
  * @property array $sanitize
  *
- * @phpstan-require-extends \GeminiLabs\SiteReviews\Defaults\DefaultsAbstract
+ * @phpstan-require-extends \GeminiLabs\SiteReviews\Defaults\AbstractDefaults
  */
 interface DefaultsContract
 {

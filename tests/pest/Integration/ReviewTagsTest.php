@@ -244,7 +244,7 @@ test('a raw tag ignores the hide options and the display settings', function () 
 
 test('a tag with no handler of its own hands back its trimmed value', function () {
     // The Tag base defaults: validate() accepts anything, handle() is the value.
-    $tag = new class('anything') extends \GeminiLabs\SiteReviews\Modules\Html\Tags\Tag {
+    $tag = new class('anything') extends \GeminiLabs\SiteReviews\Modules\Html\Tags\AbstractTag {
     };
 
     expect($tag->handleFor('review', '  the value  ', null))->toBe('the value');

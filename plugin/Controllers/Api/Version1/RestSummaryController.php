@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 
-use GeminiLabs\SiteReviews\Controllers\Api\Version1\Parameters\NormalizesArgs;
+use GeminiLabs\SiteReviews\Controllers\Api\Version1\Concerns\NormalizesArgs;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\Parameters\SummaryParameters;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\Schema\SummarySchema;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsSummaryShortcode;

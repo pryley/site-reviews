@@ -1,8 +1,8 @@
 <?php
 
+use GeminiLabs\SiteReviews\Commands\Review\ToggleStatus;
 use GeminiLabs\SiteReviews\Commands\SendNotification;
-use GeminiLabs\SiteReviews\Commands\SendVerificationEmail;
-use GeminiLabs\SiteReviews\Commands\ToggleStatus;
+use GeminiLabs\SiteReviews\Commands\Verification\SendVerificationEmail;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\Tables;
 use GeminiLabs\SiteReviews\Modules\Console;

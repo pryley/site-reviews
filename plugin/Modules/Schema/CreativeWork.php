@@ -92,7 +92,7 @@ namespace GeminiLabs\SiteReviews\Modules\Schema;
  * @method static video(VideoObject|VideoObject[] $video)
  * @method static workExample(CreativeWork|CreativeWork[] $workExample)
  */
-class CreativeWork extends BaseType
+class CreativeWork extends AbstractType
 {
     /**
      * @var array

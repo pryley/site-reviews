@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Limits;
 
-class SanitizeArrayString extends ArraySanitizer
+class SanitizeArrayString extends AbstractArraySanitizer
 {
     public const MAX_ITEMS = Limits::SANITIZER_ARRAY_STRING_ITEMS;
     public const MAX_LENGTH = Limits::SANITIZER_ARRAY_STRING;

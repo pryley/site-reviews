@@ -12,7 +12,7 @@ namespace GeminiLabs\SiteReviews\Modules\Schema;
  * @method static ratingValue(float|float[]|int|int[]|string|string[] $ratingValue)
  * @method static worstRating(float|float[]|int|int[]|string|string[] $worstRating)
  */
-class Rating extends BaseType
+class Rating extends AbstractType
 {
     /**
      * @var array

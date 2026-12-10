@@ -35,7 +35,7 @@ add_filter('site-reviews/enqueue/public/inline-script/after', function ($javascr
  */
 add_filter('site-reviews/rendered/template/reviews-form', function ($template, $data) {
     $request = glsr()->request($data['args']);
-    return glsr('Modules\Validator\ReviewLimitsValidator', ['request' => $request])->isValid()
+    return glsr('Modules\Validators\ReviewLimitsValidator', ['request' => $request])->isValid()
         ? $template
         : sprintf('&lt;p&gt;%s&lt;/p&gt;', __('Thank you for your review!'));
 }, 10, 2);</code></pre>

@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 use GeminiLabs\SiteReviews\Metaboxes\TaxonomyMetabox;
 
-class TaxonomyDefaults extends DefaultsAbstract
+class TaxonomyDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

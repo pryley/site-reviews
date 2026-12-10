@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
 use GeminiLabs\SiteReviews\Modules\Rating;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsShortcode;
 
-class SiteReviewsWidget extends Widget
+class SiteReviewsWidget extends AbstractWidget
 {
     protected function widgetConfig(): array
     {

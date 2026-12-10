@@ -2,10 +2,10 @@
 
 namespace GeminiLabs\SiteReviews\Licensing\Defaults;
 
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 use GeminiLabs\SiteReviews\Helper;
 
-class VersionDefaults extends DefaultsAbstract
+class VersionDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

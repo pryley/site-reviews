@@ -2,9 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 
-use GeminiLabs\SiteReviews\Controllers\Api\Version1\Parameters\NormalizesArgs;
+use GeminiLabs\SiteReviews\Controllers\Api\Version1\Concerns\NormalizesArgs;
+use GeminiLabs\SiteReviews\Controllers\Api\Version1\Concerns\ReviewPermissions;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\Parameters\ReviewParameters;
-use GeminiLabs\SiteReviews\Controllers\Api\Version1\Permissions\ReviewPermissions;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\Response\PrepareReviewData;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\Response\PrepareReviewLinks;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\Response\PrepareReviewsResponse;

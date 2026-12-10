@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Html\Tags;
 
 use GeminiLabs\SiteReviews\Modules\Html\TemplateTags;
 
-class ReviewAssignedLinksTag extends ReviewTag
+class ReviewAssignedLinksTag extends AbstractReviewTag
 {
     protected function handle(): string
     {

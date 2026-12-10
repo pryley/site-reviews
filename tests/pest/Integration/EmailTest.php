@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\SendVerificationEmail;
+use GeminiLabs\SiteReviews\Commands\Verification\SendVerificationEmail;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Modules\Console;

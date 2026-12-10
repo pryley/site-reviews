@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Limits;
 
-class SanitizeAttrStyle extends StringSanitizer
+class SanitizeAttrStyle extends AbstractStringSanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_ATTR_STYLE;
 

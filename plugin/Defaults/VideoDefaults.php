@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class VideoDefaults extends DefaultsAbstract
+class VideoDefaults extends AbstractDefaults
 {
     /**
      * The values that should be sanitized.
