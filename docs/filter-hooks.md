@@ -145,10 +145,8 @@ site-reviews/notification/tag/<tag>                         (string $value, Revi
 site-reviews/notification/title                             (string $title, Review $review): string
 site-reviews/option/<path>                                  (mixed $value, array $settings, string $path): mixed
 site-reviews/page-header/buttons                            (array $buttons): array
-site-reviews/paginate_link                                  (array $link, array $args, Contracts\BuilderContract $builder, Modules\Paginate $paginate): array
+site-reviews/paginate_link                                  (array $link, array $args, Contracts\BuilderContract $builder, Modules\Html\Pagination $pagination): array
 site-reviews/paginate_links                                 (string $links, array $args): string
-site-reviews/partial/args/<partial_path>                    (array $args): array
-site-reviews/partial/classname                              (string $className, string $partialPath, array $args): string
 site-reviews/path                                           (string $path, string $file): string
 site-reviews/personal-data/erase-all                        (bool $eraseAll): bool
 site-reviews/personal-data/export                           (array $data, Review $review): array
@@ -170,8 +168,6 @@ site-reviews/register/widgets                               (bool $register): bo
 site-reviews/render/view                                    (string $view, array $data): string
 site-reviews/rendered/field                                 (string $field, string $fieldType, array $field): string
 site-reviews/rendered/field/classes                         (array $classes, Contracts\FieldContract $field): array
-site-reviews/rendered/partial                               (string $partial, string $partialPath, array $args): string
-site-reviews/rendered/partial/<partial_path>                (string $partial, array $args): string
 site-reviews/rendered/template                              (string $template, string $templatePath, array $data): string
 site-reviews/rendered/template/<template_path>              (string $template, array $data): string
 site-reviews/rest-api/render/reviews                        (array $response, Modules\Html\ReviewsHtml $html, \WP_REST_Request $request): array
@@ -240,7 +236,7 @@ site-reviews/style                                          (string $style): str
 site-reviews/stylesheet/url                                 (string $url, string $component, string $style): string
 site-reviews/style/templates                                (array $views): array
 site-reviews/style/views                                    (array $views, string $view): array
-site-reviews/summary/build/<tag_or_field_key>               (string $field, array $ratings, Modules\Html\Partials\SiteReviewsSummary $partial): string
+site-reviews/summary/build/<tag_or_field_key>               (string $field, array $ratings, Shortcodes\SiteReviewsSummaryShortcode $shortcode): string
 site-reviews/summary/if_empty                               (string $text): string
 site-reviews/summary/tag/<tag>                              (string $className, Shortcodes\SiteReviewsSummaryShortcode $shortcode): string
 site-reviews/summary/value/<tag_or_field_key>               (string $value, Contracts\TagContract $tag): string

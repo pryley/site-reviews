@@ -53,13 +53,14 @@ class ReviewsHtml extends \ArrayObject
 
     public function getPagination(bool $wrap = true): string
     {
-        $html = glsr(Partial::class)->build('pagination', [
+        $pagination = new Pagination([
             'add_args' => $this->args->pageUrlParameters,
-            'baseUrl' => $this->args->pageUrl,
+            'base' => $this->args->pageUrl.'%_%', // the format replaces %_%
             'current' => $this->args->page,
             'total' => $this->max_num_pages,
             'type' => $this->args->pagination, // we use this to pass the pagination setting
         ]);
+        $html = $pagination->build();
         if (!$wrap) {
             return $html;
         }
