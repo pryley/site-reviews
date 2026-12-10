@@ -188,6 +188,16 @@ test('an addon whose Hooks class is missing says so, rather than failing silentl
     expect(glsr(Console::class)->get())->toContain('missing a Hooks class');
 });
 
+test('an addon registers its Provider before its hooks run', function () {
+    remove_all_filters('site-reviews/addon/documentation'); // only the fixture's hooks add it
+    glsr()->store('test-addon/provided', false);
+    testAddon()->init();
+
+    expect(glsr()->retrieve('test-addon/provided'))->toBeTrue()
+        ->and(glsr()->retrieve('test-addon/hooks-ran'))->toBeFalse()
+        ->and(has_filter('site-reviews/addon/documentation'))->toBeTrue();
+});
+
 test('an addon view is swapped for its styled version when the style ships one', function () {
     $controller = glsr(\GeminiLabs\SiteReviews\TestAddon\Controller::class);
 

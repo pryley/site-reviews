@@ -6,6 +6,7 @@ use GeminiLabs\SiteReviews\Arguments;
 use GeminiLabs\SiteReviews\Concerns\Plugin;
 use GeminiLabs\SiteReviews\Contracts\DefaultsContract;
 use GeminiLabs\SiteReviews\Contracts\PluginContract;
+use GeminiLabs\SiteReviews\Contracts\ProviderContract;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Helpers\Str;
 
@@ -148,6 +149,10 @@ abstract class Addon implements PluginContract
     public function init()
     {
         $reflection = new \ReflectionClass($this);
+        $provider = Str::replaceLast($reflection->getShortname(), 'Provider', $reflection->getName());
+        if (is_a($provider, ProviderContract::class, true)) {
+            glsr($provider)->register(glsr()); // do this before the hooks
+        }
         $hooks = Str::replaceLast($reflection->getShortname(), 'Hooks', $reflection->getName());
         if (class_exists($hooks)) {
             glsr()->singleton($hooks);
