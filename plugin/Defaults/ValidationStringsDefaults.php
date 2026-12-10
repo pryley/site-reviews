@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class ValidationStringsDefaults extends DefaultsAbstract
+class ValidationStringsDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

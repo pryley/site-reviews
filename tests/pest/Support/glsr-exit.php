@@ -36,7 +36,7 @@ if (!function_exists(__NAMESPACE__.'\glsr_exit')) {
     }
 }
 
-namespace GeminiLabs\SiteReviews\Commands;
+namespace GeminiLabs\SiteReviews\Commands\Import;
 
 use GeminiLabs\SiteReviews\Tests\GlsrExitException;
 

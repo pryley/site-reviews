@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
 /**
  * The styles records used by the addons as slug => class that reads and writes the record.
  */
-class StylesFeaturesDefaults extends DefaultsAbstract
+class StylesFeaturesDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

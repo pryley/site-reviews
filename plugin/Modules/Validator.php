@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Defaults\ValidationStringsDefaults;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Str;
-use GeminiLabs\SiteReviews\Modules\Validator\ValidationRules;
+use GeminiLabs\SiteReviews\Modules\Validators\Concerns\ValidationRules;
 
 /**
  * @see \Illuminate\Validation\Validator (5.3)

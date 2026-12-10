@@ -54,7 +54,7 @@ namespace GeminiLabs\SiteReviews\Modules\Schema;
  * @method static validThrough(\DateTimeInterface|\DateTimeInterface[] $validThrough)
  * @method static warranty(WarrantyPromise|WarrantyPromise[] $warranty)
  */
-class Offer extends BaseType
+class Offer extends AbstractType
 {
     /**
      * @var array

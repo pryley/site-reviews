@@ -9,7 +9,7 @@ use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Modules\SchemaParser;
-use GeminiLabs\SiteReviews\Modules\Schema\BaseType;
+use GeminiLabs\SiteReviews\Modules\Schema\AbstractType;
 use GeminiLabs\SiteReviews\Modules\Schema\UnknownType;
 use GeminiLabs\SiteReviews\Review;
 
@@ -71,21 +71,21 @@ class Schema
         return [];
     }
 
-    public function buildSummaryForCustom(): BaseType
+    public function buildSummaryForCustom(): AbstractType
     {
         return $this->buildSchemaValues($this->getSchemaType(), [
             'description', 'identifier', 'image', 'name', 'url',
         ]);
     }
 
-    public function buildSummaryForLocalBusiness(): BaseType
+    public function buildSummaryForLocalBusiness(): AbstractType
     {
         return $this->buildSchemaValues($this->buildSummaryForCustom(), [
             'address', 'priceRange', 'telephone',
         ]);
     }
 
-    public function buildSummaryForProduct(): BaseType
+    public function buildSummaryForProduct(): AbstractType
     {
         $offerType = $this->getSchemaOption('offerType', 'AggregateOffer');
         $offers = $this->buildSchemaValues($this->getSchemaType($offerType), [
@@ -206,7 +206,7 @@ class Schema
         return $reviews;
     }
 
-    protected function buildSchemaValues(BaseType $schema, array $values = []): BaseType
+    protected function buildSchemaValues(AbstractType $schema, array $values = []): AbstractType
     {
         foreach ($values as $value) {
             $option = $this->getSchemaOptionValue($value);
@@ -274,7 +274,7 @@ class Schema
         return $this->setAndGetKeyValue($option, $this->$method());
     }
 
-    protected function getSchemaType(?string $type = null): BaseType
+    protected function getSchemaType(?string $type = null): AbstractType
     {
         if (!is_string($type)) {
             $type = $this->getSchemaOption('type', 'LocalBusiness');

@@ -21,7 +21,7 @@
             <directory suffix=".php">plugin/Integrations/Bricks</directory>
             <directory suffix=".php">plugin/Integrations/BuddyBoss</directory>
             <directory suffix=".php">plugin/Integrations/Cache</directory>
-            <directory suffix=".php">plugin/Integrations/CloudFlare</directory>
+            <directory suffix=".php">plugin/Integrations/Cloudflare</directory>
             <directory suffix=".php">plugin/Integrations/Divi</directory>
             <directory suffix=".php">plugin/Integrations/DuplicatePage</directory>
             <directory suffix=".php">plugin/Integrations/DuplicatePost</directory>
@@ -46,7 +46,7 @@
             <directory suffix=".php">plugin/Integrations/WooCommerce</directory>
             <directory suffix=".php">plugin/Integrations/WooRewards</directory>
             <directory suffix=".php">plugin/Integrations/YoastSEO</directory>
-            <file>plugin/Integrations/IntegrationHooks.php</file>
+            <file>plugin/Integrations/AbstractHooks.php</file>
             <file>plugin/Integrations/IntegrationShortcode.php</file>
         </exclude>
     </source>

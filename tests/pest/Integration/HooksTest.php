@@ -1,7 +1,7 @@
 <?php
 
+use GeminiLabs\SiteReviews\Concerns\HookProxy;
 use GeminiLabs\SiteReviews\Database\OptionManager;
-use GeminiLabs\SiteReviews\HookProxy;
 use GeminiLabs\SiteReviews\Hooks\AbstractHooks;
 use GeminiLabs\SiteReviews\Modules\Translation;
 

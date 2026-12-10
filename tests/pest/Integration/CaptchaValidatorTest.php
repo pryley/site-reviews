@@ -1,13 +1,13 @@
 <?php
 
 use GeminiLabs\SiteReviews\Database\OptionManager;
-use GeminiLabs\SiteReviews\Modules\Validator\FriendlycaptchaV2Validator;
-use GeminiLabs\SiteReviews\Modules\Validator\FriendlycaptchaValidator;
-use GeminiLabs\SiteReviews\Modules\Validator\HcaptchaValidator;
-use GeminiLabs\SiteReviews\Modules\Validator\ProcaptchaValidator;
-use GeminiLabs\SiteReviews\Modules\Validator\RecaptchaV2InvisibleValidator;
-use GeminiLabs\SiteReviews\Modules\Validator\RecaptchaV3Validator;
-use GeminiLabs\SiteReviews\Modules\Validator\TurnstileValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\FriendlycaptchaV2Validator;
+use GeminiLabs\SiteReviews\Modules\Validators\FriendlycaptchaValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\HcaptchaValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\ProcaptchaValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\RecaptchaV2InvisibleValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\RecaptchaV3Validator;
+use GeminiLabs\SiteReviews\Modules\Validators\TurnstileValidator;
 use GeminiLabs\SiteReviews\Request;
 
 use function GeminiLabs\SiteReviews\Tests\interceptHttp;
@@ -17,7 +17,7 @@ use function GeminiLabs\SiteReviews\Tests\resetPluginState;
  * The CAPTCHA gate.
  *
  * Seven services, one abstract class. Each subclass just knows an API URL, which settings hold its
- * keys, and its error codes — so CaptchaValidatorAbstract holds nearly all the behaviour, and most
+ * keys, and its error codes — so AbstractCaptchaValidator holds nearly all the behaviour, and most
  * of this file is about it. It is the last thing between a spambot and the reviews table, wrong two
  * ways: letting a bot through (rubbish) or turning a real person away (worse — they had something to
  * say and the owner never knows). Both are tested.
@@ -572,7 +572,7 @@ test('the recaptcha badge falls back to inline when the setting is not a corner'
 
 test('the captcha base class answers nothing until a subclass says otherwise', function () {
     // The contract an addon validator starts from: disabled, keyless, bodiless.
-    $validator = new class(new Request([])) extends \GeminiLabs\SiteReviews\Modules\Validator\CaptchaValidatorAbstract {
+    $validator = new class(new Request([])) extends \GeminiLabs\SiteReviews\Modules\Validators\AbstractCaptchaValidator {
         public function config(): array
         {
             return [];
@@ -582,6 +582,6 @@ test('the captcha base class answers nothing until a subclass says otherwise', f
         return [$this->isEnabled(), $this->errorCodes(), $this->requestBody(), $this->siteKey(), $this->siteSecret()];
     };
 
-    expect($fn->bindTo($validator, \GeminiLabs\SiteReviews\Modules\Validator\CaptchaValidatorAbstract::class)())
+    expect($fn->bindTo($validator, \GeminiLabs\SiteReviews\Modules\Validators\AbstractCaptchaValidator::class)())
         ->toBe([false, [], [], '', '']);
 });

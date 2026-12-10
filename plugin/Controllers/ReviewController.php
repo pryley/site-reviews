@@ -2,16 +2,16 @@
 
 namespace GeminiLabs\SiteReviews\Controllers;
 
-use GeminiLabs\SiteReviews\Commands\AssignPosts;
-use GeminiLabs\SiteReviews\Commands\AssignTerms;
-use GeminiLabs\SiteReviews\Commands\AssignUsers;
-use GeminiLabs\SiteReviews\Commands\BulkUpdateReview;
-use GeminiLabs\SiteReviews\Commands\CreateReview;
-use GeminiLabs\SiteReviews\Commands\ToggleStatus;
-use GeminiLabs\SiteReviews\Commands\UnassignPosts;
-use GeminiLabs\SiteReviews\Commands\UnassignTerms;
-use GeminiLabs\SiteReviews\Commands\UnassignUsers;
-use GeminiLabs\SiteReviews\Commands\UpdateReviewDetails;
+use GeminiLabs\SiteReviews\Commands\Review\AssignPosts;
+use GeminiLabs\SiteReviews\Commands\Review\AssignTerms;
+use GeminiLabs\SiteReviews\Commands\Review\AssignUsers;
+use GeminiLabs\SiteReviews\Commands\Review\BulkUpdateReview;
+use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
+use GeminiLabs\SiteReviews\Commands\Review\ToggleStatus;
+use GeminiLabs\SiteReviews\Commands\Review\UnassignPosts;
+use GeminiLabs\SiteReviews\Commands\Review\UnassignTerms;
+use GeminiLabs\SiteReviews\Commands\Review\UnassignUsers;
+use GeminiLabs\SiteReviews\Commands\Review\UpdateReviewDetails;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Cache;
 use GeminiLabs\SiteReviews\Database\CountManager;

@@ -11,7 +11,7 @@ namespace GeminiLabs\SiteReviews\Modules\Schema;
  * @method static reviewBody(string|string[] $reviewBody)
  * @method static reviewRating(Rating|Rating[] $reviewRating)
  */
-class Review extends BaseType
+class Review extends AbstractType
 {
     /**
      * @var array

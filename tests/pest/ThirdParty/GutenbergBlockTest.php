@@ -1,11 +1,11 @@
 <?php
 
+use GeminiLabs\SiteReviews\Blocks\SiteReviewBlock;
+use GeminiLabs\SiteReviews\Blocks\SiteReviewsBlock;
+use GeminiLabs\SiteReviews\Blocks\SiteReviewsFormBlock;
+use GeminiLabs\SiteReviews\Blocks\SiteReviewsSummaryBlock;
 use GeminiLabs\SiteReviews\Database\OptionManager;
-use GeminiLabs\SiteReviews\Integrations\Gutenberg\Blocks\SiteReviewBlock;
-use GeminiLabs\SiteReviews\Integrations\Gutenberg\Blocks\SiteReviewsBlock;
-use GeminiLabs\SiteReviews\Integrations\Gutenberg\Blocks\SiteReviewsFormBlock;
-use GeminiLabs\SiteReviews\Integrations\Gutenberg\Blocks\SiteReviewsSummaryBlock;
-use GeminiLabs\SiteReviews\Integrations\Gutenberg\Hooks as GutenbergHooks;
+use GeminiLabs\SiteReviews\Hooks\BlocksHooks as GutenbergHooks;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewShortcode;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsFormShortcode;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsShortcode;
@@ -425,8 +425,8 @@ test('the single-review block is registered, and wraps the single-review shortco
 /*
  * The wiring.
  *
- * Integrations/Gutenberg/Hooks is nine lines that attach the controller to seven WordPress hooks,
- * and it runs ONCE — on plugins_loaded, before any test does anything. That is why it is worth a
+ * Hooks/BlocksHooks is nine lines that attach the controller to seven WordPress hooks,
+ * and it runs ONCE — when the plugin loads, before any test does anything. That is why it is worth a
  * test of its own: a hook that stops being attached does not fail, it simply stops happening, and
  * the block editor quietly loses a feature (the category, the assets, the classname) with nothing
  * anywhere to say so.

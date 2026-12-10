@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Widgets;
 use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewShortcode;
 
-class SiteReviewWidget extends Widget
+class SiteReviewWidget extends AbstractWidget
 {
     protected function widgetConfig(): array
     {

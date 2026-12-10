@@ -9,7 +9,7 @@ use GeminiLabs\SiteReviews\Modules\Html\Template;
 use GeminiLabs\SiteReviews\Modules\Rating;
 use GeminiLabs\SiteReviews\Modules\Schema;
 
-class SiteReviewsSummaryShortcode extends Shortcode
+class SiteReviewsSummaryShortcode extends AbstractShortcode
 {
     /**
      * @var array

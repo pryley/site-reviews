@@ -7,7 +7,7 @@ use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Svg;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
 
-class ReviewLocationTag extends ReviewTag
+class ReviewLocationTag extends AbstractReviewTag
 {
     protected function handle(): string
     {

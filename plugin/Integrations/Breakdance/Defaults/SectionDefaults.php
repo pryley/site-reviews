@@ -2,9 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\Breakdance\Defaults;
 
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
-class SectionDefaults extends DefaultsAbstract
+class SectionDefaults extends AbstractDefaults
 {
     /**
      * The values that should be sanitized.

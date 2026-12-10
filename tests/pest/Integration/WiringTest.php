@@ -2,7 +2,7 @@
 
 use GeminiLabs\SiteReviews\Application;
 use GeminiLabs\SiteReviews\BlackHole;
-use GeminiLabs\SiteReviews\Commands\GeolocateReviews;
+use GeminiLabs\SiteReviews\Commands\Geolocation\GeolocateReviews;
 use GeminiLabs\SiteReviews\Controllers\QueueController;
 use GeminiLabs\SiteReviews\Controllers\ReviewController;
 use GeminiLabs\SiteReviews\Database\CountManager;

@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 use GeminiLabs\SiteReviews\Helpers\Arr;
 
-class EmailDefaults extends DefaultsAbstract
+class EmailDefaults extends AbstractDefaults
 {
     /**
      * The keys that should be mapped to other keys.

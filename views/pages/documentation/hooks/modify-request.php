@@ -13,7 +13,7 @@
         <pre><code class="language-php">/**
  * Paste this in your active theme's functions.php file.
  * @param \GeminiLabs\SiteReviews\Request $request
- * @param \GeminiLabs\SiteReviews\Commands\CreateReview $command
+ * @param \GeminiLabs\SiteReviews\Commands\Review\CreateReview $command
  * @return void
  */
 add_action('site-reviews/review/request', function ($request, $command) {

@@ -4,8 +4,8 @@ namespace GeminiLabs\SiteReviews\Integrations\ProfilePress\Controllers;
 
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
-use GeminiLabs\SiteReviews\Modules\Html\Tags\ReviewTag;
-use GeminiLabs\SiteReviews\Modules\Html\Tags\SummaryTag;
+use GeminiLabs\SiteReviews\Modules\Html\Tags\AbstractReviewTag;
+use GeminiLabs\SiteReviews\Modules\Html\Tags\AbstractSummaryTag;
 use GeminiLabs\SiteReviews\Modules\Html\Template;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsFormShortcode;
 
@@ -63,7 +63,7 @@ class ProfileController extends AbstractController
      *
      * @filter site-reviews/review/value/author
      */
-    public function filterReviewAuthorValue(string $value, ReviewTag $tag): string
+    public function filterReviewAuthorValue(string $value, AbstractReviewTag $tag): string
     {
         if ($user = $tag->review->user()) {
             if ($url = ppress_get_frontend_profile_url($user->ID)) {
@@ -107,7 +107,7 @@ class ProfileController extends AbstractController
     /**
      * @filter site-reviews/summary/value/percentages
      */
-    public function filterSummaryPercentagesValue(string $value, SummaryTag $tag): string
+    public function filterSummaryPercentagesValue(string $value, AbstractSummaryTag $tag): string
     {
         if (!empty(array_sum($tag->ratings))) {
             return $value;
@@ -129,7 +129,7 @@ class ProfileController extends AbstractController
     /**
      * @filter site-reviews/summary/value/rating
      */
-    public function filterSummaryTextValue(string $value, SummaryTag $tag): string
+    public function filterSummaryTextValue(string $value, AbstractSummaryTag $tag): string
     {
         if (!empty(array_sum($tag->ratings))) {
             return $value;

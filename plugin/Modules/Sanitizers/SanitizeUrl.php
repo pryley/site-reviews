@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Limits;
 
-class SanitizeUrl extends StringSanitizer
+class SanitizeUrl extends AbstractStringSanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_URL;
 

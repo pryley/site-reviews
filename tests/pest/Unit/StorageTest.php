@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Storage;
+use GeminiLabs\SiteReviews\Concerns\Storage;
 
 uses()->group('plugin');
 

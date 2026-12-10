@@ -8,7 +8,7 @@ use GeminiLabs\SiteReviews\Helpers\Cast;
  * The colour groups the addons' editors offer beside the theme's palette
  * {name, colors: [{color, name, slug}]}.
  */
-class EditorPaletteDefaults extends DefaultsAbstract
+class EditorPaletteDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

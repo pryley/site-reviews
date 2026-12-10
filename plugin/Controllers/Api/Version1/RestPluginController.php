@@ -2,14 +2,14 @@
 
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 
-use GeminiLabs\SiteReviews\Commands\ChangeLogLevel;
-use GeminiLabs\SiteReviews\Commands\ClearConsole;
-use GeminiLabs\SiteReviews\Commands\ConfigureIpAddressProxy;
-use GeminiLabs\SiteReviews\Commands\ConvertTableEngine;
-use GeminiLabs\SiteReviews\Commands\DeactivatePlugin;
-use GeminiLabs\SiteReviews\Commands\DetectIpAddress;
-use GeminiLabs\SiteReviews\Commands\MigratePlugin;
-use GeminiLabs\SiteReviews\Commands\RepairPermissions;
+use GeminiLabs\SiteReviews\Commands\Tools\ChangeLogLevel;
+use GeminiLabs\SiteReviews\Commands\Tools\ClearConsole;
+use GeminiLabs\SiteReviews\Commands\Tools\ConfigureIpAddressProxy;
+use GeminiLabs\SiteReviews\Commands\Tools\ConvertTableEngine;
+use GeminiLabs\SiteReviews\Commands\Tools\DeactivatePlugin;
+use GeminiLabs\SiteReviews\Commands\Tools\DetectIpAddress;
+use GeminiLabs\SiteReviews\Commands\Tools\MigratePlugin;
+use GeminiLabs\SiteReviews\Commands\Tools\RepairPermissions;
 use GeminiLabs\SiteReviews\Controllers\NoticeController;
 use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Console;

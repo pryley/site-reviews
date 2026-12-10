@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 
-use GeminiLabs\SiteReviews\Commands\CreateReview;
+use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\Schema\ArgumentSchema;
 use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Captcha;

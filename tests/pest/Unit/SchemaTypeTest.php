@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Modules\Schema\BaseType;
+use GeminiLabs\SiteReviews\Modules\Schema\AbstractType;
 use GeminiLabs\SiteReviews\Modules\Schema\Exceptions\InvalidProperty;
 use GeminiLabs\SiteReviews\Modules\Schema\LocalBusiness;
 use GeminiLabs\SiteReviews\Modules\Schema\Person;
@@ -60,7 +60,7 @@ test('a type inherits the properties of its parents', function () {
 });
 
 test('a parent that does not exist as a class is skipped, not fatal', function () {
-    $type = new class() extends BaseType {
+    $type = new class() extends AbstractType {
         public $allowed = ['name'];
         public $parents = ['NotARealSchemaType'];
     };

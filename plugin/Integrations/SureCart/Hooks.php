@@ -2,12 +2,12 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\SureCart;
 
-use GeminiLabs\SiteReviews\Integrations\IntegrationHooks;
+use GeminiLabs\SiteReviews\Integrations\AbstractHooks;
 use GeminiLabs\SiteReviews\Integrations\SureCart\Controllers\Controller;
 use GeminiLabs\SiteReviews\Integrations\SureCart\Controllers\ProductController;
 use GeminiLabs\SiteReviews\Integrations\SureCart\Controllers\RestController;
 
-class Hooks extends IntegrationHooks
+class Hooks extends AbstractHooks
 {
     public function run(): void
     {

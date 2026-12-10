@@ -2,9 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Controllers;
 
-use GeminiLabs\SiteReviews\Commands\CreateReview;
-use GeminiLabs\SiteReviews\Commands\SendVerificationEmail;
-use GeminiLabs\SiteReviews\Commands\VerifyReview;
+use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
+use GeminiLabs\SiteReviews\Commands\Verification\SendVerificationEmail;
+use GeminiLabs\SiteReviews\Commands\Verification\VerifyReview;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\ReviewManager;

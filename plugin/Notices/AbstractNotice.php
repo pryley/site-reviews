@@ -7,8 +7,8 @@ use GeminiLabs\SiteReviews\Database\UserMeta;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Modules\Assets\RequestConfig;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
-use GeminiLabs\SiteReviews\Modules\RequestConfig;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 abstract class AbstractNotice

@@ -36,26 +36,26 @@ site-reviews/avatar/id_or_email                             (string $id_or_email
 site-reviews/block/classes                                  (array $classes, array $args, Contracts\BlockContract $block): array
 site-reviews/block/styles                                   (array $styles, array $args, Contracts\BlockContract $block): array
 site-reviews/block/wrap/attributes                          (array $attributes, array $args, Contracts\BlockContract $block): array
-site-reviews/breakdance/actions                             (array $actions, Shortcodes\Shortcode $shortcode): array
-site-reviews/breakdance/additional_classes                  (array $classes, Shortcodes\Shortcode $shortcode): array
+site-reviews/breakdance/actions                             (array $actions, Shortcodes\AbstractShortcode $shortcode): array
+site-reviews/breakdance/additional_classes                  (array $classes, Shortcodes\AbstractShortcode $shortcode): array
 site-reviews/breakdance/config                              (array $config, Integrations\Breakdance\Transformer $transformer): array
-site-reviews/breakdance/content_controls                    (array $controls, Shortcodes\Shortcode $shortcode): array
+site-reviews/breakdance/content_controls                    (array $controls, Shortcodes\AbstractShortcode $shortcode): array
 site-reviews/breakdance/controls                            (array $controls, Integrations\Breakdance\Transformer $transformer): array
 site-reviews/breakdance/controls/alerts                     (array $alerts, Integrations\Breakdance\Transformer $transformer): array
 site-reviews/breakdance/controls/popouts                    (array $popouts, Integrations\Breakdance\Transformer $transformer): array
 site-reviews/breakdance/controls/sections                   (array $sections, Integrations\Breakdance\Transformer $transformer): array
-site-reviews/breakdance/css_template                        (string $template, Shortcodes\Shortcode $shortcode): string
-site-reviews/breakdance/default_css                         (string $css, Shortcodes\Shortcode $shortcode): string
-site-reviews/breakdance/default_properties                  (array $properties, Shortcodes\Shortcode $shortcode): array
-site-reviews/breakdance/dependencies                        (array $dependencies, Shortcodes\Shortcode $shortcode): array
-site-reviews/breakdance/design_controls                     (array $controls, Shortcodes\Shortcode $shortcode): array
+site-reviews/breakdance/css_template                        (string $template, Shortcodes\AbstractShortcode $shortcode): string
+site-reviews/breakdance/default_css                         (string $css, Shortcodes\AbstractShortcode $shortcode): string
+site-reviews/breakdance/default_properties                  (array $properties, Shortcodes\AbstractShortcode $shortcode): array
+site-reviews/breakdance/dependencies                        (array $dependencies, Shortcodes\AbstractShortcode $shortcode): array
+site-reviews/breakdance/design_controls                     (array $controls, Shortcodes\AbstractShortcode $shortcode): array
 site-reviews/breakdance/presets                             (array $presets): array
-site-reviews/breakdance/ssr_args                            (array $args, array $data, Shortcodes\Shortcode $shortcode): array
-site-reviews/bricks/element/controls                        (array $controls, Integrations\Bricks\BricksElement $element): array
-site-reviews/bricks/element/control_groups                  (array $groups, Integrations\Bricks\BricksElement $element): array
+site-reviews/breakdance/ssr_args                            (array $args, array $data, Shortcodes\AbstractShortcode $shortcode): array
+site-reviews/bricks/element/controls                        (array $controls, Integrations\Bricks\Elements\AbstractElement $element): array
+site-reviews/bricks/element/control_groups                  (array $groups, Integrations\Bricks\Elements\AbstractElement $element): array
 site-reviews/bricks/icons                                   (array $icons): array
-site-reviews/bricks/registered_scripts                      (array $scripts, Integrations\Bricks\BricksElement $element): array
-site-reviews/bricks/registered_styles                       (array $styles, Integrations\Bricks\BricksElement $element): array
+site-reviews/bricks/registered_scripts                      (array $scripts, Integrations\Bricks\Elements\AbstractElement $element): array
+site-reviews/bricks/registered_styles                       (array $styles, Integrations\Bricks\Elements\AbstractElement $element): array
 site-reviews/build/template/<template_path>                 (string $template, array $data): string
 site-reviews/builder/enable/optgroup                        (bool $enable): bool
 site-reviews/builder/result                                 (string $result, Contracts\BuilderContract $builder): string
@@ -73,7 +73,7 @@ site-reviews/config/<config_id>                             (array $config): arr
 site-reviews/console/depth                                  (int $depth): int
 site-reviews/console/level                                  (int $level): int
 site-reviews/const/<constant>                               (string $constantName): string
-site-reviews/create/review-values                           (array $reviewValues, Commands\CreateReview $command): array
+site-reviews/create/review-values                           (array $reviewValues, Commands\Review\CreateReview $command): array
 site-reviews/dashboard/widget/data                          (array $data): array
 site-reviews/database/sql/<handle>                          (string $sql): string
 site-reviews/database/tables                                (array $tables): array
@@ -191,13 +191,13 @@ site-reviews/review/build/context                           (array $context, Rev
 site-reviews/review/build/tag/<tag_or_field_key>            (string $field, string $value, Review $review, Modules\Html\ReviewHtml $reviewHtml): string
 site-reviews/review/build/tag/response/by                   (string $responseBy, Review $review): string
 site-reviews/review/call/<methodName>                       (Review $review, ...$args): void|mixed
-site-reviews/review/create/post_data                        (array $values, Commands\CreateReview $createReview): array
+site-reviews/review/create/post_data                        (array $values, Commands\Review\CreateReview $createReview): array
 site-reviews/review/html/<property>                         (mixed $value, Modules\Html\ReviewHtml $reviewHtml): mixed
 site-reviews/review/label                                   (string $label, Contracts\TagContract $tag): string
 site-reviews/review/label/<tag_or_field_key>                (string $label, Contracts\TagContract $tag): string
 site-reviews/review/notice                                  (string $notice, Contracts\TagContract $tag): string
 site-reviews/review/notice/<tag_or_field_key>               (string $notice, Contracts\TagContract $tag): string
-site-reviews/review/redirect                                (string $redirect, Commands\CreateReview $createReview, Review $review): string
+site-reviews/review/redirect                                (string $redirect, Commands\Review\CreateReview $createReview, Review $review): string
 site-reviews/review/tag/<tag>                               (string $className, Modules\Html\ReviewHtml $reviewHtml): string
 site-reviews/review/types                                   (array $types): array
 site-reviews/review/value                                   (string $value, Contracts\TagContract $tag): string
@@ -225,14 +225,14 @@ site-reviews/settings                                       (array $settings): a
 site-reviews/settings/defaults                              (array $defaults): array
 site-reviews/settings/sanitize                              (array $options, array $settings): array
 site-reviews/settings/tabs                                  (array $tabs): array
-site-reviews/shortcode/args                                 (array $args, Shortcodes\Shortcode $shortcode): array
-site-reviews/shortcode/args/<shortcode>                     (array $args, Shortcodes\Shortcode $shortcode): array
-site-reviews/shortcode/attributes                           (array $attributes, Shortcodes\Shortcode $shortcode): array
-site-reviews/shortcode/attributes/<shortcode>               (array $attributes, Shortcodes\Shortcode $shortcode): array
-site-reviews/shortcode/config                               (array $config, Shortcodes\Shortcode $shortcode): array
-site-reviews/shortcode/config/<shortcode>                   (array $config, Shortcodes\Shortcode $shortcode): array
+site-reviews/shortcode/args                                 (array $args, Shortcodes\AbstractShortcode $shortcode): array
+site-reviews/shortcode/args/<shortcode>                     (array $args, Shortcodes\AbstractShortcode $shortcode): array
+site-reviews/shortcode/attributes                           (array $attributes, Shortcodes\AbstractShortcode $shortcode): array
+site-reviews/shortcode/attributes/<shortcode>               (array $attributes, Shortcodes\AbstractShortcode $shortcode): array
+site-reviews/shortcode/config                               (array $config, Shortcodes\AbstractShortcode $shortcode): array
+site-reviews/shortcode/config/<shortcode>                   (array $config, Shortcodes\AbstractShortcode $shortcode): array
 site-reviews/shortcode/options/<key>                        (array $results, Arguments $args): array
-site-reviews/shortcode/wrap/attributes                      (array $attributes, Shortcodes\Shortcode $shortcode): array
+site-reviews/shortcode/wrap/attributes                      (array $attributes, Shortcodes\AbstractShortcode $shortcode): array
 site-reviews/slack/fields                                   (array $fields, Review $review): array
 site-reviews/slack/notification                             (array $notification, Modules\Slack $slack): array
 site-reviews/slack/stars                                    (string $stars, int $rating, int $maxRating): string

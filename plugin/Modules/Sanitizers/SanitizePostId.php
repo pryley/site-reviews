@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Helper;
 
-class SanitizePostId extends IntSanitizer
+class SanitizePostId extends AbstractIntSanitizer
 {
     public function run(): int
     {

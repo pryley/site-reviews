@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class StyleClassesDefaults extends DefaultsAbstract
+class StyleClassesDefaults extends AbstractDefaults
 {
     /**
      * Return the base classes, a style's classes are added to them.

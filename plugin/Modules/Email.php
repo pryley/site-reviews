@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Arguments;
 use GeminiLabs\SiteReviews\Contracts\EmailContract;
 use GeminiLabs\SiteReviews\Contracts\PluginContract;
 use GeminiLabs\SiteReviews\Contracts\TemplateContract;
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 use GeminiLabs\SiteReviews\Defaults\EmailDefaults;
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Helpers\Text;
@@ -45,7 +45,7 @@ class Email implements EmailContract
         return glsr()->args($this->data);
     }
 
-    public function defaults(): DefaultsAbstract
+    public function defaults(): AbstractDefaults
     {
         return glsr(EmailDefaults::class);
     }

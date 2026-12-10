@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class FlyoutItemDefaults extends DefaultsAbstract
+class FlyoutItemDefaults extends AbstractDefaults
 {
     /**
      * The values that should be sanitized.

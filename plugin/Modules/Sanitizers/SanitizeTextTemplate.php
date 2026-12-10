@@ -10,7 +10,7 @@ use GeminiLabs\SiteReviews\Modules\Html\Kses;
  * Template content with the HTML tags allowed in a post, shortcodes and block comments are removed.
  * Returns unslashed data.
  */
-class SanitizeTextTemplate extends StringSanitizer
+class SanitizeTextTemplate extends AbstractStringSanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_TEXT_TEMPLATE;
 

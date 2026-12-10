@@ -2,9 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\Breakdance\Defaults;
 
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
-class ControlDefaults extends DefaultsAbstract
+class ControlDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

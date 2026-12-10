@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\UpdateReview;
+use GeminiLabs\SiteReviews\Commands\Review\UpdateReview;
 use GeminiLabs\SiteReviews\Compat\Controllers\Controller;
 use GeminiLabs\SiteReviews\Compat\Controllers\V8Controller;
 use GeminiLabs\SiteReviews\Compat\Controllers\V9Controller;

@@ -37,7 +37,7 @@ test('a level call made in a proxied hook callback is located at its line', func
         ...backtraceConsole(),
         ['class' => Console::class, 'function' => '__call', 'file' => backtraceOurs('plugin/Controllers/RealCaller.php'), 'line' => 58],
         ['class' => 'RealCaller', 'function' => 'filterSomething'],
-        ['function' => 'call_user_func_array', 'file' => backtraceOurs('plugin/HookProxy.php'), 'line' => 30],
+        ['function' => 'call_user_func_array', 'file' => backtraceOurs('plugin/Concerns/HookProxy.php'), 'line' => 30],
         ['class' => 'RealCaller', 'function' => '{closure}', 'file' => ABSPATH.'wp-includes/class-wp-hook.php', 'line' => 353],
         ['class' => 'WP_Hook', 'function' => 'apply_filters', 'file' => ABSPATH.'wp-includes/plugin.php', 'line' => 205],
     ]);

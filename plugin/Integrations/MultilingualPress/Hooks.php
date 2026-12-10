@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\MultilingualPress;
 
-use GeminiLabs\SiteReviews\Integrations\IntegrationHooks;
+use GeminiLabs\SiteReviews\Integrations\AbstractHooks;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use Inpsyde\MultilingualPress\Framework\Module\ModuleManager;
 use Inpsyde\MultilingualPress\Framework\PluginProperties;
@@ -10,7 +10,7 @@ use Inpsyde\MultilingualPress\Framework\Service\ServiceProvidersCollection;
 
 use function Inpsyde\MultilingualPress\resolve;
 
-class Hooks extends IntegrationHooks
+class Hooks extends AbstractHooks
 {
     /**
      * The "multilingualpress.modules" hook is triggered on plugins_loaded:0

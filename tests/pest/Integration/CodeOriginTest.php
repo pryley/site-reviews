@@ -22,7 +22,7 @@ test('the first file outside the plugin is the origin when it is user code', fun
     $origin = glsr(CodeOrigin::class)->fromBacktrace([
         ['file' => codeOriginOurs(), 'line' => 1],
         ['function' => 'call_user_func_array'], // an internal call has no file
-        ['file' => codeOriginOurs('plugin/Commands/ToggleVerified.php'), 'line' => 2],
+        ['file' => codeOriginOurs('plugin/Commands/Review/ToggleVerified.php'), 'line' => 2],
         ['file' => $file, 'line' => 42],
         ['file' => ABSPATH.'wp-includes/class-wp-hook.php', 'line' => 3],
     ]);
@@ -96,7 +96,7 @@ test('the console tags an entry that user code logged, and one the plugin logged
     $lines = array_values(array_filter(explode("\n", glsr(Console::class)->getRaw())));
     expect($lines)->toHaveCount(3)
         ->and($lines[0])->toMatch('/^\[[^\]]+\] ERROR \[CODE SNIPPET\] \[\\\\mu-plugins\\\\fixtures\\\\code-origin\.php:\d+\] a snippet logged this$/')
-        ->and($lines[1])->toMatch('/^\[[^\]]+\] ERROR \[CODE SNIPPET\] \[\\\\mu-plugins\\\\fixtures\\\\code-origin\.php:\d+\] \[Commands\\\\ToggleVerified\.php:\d+\] Cannot toggle verified status/')
+        ->and($lines[1])->toMatch('/^\[[^\]]+\] ERROR \[CODE SNIPPET\] \[\\\\mu-plugins\\\\fixtures\\\\code-origin\.php:\d+\] \[Commands\\\\Review\\\\ToggleVerified\.php:\d+\] Cannot toggle verified status/')
         ->and($lines[2])->not->toContain('CODE SNIPPET')
         ->and($lines[2])->toEndWith('the plugin logged this');
 });

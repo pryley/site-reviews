@@ -2,8 +2,8 @@
 
 namespace GeminiLabs\SiteReviews\Database;
 
-use GeminiLabs\SiteReviews\Commands\CreateReview;
-use GeminiLabs\SiteReviews\Commands\UpdateReview;
+use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
+use GeminiLabs\SiteReviews\Commands\Review\UpdateReview;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Defaults\CustomFieldsDefaults;
 use GeminiLabs\SiteReviews\Defaults\RatingDefaults;
@@ -199,7 +199,7 @@ class ReviewManager
 
     public function reviews(array $args = []): Reviews
     {
-        $args = (new NormalizePaginationArgs($args))->toArray();
+        $args = (new PaginationArgs($args))->toArray();
         $results = glsr(Query::class)->reviews($args);
         $total = $this->total($args, $results);
         $reviews = new Reviews($results, $total, $args);

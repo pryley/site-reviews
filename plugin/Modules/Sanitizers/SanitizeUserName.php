@@ -8,7 +8,7 @@ use GeminiLabs\SiteReviews\Limits;
 /**
  * A reviewer's name with the email domain and special characters removed.
  */
-class SanitizeUserName extends StringSanitizer
+class SanitizeUserName extends AbstractStringSanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_USER_NAME;
 

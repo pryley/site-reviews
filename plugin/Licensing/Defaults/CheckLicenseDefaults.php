@@ -2,9 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Licensing\Defaults;
 
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
-class CheckLicenseDefaults extends DefaultsAbstract
+class CheckLicenseDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

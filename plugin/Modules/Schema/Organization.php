@@ -57,7 +57,7 @@ namespace GeminiLabs\SiteReviews\Modules\Schema;
  * @method static telephone(string|string[] $telephone)
  * @method static vatID(string|string[] $vatID)
  */
-class Organization extends BaseType
+class Organization extends AbstractType
 {
     /**
      * The schema.org Actions mechanism benefited from extensive discussions across the Web

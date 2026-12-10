@@ -96,7 +96,7 @@ class Backtrace
             __FILE__,
             dirname(__DIR__).'/Console.php',
             dirname(__DIR__, 2).'/BlackHole.php',
-            dirname(__DIR__, 2).'/HookProxy.php',
+            dirname(__DIR__, 2).'/Concerns/HookProxy.php',
             dirname(__DIR__, 3).'/helpers.php',
         ];
         return in_array($file, $files, true);

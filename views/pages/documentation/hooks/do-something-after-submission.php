@@ -15,7 +15,7 @@
  * Runs after a review has been created.
  * Paste this in your active theme's functions.php file.
  * @param \GeminiLabs\SiteReviews\Review $review
- * @param \GeminiLabs\SiteReviews\Commands\CreateReview $command
+ * @param \GeminiLabs\SiteReviews\Commands\Review\CreateReview $command
  * @return void
  */
 add_action('site-reviews/review/created', function ($review, $command) {

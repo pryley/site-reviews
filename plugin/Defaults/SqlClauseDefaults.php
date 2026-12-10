@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class SqlClauseDefaults extends DefaultsAbstract
+class SqlClauseDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

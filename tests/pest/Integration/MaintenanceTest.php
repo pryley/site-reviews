@@ -1,7 +1,7 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\ConvertTableEngine;
-use GeminiLabs\SiteReviews\Commands\ImportSettings;
+use GeminiLabs\SiteReviews\Commands\Import\ImportSettings;
+use GeminiLabs\SiteReviews\Commands\Tools\ConvertTableEngine;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Modules\Migrate;
 use GeminiLabs\SiteReviews\Modules\Notice;

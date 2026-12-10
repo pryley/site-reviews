@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class AddonDefaults extends DefaultsAbstract
+class AddonDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

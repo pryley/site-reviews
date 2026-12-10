@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Integrations\WPBakery\Shortcodes;
 
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewShortcode;
 
-class VcSiteReview extends VcShortcode
+class VcSiteReview extends AbstractShortcode
 {
     public static function vcShortcodeClass(): string
     {

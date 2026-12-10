@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
-class TooltipButtonDefaults extends DefaultsAbstract
+class TooltipButtonDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

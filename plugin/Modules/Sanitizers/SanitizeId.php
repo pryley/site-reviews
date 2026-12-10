@@ -7,7 +7,7 @@ use GeminiLabs\SiteReviews\Limits;
 /**
  * This allows lowercase alphannumeric characters, dashes, and underscores.
  */
-class SanitizeId extends StringSanitizer
+class SanitizeId extends AbstractStringSanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_ID;
 

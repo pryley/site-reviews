@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class ColumnFilterbyDefaults extends DefaultsAbstract
+class ColumnFilterbyDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class SubmittedFieldsDefaults extends DefaultsAbstract
+class SubmittedFieldsDefaults extends AbstractDefaults
 {
     /**
      * The values that should be guarded.

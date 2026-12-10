@@ -1,13 +1,13 @@
 <?php
 
 use GeminiLabs\SiteReviews\Gatekeeper;
-use GeminiLabs\SiteReviews\Geolocation;
 use GeminiLabs\SiteReviews\Helpers\Hook;
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Modules\Avatar;
 use GeminiLabs\SiteReviews\Modules\Console;
 use GeminiLabs\SiteReviews\Modules\Date;
 use GeminiLabs\SiteReviews\Modules\Discord;
+use GeminiLabs\SiteReviews\Modules\Geolocation;
 use GeminiLabs\SiteReviews\Modules\Slack;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Role;

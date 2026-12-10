@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\HookProxy;
+use GeminiLabs\SiteReviews\Concerns\HookProxy;
 
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 

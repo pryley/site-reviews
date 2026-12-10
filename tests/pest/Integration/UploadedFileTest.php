@@ -1,8 +1,8 @@
 <?php
 
+use GeminiLabs\SiteReviews\Concerns\Upload;
 use GeminiLabs\SiteReviews\Exceptions\FileNotFoundException;
 use GeminiLabs\SiteReviews\Modules\Notice;
-use GeminiLabs\SiteReviews\Upload;
 use GeminiLabs\SiteReviews\UploadedFile;
 
 use function GeminiLabs\SiteReviews\Tests\protectedMethod;

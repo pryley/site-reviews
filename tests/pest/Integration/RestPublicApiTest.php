@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Encryption;
 use GeminiLabs\SiteReviews\Modules\Honeypot;
-use GeminiLabs\SiteReviews\Modules\Validator\TurnstileValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\TurnstileValidator;
 use GeminiLabs\SiteReviews\Tests\SubmitsReviews;
 
 use function GeminiLabs\SiteReviews\Tests\createPost;

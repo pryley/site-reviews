@@ -102,7 +102,7 @@ test('registerBlocks registers the metadata collection and all four blocks', fun
         $registry->unregister($block);
     }
 
-    glsr(\GeminiLabs\SiteReviews\Integrations\Gutenberg\Controller::class)->registerBlocks();
+    glsr(\GeminiLabs\SiteReviews\Controllers\BlocksController::class)->registerBlocks();
 
     foreach ($blocks as $block) {
         expect($registry->is_registered($block))->toBeTrue();
@@ -115,7 +115,7 @@ test('registerBlocks registers the metadata collection and all four blocks', fun
 });
 
 test('the editor loads the public script, and the canvas every stylesheet of the site\'s style', function () {
-    $controller = glsr(\GeminiLabs\SiteReviews\Integrations\Gutenberg\Controller::class);
+    $controller = glsr(\GeminiLabs\SiteReviews\Controllers\BlocksController::class);
     $controller->enqueueBlockEditorAssets();
     expect(wp_script_is(glsr()->id, 'enqueued'))->toBeTrue();
 
@@ -188,7 +188,7 @@ test('a block with no styling of its own still renders wrapped', function () {
 test('an addon block that styles nothing inherits empty classes and styles', function () {
     // Every block this plugin ships overrides blockClasses()/blockStyles(); the
     // base defaults are the contract for ADDON blocks that do not.
-    $block = new class extends \GeminiLabs\SiteReviews\Integrations\Gutenberg\Blocks\Block {
+    $block = new class extends \GeminiLabs\SiteReviews\Blocks\AbstractBlock {
         public static function shortcodeClass(): string
         {
             return \GeminiLabs\SiteReviews\Shortcodes\SiteReviewsShortcode::class;
@@ -196,7 +196,7 @@ test('an addon block that styles nothing inherits empty classes and styles', fun
     };
     $fn = fn () => [$this->blockClasses([]), $this->blockStyles([])];
 
-    expect($fn->bindTo($block, \GeminiLabs\SiteReviews\Integrations\Gutenberg\Blocks\Block::class)())
+    expect($fn->bindTo($block, \GeminiLabs\SiteReviews\Blocks\AbstractBlock::class)())
         ->toBe([[], []]);
 });
 
@@ -205,14 +205,14 @@ test('a block can name the colour a missing theme preset falls back to', functio
     // dead weight for a block whose element already contrasts — but an addon colouring
     // something that does not, or a block wanting the plugin's own yellow rather than the
     // surrounding text colour, has to be able to say so.
-    $block = new class extends \GeminiLabs\SiteReviews\Integrations\Gutenberg\Blocks\Block {
+    $block = new class extends \GeminiLabs\SiteReviews\Blocks\AbstractBlock {
         public static function shortcodeClass(): string
         {
             return \GeminiLabs\SiteReviews\Shortcodes\SiteReviewsShortcode::class;
         }
     };
     $fn = fn (array $attributes, ...$args) => $this->resolveColor($attributes, 'color', 'color_custom', ...$args);
-    $resolve = $fn->bindTo($block, \GeminiLabs\SiteReviews\Integrations\Gutenberg\Blocks\Block::class);
+    $resolve = $fn->bindTo($block, \GeminiLabs\SiteReviews\Blocks\AbstractBlock::class);
 
     expect($resolve(['color' => 'vivid-red'], '#faca15'))
         ->toBe('var(--wp--preset--color--vivid-red, #faca15)')
@@ -225,14 +225,14 @@ test('a block can name the colour a missing theme preset falls back to', functio
 
 test('a block resolves its metadata directory from the plugin it belongs to', function () {
     $metadataDir = fn () => $this->metadataDir();
-    $bind = fn ($block) => $metadataDir->bindTo($block, \GeminiLabs\SiteReviews\Integrations\Gutenberg\Blocks\Block::class)();
+    $bind = fn ($block) => $metadataDir->bindTo($block, \GeminiLabs\SiteReviews\Blocks\AbstractBlock::class)();
     $addon = glsr(\GeminiLabs\SiteReviews\TestAddon\Application::class);
 
     // assets/blocks/{block} is the one shape a block ever asks for; a hosted
     // module's copy of that same string is slug-mapped by Addon::hostedFile().
     // A plugin in the plugins folder gets the plugins-folder path, which the metadata collection is
     // keyed by, and the fixture addon outside it gets its resolved path.
-    expect($bind(glsr(\GeminiLabs\SiteReviews\Integrations\Gutenberg\Blocks\SiteReviewsBlock::class)))
+    expect($bind(glsr(\GeminiLabs\SiteReviews\Blocks\SiteReviewsBlock::class)))
         ->toBe(glsr()->path('assets/blocks/site_reviews', false))
         ->and($bind(glsr(\GeminiLabs\SiteReviews\TestAddon\Blocks\AddonBlock::class)))
         ->toBe($addon->path('assets/blocks/addon'));

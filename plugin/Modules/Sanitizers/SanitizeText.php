@@ -8,7 +8,7 @@ use GeminiLabs\SiteReviews\Limits;
 /**
  * Text with no tags, can be single or multiline.
  */
-class SanitizeText extends StringSanitizer
+class SanitizeText extends AbstractStringSanitizer
 {
     public const MAX_LENGTH = Limits::SANITIZER_TEXT;
     public const MAX_LENGTH_MULTILINE = Limits::SANITIZER_TEXT_MULTILINE;

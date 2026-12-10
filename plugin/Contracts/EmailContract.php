@@ -3,7 +3,7 @@
 namespace GeminiLabs\SiteReviews\Contracts;
 
 use GeminiLabs\SiteReviews\Arguments;
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
 interface EmailContract
 {
@@ -13,7 +13,7 @@ interface EmailContract
 
     public function data(): Arguments;
 
-    public function defaults(): DefaultsAbstract;
+    public function defaults(): AbstractDefaults;
 
     public function read(string $format = ''): string;
 

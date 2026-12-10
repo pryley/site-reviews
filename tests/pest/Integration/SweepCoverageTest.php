@@ -1,7 +1,7 @@
 <?php
 
-use GeminiLabs\SiteReviews\Database\NormalizePaginationArgs;
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Database\PaginationArgs;
 use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Database\RatingManager;
 use GeminiLabs\SiteReviews\Database\ShortcodeOptionManager;
@@ -102,7 +102,7 @@ test('pagination on the front page is the home url itself', function () {
     // and asserted a value both branches produce, proving nothing
     glsr()->store(glsr()->paged_handle, ['page' => 2, 'url' => \GeminiLabs\SiteReviews\Helpers\Url::home()]);
     try {
-        $args = new NormalizePaginationArgs();
+        $args = new PaginationArgs();
 
         expect($args->pageUrl)->toBe(\GeminiLabs\SiteReviews\Helpers\Url::home());
     } finally {
@@ -136,7 +136,7 @@ test('a site with no previous settings anywhere has none to restore', function (
 test('an addon shortcode starts with nothing to enqueue and nothing to hide', function () {
     // every shipped shortcode overrides both; the base defaults are the contract
     // an addon shortcode starts from
-    $shortcode = new class extends \GeminiLabs\SiteReviews\Shortcodes\Shortcode {
+    $shortcode = new class extends \GeminiLabs\SiteReviews\Shortcodes\AbstractShortcode {
         public function buildTemplate(): string
         {
             return '';
@@ -160,7 +160,7 @@ test('an addon shortcode starts with nothing to enqueue and nothing to hide', fu
     $shortcode->enqueue(); // the base no-op
 
     $fn = fn () => $this->hideOptions();
-    expect($fn->bindTo($shortcode, \GeminiLabs\SiteReviews\Shortcodes\Shortcode::class)())->toBe([]);
+    expect($fn->bindTo($shortcode, \GeminiLabs\SiteReviews\Shortcodes\AbstractShortcode::class)())->toBe([]);
 });
 
 test('an assigned post type survives the id sanitizing untouched', function () {

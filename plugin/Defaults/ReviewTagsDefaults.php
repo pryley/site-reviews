@@ -12,7 +12,7 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
  * it with the context an actual build produces, so a tag added through
  * "site-reviews/review/build/after" alone still counts as a tag.
  */
-class ReviewTagsDefaults extends DefaultsAbstract
+class ReviewTagsDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

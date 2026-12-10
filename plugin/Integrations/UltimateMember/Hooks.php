@@ -2,13 +2,13 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\UltimateMember;
 
-use GeminiLabs\SiteReviews\Integrations\IntegrationHooks;
+use GeminiLabs\SiteReviews\Integrations\AbstractHooks;
 use GeminiLabs\SiteReviews\Integrations\UltimateMember\Controllers\AccountController;
 use GeminiLabs\SiteReviews\Integrations\UltimateMember\Controllers\Controller;
 use GeminiLabs\SiteReviews\Integrations\UltimateMember\Controllers\DirectoryController;
 use GeminiLabs\SiteReviews\Integrations\UltimateMember\Controllers\ProfileController;
 
-class Hooks extends IntegrationHooks
+class Hooks extends AbstractHooks
 {
     public function run(): void
     {

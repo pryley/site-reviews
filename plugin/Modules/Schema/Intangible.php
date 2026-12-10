@@ -8,7 +8,7 @@ namespace GeminiLabs\SiteReviews\Modules\Schema;
  *
  * @see http://schema.org/Intangible
  */
-class Intangible extends BaseType
+class Intangible extends AbstractType
 {
     /**
      * @var array

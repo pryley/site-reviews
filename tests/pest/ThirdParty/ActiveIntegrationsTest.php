@@ -110,8 +110,8 @@ test('lpfw registers but stays disabled', function () {
 });
 
 test('the integrations that declare no isInstalled always register', function (string $integration) {
-    // These six hook onto WordPress itself or onto the plugin's own hooks — there
-    // is no third party to detect — so they inherit IntegrationHooks::isInstalled(),
+    // These five hook onto WordPress itself or onto the plugin's own hooks — there
+    // is no third party to detect — so they inherit AbstractHooks::isInstalled(),
     // which returns true, and register unconditionally in Hooks::run(). Their code
     // runs on every site, which makes them the cheapest coverage in
     // plugin/Integrations.
@@ -122,9 +122,8 @@ test('the integrations that declare no isInstalled always register', function (s
     expect(integrationIsInstalled($integration))->toBeTrue();
 })->with([
     'Cache' => ['Cache'],
-    'CloudFlare' => ['CloudFlare'],
+    'Cloudflare' => ['Cloudflare'],
     'DuplicatePage' => ['DuplicatePage'],
     'DuplicatePost' => ['DuplicatePost'],
     'Flywheel' => ['Flywheel'],
-    'Gutenberg' => ['Gutenberg'],
 ]);

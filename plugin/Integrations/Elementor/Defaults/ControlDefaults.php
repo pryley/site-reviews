@@ -3,9 +3,9 @@
 namespace GeminiLabs\SiteReviews\Integrations\Elementor\Defaults;
 
 use Elementor\Controls_Manager;
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
-class ControlDefaults extends DefaultsAbstract
+class ControlDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

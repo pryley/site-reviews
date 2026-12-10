@@ -15,7 +15,7 @@ namespace GeminiLabs\SiteReviews\Modules\Schema;
  * @method static paymentAccepted(string|string[] $paymentAccepted)
  * @method static priceRange(string|string[] $priceRange)
  */
-class LocalBusiness extends BaseType
+class LocalBusiness extends AbstractType
 {
     /**
      * @var array

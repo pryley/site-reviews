@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class TemplateTagsDefaults extends DefaultsAbstract
+class TemplateTagsDefaults extends AbstractDefaults
 {
     protected function defaults(): array
     {

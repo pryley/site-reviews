@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class PointerDefaults extends DefaultsAbstract
+class PointerDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

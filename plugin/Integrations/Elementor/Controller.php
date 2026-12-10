@@ -8,11 +8,11 @@ use GeminiLabs\SiteReviews\Helpers\Svg;
 use GeminiLabs\SiteReviews\Integrations\Elementor\Controls\MultiSwitcher;
 use GeminiLabs\SiteReviews\Integrations\Elementor\Controls\Select2Ajax;
 use GeminiLabs\SiteReviews\Integrations\Elementor\Defaults\QueryAjaxDefaults;
+use GeminiLabs\SiteReviews\Integrations\Elementor\Widgets\AbstractWidget;
 use GeminiLabs\SiteReviews\Integrations\Elementor\Widgets\ElementorSiteReview;
 use GeminiLabs\SiteReviews\Integrations\Elementor\Widgets\ElementorSiteReviews;
 use GeminiLabs\SiteReviews\Integrations\Elementor\Widgets\ElementorSiteReviewsForm;
 use GeminiLabs\SiteReviews\Integrations\Elementor\Widgets\ElementorSiteReviewsSummary;
-use GeminiLabs\SiteReviews\Integrations\Elementor\Widgets\ElementorWidget;
 
 class Controller extends AbstractController
 {
@@ -69,7 +69,7 @@ class Controller extends AbstractController
      */
     public function modifyAttributes($widget): void
     {
-        if (!$widget instanceof ElementorWidget) {
+        if (!$widget instanceof AbstractWidget) {
             return;
         }
         $settings = $widget->get_settings_for_display();

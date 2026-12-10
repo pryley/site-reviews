@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Helpers\Arr;
 
-class SanitizeUserId extends IntSanitizer
+class SanitizeUserId extends AbstractIntSanitizer
 {
     public array $args;
     public $value;

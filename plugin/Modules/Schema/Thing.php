@@ -19,7 +19,7 @@ namespace GeminiLabs\SiteReviews\Modules\Schema;
  * @method static sameAs(string|string[] $sameAs)
  * @method static url(string|string[] $url)
  */
-class Thing extends BaseType
+class Thing extends AbstractType
 {
     /**
      * @var array

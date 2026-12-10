@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Commands\GeolocateReview;
+use GeminiLabs\SiteReviews\Commands\Geolocation\GeolocateReview;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Response;
 use GeminiLabs\SiteReviews\Tests\NullQueue;

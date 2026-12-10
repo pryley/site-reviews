@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Helpers\Cast;
 
-class SanitizeMax extends IntSanitizer
+class SanitizeMax extends AbstractIntSanitizer
 {
     public function run(): int
     {

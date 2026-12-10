@@ -282,7 +282,7 @@ test('a hosted site names its host, and an unreachable lookup admits it does not
 test('and with no lookup to be had, the host is unknown', function () {
     // With nothing intercepting, the suite's HTTP block answers with a WP_Error.
     add_filter('site-reviews/is-local-server', '__return_false');
-    delete_transient(\GeminiLabs\SiteReviews\Geolocation::RATE_LIMIT_KEY);
+    delete_transient(\GeminiLabs\SiteReviews\Modules\Geolocation::RATE_LIMIT_KEY);
 
     expect(glsr(SystemInfo::class)->sectionServer()['Hosting Provider'])->toBe('unknown');
 });

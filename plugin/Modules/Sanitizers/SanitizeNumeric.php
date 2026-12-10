@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
-class SanitizeNumeric extends StringSanitizer
+class SanitizeNumeric extends AbstractStringSanitizer
 {
     public function run(): string
     {

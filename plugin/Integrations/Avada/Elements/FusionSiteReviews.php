@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Integrations\Avada\Elements;
 
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsShortcode;
 
-class FusionSiteReviews extends FusionElement
+class FusionSiteReviews extends AbstractElement
 {
     public function elementIcon(): string
     {

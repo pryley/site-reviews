@@ -3,8 +3,8 @@
 use GeminiLabs\SiteReviews\Controllers\SettingsController;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Modules\Html\SettingForm;
-use GeminiLabs\SiteReviews\Modules\Validator\BlacklistValidator;
-use GeminiLabs\SiteReviews\Modules\Validator\ReviewLimitsValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\BlacklistValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\ReviewLimitsValidator;
 use GeminiLabs\SiteReviews\Request;
 
 use function GeminiLabs\SiteReviews\Tests\protectedMethod;

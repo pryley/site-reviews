@@ -20,7 +20,7 @@ class Captcha
             return [];
         }
         $integration = (string) glsr_get_option('forms.captcha.integration');
-        $className = Helper::buildClassName([$integration, 'validator'], 'Modules\Validator');
+        $className = Helper::buildClassName([$integration, 'validator'], 'Modules\Validators');
         if (!class_exists($className)) {
             return [];
         }

@@ -9,7 +9,7 @@ defined('ABSPATH') || exit;
 
 return [
     'call' => function (): void {
-        (new \GeminiLabs\SiteReviews\Commands\ToggleVerified(new \GeminiLabs\SiteReviews\Request(['post_id' => 0])))->handle();
+        (new \GeminiLabs\SiteReviews\Commands\Review\ToggleVerified(new \GeminiLabs\SiteReviews\Request(['post_id' => 0])))->handle();
     },
     'log' => function (string $message): void {
         glsr_log()->error($message);

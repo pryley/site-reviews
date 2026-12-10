@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Contracts;
 
-use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
+use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
 /**
  * @property array  $args
@@ -11,7 +11,7 @@ use GeminiLabs\SiteReviews\Defaults\DefaultsAbstract;
  * @property string $from
  * @property string $name
  * @property string $tag
- * @phpstan-require-extends \GeminiLabs\SiteReviews\Shortcodes\Shortcode
+ * @phpstan-require-extends \GeminiLabs\SiteReviews\Shortcodes\AbstractShortcode
  */
 interface ShortcodeContract
 {
@@ -21,7 +21,7 @@ interface ShortcodeContract
 
     public function classAttr(string $classAttr, bool $isWrapper = false): string;
 
-    public function defaults(): DefaultsAbstract;
+    public function defaults(): AbstractDefaults;
 
     public function description(): string;
 

@@ -2,8 +2,8 @@
 
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Modules\Encryption;
-use GeminiLabs\SiteReviews\Modules\Validator\AkismetValidator;
-use GeminiLabs\SiteReviews\Modules\Validator\SignatureValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\AkismetValidator;
+use GeminiLabs\SiteReviews\Modules\Validators\SignatureValidator;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Tests\UnserializeProbe;
 

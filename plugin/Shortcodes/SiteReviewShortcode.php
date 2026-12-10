@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewsHtml;
 use GeminiLabs\SiteReviews\Reviews;
 
-class SiteReviewShortcode extends Shortcode
+class SiteReviewShortcode extends AbstractShortcode
 {
     public function buildTemplate(): string
     {

@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Schema;
 
-class UnknownType extends BaseType
+class UnknownType extends AbstractType
 {
     /**
      * @var array

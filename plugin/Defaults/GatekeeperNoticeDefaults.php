@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class GatekeeperNoticeDefaults extends DefaultsAbstract
+class GatekeeperNoticeDefaults extends AbstractDefaults
 {
     /**
      * The values that should be sanitized.

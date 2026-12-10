@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 use GeminiLabs\SiteReviews\Helpers\Color;
 
-class DiscordDefaults extends DefaultsAbstract
+class DiscordDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Integrations\Elementor\Widgets;
 use Elementor\Controls_Manager;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewShortcode;
 
-class ElementorSiteReview extends ElementorWidget
+class ElementorSiteReview extends AbstractWidget
 {
     public function get_icon(): string
     {

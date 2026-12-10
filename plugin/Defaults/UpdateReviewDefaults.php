@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
 /**
  * This is only used when updating the Review Post.
  */
-class UpdateReviewDefaults extends DefaultsAbstract
+class UpdateReviewDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

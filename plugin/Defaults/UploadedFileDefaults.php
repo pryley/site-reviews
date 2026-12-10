@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Defaults;
 
-class UploadedFileDefaults extends DefaultsAbstract
+class UploadedFileDefaults extends AbstractDefaults
 {
     /**
      * The values that should be cast before sanitization is run.

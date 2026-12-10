@@ -2,6 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\SureCart\Controllers;
 
+use GeminiLabs\SiteReviews\Concerns\HookProxy;
 use GeminiLabs\SiteReviews\Contracts\BuilderContract;
 use GeminiLabs\SiteReviews\Contracts\ControllerContract;
 use GeminiLabs\SiteReviews\Contracts\ShortcodeContract;
@@ -9,10 +10,9 @@ use GeminiLabs\SiteReviews\Database\CountManager;
 use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Svg;
-use GeminiLabs\SiteReviews\HookProxy;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
-use GeminiLabs\SiteReviews\Modules\Html\Tags\ReviewTag;
+use GeminiLabs\SiteReviews\Modules\Html\Tags\AbstractReviewTag;
 use GeminiLabs\SiteReviews\Modules\Paginate;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Modules\SchemaParser;
@@ -182,7 +182,7 @@ class ProductController implements ControllerContract
     /**
      * @filter site-reviews/review/value/author
      */
-    public function filterReviewAuthorTagValue(string $value, ReviewTag $tag): string
+    public function filterReviewAuthorTagValue(string $value, AbstractReviewTag $tag): string
     {
         $ownership = glsr_get_option('integrations.surecart.ownership', [], 'array');
         if (!in_array('labeled', $ownership)) {
