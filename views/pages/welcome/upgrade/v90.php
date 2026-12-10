@@ -73,6 +73,10 @@ echo '&lt;/div&gt;';</code></pre>
                 <p><strong>The hooks of the admin-ajax actions and of the Sync Reviews tab have been removed.</strong></p>
                 <p>The <code>site-reviews/router/admin/unguarded-actions</code>, <code>site-reviews/addon/sync/enable</code> and <code>site-reviews/addon/sync/services</code> filter hooks, and the <code>site-reviews/register/tinymce</code>, <code>site-reviews/tinymce/editor-ids</code> and <code>site-reviews/tinymce/fields/{shortcode}</code> filter hooks of the Classic Editor button.</p>
             </li>
+            <li>
+                <p><strong>The filter hooks of the template partials have been removed.</strong></p>
+                <p>The <code>site-reviews/partial/args/{partial}</code>, <code>site-reviews/partial/classname</code>, <code>site-reviews/rendered/partial</code> and <code>site-reviews/rendered/partial/{partial}</code> filter hooks no longer run. To change the pagination links, use the <code>site-reviews/paginate_links</code> filter hook.</p>
+            </li>
         </ol>
 
         <h2>Changes to sanitizers</h2>

@@ -4,7 +4,7 @@ use GeminiLabs\SiteReviews\Application;
 use GeminiLabs\SiteReviews\Contracts\BuilderContract;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Helpers\Hook;
-use GeminiLabs\SiteReviews\Modules\Paginate;
+use GeminiLabs\SiteReviews\Modules\Html\Pagination;
 use GeminiLabs\SiteReviews\Review;
 
 defined('ABSPATH') || exit;
@@ -155,7 +155,7 @@ add_filter('site-reviews/paginate_links', function (string $links, array $args):
     }
     $args = wp_parse_args(['mid_size' => 1], $args);
     add_filter('site-reviews/paginate_link', 'glsr_filter_bootstrap_pagination_link', 10, 3);
-    $links = (new Paginate($args))->links();
+    $links = (new Pagination($args))->links();
     remove_filter('site-reviews/paginate_link', 'glsr_filter_bootstrap_pagination_link');
     $links = array_filter(wp_list_pluck($links, 'link'));
     return implode("\n", $links);

@@ -1,7 +1,7 @@
 <?php
 
 use GeminiLabs\SiteReviews\Database\OptionManager;
-use GeminiLabs\SiteReviews\Modules\Html\Partials\Pagination;
+use GeminiLabs\SiteReviews\Modules\Html\Pagination;
 use GeminiLabs\SiteReviews\Modules\Style;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsFormShortcode;
 
@@ -53,13 +53,13 @@ it('loads the stylesheet when the form shortcode renders', function () {
 
 it('loads the stylesheet when the load more button renders', function () {
     useButtonTestStyle('default');
-    (new Pagination())->build(['current' => 1, 'total' => 2, 'type' => 'loadmore']);
+    (new Pagination(['current' => 1, 'total' => 2, 'type' => 'loadmore']))->build();
     expect(isButtonStyleQueued())->toBeTrue();
 });
 
 it('leaves the stylesheet out when the load more button does not render', function () {
     useButtonTestStyle('default');
-    (new Pagination())->build(['current' => 2, 'total' => 2, 'type' => 'loadmore']);
+    (new Pagination(['current' => 2, 'total' => 2, 'type' => 'loadmore']))->build();
     expect(isButtonStyleQueued())->toBeFalse();
 });
 
@@ -188,7 +188,7 @@ it('passes the form to the filters of the submit button template', function () {
 it('adds the theme classes to the load more button', function () {
     useButtonTestStyle('default');
     addThemeButtonClasses();
-    $button = (new Pagination())->build(['current' => 1, 'total' => 2, 'type' => 'loadmore']);
+    $button = (new Pagination(['current' => 1, 'total' => 2, 'type' => 'loadmore']))->build();
     expect($button)->toContain('glsr-button-loadmore')
         ->and($button)->toContain('theme-fill');
 });

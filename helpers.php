@@ -18,7 +18,7 @@ use GeminiLabs\SiteReviews\Modules\Console;
 use GeminiLabs\SiteReviews\Modules\Diagnostics\Backtrace;
 use GeminiLabs\SiteReviews\Modules\Diagnostics\Dump;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
-use GeminiLabs\SiteReviews\Modules\Html\Partial;
+use GeminiLabs\SiteReviews\Modules\Html\StarRating;
 use GeminiLabs\SiteReviews\Modules\Rating;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
@@ -326,7 +326,7 @@ function glsr_set(array $data, $path, $value): array
  */
 function glsr_star_rating($rating, $reviews = 0, array $args = []): string
 {
-    return glsr(Partial::class)->build('star-rating', [
+    return glsr(StarRating::class)->build([
         'args' => $args,
         'rating' => $rating,
         'reviews' => $reviews,

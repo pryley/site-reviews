@@ -1,15 +1,13 @@
 <?php
 
-namespace GeminiLabs\SiteReviews\Modules\Html\Partials;
+namespace GeminiLabs\SiteReviews\Modules\Html;
 
 use GeminiLabs\SiteReviews\Arguments;
-use GeminiLabs\SiteReviews\Contracts\PartialContract;
 use GeminiLabs\SiteReviews\Defaults\StarRatingDefaults;
 use GeminiLabs\SiteReviews\Modules\Assets\Stylesheets;
-use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Rating;
 
-class StarRating implements PartialContract
+class StarRating
 {
     protected Arguments $data;
 

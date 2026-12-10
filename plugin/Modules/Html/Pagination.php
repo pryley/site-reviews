@@ -1,12 +1,13 @@
 <?php
 
-namespace GeminiLabs\SiteReviews\Modules;
+namespace GeminiLabs\SiteReviews\Modules\Html;
 
+use GeminiLabs\SiteReviews\Commands\EnqueuePublicAssets;
 use GeminiLabs\SiteReviews\Database\PaginationArgs;
 use GeminiLabs\SiteReviews\Defaults\PaginationDefaults;
-use GeminiLabs\SiteReviews\Modules\Html\Builder;
+use GeminiLabs\SiteReviews\Modules\Style;
 
-class Paginate
+class Pagination
 {
     public $args;
 
@@ -36,6 +37,17 @@ class Paginate
             $args['add_args'] = array_merge($args['add_args'], (array) urlencode_deep($urlQueryArgs));
         }
         $this->args = glsr()->args($args);
+    }
+
+    public function build(): string
+    {
+        if ($this->args->total < 2) { // total pages
+            return '';
+        }
+        if ('loadmore' === $this->args->type) {
+            return $this->buildLoadMoreButton();
+        }
+        return $this->buildPagination();
     }
 
     public function linkPage(int $page): array
@@ -119,6 +131,36 @@ class Paginate
         }
         $links[] = $this->linkNext($this->args->current + 1);
         return $links;
+    }
+
+    protected function buildLoadMoreButton(): string
+    {
+        if ($this->args->total <= $this->args->current) {
+            return '';
+        }
+        glsr(EnqueuePublicAssets::class)->enqueueButtonStyles();
+        return glsr(Template::class)->build('templates/load-more-button', [
+            'context' => [
+                'class' => glsr(Style::class)->classes('button', 'glsr-button-loadmore'),
+                // Custom Text allows a link or a span
+                'loading_text' => esc_attr(wp_strip_all_tags(__('Loading, please wait...', 'site-reviews'))),
+                'page' => $this->args->current + 1,
+                'screen_reader_text' => esc_attr_x('Load more reviews', 'screen reader text', 'site-reviews'),
+                'text' => __('Load more', 'site-reviews'),
+            ],
+        ]);
+    }
+
+    protected function buildPagination(): string
+    {
+        $links = array_filter(wp_list_pluck($this->links(), 'link'));
+        $links = implode("\n", $links);
+        return glsr(Template::class)->build('templates/pagination', [
+            'context' => [
+                'links' => glsr()->filterString('paginate_links', $links, $this->args->toArray()),
+                'screen_reader_text' => esc_attr_x('Site Reviews navigation', 'screen reader text', 'site-reviews'),
+            ],
+        ]);
     }
 
     protected function href(int $page, string $format): string

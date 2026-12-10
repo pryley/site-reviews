@@ -11,9 +11,9 @@ use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Svg;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
+use GeminiLabs\SiteReviews\Modules\Html\Pagination;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
 use GeminiLabs\SiteReviews\Modules\Html\Tags\AbstractReviewTag;
-use GeminiLabs\SiteReviews\Modules\Paginate;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Modules\SchemaParser;
 use GeminiLabs\SiteReviews\Review;
@@ -99,7 +99,7 @@ class ProductController implements ControllerContract
         return $settings;
     }
 
-    public function filterPaginatedLink(array $link, array $args, BuilderContract $builder, Paginate $paginate): array
+    public function filterPaginatedLink(array $link, array $args, BuilderContract $builder, Pagination $pagination): array
     {
         $type = $link['type'] ?? '';
         if (!in_array($type, ['next', 'prev'])) {
@@ -113,7 +113,7 @@ class ProductController implements ControllerContract
                 return $link;
             }
         } else {
-            $baseUrl = str_replace('%_%', '', $paginate->args->base);
+            $baseUrl = str_replace('%_%', '', $pagination->args->base);
             $postId = url_to_postid($baseUrl);
             if ('sc_product' !== get_post_type($postId)) {
                 return $link;
@@ -123,7 +123,7 @@ class ProductController implements ControllerContract
             $svg = \SureCart::svg()->get('arrow-left', ['aria-hidden' => true]); // @phpstan-ignore-line
             $svg = wp_kses($svg, sc_allowed_svg_html());
             $args['text'] = $svg.$args['text'];
-            if (1 >= $paginate->args->current) {
+            if (1 >= $pagination->args->current) {
                 $tag = 'span';
             }
         }
@@ -131,7 +131,7 @@ class ProductController implements ControllerContract
             $svg = \SureCart::svg()->get('arrow-right', ['aria-hidden' => true]); // @phpstan-ignore-line
             $svg = wp_kses($svg, sc_allowed_svg_html());
             $args['text'] = $args['text'].$svg;
-            if ($paginate->args->current >= $paginate->args->total) {
+            if ($pagination->args->current >= $pagination->args->total) {
                 $tag = 'span';
             }
         }

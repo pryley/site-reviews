@@ -163,7 +163,7 @@ test('renders the summary of all reviews', function () {
     createReview(['rating' => 5]);
     createReview(['rating' => 3]);
     $html = do_shortcode('[site_reviews_summary]');
-    // data-rating / data-reviews are set by the star-rating partial.
+    // data-rating / data-reviews are set by the star rating.
     expect($html)->toContain('glsr-summary-wrap')
         ->toContain('data-reviews="2"');
 });
