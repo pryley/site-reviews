@@ -32,14 +32,16 @@ class HtmlParser
         $html = preg_replace('/&(?:nbsp|#0*160|#[xX]0*[aA]0);/', "\u{00A0}", $html) ?? $html;
         // convert < to an entity if it doesn't start a tag
         $html = preg_replace('/<(?!\/?[a-zA-Z]|\?)/', '&lt;', $html) ?? $html;
-        $html = wp_kses($html, $allowedHtml);
+        $html = glsr(Kses::class)->filter($html, $allowedHtml);
         if ([] !== $allowedHtml) {
             $html = force_balance_tags($html);
             // convert a lone carriage return to a line break
             return trim(preg_replace('/\r(?!\n)/', "\n", $html) ?? $html);
         }
         // decode the quotes of text that has no tags
-        return trim(str_replace(['&quot;', '&#034;', '&#039;', '&apos;'], ['"', '"', "'", "'"], $html));
+        $html = str_replace(['&quot;', '&#034;', '&#34;'], '"', $html);
+        $html = str_replace(['&apos;', '&#039;', '&#39;'], "'", $html);
+        return trim($html);
     }
 
     /**

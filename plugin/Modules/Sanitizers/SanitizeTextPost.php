@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 use GeminiLabs\SiteReviews\Limits;
+use GeminiLabs\SiteReviews\Modules\Html\Kses;
 
 /**
  * Post content with the HTML tags allowed in a post, blocks and shortcodes are kept.
@@ -15,6 +16,6 @@ class SanitizeTextPost extends StringSanitizer
     public function run(): string
     {
         // wp_kses_post() allows plugins to rewrite tags used in href attributes
-        return wp_kses($this->value(), wp_kses_allowed_html('post'));
+        return glsr(Kses::class)->filter($this->value(), wp_kses_allowed_html('post'));
     }
 }

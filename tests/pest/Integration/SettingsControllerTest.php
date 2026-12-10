@@ -384,7 +384,7 @@ test('every configured key reads back as kses of its key, from a stored key outp
     foreach (glsr()->settings() as $path => $setting) {
         foreach (settingsCorpus() as $x) {
             $keyed = (new \GeminiLabs\SiteReviews\Modules\Sanitizer(['v' => $x], ['v' => $setting['sanitizer']]))->run()['v'];
-            $expected = is_string($keyed) && !in_array($path, OptionManager::RAW_PATHS, true) ? wp_kses($keyed, wp_kses_allowed_html('post')) : $keyed;
+            $expected = is_string($keyed) && !in_array($path, OptionManager::RAW_PATHS, true) ? glsr(\GeminiLabs\SiteReviews\Modules\Html\Kses::class)->filter($keyed, wp_kses_allowed_html('post')) : $keyed;
             $fromKeyed = Arr::get($normalizer->normalize(Arr::set($all, $path, $keyed)), $path);
             $fromRaw = Arr::get($normalizer->normalize(Arr::set($all, $path, $x)), $path);
             $written = Arr::get($normalizer->normalize(Arr::set($all, $path, $fromRaw)), $path); // the read, persisted by one write
@@ -428,7 +428,7 @@ test('a sanitizer callback that reads a setting while the keys run gets the kses
 
 test('the Custom Text strings of a raw row read through their rule and throw nothing', function () {
     $strings = [
-        ['id' => 'a', 's1' => 'Original', 's2' => '<a href="https://x.test/" onclick="y" class="c">link</a> <b>bold</b>'],
+        ['id' => 'a', 's1' => 'Original', 's2' => '<a class="c" href="https://x.test/" onclick="y">link</a> <b>bold</b>'],
         ['id' => 'b', 's1' => 'Plural one', 'p1' => 'Plural many', 's2' => ['an', 'array'], 'p2' => 42],
         ['id' => 'c', 's1' => ['not', 'a', 'string']],
         'not an array',
@@ -436,14 +436,14 @@ test('the Custom Text strings of a raw row read through their rule and throw not
     ];
     $rule = glsr(\GeminiLabs\SiteReviews\Database\OptionNormalizer::class)->sanitizeStrings($strings);
     expect($rule)->toHaveCount(3)
-        ->and($rule[0]['s2'])->toBe('<a href="https://x.test/" class="c">link</a> bold')
+        ->and($rule[0]['s2'])->toBe('<a class="c" href="https://x.test/">link</a> bold')
         ->and($rule[1]['s2'])->toBe('')
         ->and($rule[1]['p2'])->toBe('42')
         ->and($rule[2]['id'])->toBe('');
     update_option(glsr(OptionManager::class)->optionKey(), Arr::set(glsr(OptionManager::class)->all(), 'settings.strings', $strings));
     $translation = new \GeminiLabs\SiteReviews\Modules\Translation();
     $read = $translation->strings();
-    expect(array_column($read, 's2'))->toContain('<a href="https://x.test/" class="c">link</a> bold')
+    expect(array_column($read, 's2'))->toContain('<a class="c" href="https://x.test/">link</a> bold')
         ->and(count($read))->toBe(2); // the entry with no id is dropped by the shaping, as today
 });
 

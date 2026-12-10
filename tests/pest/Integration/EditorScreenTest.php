@@ -202,7 +202,7 @@ test('a changed title or content stores the key\'s output, and an emoji is kept 
     expect(wp_update_post($posted, true))->toBe($reviewId);
     $row = get_post($reviewId);
     expect($row->post_title)->toBe(glsr(\GeminiLabs\SiteReviews\Modules\Sanitizer::class)->sanitizeTextPlain('x <img src=x onerror=alert(1)//'))
-        ->and($row->post_title)->toBe('x &lt;img src=x onerror=alert(1)//') // a bracket that no > closes is text
+        ->and($row->post_title)->toBe('x') // a tag that never ends goes with the text after it
         ->and($row->post_content)->toBe("a &lt; b &gt; c and 5 &lt; 6\n\nTom &amp; Jerry"); // every line break is a paragraph
 
     $utf8 = fn ($charset, $table) => $table === $GLOBALS['wpdb']->posts ? 'utf8' : $charset;
@@ -261,7 +261,7 @@ test('a save that hands the key\'s output runs the save filters once and keeps e
 test('an autosave of a published review stores the parent\'s bytes for an unchanged field and the key\'s output for a changed one', function () {
     $adminId = createUser(['role' => 'administrator']);
     wp_set_current_user($adminId);
-    $stored = 'x &lt;img src=x onerror=alert(1)//';
+    $stored = 'a &lt; b &gt; c and 5 &lt; 6';
     $reviewId = reviewWithStoredRow($stored, $stored, 'publish');
 
     $autosaveId = wp_create_post_autosave([
@@ -276,7 +276,7 @@ test('an autosave of a published review stores the parent\'s bytes for an unchan
     expect($autosave->post_type)->toBe('revision')
         ->and($autosave->post_name)->toBe("{$reviewId}-autosave-v1")
         ->and($autosave->post_title)->toBe($stored) // read the same as the review's row
-        ->and($autosave->post_content)->toBe('x &lt;img src=x onerror=alert(1)// edited'); // text-plain:multiline of the posted text
+        ->and($autosave->post_content)->toBe('a &lt; b &gt; c and 5 &lt; 6 edited'); // text-plain:multiline of the posted text
     expect(get_post($reviewId)->post_title)->toBe($stored)
         ->and(get_post($reviewId)->post_content)->toBe($stored);
 

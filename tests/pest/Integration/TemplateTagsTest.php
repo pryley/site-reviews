@@ -51,7 +51,7 @@ test('the site title, the response and the assigned links are escaped for the em
     $tags = glsr(TemplateTags::class);
 
     expect($tags->tagSiteTitle())->toBe('Tom &amp; Jerry &lt;b&gt;Shop&lt;/b&gt;')
-        ->and($tags->tagReviewResponse(glsr(GeminiLabs\SiteReviews\Database\ReviewManager::class)->get($review->ID, true)))->toBe('Thanks <a href="x()">here</a>x()') // the key's output: the paragraph, the style and the script tags go, the scheme is cut as wp_kses_bad_protocol() cuts it
+        ->and($tags->tagReviewResponse(glsr(GeminiLabs\SiteReviews\Database\ReviewManager::class)->get($review->ID, true)))->toBe('Thanks <a href="x()">here</a>') // the key's output: the paragraph, the style and the script go, the scheme is cut as wp_kses_bad_protocol() cuts it
         ->and($tags->tagReviewAssignedLinks($review))->toBe('<a href="'.esc_url(get_the_permalink($postId)).'">A page</a>')
         ->and($tags->tagReviewAssignedLinks($review, '<%s|%s>'))->toBe('<'.get_the_permalink($postId).'|A page>'); // a chat format passes the address as text
     remove_filter('pre_option_blogname', $blogname);
