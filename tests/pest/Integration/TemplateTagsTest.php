@@ -106,6 +106,24 @@ test('a snippet that fills a tag through the filter keeps its markup', function 
     expect($tags['review_title'])->toBe('<strong>Read "this"</strong>');
 });
 
+test('the filter of a tag receives every argument, cast and with its default', function () {
+    $received = [];
+    $filter = function ($value, $review, $args) use (&$received) {
+        $received = $args;
+        return $value;
+    };
+    add_filter('site-reviews/notification/tag/review_title', $filter, 10, 3);
+    $tags = glsr(TemplateTags::class)->tags(createReview(['title' => 'It\'s here']), [
+        'include' => ['review_title'],
+        'normalize' => 'false',
+        'unknown' => 'dropped',
+    ]);
+    remove_filter('site-reviews/notification/tag/review_title', $filter, 10);
+
+    expect($received)->toBe(['exclude' => [], 'include' => ['review_title'], 'insert' => [], 'normalize' => false])
+        ->and($tags)->toBe(['review_title' => 'It\'s here']);
+});
+
 test('a title with a quote stays inside a link\'s title and a mailto subject of an owner\'s message', function () {
     $review = createReview(['email' => 'ann@example.org', 'title' => 'x" onmouseover="alert(1)']);
     $email = glsr(GeminiLabs\SiteReviews\Modules\Email::class)->compose([
