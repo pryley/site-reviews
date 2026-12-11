@@ -120,8 +120,30 @@ test('the filter of a tag receives every argument, cast and with its default', f
     ]);
     remove_filter('site-reviews/notification/tag/review_title', $filter, 10);
 
-    expect($received)->toBe(['exclude' => [], 'include' => ['review_title'], 'insert' => [], 'normalize' => false])
+    expect($received['include'])->toBe(['review_title'])
+        ->and($received['normalize'])->toBeFalse()
+        ->and(array_keys($received))->toBe(['exclude', 'html_tags', 'include', 'insert', 'normalize', 'text_tags'])
         ->and($tags)->toBe(['review_title' => 'It\'s here']);
+});
+
+test('a caller names the tags that hold markup and the tags that hold typed text', function () {
+    $review = createReview(['title' => 'It\'s here']);
+    $args = ['include' => ['review_title']];
+    $tags = glsr(TemplateTags::class);
+
+    expect($tags->tags($review, $args)['review_title'])->toBe('It&#8217;s here') // curled
+        ->and($tags->tags($review, $args + ['text_tags' => []])['review_title'])->toBe('It&#039;s here') // escaped as typed
+        ->and($tags->tags($review, $args + ['html_tags' => ['review_title'], 'text_tags' => []])['review_title'])->toBe('It\'s here'); // as stored
+});
+
+test('a passed list of tags replaces the default list', function () {
+    $args = glsr(GeminiLabs\SiteReviews\Defaults\TemplateTagsArgsDefaults::class)->restrict([
+        'html_tags' => ['review_title'],
+        'text_tags' => [],
+    ]);
+
+    expect($args['html_tags'])->toBe(['review_title'])
+        ->and($args['text_tags'])->toBe([]);
 });
 
 test('a title with a quote stays inside a link\'s title and a mailto subject of an owner\'s message', function () {
