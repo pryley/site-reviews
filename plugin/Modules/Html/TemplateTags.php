@@ -14,25 +14,6 @@ use GeminiLabs\SiteReviews\Review;
 
 class TemplateTags
 {
-    /** @var string[] the tags whose value is markup */
-    public const HTML_TAGS = [
-        'review_assigned_links',
-        'review_link',
-        'review_response',
-    ];
-
-    /** @var string[] the tags whose value is typed text */
-    public const TEXT_TAGS = [
-        'review_assigned_posts',
-        'review_assigned_terms',
-        'review_assigned_users',
-        'review_author',
-        'review_categories',
-        'review_content',
-        'review_response',
-        'review_title',
-    ];
-
     /**
      * The title and the address of each post the review is assigned to, keyed by post id.
      *
@@ -241,10 +222,10 @@ class TemplateTags
         if (!$args['normalize']) {
             return $value;
         }
-        if (in_array($tag, static::TEXT_TAGS, true)) {
+        if (in_array($tag, $args['text_tags'], true)) {
             $value = wptexturize($value); // do this before esc_html()
         }
-        if (in_array($tag, static::HTML_TAGS, true)) {
+        if (in_array($tag, $args['html_tags'], true)) {
             return $value;
         }
         return esc_html($value);
