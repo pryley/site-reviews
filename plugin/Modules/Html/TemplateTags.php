@@ -199,7 +199,7 @@ class TemplateTags
             if (method_exists($this, $method)) {
                 $value = Cast::toString(call_user_func([$this, $method], $review));
             }
-            if (empty($args['raw'])) {
+            if ($args['normalize'] ?? true) {
                 $value = $this->normalize($value, $tag);
             }
             $tags[$tag] = glsr()->filterString("notification/tag/{$tag}", $value, $review, $args);
