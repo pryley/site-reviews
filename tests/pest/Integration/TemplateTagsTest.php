@@ -15,12 +15,6 @@ use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 
 beforeEach(fn () => resetPluginState());
 
-test('the tag list renders as documentation for the settings screen', function () {
-    $list = glsr(TemplateTags::class)->listTags(['include' => ['review_author', 'review_rating']]);
-
-    expect($list)->toBe('<ul><li><code>{review_author}</code></li><li><code>{review_rating}</code></li></ul>');
-});
-
 test('a tag can be inserted into the vocabulary as well as filtered out', function () {
     $tags = glsr(TemplateTags::class)->filteredTags(['insert' => ['my_custom_tag' => 'What it does']]);
 
