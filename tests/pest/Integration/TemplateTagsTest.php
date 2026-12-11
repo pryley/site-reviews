@@ -90,7 +90,7 @@ test('a tag of typed text has its quotes curled and is escaped, an address is es
 
 test('a caller that writes the values itself asks for them as stored', function () {
     $review = createReview(['email' => 'ann@example.org', 'title' => 'She said "great" & it\'s 2x4']);
-    $tags = glsr(TemplateTags::class)->tags($review, ['raw' => true]);
+    $tags = glsr(TemplateTags::class)->tags($review, ['normalize' => false]);
 
     expect($tags['review_title'])->toBe('She said "great" &amp; it\'s 2x4') // the stored title
         ->and($tags['edit_url'])->toEndWith('post.php?post='.$review->ID.'&action=edit')
