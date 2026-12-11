@@ -198,9 +198,7 @@ class TemplateTags
             if (method_exists($this, $method)) {
                 $value = Cast::toString(call_user_func([$this, $method], $review));
             }
-            if ($args['normalize']) {
-                $value = $this->normalize($value, $tag);
-            }
+            $value = $this->normalize($value, $tag, $args);
             $tags[$tag] = glsr()->filterString("notification/tag/{$tag}", $value, $review, $args);
         }
         if (array_key_exists('edit_url', $tags)) {
@@ -238,8 +236,11 @@ class TemplateTags
     /**
      * The value curled if its tag holds typed text and escaped unless its tag holds markup.
      */
-    protected function normalize(string $value, string $tag): string
+    protected function normalize(string $value, string $tag, array $args): string
     {
+        if (!$args['normalize']) {
+            return $value;
+        }
         if (in_array($tag, static::TEXT_TAGS, true)) {
             $value = wptexturize($value); // do this before esc_html()
         }
