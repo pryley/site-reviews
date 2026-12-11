@@ -200,7 +200,7 @@ class TemplateTags
                 $value = Cast::toString(call_user_func([$this, $method], $review));
             }
             if (empty($args['raw'])) {
-                $value = $this->written($tag, $value);
+                $value = $this->normalize($value, $tag);
             }
             $tags[$tag] = glsr()->filterString("notification/tag/{$tag}", $value, $review, $args);
         }
@@ -237,9 +237,9 @@ class TemplateTags
     }
 
     /**
-     * The value of a tag as an email prints it.
+     * The value curled if its tag holds typed text and escaped unless its tag holds markup.
      */
-    protected function written(string $tag, string $value): string
+    protected function normalize(string $value, string $tag): string
     {
         if (in_array($tag, static::TEXT_TAGS, true)) {
             $value = wptexturize($value); // do this before esc_html()
