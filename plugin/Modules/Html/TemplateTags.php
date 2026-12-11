@@ -2,9 +2,9 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Html;
 
+use GeminiLabs\SiteReviews\Defaults\TemplateTagsArgsDefaults;
 use GeminiLabs\SiteReviews\Defaults\TemplateTagsDefaults;
 use GeminiLabs\SiteReviews\Helper;
-use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Modules\Date;
@@ -53,18 +53,16 @@ class TemplateTags
 
     public function filteredTags(array $args = []): array
     {
-        $exclude = Arr::consolidate(Arr::get($args, 'exclude'));
-        $include = Arr::consolidate(Arr::get($args, 'include'));
-        $insert = Arr::consolidate(Arr::get($args, 'insert'));
+        $args = glsr(TemplateTagsArgsDefaults::class)->restrict($args);
         $tags = glsr(TemplateTagsDefaults::class)->defaults();
-        if (!empty($exclude)) {
-            $tags = array_diff_key($tags, array_flip($exclude));
+        if (!empty($args['exclude'])) {
+            $tags = array_diff_key($tags, array_flip($args['exclude']));
         }
-        if (!empty($include)) {
-            $tags = array_intersect_key($tags, array_flip($include));
+        if (!empty($args['include'])) {
+            $tags = array_intersect_key($tags, array_flip($args['include']));
         }
-        if (!empty($insert)) {
-            $tags = array_merge($tags, $insert);
+        if (!empty($args['insert'])) {
+            $tags = array_merge($tags, $args['insert']);
         }
         ksort($tags);
         return $tags;
@@ -192,6 +190,7 @@ class TemplateTags
 
     public function tags(Review $review, array $args = []): array
     {
+        $args = glsr(TemplateTagsArgsDefaults::class)->restrict($args);
         $tags = [];
         foreach (array_keys($this->filteredTags($args)) as $tag) {
             $value = '';
@@ -199,7 +198,7 @@ class TemplateTags
             if (method_exists($this, $method)) {
                 $value = Cast::toString(call_user_func([$this, $method], $review));
             }
-            if ($args['normalize'] ?? true) {
+            if ($args['normalize']) {
                 $value = $this->normalize($value, $tag);
             }
             $tags[$tag] = glsr()->filterString("notification/tag/{$tag}", $value, $review, $args);
