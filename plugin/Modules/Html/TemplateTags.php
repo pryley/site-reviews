@@ -192,18 +192,18 @@ class TemplateTags
 
     public function tags(Review $review, array $args = []): array
     {
-        $tags = $this->filteredTags($args);
-        array_walk($tags, function (&$content, $tag) use ($args, $review) {
-            $content = ''; // remove the tag description first!
+        $tags = [];
+        foreach (array_keys($this->filteredTags($args)) as $tag) {
+            $value = '';
             $method = Helper::buildMethodName('tag', $tag);
             if (method_exists($this, $method)) {
-                $content = Cast::toString(call_user_func([$this, $method], $review));
+                $value = Cast::toString(call_user_func([$this, $method], $review));
             }
             if (empty($args['raw'])) {
-                $content = $this->written($tag, $content);
+                $value = $this->written($tag, $value);
             }
-            $content = glsr()->filterString("notification/tag/{$tag}", $content, $review, $args);
-        });
+            $tags[$tag] = glsr()->filterString("notification/tag/{$tag}", $value, $review, $args);
+        }
         if (array_key_exists('edit_url', $tags)) {
             $tags['review_link'] = glsr(Builder::class)->a([ // @compat v6
                 'href' => esc_url($tags['edit_url']),
