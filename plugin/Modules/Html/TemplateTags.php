@@ -49,15 +49,6 @@ class TemplateTags
         return $tags;
     }
 
-    public function listTags(array $args = []): string
-    {
-        $tags = array_keys($this->filteredTags($args));
-        array_walk($tags, function (&$tag) {
-            $tag = sprintf('<li><code>{%s}</code></li>', $tag);
-        });
-        return sprintf('<ul>%s</ul>', implode('', $tags));
-    }
-
     public function tagAdminEmail(): string
     {
         return Cast::toString(get_bloginfo('admin_email'));
