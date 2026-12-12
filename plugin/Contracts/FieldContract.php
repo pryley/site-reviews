@@ -3,8 +3,7 @@
 namespace GeminiLabs\SiteReviews\Contracts;
 
 /**
- * This class normalizes the DOM markup surrounding the field element.
- * Styled class attributes for the field are merged here.
+ * Normalizes the markup around a field element and merges its style classes.
  *
  * @property string       $after
  * @property bool         $checked
@@ -15,7 +14,7 @@ namespace GeminiLabs\SiteReviews\Contracts;
  * @property array        $errors
  * @property string       $group
  * @property string       $id
- * @property bool         $is_custom     If the field in a custom form
+ * @property bool         $is_custom     If the field is in a custom form
  * @property bool         $is_hidden     If the field conditions are not met
  * @property bool         $is_raw
  * @property bool         $is_valid

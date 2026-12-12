@@ -18,7 +18,7 @@ use GeminiLabs\SiteReviews\Modules\Sanitizer;
 class LicenseServer
 {
     public const BASE_URL = 'https://niftyplugins.com';
-    // How long a stored check exists for a server that cannot be reached.
+    // how long a check is kept if the server is unreachable
     protected const LAST_CHECK_LIFETIME = 3 * \DAY_IN_SECONDS;
 
     /** @var array<string, string> addon id => the address its Update URI header names, unsanitised */
@@ -70,7 +70,7 @@ class LicenseServer
             return $check;
         }
         if ($force) {
-            return $check; // a person asked, so they are told the server could not be reached
+            return $check; // tell the person the server is unreachable
         }
         return $this->lastCheck($addonId, $license) ?? $check;
     }
@@ -99,7 +99,7 @@ class LicenseServer
     }
 
     /**
-     * Whether the server should be asked again about this addon's version.
+     * If the server should be asked again about this addon's version.
      */
     public function isDue(string $addonId): bool
     {
@@ -126,7 +126,7 @@ class LicenseServer
             $plugin = array_shift($plugins) ?? [];
             $this->urls[$addonId] = ($plugin['UpdateURI'] ?? '') ?: static::BASE_URL;
         }
-        return $this->sanitizeUrl($this->urls[$addonId]); // sanitised on every read, because the base-url filter can change
+        return $this->sanitizeUrl($this->urls[$addonId]); // the base-url filter can change
     }
 
     /**
@@ -156,9 +156,6 @@ class LicenseServer
         return glsr(VersionUpdateDefaults::class)->restrict($results);
     }
 
-    /**
-     * Flush the cached version answer.
-     */
     protected function flushVersion(string $addonId): void
     {
         glsr(Api::class, ['url' => $this->url($addonId)])->flushAll('get_version');

@@ -17,7 +17,7 @@ abstract class AbstractNotice
 
     protected string $key;
     protected int $priority = 10;
-    protected string $type = ''; // add a supported type here to override the default type
+    protected string $type = ''; // set a supported type to override the default
 
     public function __construct()
     {

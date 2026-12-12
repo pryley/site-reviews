@@ -5,6 +5,8 @@ namespace GeminiLabs\SiteReviews\Hooks;
 use GeminiLabs\SiteReviews\Contracts\HooksContract;
 
 /**
+ * Hooks a controller's methods to WordPress actions and filters.
+ *
  * Trigger order of primary WP hooks:
  * 
  * 1. plugins_loaded     Fires once activated plugins have loaded.
@@ -35,7 +37,7 @@ abstract class AbstractHooks implements HooksContract
 
     public function hook(string $classname, array $hooks): void
     {
-        glsr()->singleton($classname); // make singleton
+        glsr()->singleton($classname);
         $controller = glsr($classname);
         foreach ($hooks as $hook) {
             if (2 > count($hook)) {

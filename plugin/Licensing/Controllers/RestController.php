@@ -26,7 +26,7 @@ class RestController extends AbstractRestController
     }
 
     /**
-     * The store's call is anonymous so it only will work with an authorized token.
+     * Check that the store's call has an authorized token.
      *
      * @return true|\WP_Error
      */

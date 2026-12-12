@@ -25,10 +25,6 @@ class ReviewDefaults extends AbstractDefaults
         'user_ids' => 'assigned_users',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * Sanitization is done in the following order: cast, sanitize, enums
-     */
     public array $sanitize = [
         'assigned_posts' => 'array-int',
         'assigned_terms' => 'array-int',
@@ -80,9 +76,6 @@ class ReviewDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Normalize provided values, this always runs first (after keys are mapped).
-     */
     protected function normalize(array $values = []): array
     {
         $date = Arr::getAs('string', $values, 'date');

@@ -24,7 +24,7 @@ class Str
     }
 
     /**
-     * Returns an unsanitized id attribute.
+     * An unsanitized id attribute.
      */
     public static function convertNameToId(string $string, string $prefix = ''): string
     {

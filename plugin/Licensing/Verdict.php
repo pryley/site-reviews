@@ -8,9 +8,9 @@ namespace GeminiLabs\SiteReviews\Licensing;
 enum Verdict: string
 {
     case Disabled = 'disabled';
-    case Exhausted = 'exhausted'; // not active here, no activations left
+    case Exhausted = 'exhausted'; // not active here with no activations left
     case Expired = 'expired';
-    case Inactive = 'inactive'; // not active here, activations left
+    case Inactive = 'inactive'; // not active here with activations left
     case Invalid = 'invalid';
     case Mismatch = 'mismatch'; // another product's key
     case Other = 'other';

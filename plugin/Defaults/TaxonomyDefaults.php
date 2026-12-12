@@ -18,8 +18,7 @@ class TaxonomyDefaults extends AbstractDefaults
             ],
             'meta_box_cb' => [glsr(TaxonomyMetabox::class), 'render'],
             'public' => false,
-            // The default terms controller derives its route base from rest_base.
-            'rest_base' => 'categories',
+            'rest_base' => 'categories', // the route base of the terms controller
             'rest_namespace' => glsr()->id.'/v1',
             'show_admin_column' => true,
             'show_in_rest' => true,

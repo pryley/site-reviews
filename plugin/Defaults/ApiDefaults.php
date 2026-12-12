@@ -36,21 +36,21 @@ class ApiDefaults extends AbstractDefaults
     protected function defaults(): array
     {
         return [
-            'blocking' => true, // Whether the calling code requires the result of the request.
+            'blocking' => true, // if the caller needs the result of the request
             'body' => null,
             'cache' => true, // if the response is cached
-            'compress' => false, // Whether to compress the $body when sending the request.
+            'compress' => false, // if the body is compressed when sent
             'cookies' => [],
-            'decompress' => true, // Whether to decompress a compressed response.
+            'decompress' => true, // if a compressed response is decompressed
             'expiration' => \DAY_IN_SECONDS,
-            'force' => false, // Whether to bypass any previously cached response
-            'headers' => [], // Array of headers to send with the request.
-            'max_retries' => 0, // The number of times a request can be retried
+            'force' => false, // if a cached response is bypassed
+            'headers' => [],
+            'max_retries' => 0,
             'method' => 'GET',
-            'redirection' => 5, // Number of allowed redirects.
+            'redirection' => 5, // the number of redirects allowed
             'skip_when_down' => false, // if a host that is down should be skipped
-            'sslverify' => !Helper::isLocalServer(), // Whether to verify SSL for the request.
-            'timeout' => 5, // How long the connection should stay open in seconds.
+            'sslverify' => !Helper::isLocalServer(), // if the SSL certificate is verified
+            'timeout' => 5, // seconds the connection stays open
             'transient_key' => 'request',
         ];
     }

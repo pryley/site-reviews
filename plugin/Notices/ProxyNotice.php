@@ -17,7 +17,7 @@ class ProxyNotice extends AbstractNotice
         if ($clientIp->hasTrustedProxies()) {
             return false;
         }
-        // A code snippet can add a proxy header to Whip without saving one in the tool.
+        // a snippet can add a proxy header to Whip
         return !empty($clientIp->proxyHeader())
             || false !== has_action(glsr()->hookPrefix().'/whip');
     }
@@ -32,7 +32,7 @@ class ProxyNotice extends AbstractNotice
     }
 
     /**
-     * The notice links to the tool so it needs the same permission.
+     * If the user can use the tool that the notice links to.
      */
     protected function hasPermission(): bool
     {

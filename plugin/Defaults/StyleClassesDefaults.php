@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
 class StyleClassesDefaults extends AbstractDefaults
 {
     /**
-     * Return the base classes, a style's classes are added to them.
+     * The base classes that a style's classes are added to.
      */
     protected function defaults(): array
     {
@@ -33,7 +33,7 @@ class StyleClassesDefaults extends AbstractDefaults
     }
 
     /**
-     * Concatenate and sanitize every slot, including one a config adds for a field type.
+     * Concatenate and sanitize every slot including one a config adds for a field type.
      */
     protected function normalize(array $values = []): array
     {

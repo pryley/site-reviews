@@ -23,7 +23,7 @@ class Hooks implements HooksContract
                 $hooks = "GeminiLabs\SiteReviews\Hooks\\{$fileinfo->getBasename('.php')}";
                 $reflect = new \ReflectionClass($hooks);
                 if ($reflect->isInstantiable()) {
-                    glsr()->singleton($hooks); // make singleton
+                    glsr()->singleton($hooks);
                     glsr($hooks)->runDeferred();
                     glsr($hooks)->run();
                 }

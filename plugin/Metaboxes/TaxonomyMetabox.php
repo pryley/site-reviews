@@ -9,7 +9,7 @@ class TaxonomyMetabox implements MetaboxContract
 {
     public function register(\WP_Post $post): void
     {
-        // This is done with register_taxonomy
+        // register_taxonomy adds the metabox
     }
 
     public function render(\WP_Post $post): void

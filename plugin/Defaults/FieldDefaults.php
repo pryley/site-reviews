@@ -46,9 +46,9 @@ class FieldDefaults extends AbstractDefaults
             'options' => [],
             'required' => false,
             'selected' => false,
-            'text' => '', // this value could be a HTML string
+            'text' => '', // can be an HTML string
             'type' => '',
-            'value' => '', // this value could be either an array or string
+            'value' => '', // can be an array or string
             'validation' => '',
         ];
     }

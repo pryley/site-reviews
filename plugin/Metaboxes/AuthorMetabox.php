@@ -28,7 +28,7 @@ class AuthorMetabox implements MetaboxContract
         $selected = esc_html_x('Author Unknown', 'admin-text', 'site-reviews');
         $value = $post->post_author;
         if (empty($post->ID)) {
-            $value = get_current_user_id(); // This is an unsaved review draft
+            $value = get_current_user_id(); // an unsaved review draft
         }
         if ($user = get_user_by('id', $value)) {
             $selected = glsr(Sanitizer::class)->sanitizeUserName($user);

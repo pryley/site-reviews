@@ -17,7 +17,7 @@ class MainHooks extends AbstractHooks
             ['onInit', 'init', 5], // run after possible init:1 migration
             ['onMigrationEnd', 'site-reviews/migration/end'],
             ['parseAssignedPostTypesInQuery', 'parse_query'],
-            ['registerAddons', 'plugins_loaded', -50], // Ensure this is loaded before any deferred hooks
+            ['registerAddons', 'plugins_loaded', -50], // run before the deferred hooks
             ['registerLanguages', 'after_setup_theme'],
             ['registerIcons', 'init'],
             ['registerPostMeta', 'init'],

@@ -81,6 +81,7 @@ class Install extends AbstractBaseCommand
     }
 
     /**
+     * Delete the token and switch to the user it was made for.
      * A token is good for one call: a failed deletion means another call got there first.
      */
     protected function claimToken(): bool
@@ -98,6 +99,7 @@ class Install extends AbstractBaseCommand
     }
 
     /**
+     * Download and install the premium package.
      * Downloaded here because the upgrader loses the HTTP status of a failed download.
      */
     protected function install(): bool
@@ -116,7 +118,7 @@ class Install extends AbstractBaseCommand
             }
             return $this->refuseInstall($file->get_error_message());
         }
-        // hooked by admin-filters.php over admin-ajax; removing it because it prints into the JSON body
+        // remove it because it prints into the JSON body
         remove_action('upgrader_process_complete', ['Language_Pack_Upgrader', 'async_upgrade'], 20);
         $skin = new \WP_Ajax_Upgrader_Skin();
         $upgrader = new \Plugin_Upgrader($skin);
@@ -152,7 +154,7 @@ class Install extends AbstractBaseCommand
     protected function package(): string
     {
         $server = glsr(LicenseServer::class);
-        $version = $server->version(Authorize::ADDON_ID, true); // ask now: this package is about to be installed
+        $version = $server->version(Authorize::ADDON_ID, true); // skip the cached answer
         $host = strtolower((string) wp_parse_url($version['package'], \PHP_URL_HOST));
         if ('' !== $host && $host === strtolower((string) wp_parse_url($server->url(Authorize::ADDON_ID), \PHP_URL_HOST))) {
             return $version['package'];
@@ -185,6 +187,7 @@ class Install extends AbstractBaseCommand
     }
 
     /**
+     * Run the callback and discard its output.
      * WP_Upgrader_Skin::error() can leave an output buffer open.
      *
      * @return mixed

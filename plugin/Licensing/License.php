@@ -51,9 +51,9 @@ class License
             return $this->status;
         }
         $status = new Status();
-        $status->premium = $isInstalled; // an installed and registered premium plugin counts as premium
+        $status->premium = $isInstalled; // a registered premium plugin counts as premium
         if (!$isInstalled && !empty(glsr_get_option('licenses.site-reviews-premium'))) {
-            // The key that the License Key row saved before premium was installed.
+            // the key saved before premium was installed
             $licensed['site-reviews-premium'] = ['name' => 'site-reviews-premium'];
         }
         foreach ($licensed as $addonId => $addon) {
@@ -93,7 +93,7 @@ class License
     }
 
     /**
-     * Look through the saved keys of the addons that are not licensed here.
+     * Check the saved keys of unregistered addons for one that includes premium.
      *
      * @param string[] $checked the addon ids the licensed loop has already checked
      */

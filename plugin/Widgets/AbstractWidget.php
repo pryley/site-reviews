@@ -44,13 +44,13 @@ abstract class AbstractWidget extends \WP_Widget
             'style' => 'margin:1em 0;',
             'text' => glsr(WidgetBuilder::class)->p($notice),
         ]);
-        $config = wp_parse_args($this->widgetConfig(), [ // prepend
+        $config = wp_parse_args($this->widgetConfig(), [ // the first field of every widget
             'title' => [
                 'label' => _x('Widget Title', 'admin-text', 'site-reviews'),
                 'type' => 'text',
             ],
         ]);
-        $config = array_merge($config, [ // append
+        $config = array_merge($config, [ // the last fields of every widget
             'id' => [
                 'description' => esc_html_x('This should be a unique value.', 'admin-text', 'site-reviews'),
                 'label' => esc_html_x('Custom ID', 'admin-text', 'site-reviews'),
@@ -136,8 +136,7 @@ abstract class AbstractWidget extends \WP_Widget
     abstract protected function widgetConfig(): array;
 
     /**
-     * The widget title is not a shortcode argument so it is taken from the
-     * saved widget instance instead of the normalized shortcode args.
+     * The title of the saved widget instance.
      */
     protected function widgetTitle(array $instance): string
     {

@@ -58,7 +58,7 @@ class Helper
     public static function filterInputArray(string $key): array
     {
         $variable = filter_input(\INPUT_POST, $key, \FILTER_DEFAULT, \FILTER_REQUIRE_ARRAY);
-        // filter_input() cannot see values that code added to $_POST.
+        // filter_input() doesn't see values added to $_POST
         if (empty($variable) && !empty($_POST[$key]) && is_array($_POST[$key])) {
             $variable = $_POST[$key];
         }
@@ -202,7 +202,7 @@ class Helper
      */
     public static function input(int $type, string $key, int $filter = \FILTER_DEFAULT)
     {
-        // filter_input() cannot see values that code added, or INPUT_SERVER on FastCGI (PHP #49184).
+        // filter_input() misses added values and INPUT_SERVER on FastCGI (PHP #49184)
         $fallback = match ($type) {
             \INPUT_GET => $_GET,
             \INPUT_POST => $_POST,
@@ -290,8 +290,6 @@ class Helper
 
     public static function isLocalServer(): bool
     {
-        // input() falls back to $_SERVER for the FastCGI SAPIs that never
-        // populate the request table filter_input() reads (PHP #49184).
         $host = static::ifEmpty(static::input(\INPUT_SERVER, 'HTTP_HOST'), 'localhost');
         $ipAddress = static::ifEmpty(static::input(\INPUT_SERVER, 'SERVER_ADDR'), '::1');
         $result = false;

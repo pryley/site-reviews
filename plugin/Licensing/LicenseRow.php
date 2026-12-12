@@ -12,10 +12,10 @@ class LicenseRow
     public const ADDON_ID = 'site-reviews-premium';
     public const PLUGIN_FILE = 'site-reviews-premium/site-reviews-premium.php';
 
-    public const STATE_INACTIVE = 1; // no key, or an invalid saved key
-    public const STATE_ACTIVE = 2; // a valid key, premium not on disk
-    public const STATE_ON_DISK = 3; // a valid key, premium on disk and inactive
-    public const STATE_INSTALLED = 4; // a valid key, premium registered
+    public const STATE_INACTIVE = 1; // no key or an invalid saved key
+    public const STATE_ACTIVE = 2; // a valid key without premium on disk
+    public const STATE_ON_DISK = 3; // a valid key with premium on disk but inactive
+    public const STATE_INSTALLED = 4; // a valid key with premium registered
 
     protected ?Check $check = null;
     protected string $checkedKey = '';
@@ -99,6 +99,7 @@ class LicenseRow
     }
 
     /**
+     * The License Key field.
      * Readonly while the key is active so the settings form submits it.
      */
     public function keyField(): SettingField
@@ -168,7 +169,7 @@ class LicenseRow
                 _x('Your license is active. Download Site Reviews Premium from %s and upload it on the Plugins screen.', 'admin-text', 'site-reviews'),
                 glsr_premium_link('account', _x('your account', 'admin-text', 'site-reviews'))
             ), $replaces), 'info'),
-            'unreachable' => fn () => $this->text(''), // nothing is known: the message under the field says so
+            'unreachable' => fn () => $this->text(''), // the message under the field says so
             'unlicensed' => fn () => $this->text(_x('Site Reviews Premium is not receiving updates because it has no valid license key. Verify your license key to receive updates again.', 'admin-text', 'site-reviews'), 'warning'),
             'refused' => fn () => $this->text($sentence(
                 _x('Site Reviews Premium cannot be installed until a valid license key is verified.', 'admin-text', 'site-reviews'),
@@ -308,7 +309,7 @@ class LicenseRow
         if (null !== $check) {
             return 'refused';
         }
-        if ('' !== $this->key()) { // the flagged key's addon is licensed but not registered (version-gated)
+        if ('' !== $this->key()) { // the key's addon is licensed but not registered
             return empty($addons) ? 'flagged' : 'flagged-addons';
         }
         return empty($addons) ? 'upsell' : 'upsell-addons';

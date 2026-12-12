@@ -42,7 +42,7 @@ class TemplateTagsArgsDefaults extends AbstractDefaults
     }
 
     /**
-     * The values restricted to the defaults, a passed list of tags in place of its default.
+     * The values restricted to the defaults with a passed list of tags replacing its default.
      */
     protected function restrict(array $values = []): array
     {

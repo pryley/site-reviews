@@ -77,7 +77,7 @@ class Review extends Arguments
      */
     public function __construct($values = [], bool $init = true)
     {
-        $args = glsr(ReviewDefaults::class)->restrict( // maps ID to rating_id, then review_id to ID
+        $args = glsr(ReviewDefaults::class)->restrict( // maps ID to rating_id then review_id to ID
             glsr()->args($values)->toArray()
         );
         parent::__construct($args);
@@ -264,7 +264,7 @@ class Review extends Arguments
     #[\ReturnTypeWillChange]
     public function offsetSet($key, $value): void
     {
-        // This class is read-only, except for custom fields
+        // only custom fields can be set
         if ('custom' === $key) {
             $value = Arr::consolidate($value);
             $value = Arr::prefixKeys($value, '_custom_');
@@ -281,7 +281,7 @@ class Review extends Arguments
     #[\ReturnTypeWillChange]
     public function offsetUnset($key): void
     {
-        // This class is read-only
+        // the class is read-only
     }
 
     /**

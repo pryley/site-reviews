@@ -35,7 +35,7 @@ class Verify extends AbstractCommand
             $this->refuse('license_missing', _x('Please enter your license key.', 'admin-text', 'site-reviews'), [], 400, 'warning');
             return;
         }
-        // A person asked: ask the server now.
+        // skip the cached answer
         $this->check = glsr(LicenseServer::class)->check(static::ADDON_ID, $this->license, true);
         $method = Helper::buildMethodName('onStatus', $this->check->verdict->value);
         if (!method_exists($this, $method)) {
@@ -113,10 +113,10 @@ class Verify extends AbstractCommand
             $this->onStatusExhausted();
             return;
         }
-        // The activation answer lacks the connect URL and the premium flag
+        // the activation has no connect URL or premium flag
         $this->check = new Check(array_replace($this->check->toArray(), $activation->toArray(), ['license' => 'valid']));
         $this->save();
-        glsr(LicenseRow::class)->flush(); // the cached check still says the site is inactive
+        glsr(LicenseRow::class)->flush(); // the cached check says the site is inactive
         $this->connect();
     }
 

@@ -77,7 +77,7 @@ trait Container
     public function singleton(string $abstract, $concrete = null): void
     {
         if (isset($this->bindings[$abstract]['shared']) && $this->bindings[$abstract]['shared']) {
-            return; // Singleton already exists
+            return; // the singleton already exists
         }
         $this->bind($abstract, $concrete, true);
     }
@@ -100,7 +100,7 @@ trait Container
             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
         }
         if (!$reflector->isInstantiable()) {
-            $this->throwNotInstantiable($concrete); // not an instantiable class
+            $this->throwNotInstantiable($concrete);
         }
         $this->buildStack[] = $concrete;
         if (is_null($constructor = $reflector->getConstructor())) {
@@ -108,13 +108,13 @@ trait Container
             return new $concrete(); // class has no __construct
         }
         try {
-            $instances = $this->resolveDependencies($constructor->getParameters()); // resolve class dependencies
+            $instances = $this->resolveDependencies($constructor->getParameters());
         } catch (BindingResolutionException $e) {
             array_pop($this->buildStack);
             throw $e;
         }
         array_pop($this->buildStack);
-        return $reflector->newInstanceArgs($instances); // return a new class
+        return $reflector->newInstanceArgs($instances);
     }
 
     protected function dropStaleInstances(string $abstract): void
@@ -123,6 +123,7 @@ trait Container
     }
 
     /**
+     * The type of a constructor parameter.
      * The plugin's constructor dependencies are always single named classes,
      * never union or intersection types.
      *
@@ -189,8 +190,7 @@ trait Container
             return $this->instances[$abstract]; // return an existing singleton
         }
         $this->with[] = $parameters;
-        // getConcrete() answers a Closure (bind() wraps every concrete in one)
-        // or the abstract itself; construct() builds either
+        // getConcrete() returns a Closure or the abstract
         $object = $this->construct($this->getConcrete($abstract));
         if ($this->isShared($abstract) && empty($parameters)) {
             $this->instances[$abstract] = $object; // store as a singleton

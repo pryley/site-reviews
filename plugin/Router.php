@@ -172,13 +172,9 @@ class Router implements ControllerContract
         return false !== has_action(glsr()->id."/{$hook}");
     }
 
-    /**
-     * If the request is for the REST API.
-     */
     protected function isRestRequest(): bool
     {
-        // We can't use wp_is_serving_rest_request() here because REST_REQUEST
-        // is not defined before parse_request and the route runs on init.
+        // REST_REQUEST is not defined on init
         if (!empty(filter_input(\INPUT_GET, 'rest_route'))) {
             return true; // the REST URL of plain permalinks
         }

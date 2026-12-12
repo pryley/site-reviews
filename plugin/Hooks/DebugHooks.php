@@ -8,7 +8,7 @@ class DebugHooks extends AbstractHooks
 {
     public function run(): void
     {
-        // each runs after the script that it follows has been enqueued
+        // each runs after the script it follows
         $this->hook(DebugController::class, [
             ['enqueueAdminScript', 'admin_enqueue_scripts', 20],
             ['enqueueCanvasScript', 'enqueue_block_assets', 999],

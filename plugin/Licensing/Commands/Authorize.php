@@ -47,7 +47,7 @@ class Authorize extends AbstractCommand
         if (!$this->checkConnectUrl($this->check->connectUrl)) {
             return;
         }
-        // Ask now: the store is about to install this version.
+        // skip the cached answer
         if (!$this->checkVersions(glsr(LicenseServer::class)->version(static::ADDON_ID, true))) {
             return;
         }
@@ -106,6 +106,7 @@ class Authorize extends AbstractCommand
     }
 
     /**
+     * Refuse a site with REST or admin URLs on another host than the licence URL.
      * The store only posts to the licence URL's host or a subdomain of it.
      */
     protected function checkAddresses(): bool
@@ -139,6 +140,7 @@ class Authorize extends AbstractCommand
     }
 
     /**
+     * Refuse a site that needs FTP credentials to install a plugin.
      * The store cannot ask for FTP credentials.
      */
     protected function checkFilesystem(): bool
@@ -182,7 +184,7 @@ class Authorize extends AbstractCommand
     }
 
     /**
-     * The same host or a subdomain of it.
+     * If the other host is the host or a subdomain of it.
      */
     protected function isSameHost(string $host, string $other): bool
     {

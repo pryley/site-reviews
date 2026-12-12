@@ -24,7 +24,7 @@ class Database
     }
 
     /**
-     * Use this before bulk insert (see: $this->finishTransaction()).
+     * Start a transaction for a bulk insert (see: $this->finishTransaction()).
      */
     public function beginTransaction(string $table): void
     {
@@ -65,7 +65,7 @@ class Database
     }
 
     /**
-     * Query result as string, or null on failure.
+     * Query result as string or null on failure.
      */
     public function dbGetVar(string $sql): ?string
     {
@@ -133,7 +133,7 @@ class Database
     }
 
     /**
-     * Use this after bulk insert (see: $this->beginTransaction()).
+     * Commit the transaction of a bulk insert (see: $this->beginTransaction()).
      */
     public function finishTransaction(string $table): void
     {
@@ -324,8 +324,9 @@ class Database
     public function version(): string
     {
         $dbVersion = Cast::toString(get_option(glsr()->prefix.'db_version'));
-        if (version_compare($dbVersion, Application::DB_VERSION, '>')) { // version should never be higher than plugin database version
-            update_option(glsr()->prefix.'db_version', '1.0'); // setting it to a low version will trigger the plugin migration
+        // the version should never be higher than Application::DB_VERSION
+        if (version_compare($dbVersion, Application::DB_VERSION, '>')) {
+            update_option(glsr()->prefix.'db_version', '1.0'); // triggers the plugin migration
             $dbVersion = '1.0';
         }
         return $dbVersion;
