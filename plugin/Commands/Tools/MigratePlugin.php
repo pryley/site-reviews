@@ -30,7 +30,7 @@ class MigratePlugin extends AbstractCommand
         }
         glsr(Queue::class)->cancelAll('queue/migration');
         $link = glsr(Builder::class)->a([
-            'href' => esc_url(wp_get_referer() ?: glsr_admin_url('tools', 'general')), // the page the request came from, else Tools > General
+            'href' => esc_url(wp_get_referer() ?: glsr_admin_url('tools', 'general')),
             'text' => _x('reload', '(admin-text) e.g. please reload the page', 'site-reviews'),
         ]);
         if ($this->runAll) {

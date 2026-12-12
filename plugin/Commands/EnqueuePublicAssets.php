@@ -119,7 +119,7 @@ class EnqueuePublicAssets extends AbstractCommand
         wp_register_script(glsr()->id, glsr()->url(sprintf('assets/scripts/%s.js', glsr()->id)), $dependencies, glsr()->version, $args);
         wp_enqueue_script(glsr()->id);
         wp_add_inline_script(glsr()->id, $this->inlineScript(), 'before');
-        // dynamic: in the import map, fetched when a root names the module
+        // only load a module when the page needs it
         $modules = array_map(fn ($id) => ['id' => $id, 'import' => 'dynamic'], $this->registerModules());
         wp_scripts()->add_data(glsr()->id, 'module_dependencies', $modules);
         $compat = glsr(CompatScript::class);

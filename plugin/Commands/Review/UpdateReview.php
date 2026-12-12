@@ -72,7 +72,7 @@ class UpdateReview extends AbstractCommand implements \ArrayAccess
     }
 
     /**
-     * Validate a request that was not submitted from a form, as glsr_update_review() does.
+     * Validate a request that was not submitted from a form as glsr_update_review() does.
      */
     public function validateRequest(): bool
     {

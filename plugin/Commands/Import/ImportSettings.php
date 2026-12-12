@@ -59,10 +59,10 @@ class ImportSettings extends AbstractCommand
             ));
             return false;
         }
-        if (isset($data['version'])) { // don't import version
+        if (isset($data['version'])) {
             $data['version'] = glsr(OptionManager::class)->get('version');
         }
-        if (isset($data['version_upgraded_from'])) { // don't import version_upgraded_from
+        if (isset($data['version_upgraded_from'])) {
             $data['version_upgraded_from'] = glsr(OptionManager::class)->get('version_upgraded_from');
         }
         $normalized = glsr(OptionNormalizer::class)->normalize($data);

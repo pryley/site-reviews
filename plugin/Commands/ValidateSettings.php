@@ -92,9 +92,6 @@ class ValidateSettings extends AbstractCommand
         return Arr::consolidate(Arr::get($this->input, $section));
     }
 
-    /**
-     * Sanitize every setting.
-     */
     protected function sanitizeSettings(): void
     {
         $strings = $this->input('settings.strings');
