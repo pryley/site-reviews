@@ -8,11 +8,6 @@ use GeminiLabs\SiteReviews\Modules\Honeypot;
 
 class CustomFieldsDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be guarded.
-     *
-     * @var string[]
-     */
     public array $guarded = [
         '_action',
         '_ajax_request',
@@ -69,9 +64,6 @@ class CustomFieldsDefaults extends AbstractDefaults
         );
     }
 
-    /**
-     * Normalize provided values, this always runs first.
-     */
     protected function normalize(array $values = []): array
     {
         $additionalFieldKeys = array_keys(glsr(AdditionalFieldsDefaults::class)->call('defaults'));

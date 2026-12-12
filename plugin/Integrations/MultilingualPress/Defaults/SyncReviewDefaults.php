@@ -7,10 +7,6 @@ use GeminiLabs\SiteReviews\Defaults\UpdateReviewDefaults;
 
 class SyncReviewDefaults extends UpdateReviewDefaults
 {
-    /**
-     * The values that should be guarded.
-     * @var string[]
-     */
     public array $guarded = [
         'assigned_posts',
         'assigned_terms',
@@ -31,18 +27,10 @@ class SyncReviewDefaults extends UpdateReviewDefaults
         'url',
     ];
 
-    /**
-     * The keys that should be mapped to other keys.
-     * Keys are mapped before the values are normalized and sanitized.
-     * Note: Mapped keys should not be included in the defaults!
-     */
     public array $mapped = [
         'author' => 'name',
     ];
 
-    /**
-     * Normalize provided values, this always runs first.
-     */
     protected function normalize(array $values = []): array
     {
         $customKeys = array_keys(glsr(CustomFieldsDefaults::class)->call('merge', $values));

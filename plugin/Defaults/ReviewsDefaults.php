@@ -10,19 +10,11 @@ use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 class ReviewsDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'terms' => 'string',
         'verified' => 'string',
     ];
 
-    /**
-     * The values that should be constrained after sanitization is run.
-     * This is done after $casts and $sanitize.
-     */
     public array $enums = [
         'order' => ['asc', 'desc'],
         'orderby' => [
@@ -41,11 +33,6 @@ class ReviewsDefaults extends AbstractDefaults
         'verified' => ['0', 'false', '1', 'true'],
     ];
 
-    /**
-     * The keys that should be mapped to other keys.
-     * Keys are mapped before the values are normalized and sanitized.
-     * Note: Mapped keys should not be included in the defaults!
-     */
     public array $mapped = [
         'author' => 'user__in',
         'author_id' => 'user__in',
@@ -54,10 +41,6 @@ class ReviewsDefaults extends AbstractDefaults
         'include' => 'post__in',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'assigned_posts' => 'post-ids',
         'assigned_posts_types' => 'array-string',
@@ -112,9 +95,6 @@ class ReviewsDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         $values['assigned_posts'] = glsr(Multilingual::class)->getPostIdsForAllLanguages($values['assigned_posts']);
@@ -189,9 +169,6 @@ class ReviewsDefaults extends AbstractDefaults
         return $statuses[$value] ?? 1;
     }
 
-    /**
-     * Normalize provided values, this always runs first.
-     */
     protected function normalize(array $values = []): array
     {
         if ($postIds = Arr::getAs('array', $values, 'assigned_posts')) {

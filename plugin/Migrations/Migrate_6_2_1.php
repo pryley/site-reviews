@@ -12,9 +12,6 @@ use GeminiLabs\SiteReviews\Database\Tables\TableAssignedUsers;
 
 class Migrate_6_2_1 implements MigrateContract
 {
-    /**
-     * Run migration.
-     */
     public function run(): bool
     {
         $this->migrateDatabaseIndexes();

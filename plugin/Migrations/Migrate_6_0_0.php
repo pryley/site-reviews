@@ -12,9 +12,6 @@ use GeminiLabs\SiteReviews\Role;
 
 class Migrate_6_0_0 implements MigrateContract
 {
-    /**
-     * Run migration.
-     */
     public function run(): bool
     {
         $version = 4; // remove settings from versions older than v5

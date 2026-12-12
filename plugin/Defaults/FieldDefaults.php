@@ -4,10 +4,6 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 class FieldDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'checked' => 'bool',
         'multiple' => 'bool',
@@ -16,10 +12,6 @@ class FieldDefaults extends AbstractDefaults
         'text' => 'string',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'after' => 'text-html:a,br,code,span',
         'class' => 'attr-class',

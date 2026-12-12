@@ -6,19 +6,11 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 
 class AdditionalFieldsDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'verified' => 'bool',
         'verified_requested' => 'bool',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'geolocation' => 'array-consolidate',
         'response' => 'text-html:a',

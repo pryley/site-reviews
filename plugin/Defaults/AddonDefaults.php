@@ -4,18 +4,10 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 class AddonDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'beta' => 'bool',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'description' => 'text',
         'id' => 'id',
@@ -42,9 +34,6 @@ class AddonDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         if (!empty($values['link_text'])) {

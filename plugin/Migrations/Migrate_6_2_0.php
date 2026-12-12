@@ -8,9 +8,6 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 
 class Migrate_6_2_0 implements MigrateContract
 {
-    /**
-     * Run migration.
-     */
     public function run(): bool
     {
         $this->migrateAddonWoocommerce();

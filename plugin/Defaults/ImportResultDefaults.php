@@ -6,10 +6,6 @@ use GeminiLabs\SiteReviews\Defaults\AbstractDefaults as Defaults;
 
 class ImportResultDefaults extends Defaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'attachments' => 'int',
         'duplicates' => 'int',
@@ -18,10 +14,6 @@ class ImportResultDefaults extends Defaults
         'skipped' => 'int',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'message' => 'text',
     ];

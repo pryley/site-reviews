@@ -4,10 +4,6 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 class SqlClauseDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'clauses' => 'array',
         'replace' => 'bool',
@@ -21,9 +17,6 @@ class SqlClauseDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         $clauses = array_map('trim', array_filter($values['clauses'], 'is_string'));

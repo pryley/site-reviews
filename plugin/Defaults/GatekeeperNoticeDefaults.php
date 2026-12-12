@@ -4,10 +4,6 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 class GatekeeperNoticeDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'error' => 'text',
         'name' => 'text',

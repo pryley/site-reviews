@@ -19,9 +19,6 @@ class MigrateSidebars implements MigrateContract
         $this->limit = 250;
     }
 
-    /**
-     * Run migration.
-     */
     public function run(): bool
     {
         $this->migrateSidebarWidgets();

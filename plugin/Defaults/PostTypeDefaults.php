@@ -37,9 +37,6 @@ class PostTypeDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         if (!function_exists('wp_is_valid_icon_name')) { // @compat WP v7.1

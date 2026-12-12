@@ -133,9 +133,7 @@ abstract class AbstractTable
     abstract public function removeInvalidRows(): void;
 
     /**
-     * WordPress codex says there must be two spaces between PRIMARY KEY and the key definition.
-     *
-     * @see https://codex.wordpress.org/Creating_Tables_with_Plugins
+     * The CREATE TABLE statement.
      */
     abstract public function structure(): string;
 

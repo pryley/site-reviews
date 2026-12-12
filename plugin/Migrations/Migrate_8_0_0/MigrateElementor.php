@@ -19,9 +19,6 @@ class MigrateElementor implements MigrateContract
         'spacing' => 'style_row_gap',
     ];
 
-    /**
-     * Run migration.
-     */
     public function run(): bool
     {
         if (!class_exists('Elementor\Plugin')) {
