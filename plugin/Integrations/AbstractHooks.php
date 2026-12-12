@@ -28,8 +28,7 @@ abstract class AbstractHooks extends AbstractBaseHooks
     }
 
     /**
-     * Integrations are hooked on "plugins_loaded" (before "init") so the notice
-     * cannot be translated here.
+     * Add a notice that the integrated plugin needs an update.
      */
     protected function notify(string $name): void
     {

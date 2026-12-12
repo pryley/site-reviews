@@ -29,8 +29,7 @@ class TriggerEvent extends AbstractCommand
             'event' => $trigger,
             'user_id' => $userId,
         ];
-        // Upstream declares gamipress_trigger_event() with no parameters and
-        // reads func_get_args() instead, so the stubbed signature takes none.
+        // gamipress_trigger_event() reads func_get_args()
         gamipress_trigger_event(wp_parse_args($event, $this->event)); // @phpstan-ignore arguments.count
     }
 

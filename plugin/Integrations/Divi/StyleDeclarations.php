@@ -42,15 +42,12 @@ class StyleDeclarations
             ]);
             // custom icon disabled
             if ('off' === ($args['attrValue']['enable'] ?? '')) {
-                // $declarations->add('margin-right', '-1em');
                 return Cast::toString($declarations->value());
             }
             $icon = $args['attrValue']['icon'] ?? [];
             $placement = $icon['placement'] ?? '';
 
             $declarations->add('line-height', '1');
-            // $declarations->add('top', 'auto');
-            // $declarations->add('transform', 'none');
 
             if (empty($icon['settings'])) {
                 // has default icon

@@ -38,7 +38,7 @@ trait ElementTrait
     {
         return [
             'backgroundColor' => '',
-            'label' => ' ', // empty because we use this to display an icon
+            'label' => ' ', // a space because we show an icon
             'textColor' => '',
         ];
     }
@@ -49,9 +49,6 @@ trait ElementTrait
             'onMountedElement' => [[
                 'script' => 'GLSR_init();',
             ]],
-            // 'onPropertyChange' => [[
-            //     'script' => 'GLSR_init();',
-            // ]],
         ];
     }
 
@@ -140,7 +137,6 @@ trait ElementTrait
     {
         return [
             'content',
-            // 'design',
         ];
     }
 

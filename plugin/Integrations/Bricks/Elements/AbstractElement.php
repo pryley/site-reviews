@@ -223,7 +223,6 @@ abstract class AbstractElement extends \Bricks\Element
             return;
         }
         $control = [
-            // 'small' => true,
             'type' => 'slider',
             'units' => false,
         ];

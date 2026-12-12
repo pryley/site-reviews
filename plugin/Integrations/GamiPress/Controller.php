@@ -193,7 +193,7 @@ class Controller extends AbstractController
     }
 
     /**
-     * These triggers use the post selector in the ui.
+     * Add the triggers that use the post selector.
      *
      * @filter gamipress_specific_activity_triggers
      */
@@ -272,8 +272,6 @@ class Controller extends AbstractController
     }
 
     /**
-     * Using PHP_EOL fixes inline-block layout with the other gamipress fields.
-     *
      * @param int $requirementId
      * @param int $postId
      *
@@ -288,6 +286,7 @@ class Controller extends AbstractController
             $name = glsr(Sanitizer::class)->sanitizeUserName($user);
             $options[$user->ID] = sprintf('%s (#%d)', $name, $user->ID);
         }
+        // PHP_EOL keeps the space between GamiPress's fields
         echo \PHP_EOL.glsr(Builder::class)->select([
             'class' => sprintf('%1$s %1$s-%2$s', $this->requirementKey('user_id'), $requirementId),
             'options' => $options,

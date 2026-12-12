@@ -40,7 +40,7 @@ class Controller extends AbstractController
     }
 
     /**
-     * This allows us to invoke a protected method.
+     * Call a protected method of WooRewards's ProductReview event.
      *
      * @return mixed
      */

@@ -37,9 +37,7 @@ class ExperimentsController implements ControllerContract
     }
 
     /**
-     * Answer faithfully, or leave the query to WordPress: this filter answers
-     * a query only when every query var has a faithful review-query
-     * translation. All other queries fall through to the comments table.
+     * Return reviews for a product comment query if every query var can be translated.
      *
      * @param mixed             $data
      * @param \WP_Comment_Query $query
@@ -68,7 +66,7 @@ class ExperimentsController implements ControllerContract
             if ($count) {
                 $result = $this->getReviewsCount($reviews);
             } elseif ($ids) {
-                // when "fields" is "ids", the comments_pre_query contract is an array of ints
+                // comments_pre_query expects int[] for "ids"
                 $result = wp_list_pluck($this->getReviews($reviews), 'comment_ID');
             } else {
                 $result = $this->getReviews($reviews);
@@ -79,9 +77,7 @@ class ExperimentsController implements ControllerContract
     }
 
     /**
-     * Only the comments table can answer identity-bound vars (comment IDs,
-     * hierarchy, comment meta such as the _review_order_id ledger). The other
-     * vars have no review-query equivalent yet.
+     * If every query var has a review query equivalent.
      */
     protected function canTranslateQuery(Arguments $args): bool
     {
@@ -171,7 +167,7 @@ class ExperimentsController implements ControllerContract
         foreach ($reviews as $review) {
             $comment = new \WP_Comment((object) [
                 'comment_agent' => '',
-                'comment_approved' => (string) (int) $review->is_approved, // '0'|'1', the WP convention
+                'comment_approved' => (string) (int) $review->is_approved, // '0' or '1'
                 'comment_author' => $review->name,
                 'comment_author_email' => $review->email,
                 'comment_author_IP' => $review->ip_address,
@@ -218,12 +214,12 @@ class ExperimentsController implements ControllerContract
     }
 
     /**
-     * An empty orderby means comment_date_gmt (the WP_Comment_Query default).
+     * The review query's orderby, null if the comment orderby has no equivalent.
      */
     protected function translatedOrderby(Arguments $args): ?string
     {
         $orderbys = [
-            '' => 'date_gmt',
+            '' => 'date_gmt', // the WP_Comment_Query default
             'comment_ID' => 'id',
             'comment_date' => 'date',
             'comment_date_gmt' => 'date_gmt',
@@ -240,12 +236,12 @@ class ExperimentsController implements ControllerContract
     }
 
     /**
-     * An empty status means all (the WP_Comment_Query default).
+     * The review query's status, null if the comment status has no equivalent.
      */
     protected function translatedStatus(Arguments $args): ?string
     {
         $statuses = [
-            '' => 'all',
+            '' => 'all', // the WP_Comment_Query default
             '0' => 'unapproved',
             '1' => 'approved',
             'all' => 'all',

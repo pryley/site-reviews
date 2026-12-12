@@ -31,12 +31,7 @@ abstract class AbstractWidget extends Widget_Base
     }
 
     /**
-     * Elementor throws a JS error when removing a widget from the page if it
-     * has a control with "id" as the name. To fix this, we transformed "id"
-     * to "shortcode_id" and "class" to "shortcode_class" (just in case).
-     *
-     * When the widget is displayed, we need to convert the setting keys back
-     * to their original names.
+     * The display settings with the "id" and "class" keys restored.
      *
      * @param string $settingKey
      *
@@ -45,8 +40,9 @@ abstract class AbstractWidget extends Widget_Base
     public function get_settings_for_display($settingKey = null)
     {
         $settings = parent::get_settings_for_display();
-        $settings['class'] = $settings['shortcode_class']; // because Elementor throws a JS error for these
-        $settings['id'] = $settings['shortcode_id']; // because Elementor throws a JS error for these
+        // Elementor throws a JS error for these keys
+        $settings['class'] = $settings['shortcode_class'];
+        $settings['id'] = $settings['shortcode_id'];
         $settings = glsr()->filterArray('elementor/display_settings', $settings, $this);
         if ($settingKey) {
             return Arr::get($settings, $settingKey);
@@ -177,15 +173,15 @@ abstract class AbstractWidget extends Widget_Base
                 continue; // controls must have a type
             }
             if (Controls_Manager::SELECT2 === $args['type'] && empty($args['options'])) {
-                continue; // skip select controls with empty options
+                continue;
             }
             if (in_array($args['type'], $groupTypes)) {
                 $this->add_group_control($args['type'], $args);
-                continue; // this is a grouped control
+                continue;
             }
-            if ($args['is_responsive'] ?? false) { // for responsive controls
+            if ($args['is_responsive'] ?? false) {
                 $this->add_responsive_control($controlId, $args);
-                continue; // this is a responsive control
+                continue;
             }
             $this->add_control($controlId, $args);
         }

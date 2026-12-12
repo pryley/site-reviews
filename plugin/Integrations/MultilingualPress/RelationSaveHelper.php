@@ -37,7 +37,7 @@ class RelationSaveHelper
     }
 
     /**
-     * Return true for a remote review without a rating row: a translation MultilingualPress has just created.
+     * If the remote review was just created by MultilingualPress.
      */
     public function isNewRemoteReview(): bool
     {
@@ -87,8 +87,6 @@ class RelationSaveHelper
      */
     public function syncAssignedTerms(): void
     {
-        // Not PostRelationSaveHelper::syncTaxonomyTerms(): it skips a taxonomy the current user cannot assign terms in.
-        // A visitor who submits a review can assign none.
         if (!$this->canSync()) {
             return;
         }
@@ -183,8 +181,7 @@ class RelationSaveHelper
         $review = $this->remoteReview();
         $originalSiteId = $this->maybeSwitchSite($this->context->remoteSiteId());
         if (!$review->isValid()) {
-            // If review details are not toggled on for editing,
-            // then we need to fetch the values from the source review.
+            // use the source values unless Edit Details is on
             if ('on' !== ($sourceData['is_editing_review'] ?? null)) {
                 $sourceReview = $this->sourceReview();
                 $metaboxConfig = (new MetaboxForm($sourceReview))->config();
@@ -236,7 +233,7 @@ class RelationSaveHelper
         if (!$this->canSync()) {
             return;
         }
-        // Not merged here as this runs on the remote site.
+        // this runs on the remote site
         $values = $data;
         unset($values['assigned_posts'], $values['assigned_users']);
         if ($force || $this->canSyncAssignment(AssignedPostsField::FIELD_COPY_ASSIGNED_POSTS)) {
@@ -335,7 +332,7 @@ class RelationSaveHelper
         $termIds = [];
         $originalSiteId = $this->maybeSwitchSite($remoteSiteId);
         foreach ($sourceTerms as $sourceTerm) {
-            // MultilingualPress relates terms by their term_taxonomy_id.
+            // MultilingualPress relates terms by term_taxonomy_id
             $remoteTermTaxonomyId = $this->contentRelations->contentIdForSite(
                 $sourceSiteId,
                 (int) $sourceTerm->term_taxonomy_id,

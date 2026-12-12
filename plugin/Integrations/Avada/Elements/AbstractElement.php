@@ -44,7 +44,7 @@ abstract class AbstractElement extends \Fusion_Element
     public static function registerElement(): void
     {
         $instance = new static();
-        // after init, when the shortcodes are registered
+        // wait for the shortcodes to be registered
         add_action('fusion_builder_wp_loaded', function () use ($instance) {
             if (!function_exists('fusion_builder_map')) {
                 return;

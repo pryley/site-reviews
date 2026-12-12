@@ -4,8 +4,6 @@ namespace GeminiLabs\SiteReviews\Integrations\Cache\Plugins;
 
 /**
  * @see https://flyingpress.com/
- *
- * FlyingPress is closed source, so there is no stub for phpstan; isActive() is the guard.
  */
 class FlyingPress extends AbstractPlugin
 {

@@ -165,10 +165,7 @@ class ProductController implements ControllerContract
     }
 
     /**
-     * An empty string makes the Product Details hide-empty pass drop the
-     * native reviews item; the plugin's reviews arrive through that block's
-     * compatibility layer (see filterProductTabs). The legacy structure
-     * routes through comments_template(), which filterCommentsTemplate owns.
+     * Remove the native reviews block from the Product Details block.
      *
      * @param string $blockContent
      * @param array  $parsedBlock
@@ -181,7 +178,8 @@ class ProductController implements ControllerContract
             return Cast::toString($blockContent);
         }
         if (apply_filters('woocommerce_disable_compatibility_layer', false)) {
-            return Cast::toString($blockContent); // without the compatibility layer, this block is the only reviews UI
+            // keep the block when it is the only reviews UI
+            return Cast::toString($blockContent);
         }
         return '';
     }
@@ -449,7 +447,7 @@ class ProductController implements ControllerContract
     }
 
     /**
-     * This updates the product_visibility rated-* categories.
+     * Update the product's ratings and its rated-* product_visibility terms.
      *
      * @action site-reviews/ratings/count/post
      */

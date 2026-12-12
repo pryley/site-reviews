@@ -7,12 +7,9 @@ namespace GeminiLabs\SiteReviews\Integrations\Cache\Plugins;
  */
 class Endurance extends AbstractPlugin
 {
-    /**
-     * The plugin can only purge everything.
-     */
     public function purge(array $postIds): void
     {
-        $this->purgeAll();
+        $this->purgeAll(); // Endurance can only purge everything
     }
 
     public function purgeAll(): void

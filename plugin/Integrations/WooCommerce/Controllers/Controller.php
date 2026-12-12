@@ -59,7 +59,7 @@ class Controller extends AbstractController
     {
         $path = 'settings.integrations.woocommerce.enabled';
         $isEnabling = 'yes' === Arr::get($input, $path)
-            && !glsr_get_option($path, false, 'bool'); // only a fresh enable attempt is gated; an enabled integration is never disabled here
+            && !glsr_get_option($path, false, 'bool');
         if ($isEnabling && !$this->gatekeeper()->allowsEnabling()) { // this renders any error notices
             $settings = Arr::set($settings, $path, 'no');
         }

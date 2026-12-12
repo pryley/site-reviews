@@ -100,7 +100,7 @@ class ImportProductReviews extends AbstractCommand
      */
     public function reviews(): array
     {
-        $reviewIds = $this->reviewIds() ?: [0]; // if there are no comment IDs, default to 0
+        $reviewIds = $this->reviewIds() ?: [0]; // IN () can't be empty
         $query = glsr(Query::class);
         $sql = $query->sql("
             SELECT 

@@ -30,7 +30,7 @@ class WidgetRatingFilter extends \WC_Widget_Rating_Filter
                 'filters' => $filters,
             ]);
             $this->widget_end($args);
-            echo ob_get_clean(); // WPCS: XSS ok.
+            echo ob_get_clean();
         }
     }
 

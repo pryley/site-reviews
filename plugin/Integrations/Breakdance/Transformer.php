@@ -156,7 +156,7 @@ class Transformer extends \ArrayObject
     }
 
     /**
-     * @return array[] Each array has a "path" and "control" key
+     * @return array<string, array{control: array, path: string}>
      */
     protected function processConfig(array $config): array
     {
