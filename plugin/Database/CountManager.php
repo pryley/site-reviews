@@ -113,6 +113,7 @@ class CountManager
     }
 
     /**
+     * Delete the cached meta of the IDs.
      * The rows are written with raw SQL which leaves WordPress's metadata cache
      * holding the old counts. The meta cache groups are persistent, so on a site
      * with an external object cache the stale counts would outlive the request
@@ -130,9 +131,7 @@ class CountManager
     }
 
     /**
-     * The IDs that currently hold a rating meta value. They are needed before the rows
-     * are deleted: an ID that loses its last review no longer appears in the values
-     * being inserted, but its cached meta is just as stale.
+     * The IDs that have a rating meta value.
      *
      * @return int[]
      */

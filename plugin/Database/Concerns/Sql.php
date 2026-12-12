@@ -9,7 +9,7 @@ use GeminiLabs\SiteReviews\Helpers\Str;
 
 trait Sql
 {
-    public array $args = []; // clauses() iterates this before setArgs() is necessarily called
+    public array $args = []; // clauses() can read this before setArgs()
     public \wpdb $db;
 
     protected array $joinStatements = [
@@ -116,11 +116,7 @@ trait Sql
     public function sqlOrderBy(): string
     {
         $values = [
-            // An unseeded RAND() re-randomizes on every request, so
-            // paginated random results overlap and skip across pages.
-            // Seeding per hour keeps the ordering stable within the
-            // hour (page N always agrees with page 1) while still
-            // rotating the "random" order over time.
+            // seed RAND() by the hour so pages don't repeat reviews
             'random' => $this->db->prepare('RAND(%d)', (int) floor(time() / \HOUR_IN_SECONDS)),
         ];
         $order = $this->args['order'];
@@ -280,7 +276,7 @@ trait Sql
         }
         if (is_array($value)) {
             $value = implode(',', Arr::uniqueInt($value));
-            return sprintf($clause, $value); // this clause uses IN(%s) so we need to bypass db->prepare
+            return sprintf($clause, $value); // db->prepare would quote the IN(%s) list
         }
         return $this->db->prepare($clause, $value);
     }

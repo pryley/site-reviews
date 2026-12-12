@@ -168,7 +168,7 @@ class MigrateSidebars implements MigrateContract
     {
         array_walk($sidebars, function (&$widgets) {
             if (!is_array($widgets)) {
-                return; // WordPress keeps array_version in this option, beside the sidebars
+                return; // skip array_version
             }
             array_walk($widgets, function (&$widget) {
                 if (str_starts_with($widget, glsr()->id.'_')) {

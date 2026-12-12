@@ -36,7 +36,7 @@ class RatingManager
     }
 
     /**
-     * Combine ratings grouped by type into a single rating array.
+     * Combine the ratings grouped by type into one rating array.
      */
     protected function reduce(array $ratings, array $args = []): array
     {

@@ -67,7 +67,7 @@ class Cache
         krsort($versions, \SORT_NATURAL);
         $versionKeys = array_keys($versions);
         $versions = array_slice($versionKeys, 0, 10);
-        // Ensure the latest version from the previous major release is included
+        // include the latest version of the previous major
         $prevMajor = Cast::toInt(glsr()->version('major')) - 1;
         $prevMajorVersions = preg_grep("/^{$prevMajor}\./", $versionKeys);
         $latestPrevMajor = reset($prevMajorVersions); // already sorted desc
@@ -95,7 +95,7 @@ class Cache
         if (false === ($data = get_transient(glsr()->prefix.'system_info'))) {
             $callback = fn ($translation, $single) => $single;
             add_filter('gettext_default', $callback, 10, 2);
-            try { // prevent badly made migration plugins from breaking Site Reviews...
+            try { // catch errors from badly made migration plugins
                 $data = \WP_Debug_Data::debug_data(); // get the WordPress debug data in English
                 set_transient(glsr()->prefix.'system_info', $data, 12 * \HOUR_IN_SECONDS);
             } catch (\TypeError $error) {

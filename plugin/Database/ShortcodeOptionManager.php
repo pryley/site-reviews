@@ -13,10 +13,10 @@ use GeminiLabs\SiteReviews\Helpers\Str;
 class ShortcodeOptionManager
 {
     /**
-     * The parameter passed to the called method can be either a shortcode tag,
-     * an instantiated shortcode class, or an array with key/values found in
-     * ShortcodeApiFetchDefaults::class
-     * 
+     * The options for the shortcode setting named by the method.
+     *
+     * @param array{0?: ShortcodeContract|array|string} $arguments a shortcode, its tag or ShortcodeApiFetchDefaults values
+     *
      * @return array
      */
     public function __call(string $name, array $arguments)
