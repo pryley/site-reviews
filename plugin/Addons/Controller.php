@@ -93,7 +93,7 @@ abstract class Controller extends AbstractController
         $app = $this->app();
         $isPremium = $app instanceof Addon && ($app->isHost() || null !== $app->hostedBy());
         $notice = $isPremium
-            ? '' // the Premium tab shows one notice for all its sections
+            ? '' // the Premium tab shows one notice
             : glsr()->build('views/partials/addons/support-notice', [
                 'addon_id' => $this->app()->id,
             ]);
@@ -277,10 +277,7 @@ abstract class Controller extends AbstractController
     }
 
     /**
-     * Merges the addon's settings config into the shared settings form,
-     * remounting keys at the addon's composed-view path. A depends_on key
-     * names a setting and is mounted the same way, so a config can be written
-     * entirely in short keys and stay correct in both shapes.
+     * Add the addon's settings to the settings form under the addon's settings path.
      *
      * @filter site-reviews/settings
      */
@@ -292,8 +289,8 @@ abstract class Controller extends AbstractController
         $mount = function (string $key) use ($standalone, $prefix): string {
             if (str_starts_with($key, 'settings.addons.')) {
                 return str_starts_with($key, $standalone)
-                    ? $prefix.substr($key, strlen($standalone)) // this addon's own standalone-era spelling
-                    : $key; // another addon's, already qualified
+                    ? $prefix.substr($key, strlen($standalone)) // the addon's standalone path
+                    : $key; // the path of another addon
             }
             return $prefix.Str::removePrefix($key, 'settings.');
         };
@@ -367,7 +364,7 @@ abstract class Controller extends AbstractController
                 update_option($key, $stripped, true); // not addon settings so strip version keys
                 return;
             }
-            delete_option($key); // only version keys, no settings
+            delete_option($key); // only version keys
             $stored = false;
         }
         if (false !== $stored) {
@@ -390,7 +387,8 @@ abstract class Controller extends AbstractController
         $option = glsr()->prefix."activated_{$this->app()->id}";
         if (empty(get_option($option))) {
             update_option($option, true);
-            add_option($this->versionOption(), $this->app()->version, '', true); // This is a fresh install
+            // this is a fresh install
+            add_option($this->versionOption(), $this->app()->version, '', true);
             if ($this->app()->post_type) {
                 glsr(Role::class)->reset($this->filterRoles([
                     'administrator' => [],
