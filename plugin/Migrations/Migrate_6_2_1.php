@@ -20,7 +20,7 @@ class Migrate_6_2_1 implements MigrateContract
     }
 
     /**
-     * Fixes the PRIMARY indexes of the assigned tables.
+     * Fix the PRIMARY indexes of the assigned tables.
      * The method used in the 6_0_0 migration did not work with MariaDB.
      */
     protected function migrateDatabaseIndexes(): void
@@ -41,34 +41,26 @@ class Migrate_6_2_1 implements MigrateContract
                 WHERE CONSTRAINT_SCHEMA = '{$table->database}' AND TABLE_NAME = '{$table->tablename}'
             ");
             if (!in_array('PRIMARY', $constraints)) {
-                // 1. Drop the foreign constraints. This is only done when the primary key
-                //    is about to be rebuilt, because that is the only reason to do it: the
-                //    unique index below cannot be dropped while a foreign key is using it.
-                //    Dropping and re-adding them on a table that needs no repair is a full
-                //    rebuild of every constraint for nothing, and ADD CONSTRAINT validates
-                //    the whole table.
+                // a foreign key stops the unique index from being dropped
                 $table->dropForeignConstraints();
-                // 2. Drop unique index
                 $uniqueIndex = sprintf('%s%s_rating_id_%s_unique', glsr()->prefix, $table->name, $columnName);
                 if (in_array($uniqueIndex, $constraints)) {
                     glsr(Database::class)->dbQuery("
                         ALTER TABLE {$table->tablename} DROP INDEX {$uniqueIndex}
                     ");
                 }
-                // 3. Add primary key (replaces the unique index)
+                // the primary key replaces the unique index
                 glsr(Database::class)->dbQuery("
                     ALTER TABLE {$table->tablename} ADD PRIMARY KEY (rating_id,{$columnName})
                 ");
             }
-            // 4. Add the foreign constraints. Unconditional, and stays that way: each one
-            //    is guarded by foreignConstraintExists(), so this adds back the ones just
-            //    dropped, and back-fills any that an older install never got.
+            // also adds the constraints that an older install is missing
             $table->addForeignConstraints();
         }
     }
 
     /**
-     * Removes duplicate custom field values (keeps the last duplicate record).
+     * Remove duplicate custom field values (keeps the last duplicate record).
      */
     protected function removeDuplicateCustomFields(): void
     {

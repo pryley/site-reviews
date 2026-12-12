@@ -56,8 +56,9 @@ class MigrateDatabase implements MigrateContract
             ");
         }
         glsr(Database::class)->dbQuery($sql);
+        // check again after updating the database
         if ($this->isDatabaseVersionUpdated()) { // @phpstan-ignore-line
-            return true; // check again after updating the database
+            return true;
         }
         glsr_log()->error("The ratings table could not be altered, the [terms] column was not added.");
         return false;

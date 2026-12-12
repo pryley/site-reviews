@@ -18,8 +18,7 @@ use GeminiLabs\SiteReviews\Review;
 class ImportManager
 {
     /**
-     * The lock is re-armed by every import page request, so it lapses
-     * only when a run dies between requests.
+     * The seconds an import lock lasts after the last page request.
      */
     public const LOCK_EXPIRATION = 120;
 
@@ -83,8 +82,9 @@ class ImportManager
     }
 
     /**
-     * Returns [submitted_hash => review_id] for the hashes that match an
-     * imported review. The oldest review wins when several share a hash.
+     * The ID of the oldest imported review that matches each hash.
+     *
+     * @return array submitted_hash => review_id
      */
     public function importedReviewIds(array $submittedHashes): array
     {
@@ -136,7 +136,7 @@ class ImportManager
 
     public function prepare(): void
     {
-        glsr(TableTmp::class)->create(); // create a temporary table for importing
+        glsr(TableTmp::class)->create();
     }
 
     public function records(int $limit = 1, int $offset = 0): TabularDataReader
@@ -179,7 +179,7 @@ class ImportManager
         if (!is_file($path)) {
             return false;
         }
-        unlink($path); // delete the temporary import file
+        unlink($path);
         return true;
     }
 
@@ -188,10 +188,6 @@ class ImportManager
         delete_transient(glsr()->prefix.'import_lock');
     }
 
-    /**
-     * skipped counts every record that is not imported. duplicates and failed
-     * count the reasons inside it. A record that submits nothing is neither.
-     */
     protected function importRecords(array $records, array &$result): void
     {
         $items = [];
@@ -215,7 +211,7 @@ class ImportManager
                 continue;
             }
             if ($review = glsr(ReviewManager::class)->create($command)) {
-                $reviewIds[$hash] = $review->ID; // a twin later in this chunk must match this review
+                $reviewIds[$hash] = $review->ID; // match later duplicates in this chunk
                 $result['attachments'] += glsr()->filterInt('import/review/attachments', 0, $request, $review, true);
                 ++$result['imported'];
                 continue;

@@ -32,8 +32,7 @@ class Migrate_9_0_0 implements MigrateContract
         }
         $licenses = array_filter(Arr::consolidate(glsr_get_option('licenses')));
         foreach ($licenses as $addonId => $license) {
-            // Ask now: a cached answer is from before the URL changed.
-            $check = $server->check((string) $addonId, $license, true);
+            $check = $server->check((string) $addonId, $license, true); // skip the cached answer
             if (!$check->isReachable()) {
                 return false; // no answer so run again next time
             }
@@ -63,7 +62,7 @@ class Migrate_9_0_0 implements MigrateContract
             $wpdb->esc_like(glsr()->prefix.'license_answer_').'%'
         ));
         foreach ($options as $option) {
-            delete_option($option); // through the options cache, which a raw delete leaves stale
+            delete_option($option); // delete_option() also clears the options cache
         }
     }
 

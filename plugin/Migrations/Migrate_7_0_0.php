@@ -30,11 +30,10 @@ class Migrate_7_0_0 implements MigrateContract
     public function migrateSettings(): void
     {
         $settings = get_option(glsr(OptionManager::class)->optionKey());
-        // remove last_migration_run from settings
         if (isset($settings['last_migration_run'])) {
             unset($settings['last_migration_run']);
         }
-        // fix notification message
+        // replace the old tags in the notification message
         if (isset($settings['settings']['general']['notification_message'])) {
             $search = [
                 '{review_author}  - {review_ip}',

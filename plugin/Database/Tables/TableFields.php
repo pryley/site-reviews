@@ -34,7 +34,7 @@ class TableFields extends AbstractTable
 
     public function structure(): string
     {
-        // Indexes have a maximum size of 767 bytes and utf8mb4 uses 4 bytes per character.
+        // an index holds 767 bytes and utf8mb4 uses 4 per character
         $maxIndexLength = 191; // floor(767/4) = 191 characters
         return glsr(Query::class)->sql("
             CREATE TABLE %i (

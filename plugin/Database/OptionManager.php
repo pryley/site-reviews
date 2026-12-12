@@ -87,7 +87,7 @@ class OptionManager
     }
 
     /**
-     * Forget the loaded settings of the current site so that the next read loads them again.
+     * Forget the loaded settings of the current site.
      */
     public function forget(): void
     {
@@ -135,7 +135,7 @@ class OptionManager
         $version = intval(glsr()->version('major')) + 1;
         while (--$version) {
             if ($version >= 7) {
-                $keys[$version] = $slug; // remove version from settings key in versions >= 7.0
+                $keys[$version] = $slug; // the settings key has no version since 7.0
             } elseif (1 === $version) {
                 $keys[$version] = sprintf('geminilabs_%s_settings', $slug);
             } elseif (2 === $version) {
@@ -203,7 +203,7 @@ class OptionManager
     }
 
     /**
-     * This is used when exporting the settings.
+     * The settings as JSON for a settings export.
      */
     public function toJson(): string
     {

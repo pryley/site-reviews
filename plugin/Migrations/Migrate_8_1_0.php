@@ -14,8 +14,7 @@ class Migrate_8_1_0 implements MigrateContract
     }
 
     /**
-     * Backfill missing post_date_gmt values. This computes the site's UTC
-     * offset periods (DST transitions) and runs one bulk UPDATE per period.
+     * Backfill the missing post_date_gmt values.
      */
     public function backfillMissingPostDateGmt(): bool
     {
@@ -26,12 +25,7 @@ class Migrate_8_1_0 implements MigrateContract
         [$minDate, $maxDate] = $range;
         $result = true;
         foreach ($this->offsetPeriods($minDate, $maxDate) as $period) {
-            // The INTERVAL value must never be negative: while negative
-            // values are valid in MySQL/MariaDB, both translators of the
-            // SQLite integration plugin prepend the sign to the value,
-            // producing an invalid double-signed SQLite modifier which
-            // silently evaluates to NULL. Choosing DATE_ADD/DATE_SUB by
-            // the offset's sign is compatible with all of them.
+            // the SQLite plugin can't read a negative INTERVAL
             $function = $period['offset'] < 0 ? 'DATE_ADD' : 'DATE_SUB';
             $sql = "
                 UPDATE table|posts
@@ -84,8 +78,7 @@ class Migrate_8_1_0 implements MigrateContract
 
     /**
      * The UTC offset periods (i.e. DST transitions) covering the given local
-     * datetime range. This is typically 2 periods per year of reviews (or a
-     * single period for timezones without DST).
+     * datetime range.
      *
      * @return array<array{offset:int, from:string, to:string}>
      */
@@ -107,11 +100,7 @@ class Migrate_8_1_0 implements MigrateContract
             $from = ((int) $transition['ts']) + $offset;
             if (isset($transitions[$index + 1])) {
                 $next = $transitions[$index + 1];
-                // Use the larger of the two offsets at the boundary so that
-                // local times inside a spring-forward gap (times skipped by
-                // the clock) still fall into a period instead of leaving the
-                // row unmigrated. This matches how PHP's DateTime normalizes
-                // nonexistent local times.
+                // the larger offset includes the times a spring-forward skips
                 $to = ((int) $next['ts']) + max($offset, (int) $next['offset']);
             } else {
                 $to = $end + $offset;

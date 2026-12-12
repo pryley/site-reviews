@@ -50,7 +50,7 @@ class ListTableClauses
                 continue;
             }
             $assignedTable = glsr(Tables::class)->table($key.'s');
-            $type = 0 === Cast::toInt($value) ? 'LEFT' : 'INNER'; // "none" needs the rows that have no row there
+            $type = 0 === Cast::toInt($value) ? 'LEFT' : 'INNER'; // "none" finds unassigned reviews
             $clauses[] = "{$type} JOIN {$assignedTable} ON ({$assignedTable}.rating_id = {$this->ratings}.ID)";
         }
         return $this->clause($clauses, false);

@@ -116,7 +116,7 @@ class Tables
                 }
                 $this->db->query("
                     ALTER TABLE {$constraint->TABLE_NAME} DROP FOREIGN KEY {$constraint->CONSTRAINT_NAME};
-                "); // true if constraint exists, false if it doesn't exist
+                "); // false if the constraint doesn't exist
             }
         }
     }
