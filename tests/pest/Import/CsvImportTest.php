@@ -1180,3 +1180,123 @@ test('the cleanup notice links to the rows to fix when there are some', function
 
     expect($cleanup->response()['notices'])->not->toContain('glsr-import-rows');
 });
+
+/*
+ * The file's encoding: UTF-8, UTF-8 with bad rows or another encoding that File Encoding lists.
+ */
+
+function frenchCsv(): string
+{
+    return "date,rating,title,content,name\n2024-01-15,5,Très bon café,J’adore ce café à 5 €,Renée\n";
+}
+
+function importedTitles(): array
+{
+    (new ImportReviews(new Request(['page' => 1, 'per_page' => 10])))->handle();
+    return array_column(glsr_get_reviews(['order' => 'ASC', 'orderby' => 'date', 'per_page' => 10, 'status' => 'all'])->reviews, 'title');
+}
+
+test('a UTF-8 file is read as UTF-8 whatever File Encoding is picked', function (string $encoding) {
+    $command = processCsv(frenchCsv(), ['encoding' => $encoding]);
+
+    expect($command->response()['total'])->toBe(1)
+        ->and(glsr(Notice::class)->get())->toBe('')
+        ->and(importedTitles())->toBe(['Très bon café']);
+})->with(['', 'UTF-8', 'WINDOWS-1251']);
+
+test('Unicode (UTF-8) reads a UTF-16 file and refuses a file in another encoding as Detect automatically does', function () {
+    $utf16 = processCsv("\xFF\xFE".mb_convert_encoding(frenchCsv(), 'UTF-16LE', 'UTF-8'), ['encoding' => 'UTF-8']);
+
+    expect($utf16->response()['total'])->toBe(1)
+        ->and(glsr(Notice::class)->get())->toBe('');
+
+    processCsv(iconv('UTF-8', 'WINDOWS-1252', frenchCsv()), ['encoding' => 'UTF-8']);
+
+    expect(glsr(Notice::class)->get())->toContain('This file isn&#039;t saved as UTF-8');
+});
+
+test('a file in another encoding is refused with Detect automatically before any row is staged', function () {
+    $command = processCsv(iconv('UTF-8', 'WINDOWS-1252', frenchCsv()));
+
+    expect($command->response()['total'])->toBe(0)
+        ->and(glsr(Notice::class)->get())
+            ->toContain('This file isn&#039;t saved as UTF-8')
+            ->toContain('Choose the file&#039;s language under File Encoding')
+            ->not->toContain('Does the CSV file include all required columns?')
+        ->and(is_file(glsr(ImportManager::class)->tempFilePath()))->toBeFalse();
+});
+
+test('an encoding the dropdown does not list is read as Detect automatically', function () {
+    processCsv(iconv('UTF-8', 'WINDOWS-1252', frenchCsv()), ['encoding' => 'ISO-8859-1']);
+
+    expect(glsr(Notice::class)->get())->toContain('This file isn&#039;t saved as UTF-8');
+});
+
+test('a file in the picked encoding is converted', function (string $encoding, string $csv, array $expected) {
+    $command = processCsv(iconv('UTF-8', $encoding, $csv), ['encoding' => $encoding]);
+    (new ImportReviews(new Request(['page' => 1, 'per_page' => 10])))->handle();
+    $review = glsr_get_reviews(['per_page' => 1, 'status' => 'all'])->reviews[0];
+
+    expect($command->response()['total'])->toBe(1)
+        ->and(glsr(Notice::class)->get())->toBe('')
+        ->and([$review->content, $review->author, $review->title])->toBe($expected);
+})->with([
+    'Western European' => ['WINDOWS-1252', "date,rating,title,content,name\n2024-01-15,5,Très bon café,J’adore ce café à 5 €,Renée\n", ['J’adore ce café à 5 €', 'Renée', 'Très bon café']],
+    'Central European' => ['WINDOWS-1250', "date,rating,title,content,name\n2024-01-15,5,Świetna obsługa,Polecam każdemu wróżkę,Łucja\n", ['Polecam każdemu wróżkę', 'Łucja', 'Świetna obsługa']],
+    'Japanese' => ['CP932', "date,rating,title,content,name\n2024-01-15,5,素晴らしい,また来ます,花子\n", ['また来ます', '花子', '素晴らしい']],
+]);
+
+test('the column names of a file in the picked encoding are converted', function () {
+    $csv = iconv('UTF-8', 'WINDOWS-1252', "date,rating,title,città\n2024-01-15,5,Très bon café,Forlì\n");
+    $response = processCsv($csv, ['encoding' => 'WINDOWS-1252'])->response();
+
+    expect($response['total'])->toBe(1)
+        ->and(decodedRows($response['header']))->toBe([['date', 'rating', 'title', 'città']]);
+});
+
+test('a file that does not match the picked encoding is refused whole', function () {
+    $csv = iconv('UTF-8', 'WINDOWS-1252', "date,rating,title\n2024-01-15,5,Très bon\n")."2024-01-16,5,caf\xE9 a\x81b\n"; // Windows-1252 has no 0x81
+    processCsv($csv, ['encoding' => 'WINDOWS-1252']);
+
+    expect(glsr(Notice::class)->get())
+            ->toContain('This file doesn&#039;t match &quot;Western European (Windows-1252)&quot;.')
+            ->toContain('Choose a different File Encoding')
+        ->and(is_file(glsr(ImportManager::class)->tempFilePath()))->toBeFalse();
+});
+
+test('a row with invalid characters in a UTF-8 file is skipped and returned with its bytes whatever File Encoding is picked', function (string $encoding) {
+    $bad = "caf\xE9"; // é as Windows-1252
+    $csv = "date,rating,title,name\n2024-01-15,5,Très bon café,Renée\n2024-01-16,4,{$bad},{$bad}\n2024-01-17,3,Señor,José\n";
+    $response = processCsv($csv, ['encoding' => $encoding])->response();
+
+    expect($response['total'])->toBe(2)
+        ->and($response['skipped'])->toBe(1)
+        ->and($response['fixable'])->toBe(1)
+        ->and($response['errors'])->toBe([
+            'title_encoding' => 'Invalid characters in the "title" column',
+            'name_encoding' => 'Invalid characters in the "name" column',
+        ])
+        ->and(base64_decode($response['rows']))->toBe("2024-01-16,4,{$bad},{$bad}\n")
+        ->and(importedTitles())->toBe(['Très bon café', 'Señor']);
+})->with(['', 'WINDOWS-1252']);
+
+test('a file is UTF-8 only when more of its values with a letter outside ASCII are valid than not', function (int $valid, int $invalid, bool $expected) {
+    $rows = array_merge(
+        ['date,rating,title'],
+        array_fill(0, $valid, '2024-01-15,5,café'),
+        array_fill(0, $invalid, "2024-01-15,5,caf\xE9"),
+    );
+    file_put_contents($path = tempnam(sys_get_temp_dir(), 'glsr'), implode("\n", $rows)."\n");
+    $command = new ProcessCsvFile(new Request(['date_format' => 'Y-m-d', 'delimiter' => ',']));
+    $reader = protectedMethod(ProcessCsvFile::class, 'reader')->invoke($command, $path);
+    $isUtf8 = protectedMethod(ProcessCsvFile::class, 'isUtf8')->invoke($command, $reader);
+    unlink($path);
+
+    expect($isUtf8)->toBe($expected);
+})->with([
+    'no invalid value' => [1, 0, true],
+    'no value outside ASCII' => [0, 0, true],
+    'more valid' => [2, 1, true],
+    'as many invalid' => [1, 1, false],
+    'more invalid' => [1, 2, false],
+]);
