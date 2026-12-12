@@ -39,8 +39,7 @@ class WelcomeController extends AbstractController
     }
 
     /**
-     * We don't use admin_menu because it breaks the privilege check which runs
-     * after the admin_menu hook is triggered in wp-admin/includes/menu.php.
+     * Remove the Welcome page from the Dashboard menu.
      *
      * @action admin_init
      */
@@ -73,8 +72,7 @@ class WelcomeController extends AbstractController
     }
 
     /**
-     * Removing the submenu page prevents the get_admin_page_title() function
-     * from accessing the page title so this hook restores it.
+     * Restore the page title that get_admin_page_title() can't find for a removed submenu page.
      *
      * @action load-dashboard_page_site-reviews-welcome
      */

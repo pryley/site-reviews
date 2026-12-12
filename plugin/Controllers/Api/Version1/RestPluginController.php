@@ -52,8 +52,6 @@ class RestPluginController extends AbstractRestController
     }
 
     /**
-     * A dismissal is stored in the logged-in user's meta.
-     *
      * @return true|\WP_Error
      */
     public function checkNoticePermission(\WP_REST_Request $request)

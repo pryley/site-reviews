@@ -116,7 +116,7 @@ class TranslationController implements ControllerContract
     }
 
     /**
-     * Used to modify the post status text in the Publish metabox.
+     * Change the post status text in the Publish metabox.
      *
      * @filter gettext_default
      */

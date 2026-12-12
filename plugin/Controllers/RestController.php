@@ -28,7 +28,7 @@ class RestController
     ];
 
     /**
-     * Dispatches a request for one of this plugin's REST routes that arrived over admin-ajax.
+     * The response of a REST route that was requested over admin-ajax.
      *
      * @param array $post  The unslashed POST fields
      * @param array $files $_FILES
@@ -42,7 +42,7 @@ class RestController
         $method = strtoupper(Cast::toString($post['_rest_method'] ?? '')) ?: 'GET';
         $path = Cast::toString($post['_rest_path'] ?? '');
         $route = str_starts_with($path, '/')
-            ? '/'.trim($path, '/') // from the REST root, such as /wp/v2/users/me
+            ? '/'.trim($path, '/') // from the REST root like /wp/v2/users/me
             : sprintf('/%s/v1/%s', glsr()->id, trim($path, '/'));
         if (!str_starts_with($route, sprintf('/%s/v1/', glsr()->id))) {
             if (!in_array($route, static::WORDPRESS_ROUTES, true)) {
@@ -69,7 +69,7 @@ class RestController
             $request->set_header('Content-Type', 'application/json');
             $request->set_body(Cast::toString($post['_rest_body']));
         }
-        // As rest_preload_api_request() does for a request that WordPress dispatches itself.
+        // as rest_preload_api_request() does
         $server = rest_get_server();
         $response = rest_do_request($request);
         $response = apply_filters('rest_post_dispatch', rest_ensure_response($response), $server, $request);
@@ -98,7 +98,7 @@ class RestController
      */
     public function filterParameterOrder(array $order, \WP_REST_Request $request): array
     {
-        if (empty($request->get_url_params())) { // before the route matches, where set_param() writes to the first type
+        if (empty($request->get_url_params())) { // the route has not matched yet
             return $order;
         }
         if (!str_starts_with($request->get_route(), sprintf('/%s/v1/', glsr()->id))) {

@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Controllers\Api\Version1\Concerns;
 trait NormalizesArgs
 {
     /**
-     * Reduces a request to the values of its registered parameters.
+     * The values of a request's registered parameters.
      */
     protected function normalizeArgs(\WP_REST_Request $request, array $registered, string $restBase): array
     {

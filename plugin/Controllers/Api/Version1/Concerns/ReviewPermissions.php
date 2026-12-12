@@ -156,7 +156,7 @@ trait ReviewPermissions
         $terms = Arr::consolidate($request['assigned_terms']);
         foreach ($terms as $termId) {
             if (!get_term($termId, glsr()->taxonomy)) {
-                continue; // Invalid terms will be rejected later
+                continue; // invalid terms are rejected later
             }
             if (!current_user_can('assign_term', (int) $termId)) {
                 return false;
@@ -192,7 +192,8 @@ trait ReviewPermissions
 
     protected function is_approving(\WP_REST_Request $request, Review $review): bool
     {
-        $values = glsr(UpdateReviewDefaults::class)->restrict($request->get_params()); // the status comes from is_approved
+        // the status comes from is_approved
+        $values = glsr(UpdateReviewDefaults::class)->restrict($request->get_params());
         return 'publish' === Arr::get($values, 'status') && !$review->is_approved;
     }
 }
