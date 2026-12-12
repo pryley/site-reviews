@@ -93,11 +93,11 @@ class EnqueueAdminAssets extends AbstractCommand
             $this->enqueueWidgetStyles();
         }
         if (!$this->isCurrentScreen()) {
-            $this->fail();
             return;
         }
         $this->enqueueStyles();
         $this->enqueueScripts();
+        $this->pass();
     }
 
     public function inlineScript(): string

@@ -18,6 +18,7 @@ class ImportRatings extends AbstractCommand
     {
         $this->import();
         $this->cleanup();
+        $this->pass();
     }
 
     protected function cleanup(): void

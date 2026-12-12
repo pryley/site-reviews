@@ -32,5 +32,6 @@ class BulkUpdateReview extends AbstractCommand
         $this->review->refresh();
         $command = new UpdateReview(new Request(['review_id' => $this->review->ID])); // no values since the review is unchanged
         glsr()->action('review/updated', $this->review, $command, $this->oldPost);
+        $this->pass();
     }
 }

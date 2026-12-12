@@ -34,7 +34,7 @@ class Authorize extends AbstractCommand
         if (null === $this->check) {
             $verify = new Verify(new Request(['connect' => false, 'license' => $this->license]));
             $verify->handle();
-            if (!$verify->successful()) {
+            if ($verify->failed()) {
                 if ('license_server' !== substr($verify->code, strlen(glsr()->prefix))) {
                     glsr(LicenseRow::class)->flush(); // reset the license row
                     $this->redraw = true;
@@ -58,11 +58,12 @@ class Authorize extends AbstractCommand
             return;
         }
         $this->token = $this->createToken();
+        $this->pass();
     }
 
     public function response(): array
     {
-        if (!$this->successful()) {
+        if ($this->failed()) {
             return parent::response();
         }
         return [

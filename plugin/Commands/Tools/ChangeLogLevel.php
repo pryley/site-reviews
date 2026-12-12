@@ -29,14 +29,12 @@ class ChangeLogLevel extends AbstractCommand
             glsr(Notice::class)->addError(
                 _x('You do not have permission to change the console level.', 'admin-text', 'site-reviews')
             );
-            $this->fail();
             return;
         }
         if (!in_array($this->level, $this->levels)) {
             glsr(Notice::class)->addError(
                 _x('Console level could not be changed.', 'admin-text', 'site-reviews')
             );
-            $this->fail();
             return;
         }
         update_option(Console::LOG_LEVEL_KEY, $this->level);
@@ -44,6 +42,7 @@ class ChangeLogLevel extends AbstractCommand
             /* translators: %s: console log level */
             sprintf(_x('Console logging has been set to: Level %s', 'admin-text', 'site-reviews'), $this->level)
         );
+        $this->pass();
     }
 
     public function response(): array

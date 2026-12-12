@@ -14,11 +14,11 @@ class ClearConsole extends AbstractCommand
             glsr(Notice::class)->addError(
                 _x('You do not have permission to clear the console.', 'admin-text', 'site-reviews')
             );
-            $this->fail();
             return;
         }
         glsr(Console::class)->clear();
         glsr(Notice::class)->addSuccess(_x('Console cleared.', 'admin-text', 'site-reviews'));
+        $this->pass();
     }
 
     public function response(): array

@@ -24,5 +24,6 @@ class UnassignPosts extends AbstractCommand
         foreach ($this->postIds as $postId) {
             glsr(ReviewManager::class)->unassignPost($this->review, $postId);
         }
+        $this->pass();
     }
 }

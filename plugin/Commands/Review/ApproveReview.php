@@ -24,21 +24,17 @@ class ApproveReview extends AbstractCommand
     public function handle(): void
     {
         if ($this->review->is_approved) {
-            $this->fail();
             return;
         }
         if (!$this->review->isValid()) {
             glsr_log()->error('Cannot approve review: Invalid review');
-            $this->fail();
             return;
         }
         if (!glsr()->can('publish_post', $this->review->ID)) {
             glsr_log()->error('Cannot approve review: Invalid permission.');
-            $this->fail();
             return;
         }
         if (!glsr(Post::class)->update($this->review->ID, ['post_status' => 'publish'])) {
-            $this->fail();
             return;
         }
         /* translators: %1$s: opening link tag to edit the review, %2$s: closing link tag */
@@ -46,5 +42,6 @@ class ApproveReview extends AbstractCommand
             sprintf('<a href="%s">', esc_url($this->review->editUrl())), '</a>'
         );
         glsr(Notice::class)->addSuccess($message);
+        $this->pass();
     }
 }

@@ -22,7 +22,6 @@ class RepairPermissions extends AbstractCommand
             glsr(Notice::class)->clear()->addError(
                 _x('You do not have permission to repair permissions.', 'admin-text', 'site-reviews')
             );
-            $this->fail();
             return;
         }
         if ($this->resetAll) {
@@ -33,6 +32,7 @@ class RepairPermissions extends AbstractCommand
         glsr(Notice::class)->clear()->addSuccess(
             _x('The permissions have been repaired.', 'admin-text', 'site-reviews')
         );
+        $this->pass();
     }
 
     public function response(): array

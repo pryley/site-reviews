@@ -41,6 +41,7 @@ class ValidateLicenseKeys extends AbstractBaseCommand
             }
             $this->$method();
         }
+        $this->pass();
     }
 
     protected function drop(): void

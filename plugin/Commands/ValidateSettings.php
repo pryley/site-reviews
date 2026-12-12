@@ -30,6 +30,7 @@ class ValidateSettings extends AbstractCommand
         $this->normalizeMultiValues();
         $this->sanitizeSettings();
         $this->sanitizeStrings();
+        $this->pass();
     }
 
     protected function missingPlaceholders(array $string): array

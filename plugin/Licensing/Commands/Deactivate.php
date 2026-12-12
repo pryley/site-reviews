@@ -37,5 +37,6 @@ class Deactivate extends AbstractCommand
         if ($this->delete) {
             glsr(OptionManager::class)->set('settings.licenses.'.static::ADDON_ID, '');
         }
+        $this->pass();
     }
 }

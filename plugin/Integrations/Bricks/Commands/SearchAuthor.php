@@ -25,5 +25,6 @@ class SearchAuthor extends AbstractSearchCommand
             ] + $formatted;
         }
         $this->response = $formatted;
+        $this->pass();
     }
 }

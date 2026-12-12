@@ -11,7 +11,6 @@ class RegisterShortcodes extends AbstractCommand
     {
         $dir = glsr()->path('plugin/Shortcodes');
         if (!is_dir($dir)) {
-            $this->fail();
             return;
         }
         $iterator = new \DirectoryIterator($dir);
@@ -25,5 +24,6 @@ class RegisterShortcodes extends AbstractCommand
                 glsr($shortcodeClass)->register();
             }
         }
+        $this->pass();
     }
 }

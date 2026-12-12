@@ -19,6 +19,7 @@ class DetectIpAddress extends AbstractCommand
                 _x('Site Reviews was unable to detect an IP address. To fix this, please see the %s.', 'admin-text', 'site-reviews'),
                 $link
             ));
+            $this->pass();
             return;
         }
         glsr(Notice::class)->addSuccess(sprintf(
@@ -30,6 +31,7 @@ class DetectIpAddress extends AbstractCommand
         foreach ($this->warnings() as $warning) {
             glsr(Notice::class)->addWarning($warning);
         }
+        $this->pass();
     }
 
     public function response(): array

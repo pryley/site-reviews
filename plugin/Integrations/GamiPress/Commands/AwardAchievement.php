@@ -75,8 +75,6 @@ class AwardAchievement extends AbstractCommand
         $method = Helper::buildMethodName($trigger);
         if (method_exists($this, $method)) {
             $this->result = call_user_func([$this, $method]);
-        } else {
-            $this->fail();
         }
     }
 
