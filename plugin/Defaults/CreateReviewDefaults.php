@@ -20,10 +20,6 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
  */
 class CreateReviewDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'is_approved' => 'bool',
         'is_pinned' => 'bool',
@@ -33,21 +29,12 @@ class CreateReviewDefaults extends AbstractDefaults
         'terms_exist' => 'bool',
     ];
 
-    /**
-     * The keys that should be mapped to other keys.
-     * Keys are mapped before the values are cast, normalized, and sanitized.
-     * Note: Mapped keys should not be included in the defaults!
-     */
     public array $mapped = [
         '_post_id' => 'post_id',
         '_referer' => 'referer',
         'author' => 'name',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'assigned_posts' => 'post-ids',
         'assigned_terms' => 'term-ids',

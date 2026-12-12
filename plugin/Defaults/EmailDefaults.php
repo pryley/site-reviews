@@ -6,19 +6,10 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 
 class EmailDefaults extends AbstractDefaults
 {
-    /**
-     * The keys that should be mapped to other keys.
-     * Keys are mapped before the values are normalized and sanitized.
-     * Note: Mapped keys should not be included in the defaults!
-     */
     public array $mapped = [
         'to' => 'recipients',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'after' => 'text-template',
         'attachments' => 'array-consolidate',
@@ -48,18 +39,12 @@ class EmailDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         $values['recipients'] = Arr::removeEmptyValues($values['recipients']);
         return $values;
     }
 
-    /**
-     * Normalize provided values, this always runs first.
-     */
     protected function normalize(array $values = []): array
     {
         if (empty($values['from'])) {

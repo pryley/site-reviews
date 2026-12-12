@@ -37,6 +37,8 @@ abstract class AbstractDefaults implements DefaultsContract
     /**
      * The values that should be cast before sanitization is run.
      * This is done before $sanitize and $enums.
+     *
+     * @var array<string, string> key => the type its value is cast to
      */
     public array $casts = [];
 
@@ -50,6 +52,8 @@ abstract class AbstractDefaults implements DefaultsContract
     /**
      * The values that should be constrained after sanitization is run.
      * This is done after $casts and $sanitize.
+     *
+     * @var array<string, array> key => the values it may hold
      */
     public array $enums = [];
 
@@ -63,13 +67,17 @@ abstract class AbstractDefaults implements DefaultsContract
     /**
      * The keys that should be mapped to other keys.
      * Keys are mapped before the values are cast, normalized, and sanitized.
-     * Note: Mapped keys should not be included in the defaults!
+     * Mapped keys should not be included in the defaults.
+     *
+     * @var array<string, string> old key => new key
      */
     public array $mapped = [];
 
     /**
      * The values that should be sanitized.
      * This is done after $casts and before $enums.
+     *
+     * @var array<string, string> key => its sanitizer rules
      */
     public array $sanitize = [];
 

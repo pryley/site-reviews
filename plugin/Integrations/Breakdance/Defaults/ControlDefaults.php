@@ -6,19 +6,11 @@ use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
 class ControlDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'enableHover' => 'bool',
         'enableMediaQueries' => 'bool',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'children' => 'array-consolidate',
         'keywords' => 'array-consolidate',
@@ -40,9 +32,6 @@ class ControlDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         if (empty($values['label'])) {

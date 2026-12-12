@@ -32,11 +32,6 @@ class TableFields extends AbstractTable
         );
     }
 
-    /**
-     * WordPress codex says there must be two spaces between PRIMARY KEY and the key definition.
-     *
-     * @see https://codex.wordpress.org/Creating_Tables_with_Plugins
-     */
     public function structure(): string
     {
         // Indexes have a maximum size of 767 bytes and utf8mb4 uses 4 bytes per character.

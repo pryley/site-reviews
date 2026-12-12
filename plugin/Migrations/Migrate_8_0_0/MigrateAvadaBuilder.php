@@ -9,9 +9,6 @@ use GeminiLabs\SiteReviews\Database\Query;
 
 class MigrateAvadaBuilder implements MigrateContract
 {
-    /**
-     * Run migration.
-     */
     public function run(): bool
     {
         if (!defined('FUSION_BUILDER_VERSION')) {

@@ -4,10 +4,6 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 class RatingDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'ID' => 'int',
         'is_approved' => 'bool',
@@ -17,19 +13,10 @@ class RatingDefaults extends AbstractDefaults
         'terms' => 'bool',
     ];
 
-    /**
-     * The values that should be guarded.
-     *
-     * @var string[]
-     */
     public array $guarded = [
         'ID',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'avatar' => 'url',
         'email' => 'email',
@@ -61,9 +48,6 @@ class RatingDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         if ('local' === ($values['type'] ?? '')) {

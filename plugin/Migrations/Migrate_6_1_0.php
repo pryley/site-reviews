@@ -9,9 +9,6 @@ use GeminiLabs\SiteReviews\Helpers\Str;
 
 class Migrate_6_1_0 implements MigrateContract
 {
-    /**
-     * Run migration.
-     */
     public function run(): bool
     {
         $this->migrateSettings();

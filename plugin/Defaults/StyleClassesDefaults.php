@@ -24,9 +24,6 @@ class StyleClassesDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         if ('glsr-button' === ($values['button'] ?? '')) {

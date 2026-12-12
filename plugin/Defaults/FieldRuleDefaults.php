@@ -9,18 +9,10 @@ use GeminiLabs\SiteReviews\Helpers\Str;
 
 class FieldRuleDefaults extends Defaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'parameters' => 'array',
     ];
 
-    /**
-     * The values that should be constrained after sanitization is run.
-     * This is done after $casts and $sanitize.
-     */
     public array $enums = [
         'rule' => [
             'accepted', 'between', 'email', 'max', 'min', 'number', 'regex', 
@@ -28,10 +20,6 @@ class FieldRuleDefaults extends Defaults
         ],
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'rule' => 'attr',
     ];
@@ -44,9 +32,6 @@ class FieldRuleDefaults extends Defaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         $parameters = $values['parameters'] ?? [];

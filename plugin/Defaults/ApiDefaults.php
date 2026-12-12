@@ -6,10 +6,6 @@ use GeminiLabs\SiteReviews\Helper;
 
 class ApiDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'blocking' => 'bool',
         'cache' => 'bool',
@@ -27,18 +23,10 @@ class ApiDefaults extends AbstractDefaults
         'timeout' => 'int',
     ];
 
-    /**
-     * The values that should be constrained after sanitization is run.
-     * This is done after $casts and $sanitize.
-     */
     public array $enums = [
         'method' => ['GET', 'POST', 'HEAD', 'PUT', 'DELETE', 'TRACE', 'OPTIONS', 'PATCH'],
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'expiration' => 'min:1', // ensure that there is a transient expiration
         'max_retries' => 'min:0|max:10',

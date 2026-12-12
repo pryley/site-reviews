@@ -6,10 +6,6 @@ use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 class TooltipButtonDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'hover' => 'bool',
     ];
@@ -23,9 +19,6 @@ class TooltipButtonDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         $help = $values['hover'] ? 'glsr-help' : '';

@@ -4,10 +4,6 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 class SiteReviewsSummaryDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'debug' => 'bool',
         'schema' => 'bool',
@@ -15,37 +11,19 @@ class SiteReviewsSummaryDefaults extends AbstractDefaults
         'verified' => 'string',
     ];
 
-    /**
-     * The values that should be constrained after sanitization is run.
-     * This is done after $casts and $sanitize.
-     */
     public array $enums = [
         'terms' => ['0', 'false', '1', 'true'],
         'verified' => ['0', 'false', '1', 'true'],
     ];
 
-    /**
-     * The values that should be guarded.
-     *
-     * @var string[]
-     */
     public array $guarded = [
         'labels', 'text',
     ];
 
-    /**
-     * The keys that should be mapped to other keys.
-     * Keys are mapped before the values are normalized and sanitized.
-     * Note: Mapped keys should not be included in the defaults!
-     */
     public array $mapped = [
         'className' => 'class',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'author' => 'user-id',
         'class' => 'attr-class',
@@ -80,9 +58,6 @@ class SiteReviewsSummaryDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         $values['rating'] = max(1, $values['rating']);

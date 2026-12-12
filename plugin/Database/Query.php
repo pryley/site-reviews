@@ -204,9 +204,6 @@ class Query
         ", glsr()->post_type, glsr()->export_key);
     }
 
-    /**
-     * @see 001cf37 — COUNT(DISTINCT r.ID) because reviews can have multiple assignments
-     */
     protected function queryRatings(): string
     {
         return $this->sql("
@@ -218,9 +215,6 @@ class Query
         ");
     }
 
-    /**
-     * @see 001cf37 — COUNT(DISTINCT r.ID) because reviews can have multiple assignments
-     */
     public function queryRatingsForPostmeta(): string
     {
         return $this->sql("
@@ -234,9 +228,6 @@ class Query
         ");
     }
 
-    /**
-     * @see 001cf37 — COUNT(DISTINCT r.ID) because reviews can have multiple assignments
-     */
     protected function queryRatingsForTermmeta(): string
     {
         return $this->sql("
@@ -250,9 +241,6 @@ class Query
         ");
     }
 
-    /**
-     * @see 001cf37 — COUNT(DISTINCT r.ID) because reviews can have multiple assignments
-     */
     protected function queryRatingsForUsermeta(): string
     {
         return $this->sql("
@@ -324,9 +312,6 @@ class Query
         return $this->sql($sql, $reviewId);
     }
 
-    /**
-     * @see 001cf37 — COUNT(DISTINCT r.ID) because reviews can have multiple assignments
-     */
     protected function queryTotalReviews(): string
     {
         return $this->sql("

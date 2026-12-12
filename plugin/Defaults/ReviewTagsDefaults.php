@@ -197,9 +197,6 @@ class ReviewTagsDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         foreach ($values as $tag => $descriptor) {
