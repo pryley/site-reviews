@@ -3,7 +3,7 @@
 namespace GeminiLabs\SiteReviews\Defaults;
 
 /**
- * This is only used when updating the Review Post.
+ * Restricts the values of a review post update.
  */
 class UpdateReviewDefaults extends AbstractDefaults
 {

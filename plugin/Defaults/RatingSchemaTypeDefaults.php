@@ -7,7 +7,7 @@ use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 class RatingSchemaTypeDefaults extends AbstractDefaults
 {
     /**
-     * All supported schema.org types which can potentially trigger rich results in search.
+     * The schema.org types that can trigger rich results in search.
      *
      * @see https://developers.google.com/search/blog/2019/09/making-review-rich-results-more-helpful
      */

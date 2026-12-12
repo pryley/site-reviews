@@ -65,7 +65,7 @@ trait Upload
     }
 
     /**
-     * This skips any files that don't exist and logs the error.
+     * The uploaded files that exist.
      *
      * @return UploadedFile[]
      */
@@ -89,7 +89,7 @@ trait Upload
 
     protected function fixPhpFilesArray(array $data): array
     {
-        unset($data['full_path']); // Remove extra key added by PHP 8.1.
+        unset($data['full_path']); // remove the key added by PHP 8.1
         $fileKeys = ['error', 'name', 'size', 'tmp_name', 'type'];
         $keys = array_keys($data);
         sort($keys);

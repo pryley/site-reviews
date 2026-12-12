@@ -17,12 +17,12 @@ class ProxyListNotice extends AbstractNotice
         if (empty($clientIp->proxyHeader())) {
             return false;
         }
-        // ProxyNotice reports a list that has no valid line.
+        // ProxyNotice covers a list with no valid line
         return $clientIp->hasTrustedProxies() && $clientIp->hasUnverifiedProxies();
     }
 
     /**
-     * The notice links to the tool so it needs the same permission.
+     * If the user can use the tool that the notice links to.
      */
     protected function hasPermission(): bool
     {

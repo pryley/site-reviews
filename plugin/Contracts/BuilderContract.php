@@ -42,16 +42,12 @@ interface BuilderContract
     public function args(): Arguments;
 
     /**
-     * This uses the existing Builder instance to build an element
-     * and overwrites existing tag and arguments
-     * with the passed arguments.
+     * Build an element with the tag and arguments.
      */
     public function build(string $tag, array $args = []): string;
 
     /**
-     * This uses the existing Builder instance to build an element
-     * from a Field instance and overwrites existing tag and arguments
-     * with the normalized Field arguments.
+     * Build the element of a field.
      */
     public function buildField(FieldContract $field): string;
 

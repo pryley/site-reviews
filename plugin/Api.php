@@ -45,7 +45,7 @@ class Api
     }
 
     /**
-     * Forgets every cached response for this transient key and path regardless of body.
+     * Forget every cached response for this transient key and path regardless of body.
      */
     public function flushAll(string $transientKey, string $path = ''): void
     {
@@ -99,9 +99,9 @@ class Api
             }
             if (!$response->shouldRetry() || $this->numRetries >= $maxRetries) {
                 if ($args['skip_when_down'] && ($response->error || $response->shouldRetry())) {
-                    $this->markUnreachable($url); // no connection or "not now"; a 4xx is an answer
+                    $this->markUnreachable($url); // no connection or a retryable response
                 }
-                return $response; // "no" rather than "not now", or nothing left to try
+                return $response; // not retryable or no retries left
             }
             $this->wait(); // increments numRetries
             glsr_log()->debug(sprintf(
@@ -137,7 +137,7 @@ class Api
     }
 
     /**
-     * Name the cached responses that flushAll() forgets together, whatever body they were asked with.
+     * The key of the cached responses that flushAll() forgets.
      */
     protected function flushGroup(string $path, string $transientKey): string
     {
@@ -145,7 +145,7 @@ class Api
     }
 
     /**
-     * Return when flushAll() last ran for this transient key and path, or a blank.
+     * The time flushAll() last ran for this transient key and path.
      */
     protected function lastFlushed(string $path, string $transientKey): string
     {
@@ -172,7 +172,7 @@ class Api
         $failures = max(0, Cast::toInt($marker['failures'] ?? 0)) + 1;
         $window = min(static::UNREACHABLE_INITIAL * 2 ** ($failures - 1), static::UNREACHABLE_MAX);
         $until = time() + $window;
-        // The marker outlives its window so the failure count survives it.
+        // keep the failure count after the window ends
         set_site_transient($this->unreachableKey(), compact('failures', 'until'), static::UNREACHABLE_MAX);
         glsr_log()->warning($this->unreachableMessage($url, $until));
     }
@@ -203,7 +203,7 @@ class Api
      */
     protected function send(string $url, array $args)
     {
-        // WP_Http passes only `timeout` to Requests so connect_timeout keeps its 10 second default.
+        // WP_Http only passes timeout to Requests (connect_timeout stays at 10 seconds)
         $connectTimeout = function (&$url, &$headers, &$data, &$type, &$options) use ($args) {
             $options['connect_timeout'] = max(1, min((int) $args['timeout'], static::CONNECT_TIMEOUT));
         };

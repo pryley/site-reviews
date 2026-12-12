@@ -32,15 +32,14 @@ interface ShortcodeContract
     public function normalize(array $args, string $type = ''): ShortcodeContract;
 
     /**
-     * Returns the options for a shortcode setting. Results are filtered
-     * by the "site-reviews/shortcode/options/{$options}" hook.
+     * The options for a shortcode setting.
      */
     public function options(string $option, array $args = []): array;
 
     public function register(): void;
 
     /**
-     * Returns the filtered shortcode settings configuration.
+     * The config of the shortcode settings.
      */
     public function settings(): array;
 

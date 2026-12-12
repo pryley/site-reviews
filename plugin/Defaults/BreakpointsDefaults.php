@@ -22,10 +22,6 @@ class BreakpointsDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     * A custom field name becomes a meta key. A name that sanitize_key() changes is refused.
-     */
     protected function finalize(array $values = []): array
     {
         $scale = $this->defaults();

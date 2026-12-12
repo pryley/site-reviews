@@ -33,7 +33,7 @@ final class Check
     }
 
     /**
-     * Tell whether the key expires within thirty days.
+     * If the key expires within thirty days.
      */
     public function expiresSoon(): bool
     {
@@ -41,9 +41,6 @@ final class Check
         return !$this->lifetime && $expires > time() && $expires - time() < 30 * \DAY_IN_SECONDS;
     }
 
-    /**
-     * A license_limit of 0 is unlimited.
-     */
     public function hasActivationsLeft(): bool
     {
         return $this->activationsLeft > 0 || 0 === $this->licenseLimit;

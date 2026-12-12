@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews;
 class Rollback
 {
     /**
-     * Check that this is the update-plugin ajax request of WordPress for this plugin.
+     * If this is WordPress's update-plugin ajax request for this plugin.
      */
     public function isUpdateRequest(): bool
     {

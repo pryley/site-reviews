@@ -5,12 +5,8 @@ namespace GeminiLabs\SiteReviews\Defaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 
 /**
- * A tag is a key of the review context — what {{ tag }} interpolates in
- * a review template.
- *
- * This list is not the census of what exists: ReviewTags::names() unions
- * it with the context an actual build produces, so a tag added through
- * "site-reviews/review/build/after" alone still counts as a tag.
+ * Declares the review tags that {{ tag }} prints in a review template.
+ * ReviewTags::names() also includes the tags that plugins add.
  */
 class ReviewTagsDefaults extends AbstractDefaults
 {
@@ -76,7 +72,7 @@ class ReviewTagsDefaults extends AbstractDefaults
                 'insert' => true,
                 'label' => _x('Content', 'admin-text', 'site-reviews'),
             ],
-            'custom' => [ // The aggregate of every custom field value
+            'custom' => [ // every custom field value
                 'description' => _x('The values of every custom field, as data.', 'admin-text', 'site-reviews'),
                 'display' => false,
                 'insert' => false,

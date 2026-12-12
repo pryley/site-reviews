@@ -21,7 +21,8 @@ class ReviewsListTable extends \WP_Posts_List_Table
             $this->renderInlineData($post);
         }
         $copy = clone $post;
-        $copy->post_title = Text::decode($post->post_title); // only get_inline_data() reads the copy: Quick Edit shows the title as typed
+        // Quick Edit shows the title as typed
+        $copy->post_title = Text::decode($post->post_title);
         ob_start();
         parent::column_title($copy);
         $value = ob_get_clean();
@@ -67,7 +68,7 @@ class ReviewsListTable extends \WP_Posts_List_Table
         $coreColumns = ['author', 'categories', 'cb', 'comments', 'date', 'tags', 'title'];
         foreach ($columns as $columnName => $columnTitle) {
             if (!in_array($columnName, $coreColumns)) {
-                do_action('bulk_edit_custom_box', $columnName, glsr()->post_type); // @since WP 2.7.0
+                do_action('bulk_edit_custom_box', $columnName, glsr()->post_type);
             }
         }
         return ob_get_clean();
