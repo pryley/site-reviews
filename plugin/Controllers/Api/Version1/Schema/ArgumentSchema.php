@@ -42,7 +42,8 @@ class ArgumentSchema
             $schema['items'] = $nested;
             $schema['maxItems'] = Limits::ITEMS;
             $schema['maxProperties'] = Limits::PROPERTIES;
-            $schema['type'] = [...$scalars, 'array', 'object']; // a scalar before a list as WordPress reads "5" as a list of one
+            // order is intentional: WordPress reads "5" as a list of one
+            $schema['type'] = [...$scalars, 'array', 'object'];
         }
         ksort($schema);
         return $schema;

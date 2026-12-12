@@ -35,13 +35,7 @@ use GeminiLabs\SiteReviews\Review;
 class ReviewController extends AbstractController
 {
     /**
-     * The reviews assigned to whatever is ABOUT to be deleted, remembered so that they can
-     * be purged from the cache once it has been.
-     *
-     * They cannot be looked up afterwards. On InnoDB the assigned_posts and assigned_users
-     * rows have ON DELETE CASCADE foreign keys onto wp_posts and wp_users, so by the time
-     * `deleted_post` fires there is nothing left to join against and the query comes back
-     * empty. The ids have to be taken while the rows still exist.
+     * The ids of the reviews assigned to a post or user that is about to be deleted.
      *
      * @var array<string, int[]>
      */
@@ -177,7 +171,7 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Triggered after one or more categories are added or removed from a review.
+     * Assign and unassign the categories of a review.
      *
      * @action set_object_terms
      */
@@ -197,14 +191,14 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Triggered when a post status changes or when a review is approved|unapproved|trashed.
+     * Update the review or assigned post whose status changed.
      *
      * @action transition_post_status
      */
     public function onAfterChangeStatus(string $new, string $old, ?\WP_Post $post): void
     {
         if (is_null($post)) {
-            return; // This should never happen, but some plugins are bad actors so...
+            return; // a plugin can pass a null post
         }
         if (in_array($old, ['new', $new])) {
             return;
@@ -237,7 +231,7 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Fallback action if ajax is not working for any reason.
+     * Approve a review from its row action link when ajax is not working.
      *
      * @action admin_action_approve
      */
@@ -255,7 +249,7 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Triggered before a post is deleted, whatever the storage engine.
+     * Remember the reviews assigned to a post that is about to be deleted.
      *
      * @action before_delete_post
      */
@@ -273,7 +267,7 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Triggered before a user is deleted, whatever the storage engine.
+     * Remember the reviews assigned to a user that is about to be deleted.
      *
      * @action delete_user
      */
@@ -287,7 +281,7 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Triggered when a review's assigned post IDs are updated.
+     * Assign and unassign the posts of a review.
      *
      * @action site-reviews/review/updated/post_ids
      */
@@ -298,7 +292,7 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Triggered when a review's assigned users IDs are updated.
+     * Assign and unassign the users of a review.
      *
      * @action site-reviews/review/updated/user_ids
      */
@@ -309,7 +303,7 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Triggered after a review is created.
+     * Assign the posts and users of a created review.
      *
      * @action site-reviews/review/created
      */
@@ -320,7 +314,7 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Triggered when a review is created.
+     * Insert the ratings row of a created review and save its categories and excluded fields.
      *
      * @action site-reviews/review/create
      */
@@ -349,11 +343,7 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Triggered when a review or any other post type is deleted, whatever the storage engine.
-     *
-     * On MyISAM there is no foreign key, so the rows are deleted here. On InnoDB the
-     * cascade has already removed them and the delete affects nothing but the cache
-     * purge still has to happen.
+     * Delete the assigned_posts rows of a deleted post and purge the cache of its reviews.
      *
      * @action deleted_post
      */
@@ -368,8 +358,6 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Triggered when a review is deleted, whatever the storage engine.
-     *
      * @see $this->onDeletePost()
      */
     public function onDeleteReview(int $reviewId): void
@@ -378,7 +366,7 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Triggered when a user is deleted, whatever the storage engine.
+     * Delete the assigned_users rows of a deleted user and purge the cache of its reviews.
      *
      * @see $this->onDeletePost()
      *
@@ -391,19 +379,17 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Triggered when a review is edited or trashed.
-     * It's unnecessary to trigger a term recount as this is done by the set_object_terms hook
-     * We need to use "post_updated" to support revisions (vs "save_post").
+     * Update a review that is edited on the All Reviews or Edit Review page.
      *
      * @action post_updated
      */
     public function onEditReview(int $postId, ?\WP_Post $post, ?\WP_Post $oldPost): void
     {
         if (is_null($post) || is_null($oldPost)) {
-            return; // This should never happen, but some plugins are bad actors so...
+            return; // a plugin can pass a null post
         }
         if ('auto-draft' === $oldPost->post_status) {
-            return; // the ratings row has not been created yet, this is handled by onAfterChangeStatus
+            return; // onAfterChangeStatus creates the ratings row
         }
         if (!glsr()->can('edit_posts') || !$this->isEditedReview($post, $oldPost)) {
             return;
@@ -422,7 +408,7 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Fallback action if ajax is not working for any reason.
+     * Unapprove a review from its row action link when ajax is not working.
      *
      * @action admin_action_unapprove
      */
@@ -469,7 +455,7 @@ class ReviewController extends AbstractController
     }
 
     /**
-     * Drop the reviews that were assigned to the thing that has just been deleted from the cache.
+     * Purge the cache of the reviews that were assigned to a deleted post or user.
      */
     protected function purgeAssignedReviews(string $key): void
     {

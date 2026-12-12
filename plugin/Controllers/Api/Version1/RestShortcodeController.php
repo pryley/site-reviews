@@ -12,9 +12,6 @@ use GeminiLabs\SiteReviews\Limits;
 class RestShortcodeController extends AbstractRestController
 {
     /**
-     * The options include the users of the site, so the route asks for the capability
-     * that shows the reviews in the admin.
-     *
      * @return true|\WP_Error
      */
     public function checkShortcodePermission(\WP_REST_Request $request)

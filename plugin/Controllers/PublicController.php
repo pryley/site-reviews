@@ -51,7 +51,7 @@ class PublicController extends AbstractController
             $redirect = $command->referer();
             $review = $command->review();
             if ($review->isValid()) {
-                // carry the success message across the redirect for the no-JS form
+                // carry the success message across the redirect
                 $token = glsr(Encryption::class)->encryptRequest('submitted', [$review->ID, time()]);
                 if (!empty($token)) {
                     $redirect = add_query_arg(glsr()->prefix, $token, $redirect);
@@ -63,9 +63,7 @@ class PublicController extends AbstractController
     }
 
     /**
-     * A no-JS form submission redirects back with an encrypted token in the URL.
-     * This stores the success message in the session before the form renders.
-     * The token expires so that a shared or cached URL does not replay the message.
+     * Store the success message of a no-JS form submission in the session.
      *
      * @action site-reviews/route/get/public/submitted
      */

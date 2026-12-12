@@ -205,7 +205,7 @@ class TaxonomyController extends AbstractController
             return;
         }
         if (!is_a(get_term($termId, glsr()->taxonomy), \WP_Term::class)) {
-            return; // somebody else's taxonomy has a term_priority of its own
+            return; // another taxonomy's term_priority
         }
         delete_transient(glsr()->prefix.static::PRIORITY_META_KEY);
     }

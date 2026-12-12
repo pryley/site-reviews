@@ -47,8 +47,7 @@ class PrepareReviewLinks
     public function links(Review $review): array
     {
         $base = "{$this->namespace}/{$this->restBase}";
-        // Core registers the revision routes under the post type's rest_base
-        // or name, not under this controller's rest_base.
+        // core's revision routes use the post type's rest_base
         $obj = get_post_type_object(glsr()->post_type);
         $revisionsBase = sprintf('%s/%s/%d/revisions', $this->namespace, $obj->rest_base ?: $obj->name, $review->ID);
         $revisions = wp_get_post_revisions($review->ID, ['fields' => 'ids']);

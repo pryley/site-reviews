@@ -46,7 +46,7 @@ class EditorController extends AbstractController
     }
 
     /**
-     * The content of a review, decoded for the textarea.
+     * The decoded content of a review for the textarea.
      *
      * @filter edit_post_content
      */
@@ -59,7 +59,7 @@ class EditorController extends AbstractController
     }
 
     /**
-     * The title of a review, decoded for the editor.
+     * The decoded title of a review for the editor.
      * 
      * @filter edit_post_title
      */
@@ -91,7 +91,7 @@ class EditorController extends AbstractController
     }
 
     /**
-     * The title or content of a review, decoded for the revisions screen.
+     * The decoded title or content of a review for the revisions screen.
      *
      * @param mixed $value
      *
