@@ -24,5 +24,6 @@ class AssignTerms extends AbstractCommand
         foreach ($this->termIds as $termId) {
             glsr(ReviewManager::class)->assignTerm($this->review, $termId);
         }
+        $this->pass();
     }
 }

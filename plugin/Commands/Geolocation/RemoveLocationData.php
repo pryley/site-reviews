@@ -19,6 +19,7 @@ class RemoveLocationData extends AbstractCommand
             _x('Successfully removed the geolocation data from all reviews.', 'admin-text', 'site-reviews')
         );
         glsr()->action('cache/flush_all', 'removed_geolocation_data');
+        $this->pass();
     }
 
     public function response(): array

@@ -24,23 +24,21 @@ class TogglePinned extends AbstractCommand
     {
         if (!$this->review->isValid()) {
             glsr_log()->error(sprintf('Cannot %s review: Invalid review', $this->isPinned ? 'pin' : 'unpin'));
-            $this->fail();
             return;
         }
         if (!glsr()->can('edit_post', $this->review->ID)) {
             glsr_log()->error(sprintf('Cannot %s review: Invalid permission', $this->isPinned ? 'pin' : 'unpin'));
             $this->isPinned = wp_validate_boolean($this->review->is_pinned);
-            $this->fail();
             return;
         }
         if ($this->isPinned === $this->review->is_pinned) {
+            $this->pass();
             return;
         }
         $result = glsr(ReviewManager::class)->updateRating($this->review->ID, [
             'is_pinned' => $this->isPinned,
         ]);
         if ($result <= 0) {
-            $this->fail();
             return;
         }
         $this->review->set('is_pinned', $this->isPinned);
@@ -52,6 +50,7 @@ class TogglePinned extends AbstractCommand
             glsr(Notice::class)->addSuccess(_x('Review unpinned.', 'admin-text', 'site-reviews'));
         }
         glsr()->action('review/pinned', $this->review, $this->isPinned);
+        $this->pass();
     }
 
     public function response(): array

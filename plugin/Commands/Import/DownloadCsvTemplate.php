@@ -43,9 +43,9 @@ class DownloadCsvTemplate extends AbstractCommand
             $writer->insertOne(array_values($this->data()));
             nocache_headers();
             $writer->download('reviews-template.csv');
+            $this->pass();
             glsr_exit();
         } catch (CannotInsertRecord $e) {
-            $this->fail();
             glsr(Notice::class)->addError(esc_html($e->getMessage()));
             glsr_log()
                 ->warning('Unable to insert row into CSV template file')

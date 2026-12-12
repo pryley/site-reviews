@@ -24,5 +24,6 @@ class UnassignUsers extends AbstractCommand
         foreach ($this->userIds as $userId) {
             glsr(ReviewManager::class)->unassignUser($this->review, $userId);
         }
+        $this->pass();
     }
 }

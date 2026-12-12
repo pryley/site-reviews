@@ -24,5 +24,6 @@ class UnassignTerms extends AbstractCommand
         foreach ($this->termIds as $termId) {
             glsr(ReviewManager::class)->unassignTerm($this->review, $termId);
         }
+        $this->pass();
     }
 }

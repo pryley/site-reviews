@@ -94,25 +94,23 @@ class ProcessCsvFile extends AbstractCommand
             $file = $this->file();
         } catch (FileNotFoundException $e) {
             glsr(Notice::class)->addError(esc_html($e->getMessage()));
-            $this->fail();
             return;
         }
         if (!$this->validateFile($file)) {
-            $this->fail();
             return;
         }
         if (glsr(ImportManager::class)->locked()) {
             glsr(Notice::class)->addError(
                 _x('Another import is already running. Please try again in a couple of minutes.', 'admin-text', 'site-reviews')
             );
-            $this->fail();
             return;
         }
         glsr(ImportManager::class)->lock();
         if (!$this->process($file)) {
             glsr(ImportManager::class)->unlock();
-            $this->fail();
+            return;
         }
+        $this->pass();
     }
 
     public function response(): array

@@ -11,7 +11,6 @@ class RegisterWidgets extends AbstractCommand
     {
         $dir = glsr()->path('plugin/Widgets');
         if (!is_dir($dir)) {
-            $this->fail();
             return;
         }
         $iterator = new \DirectoryIterator($dir);
@@ -25,5 +24,6 @@ class RegisterWidgets extends AbstractCommand
                 register_widget($widgetClass);
             }
         }
+        $this->pass();
     }
 }

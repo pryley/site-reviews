@@ -27,11 +27,9 @@ class SendNotification extends AbstractCommand
     public function handle(): void
     {
         if (!$this->review->isValid()) {
-            $this->fail();
             return;
         }
         if (empty($this->types)) {
-            $this->fail();
             return;
         }
         if (!empty(array_intersect(['admin', 'author', 'custom'], $this->types))) {
@@ -43,6 +41,7 @@ class SendNotification extends AbstractCommand
         if (in_array('slack', $this->types)) {
             $this->sendToSlack();
         }
+        $this->pass();
     }
 
     protected function buildEmail(): array

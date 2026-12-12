@@ -57,12 +57,14 @@ class GeolocateReviews extends AbstractCommand
             glsr(Notice::class)->addWarning(
                 _x('Geolocation processing is already in progress.', 'admin-text', 'site-reviews')
             );
+            $this->pass();
             return;
         }
         if (!$ipsToProcess = $this->countIpsNeedingGeolocation()) {
             glsr(Notice::class)->addInfo(
                 _x('All valid IP addresses have already been geolocated.', 'admin-text', 'site-reviews')
             );
+            $this->pass();
             return;
         }
         $this->lock();
@@ -73,6 +75,7 @@ class GeolocateReviews extends AbstractCommand
             $ipsToProcess
         ));
         glsr()->action('cache/flush_all', 'geolocated_reviews');
+        $this->pass();
     }
 
     /**

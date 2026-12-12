@@ -30,22 +30,20 @@ class ToggleStatus extends AbstractCommand
     {
         if (!$this->review->isValid()) {
             glsr_log()->error('Cannot toggle review status: Invalid review');
-            $this->fail();
             return;
         }
         if (!glsr()->can('publish_post', $this->postId)) {
             glsr_log()->error('Cannot toggle review status: Invalid permission');
-            $this->fail();
             return;
         }
-        if (!glsr(Post::class)->update($this->postId, ['post_status' => $this->status])) { // triggers cache flush
-            $this->fail();
+        if (glsr(Post::class)->update($this->postId, ['post_status' => $this->status])) { // triggers cache flush
+            $this->pass();
         }
     }
 
     public function response(): array
     {
-        if (!$this->successful()) {
+        if ($this->failed()) {
             return [];
         }
         return [

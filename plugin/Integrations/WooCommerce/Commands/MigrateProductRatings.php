@@ -30,6 +30,7 @@ class MigrateProductRatings extends AbstractCommand
             glsr(Notice::class)->addWarning(
                 esc_html_x('Skipped migrating of WooCommerce product ratings because the integration is disabled.', 'admin-text', 'site-reviews')
             );
+            $this->pass();
             return;
         }
         $ttids = $this->termIds();
@@ -47,6 +48,7 @@ class MigrateProductRatings extends AbstractCommand
             ? esc_html_x('Reverted the WooCommerce product ratings.', 'admin-text', 'site-reviews')
             : esc_html_x('Migrated the product ratings.', 'admin-text', 'site-reviews');
         glsr(Notice::class)->addSuccess($notice);
+        $this->pass();
     }
 
     public function response(): array

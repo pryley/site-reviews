@@ -14,13 +14,13 @@ class RepairReviewRelations extends AbstractCommand
             glsr(Notice::class)->clear()->addError(
                 _x('You do not have permission to repair the review relationships.', 'admin-text', 'site-reviews')
             );
-            $this->fail();
             return;
         }
         glsr(TableRatings::class)->removeInvalidRows();
         glsr(Notice::class)->clear()->addSuccess(
             _x('The review relationships have been repaired.', 'admin-text', 'site-reviews')
         );
+        $this->pass();
     }
 
     public function response(): array

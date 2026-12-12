@@ -6,9 +6,9 @@ use GeminiLabs\SiteReviews\Request;
 
 interface ValidatorContract
 {
-    public function alreadyFailed(): bool;
-
     public function fail(string $message, ?string $loggedMessage = null): void;
+
+    public function failed(): bool;
 
     public function isValid(): bool;
 

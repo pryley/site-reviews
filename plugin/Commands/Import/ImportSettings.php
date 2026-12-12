@@ -18,7 +18,6 @@ class ImportSettings extends AbstractCommand
 
     public function handle(): void
     {
-        $this->fail();
         if (!$file = $this->getImportFile('application/json')) {
             return;
         }

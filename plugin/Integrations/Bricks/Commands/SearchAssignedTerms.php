@@ -19,5 +19,6 @@ class SearchAssignedTerms extends AbstractSearchCommand
             ]);
         }
         $this->response = $this->formatResults($results);
+        $this->pass();
     }
 }

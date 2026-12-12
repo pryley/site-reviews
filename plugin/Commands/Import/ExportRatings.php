@@ -37,6 +37,7 @@ class ExportRatings extends AbstractCommand
         delete_post_meta_by_key(glsr()->export_key);
         $this->export();
         $this->cleanup();
+        $this->pass();
     }
 
     protected function cleanup(): void

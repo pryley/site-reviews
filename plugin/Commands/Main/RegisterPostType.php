@@ -28,6 +28,7 @@ class RegisterPostType extends AbstractCommand
         remove_post_type_support(glsr()->post_type, 'autosave');
         $this->setColumns();
         $this->setDefaultHiddenColumns();
+        $this->pass();
     }
 
     /**

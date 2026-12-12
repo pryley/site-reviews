@@ -40,15 +40,21 @@ afterEach(function () {
     glsr(Notice::class)->clear();
 });
 
-test('a command starts successful, and fail() and pass() flip it', function () {
+test('a command is not successful until it passes, and fail() and pass() flip it', function () {
     $command = new AbstractCommandStub();
-    expect($command->successful())->toBeTrue();
+    expect($command->successful())->toBeFalse()
+        ->and($command->failed())->toBeTrue();
 
-    $command->fail();
+    $command->handle(); // a handle() that never passes
     expect($command->successful())->toBeFalse();
 
     $command->pass();
-    expect($command->successful())->toBeTrue();
+    expect($command->successful())->toBeTrue()
+        ->and($command->failed())->toBeFalse();
+
+    $command->fail();
+    expect($command->successful())->toBeFalse()
+        ->and($command->failed())->toBeTrue();
 });
 
 test('a command with no request is handed a fresh empty one', function () {

@@ -35,19 +35,23 @@ class GeolocateReview extends AbstractCommand
     public function handle(): void
     {
         if (!$this->review->isValid()) {
+            $this->pass();
             return;
         }
         if (Helper::isLocalIpAddress($this->review->ip_address)) {
+            $this->pass();
             return;
         }
         $response = glsr(Geolocation::class)->lookup($this->review->ip_address);
         if ($response->failed()) {
             $this->retryLookup($response);
+            $this->pass();
             return;
         }
         delete_transient($this->retryKey());
         $location = $response->body();
         if (!$this->validate($location)) {
+            $this->pass();
             return;
         }
         $this->location = glsr(StatDefaults::class)->restrict($location);
@@ -62,6 +66,7 @@ class GeolocateReview extends AbstractCommand
         glsr()->action('cache/flush', "review_{$this->review->ID}_geolocated", $this->review);
         glsr()->action('review/geolocated', $this->review, $this->location);
         glsr(Notice::class)->addSuccess(_x('Review geolocated.', 'admin-text', 'site-reviews'));
+        $this->pass();
     }
 
     public function response(): array

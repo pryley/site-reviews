@@ -54,6 +54,7 @@ class ImportProductReviews extends AbstractCommand
         unset($reviews);
         wp_defer_term_counting(false);
         wp_suspend_cache_invalidation(false);
+        $this->pass();
     }
 
     public function response(): array

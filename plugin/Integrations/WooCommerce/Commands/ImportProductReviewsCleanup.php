@@ -14,5 +14,6 @@ class ImportProductReviewsCleanup extends ImportReviewsCleanup
             glsr(Queue::class)->async('queue/recalculate-meta');
         }
         $this->notices();
+        $this->pass();
     }
 }

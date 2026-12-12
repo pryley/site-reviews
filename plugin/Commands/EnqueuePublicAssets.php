@@ -134,6 +134,7 @@ class EnqueuePublicAssets extends AbstractCommand
     public function handle(): void
     {
         $this->enqueueScripts();
+        $this->pass();
     }
 
     public function inlineScript(): string

@@ -9,11 +9,16 @@ use GeminiLabs\SiteReviews\Request;
 
 abstract class AbstractCommand implements CommandContract
 {
-    protected bool $result = true;
+    protected bool $result = false;
 
     public function fail(): void
     {
         $this->result = false;
+    }
+
+    public function failed(): bool
+    {
+        return !$this->successful();
     }
 
     public function hasRequest(): bool

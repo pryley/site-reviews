@@ -50,12 +50,13 @@ class Install extends AbstractBaseCommand
         }
         if ($this->activate()) {
             set_transient(static::INSTALLED_KEY, time(), 5 * MINUTE_IN_SECONDS);
+            $this->pass();
         }
     }
 
     public function response(): array
     {
-        if (!$this->successful()) {
+        if ($this->failed()) {
             return array_filter([
                 'code' => $this->code,
                 'link' => $this->link,

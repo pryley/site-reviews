@@ -25,7 +25,6 @@ class MigratePlugin extends AbstractCommand
             glsr(Notice::class)->clear()->addError(
                 _x('You do not have permission to migrate the plugin.', 'admin-text', 'site-reviews'),
             );
-            $this->fail();
             return;
         }
         glsr(Queue::class)->cancelAll('queue/migration');
@@ -49,6 +48,7 @@ class MigratePlugin extends AbstractCommand
                 $link
             ));
         }
+        $this->pass();
     }
 
     public function response(): array

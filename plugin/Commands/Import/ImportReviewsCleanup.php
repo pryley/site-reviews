@@ -41,6 +41,7 @@ class ImportReviewsCleanup extends AbstractCommand
             glsr(Queue::class)->async('queue/recalculate-meta');
         }
         $this->notices();
+        $this->pass();
     }
 
     public function response(): array

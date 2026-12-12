@@ -118,6 +118,7 @@ class Verify extends AbstractCommand
         $this->save();
         glsr(LicenseRow::class)->flush(); // the cached check says the site is inactive
         $this->connect();
+        $this->pass();
     }
 
     protected function onStatusInvalid(): void
@@ -148,6 +149,7 @@ class Verify extends AbstractCommand
     {
         $this->save();
         $this->connect();
+        $this->pass();
     }
 
     protected function save(): void

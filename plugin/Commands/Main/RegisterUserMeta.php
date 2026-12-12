@@ -30,5 +30,6 @@ class RegisterUserMeta extends AbstractCommand
             'single' => true,
             'type' => 'array',
         ]);
+        $this->pass();
     }
 }

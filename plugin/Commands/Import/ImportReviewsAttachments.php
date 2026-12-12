@@ -23,6 +23,7 @@ class ImportReviewsAttachments extends AbstractCommand
     public function handle(): void
     {
         $this->response = glsr(ImportManager::class)->importAttachments($this->limit, $this->offset);
+        $this->pass();
     }
 
     public function response(): array

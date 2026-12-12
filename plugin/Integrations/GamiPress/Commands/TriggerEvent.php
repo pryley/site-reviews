@@ -21,6 +21,7 @@ class TriggerEvent extends AbstractCommand
             $this->triggerReceivedUser($trigger);
             $this->triggerReviewed($trigger);
         }
+        $this->pass();
     }
 
     protected function trigger(string $trigger, int $userId): void

@@ -29,6 +29,7 @@ class FetchPagedReviews extends AbstractCommand
         $this->html = glsr(SiteReviewsShortcode::class)
             ->normalize($atts)
             ->buildReviewsHtml();
+        $this->pass();
     }
 
     public function html(): ?ReviewsHtml

@@ -14,7 +14,6 @@ class ResetAssignedMeta extends AbstractCommand
             glsr(Notice::class)->clear()->addError(
                 _x('You do not have permission to reset the assigned meta values.', 'admin-text', 'site-reviews')
             );
-            $this->fail();
             return;
         }
         glsr(CountManager::class)->recalculate();
@@ -22,6 +21,7 @@ class ResetAssignedMeta extends AbstractCommand
             _x('The assigned meta values have been reset.', 'admin-text', 'site-reviews')
         );
         glsr()->action('cache/flush_all', 'reset_assigned_meta');
+        $this->pass();
     }
 
     public function response(): array

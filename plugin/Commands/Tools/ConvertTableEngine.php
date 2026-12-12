@@ -23,7 +23,6 @@ class ConvertTableEngine extends AbstractCommand
             glsr(Notice::class)->clear()->addError(
                 _x('You do not have permission to modify the database.', 'admin-text', 'site-reviews'),
             );
-            $this->fail();
             return;
         }
         $result = glsr(Tables::class)->convertTableEngine($this->table);
@@ -32,7 +31,6 @@ class ConvertTableEngine extends AbstractCommand
                 /* translators: %s: database table name */
                 sprintf(_x('The <code>%s</code> table was either not found in the database, or does not use the MyISAM engine.', 'admin-text', 'site-reviews'), $this->table)
             );
-            $this->fail();
             return;
         }
         if (0 === $result) {
@@ -40,7 +38,6 @@ class ConvertTableEngine extends AbstractCommand
                 /* translators: %s: database table name */
                 sprintf(_x('The <code>%s</code> table could not be converted to InnoDB.', 'admin-text', 'site-reviews'), $this->table)
             );
-            $this->fail();
             return;
         }
         if (1 === $result) {
@@ -49,6 +46,7 @@ class ConvertTableEngine extends AbstractCommand
                 sprintf(_x('The <code>%s</code> table was successfully converted to InnoDB.', 'admin-text', 'site-reviews'), $this->table)
             );
         }
+        $this->pass();
     }
 
     public function response(): array
