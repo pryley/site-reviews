@@ -53,6 +53,8 @@ class ProcessCsvFile extends AbstractCommand
 
     protected string $delimiter;
 
+    protected string $encoding;
+
     protected array $errors;
 
     /** @var ReviewForm[] the form of each value in the form column */
@@ -72,6 +74,7 @@ class ProcessCsvFile extends AbstractCommand
     {
         $this->dateFormat = Str::restrictTo(static::ALLOWED_DATE_FORMATS, $request->date_format, 'Y-m-d', true);
         $this->delimiter = Str::restrictTo(static::ALLOWED_DELIMITERS, $request->delimiter, '');
+        $this->encoding = Str::restrictTo(array_keys(glsr(ImportManager::class)->encodings()), $request->cast('encoding', 'string'), '', true);
         $this->errors = [];
         $this->skipped = 0;
         $this->total = 0;
@@ -125,6 +128,50 @@ class ProcessCsvFile extends AbstractCommand
         ];
     }
 
+    /**
+     * Convert the reader's records to UTF-8 when the file is in another encoding.
+     *
+     * @throws \UnexpectedValueException
+     */
+    protected function applyEncoding(Reader $reader): void
+    {
+        if ($this->isUtf8($reader)) {
+            $this->encoding = ''; // the file needs no conversion
+        } elseif ('' === $this->encoding) {
+            throw new \UnexpectedValueException(_x('This file isn\'t saved as UTF-8 so its letters can\'t be read safely. Choose the file\'s language under File Encoding and import it again. You can also save the file as "CSV UTF-8" in your spreadsheet app.', 'admin-text', 'site-reviews'));
+        }
+        $reader->addFormatter($this->convertRecord(...));
+    }
+
+    /**
+     * The record with its values converted to UTF-8.
+     *
+     * @throws \UnexpectedValueException
+     */
+    protected function convertRecord(array $record): array
+    {
+        if ('' === $this->encoding) {
+            return $record;
+        }
+        set_error_handler(fn () => true, \E_NOTICE); // iconv raises a notice for an unknown byte
+        try {
+            foreach ($record as $key => $value) {
+                $value = iconv($this->encoding, 'UTF-8', (string) $value);
+                if (false === $value) {
+                    throw new \UnexpectedValueException(sprintf(
+                        /* translators: %s: the selected File Encoding */
+                        _x('This file doesn\'t match "%s". Choose a different File Encoding and import it again. You can also save the file as "CSV UTF-8" in your spreadsheet app.', 'admin-text', 'site-reviews'),
+                        glsr(ImportManager::class)->encodings()[$this->encoding]
+                    ));
+                }
+                $record[$key] = $value;
+            }
+        } finally {
+            restore_error_handler();
+        }
+        return $record;
+    }
+
     protected function formatRecord(array $record): array
     {
         if (!empty($record['date'])) {
@@ -138,6 +185,27 @@ class ProcessCsvFile extends AbstractCommand
         return $record;
     }
 
+    /**
+     * Check if most of the file's values with a byte above 0x7F are UTF-8.
+     */
+    protected function isUtf8(Reader $reader): bool
+    {
+        $invalid = $valid = 0;
+        foreach ($reader as $record) {
+            foreach ($record as $value) {
+                if (!preg_match('/[\x80-\xFF]/', (string) $value)) {
+                    continue; // ASCII reads the same in every encoding
+                }
+                if (mb_check_encoding($value, 'UTF-8')) {
+                    ++$valid;
+                } else {
+                    ++$invalid;
+                }
+            }
+        }
+        return 0 === $invalid || $valid > $invalid;
+    }
+
     protected function process(UploadedFile $file): bool
     {
         glsr(ImportManager::class)->markImporting();
@@ -146,7 +214,8 @@ class ProcessCsvFile extends AbstractCommand
         try {
             wp_raise_memory_limit('admin');
             $reader = $this->reader($file->getPathname());
-            $header = array_map('trim', $reader->getHeader());
+            $this->applyEncoding($reader);
+            $header = $this->convertRecord(array_map('trim', $reader->getHeader()));
             if (!empty(array_diff(static::REQUIRED_KEYS, $header))) {
                 throw new Exception(_x('The CSV file could not be imported. Please verify the following details and try again:', 'admin-text', 'site-reviews'));
             }
@@ -156,6 +225,7 @@ class ProcessCsvFile extends AbstractCommand
             $this->header = $header;
             $records = (new Statement())
                 ->where(fn (array $record) => !empty(array_filter($record, 'trim'))) // remove empty rows
+                ->where(fn (array $record) => $this->validateEncoding($record))
                 ->where(fn (array $record) => $this->validateRecord($record))
                 ->process($reader, $header);
             $writer->insertAll((function () use ($records) {
@@ -236,6 +306,21 @@ class ProcessCsvFile extends AbstractCommand
         $values = (new Request($record))->toArray();
         $values = glsr(SubmittedFieldsDefaults::class)->filter($values);
         return md5(maybe_serialize($values));
+    }
+
+    protected function validateEncoding(array $record): bool
+    {
+        $columns = array_keys(array_filter($record, fn ($value) => !mb_check_encoding((string) $value, 'UTF-8')));
+        if (empty($columns)) {
+            return true;
+        }
+        foreach ($columns as $column) {
+            /* translators: %s: column name */
+            $this->errors["{$column}_encoding"] = sprintf(_x('Invalid characters in the "%s" column', 'admin-text', 'site-reviews'), $column);
+        }
+        $this->rows[] = $record;
+        ++$this->skipped;
+        return false;
     }
 
     protected function validateFile(UploadedFile $file): bool
