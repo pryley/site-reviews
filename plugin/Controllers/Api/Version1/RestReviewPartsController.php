@@ -22,7 +22,7 @@ use GeminiLabs\SiteReviews\Review;
 
 /**
  * The parts of a review the review list and the review editor set (status, pinned, verified,
- * a verification request), and the parts of the collection the Tools page acts on.
+ * a verification request) and the parts of the collection the Tools page acts on.
  */
 class RestReviewPartsController extends AbstractRestController
 {

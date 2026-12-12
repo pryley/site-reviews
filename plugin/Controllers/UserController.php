@@ -30,7 +30,7 @@ class UserController extends AbstractController
         }
         foreach ($review->assignedPosts() as $assignedPost) {
             if ($userId == $assignedPost->post_author) {
-                $caps[] = $respondToReviews; // they are the author of the post that the review is assigned to
+                $caps[] = $respondToReviews; // they are the author of the assigned post
                 break;
             }
         }

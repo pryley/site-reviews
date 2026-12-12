@@ -116,9 +116,7 @@ class ReviewParameters
                 'sanitize_callback' => 'absint',
                 'type' => 'integer',
             ],
-            // Not using Rating::max() or Rating::min() here due to WooCommerce preloading
-            // REST API routes in the update iframe footer which triggers a race condition.
-            'rating' => [
+            'rating' => [ // not Rating::max() because WooCommerce preloads the routes
                 'description' => _x('Limit result set to reviews containing a given minimum rating.', 'admin-text', 'site-reviews'),
                 'maximum' => max(1, glsr()->filterInt('const/MAX_RATING', Rating::MAX_RATING)),
                 'minimum' => max(0, glsr()->filterInt('const/MIN_RATING', Rating::MIN_RATING)),

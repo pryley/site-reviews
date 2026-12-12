@@ -112,7 +112,7 @@ class DeactivationController extends AbstractController
             ],
         ];
         $reasons = glsr()->filterArray('deactivate/reasons', $reasons);
-        return array_values($reasons); // a list in JSON after a filter removes a reason
+        return array_values($reasons); // reindex so the JSON is a list
     }
 
     protected function deactivateInsight(): array

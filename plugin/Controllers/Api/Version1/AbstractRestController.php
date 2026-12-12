@@ -10,9 +10,7 @@ use GeminiLabs\SiteReviews\Modules\Mutex;
 use GeminiLabs\SiteReviews\Request;
 
 /**
- * Base class for the REST routes. It does not extend WP_REST_Controller:
- * these routes return command and query results directly, so the resource machinery
- * (context/field filtering, additional fields) does not apply.
+ * The base of the REST controllers: the form request, the lock, the permission check and refusal.
  */
 abstract class AbstractRestController
 {
@@ -27,9 +25,7 @@ abstract class AbstractRestController
     }
 
     /**
-     * The fields that a form posted to a route. The route determines the action so
-     * the submitted _action value is overwritten. The captcha token is injected as
-     * it is in Request::inputPost().
+     * The fields that a form posted to a route.
      */
     protected function formRequest(\WP_REST_Request $request, string $action): Request
     {
@@ -50,7 +46,7 @@ abstract class AbstractRestController
     }
 
     /**
-     * The same lock that the Router uses for an action.
+     * Lock an action with the Router's lock.
      *
      * @return true|\WP_Error
      */
@@ -82,9 +78,7 @@ abstract class AbstractRestController
     }
 
     /**
-     * An error code prefixed by glsr_ is read as the answer of the route. A callback
-     * that returns false is answered with rest_forbidden and read as a blocked REST API,
-     * so the request is sent again over admin-ajax.
+     * An error that the script reads as the answer of the route.
      */
     protected function refuse(string $code, string $message, int $status = 403): \WP_Error
     {

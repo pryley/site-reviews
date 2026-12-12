@@ -41,7 +41,7 @@ class RestSubmissionController extends AbstractRestController
             ],
         ];
         if ($tokenField = glsr(Captcha::class)->tokenField()) {
-            $args[$tokenField] = [ // the captcha's answer, read by formRequest()
+            $args[$tokenField] = [ // the captcha's answer
                 'maxLength' => Limits::TOKEN,
                 'type' => 'string',
             ];

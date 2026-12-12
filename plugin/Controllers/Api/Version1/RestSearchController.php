@@ -134,7 +134,7 @@ class RestSearchController extends AbstractRestController
     }
 
     /**
-     * A title without HTML entities, which the script prints as text.
+     * A title without HTML entities.
      */
     protected function text(string $title): string
     {

@@ -19,8 +19,7 @@ use GeminiLabs\SiteReviews\Install;
 class MainController extends AbstractController
 {
     /**
-     * Core drops the site tables in wp_uninitialize_site() at priority 10.
-     * A foreign key on a custom table would make MySQL refuse to drop the table it points at.
+     * Drop the foreign keys of a site's custom tables before WordPress drops the site's tables.
      *
      * @action wp_uninitialize_site:5
      */
@@ -35,7 +34,7 @@ class MainController extends AbstractController
     }
 
     /**
-     * switch_to_blog() has run before this hook is triggered.
+     * Add the custom tables to the tables that WordPress drops with a site.
      *
      * @see http://developer.wordpress.org/reference/functions/wp_uninitialize_site/
      *
@@ -47,8 +46,6 @@ class MainController extends AbstractController
      */
     public function filterDropTables(array $tables): array
     {
-        // Tables are dropped in array order.
-        // The other custom tables point at the ratings table, and the ratings table points at the posts table.
         $customTables = [];
         $ratingsTable = [];
         foreach (glsr(Tables::class)->tables() as $classname) {
@@ -59,6 +56,7 @@ class MainController extends AbstractController
             }
             $customTables[$table->name(true)] = $table->tablename; // use the prefixed name
         }
+        // order is intentional: a table is dropped before the table it points at
         return $customTables + $ratingsTable + $tables;
     }
 
@@ -134,7 +132,7 @@ class MainController extends AbstractController
      */
     public function registerAddons(): void
     {
-        glsr()->action('addon/register', glsr(Compat::class)); // @compat
+        glsr()->action('addon/register', glsr(Compat::class)); // @compat allows legacy addons to be updated
         glsr()->action('premium/register', glsr());
         glsr(Registry::class)->registerQueued();
     }
@@ -155,8 +153,6 @@ class MainController extends AbstractController
     }
 
     /**
-     * Languages are loaded before "init" because the setting config uses translated strings.
-     *
      * @action after_setup_theme
      */
     public function registerLanguages(): void

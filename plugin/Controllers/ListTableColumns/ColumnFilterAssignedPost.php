@@ -44,7 +44,7 @@ class ColumnFilterAssignedPost extends AbstractColumnFilter
         if (is_numeric($value) && '' !== ($title = get_the_title((int) $value))) {
             return $title;
         }
-        return $this->placeholder(); // a deleted post has no title, and an empty label is a blank box
+        return $this->placeholder(); // show the placeholder for a deleted post
     }
 
     public function title(): string

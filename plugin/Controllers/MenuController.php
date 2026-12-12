@@ -21,8 +21,7 @@ use GeminiLabs\SiteReviews\Overrides\ScheduledActionsTable;
 class MenuController extends AbstractController
 {
     /**
-     * This is necessary because the ActionScheduler table is rendered late
-     * after request headers have already be set which breaks redirects.
+     * Process the actions of the scheduled actions table before the page prints.
      *
      * @action load-site-review_page_glsr-tools
      */
@@ -91,8 +90,7 @@ class MenuController extends AbstractController
     }
 
     /**
-     * We don't use admin_menu because it breaks the privilege check which runs
-     * after the admin_menu hook is triggered in wp-admin/includes/menu.php.
+     * Remove the Add New page from the Reviews menu.
      *
      * @action admin_init
      */
@@ -190,11 +188,10 @@ class MenuController extends AbstractController
         if (empty(Arr::get(glsr()->defaults(), 'settings.addons'))) {
             unset($tabs['addons']);
         }
-        // Kept while premium is installed, even with every feature toggled off.
         if (is_null(glsr()->addon('site-reviews-premium'))) {
             unset($tabs['premium']);
         }
-        // Premium's key has its row on the General tab; the license tab is only for the standalone addons.
+        // only the standalone addons use the Licenses tab
         if (empty(array_diff_key(glsr()->retrieveAs('array', 'licensed', []), [LicenseRow::ADDON_ID => true]))) {
             unset($tabs['licenses']);
         }
@@ -233,7 +230,7 @@ class MenuController extends AbstractController
     }
 
     /**
-     * Reorders the submenu to keep post types at the top
+     * Reorder the submenu to keep post types at the top.
      * 
      * @action admin_menu
      */
@@ -290,9 +287,6 @@ class MenuController extends AbstractController
                 }
             }
         }
-        // The "premium" submenu title is an upsell ("Upgrade to Premium")
-        // unless the premium plugin is installed — it renames the page via
-        // the filter below and renders its own feature control panel.
         return glsr()->filterArray("addon/{$hookSuffix}", $args);
     }
 
