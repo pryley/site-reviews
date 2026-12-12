@@ -92,12 +92,12 @@ class Query
             $this->setArgs($args);
             $reviewIds = Arr::uniqueInt(Cast::toArray($postIds));
         } else {
-            // We previously used a subquery here, but MariaDB doesn't support LIMIT in subqueries
+            // MariaDB doesn't support LIMIT in subqueries
             // https://mariadb.com/kb/en/subquery-limitations/
             $reviewIds = $this->reviewIds($args);
         }
         $reviewIds = implode(',', $reviewIds);
-        if (empty($reviewIds)) { // if there are no review IDs, return an empty result
+        if (empty($reviewIds)) {
             return [];
         }
         $reviews = glsr(Database::class)->dbGetResults($this->queryReviews($reviewIds), \ARRAY_A);
@@ -181,7 +181,7 @@ class Query
 
     protected function queryHasRevisions(int $reviewId): string
     {
-        // A revision with another status is still waiting to be applied.
+        // only count the revisions that were applied
         $sql = "
             SELECT COUNT(*)
             FROM table|posts

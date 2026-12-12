@@ -25,7 +25,7 @@ class PaginationArgs extends Arguments
     }
 
     /**
-     * Returns the paged AJAX request, empty on a page render.
+     * The paged AJAX request (empty on a page render).
      */
     public static function pagedRequest(): Arguments
     {
@@ -49,9 +49,9 @@ class PaginationArgs extends Arguments
     {
         $args = static::pagedRequest();
         if (!$args->isEmpty()) {
-            $urlPath = Url::path((string) $args->url); // url comes from the request and can be missing
+            $urlPath = Url::path((string) $args->url); // the url may be missing
             if (Url::path(Url::home()) === $urlPath) {
-                $urlPath = ''; // the home page: Url::home('') is Url::home()
+                $urlPath = ''; // the home page
             }
             $this->pageUrl = Url::home($urlPath);
         } elseif (empty($this->pageUrl = get_permalink())) {

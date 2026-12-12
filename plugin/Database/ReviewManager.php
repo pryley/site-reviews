@@ -21,6 +21,7 @@ use GeminiLabs\SiteReviews\Reviews;
 class ReviewManager
 {
     /**
+     * Assign the review to a post.
      * Foreign indexes ensure that $postId is a valid Post ID.
      */
     public function assignPost(Review $review, int $postId): bool
@@ -43,6 +44,7 @@ class ReviewManager
     }
 
     /**
+     * Assign the review to a term.
      * Foreign indexes ensure that $termId is a valid Term ID.
      */
     public function assignTerm(Review $review, int $termId): bool
@@ -61,6 +63,7 @@ class ReviewManager
     }
 
     /**
+     * Assign the review to a user.
      * Foreign indexes ensure that $userId is a valid User ID.
      */
     public function assignUser(Review $review, int $userId): bool
@@ -107,8 +110,7 @@ class ReviewManager
         }
         $command = new CreateReview(new Request($data));
         glsr()->action('review/create', $postId, $command);
-        // CreateReview::normalize() resets these values as it does for a public submission.
-        // The data comes from an existing review, so the review row keeps its values.
+        // keep the values that CreateReview::normalize() resets
         $this->updateRating($postId, Arr::restrictKeys($data, ['avatar', 'ip_address', 'is_pinned', 'is_verified', 'type']));
         return $this->create($command, $postId);
     }
@@ -145,7 +147,7 @@ class ReviewManager
     public function deleteRating(int $reviewId): bool
     {
         $result = glsr(Database::class)->delete('ratings', ['review_id' => $reviewId]);
-        glsr(Cache::class)->delete($reviewId, 'reviews'); // Always purge the cache
+        glsr(Cache::class)->delete($reviewId, 'reviews'); // always purge the cache
         return Cast::toInt($result) > 0;
     }
 
@@ -173,10 +175,7 @@ class ReviewManager
         $data['author_id'] = get_current_user_id();
         $data['is_approved'] = $data['is_approved'] && glsr()->can('publish_posts');
         if (empty($data['terms'])) {
-            // A (bool) false value survives into the request that glsr_create_review() validates
-            // (see Helper::isEmpty) where the form's "accepted" rule rejects it and the duplicate
-            // is refused. Removing the key puts it in CreateReview::validateRequest()'s excluded
-            // list which drops the rule.
+            // remove the key or the form's "accepted" rule rejects false
             unset($data['terms']);
         }
         if (!$duplicate = glsr_create_review($data)) {
@@ -283,7 +282,7 @@ class ReviewManager
         }
         if (isset($data['assigned_users'])) {
             $assignedUsers = glsr(Sanitizer::class)->sanitizeUserIds($data['assigned_users']);
-            glsr()->action('review/updated/user_ids', $review, $assignedUsers); // triggers a recount of assigned posts
+            glsr()->action('review/updated/user_ids', $review, $assignedUsers); // triggers a recount of assigned users
         }
         $review->refresh();
         glsr()->action('review/updated', $review, $command, $oldPost);
@@ -371,8 +370,7 @@ class ReviewManager
             $responder = get_current_user_id();
         }
         glsr(PostMeta::class)->set($review->ID, '_response', $response);
-        // This should run immediately after saving the response
-        // but before adding the "response_by" meta_value!
+        // do this before adding the response_by meta!
         glsr()->action('review/responded', $review, $response);
         glsr(PostMeta::class)->set($review->ID, '_response_by', $responder);
         glsr(Cache::class)->delete($review->ID, 'reviews');

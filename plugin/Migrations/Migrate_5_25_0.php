@@ -13,10 +13,11 @@ class Migrate_5_25_0 implements MigrateContract
 {
     public function run(): bool
     {
-        glsr(MigrateSettings::class)->run(); // 1
-        glsr(MigrateSidebars::class)->run(); // 2
-        glsr(MigrateReviews::class)->run();  // 3
-        glsr(MigrateDatabase::class)->run(); // 4
+        // order is intentional
+        glsr(MigrateSettings::class)->run();
+        glsr(MigrateSidebars::class)->run();
+        glsr(MigrateReviews::class)->run();
+        glsr(MigrateDatabase::class)->run();
         $this->migratePermissions();
         $this->cleanup();
         return true;
