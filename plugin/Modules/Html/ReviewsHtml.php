@@ -58,7 +58,7 @@ class ReviewsHtml extends \ArrayObject
             'base' => $this->args->pageUrl.'%_%', // the format replaces %_%
             'current' => $this->args->page,
             'total' => $this->max_num_pages,
-            'type' => $this->args->pagination, // we use this to pass the pagination setting
+            'type' => $this->args->pagination, // the pagination setting
         ]);
         $html = $pagination->build();
         if (!$wrap) {

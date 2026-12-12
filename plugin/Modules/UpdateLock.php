@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules;
 class UpdateLock
 {
     /**
-     * Checks that the plugin folder of $basename holds a .git file or folder.
+     * If the plugin folder holds a .git file or folder.
      */
     public function isLocked(string $basename): bool
     {
@@ -13,7 +13,7 @@ class UpdateLock
     }
 
     /**
-     * Returns the locked plugins as basename => name
+     * The locked plugins as basename => name.
      */
     public function locked(): array
     {

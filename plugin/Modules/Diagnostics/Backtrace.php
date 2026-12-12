@@ -33,8 +33,7 @@ class Backtrace
             if ('' === $file || $this->isPassThrough($file)) {
                 continue; // a function that call_user_func_array invoked has no file
             }
-            // The class of the call site is in the next frame.
-            // A frame's file and line say where its function was called from.
+            // get the class from the next frame
             return [
                 'class' => Cast::toString($frames[$index + 1]['class'] ?? ''),
                 'file' => $file,
@@ -78,17 +77,17 @@ class Backtrace
     public function trace(int $limit = 6): array
     {
         $trace = debug_backtrace(\DEBUG_BACKTRACE_IGNORE_ARGS, $limit + 2);
-        array_shift($trace); // remove the first entry
+        array_shift($trace); // remove the trace() frame
         if ('glsr_trace' === ($trace[0]['function'] ?? '')) {
-            array_shift($trace); // remove the second entry
+            array_shift($trace); // remove the glsr_trace() frame
         } else {
-            array_pop($trace); // remove the last entry
+            array_pop($trace); // keep $limit frames
         }
         return $trace;
     }
 
     /**
-     * Tell whether the file only passes a log call on.
+     * If the file only passes a log call on.
      */
     protected function isPassThrough(string $file): bool
     {

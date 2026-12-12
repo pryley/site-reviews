@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 use GeminiLabs\SiteReviews\Limits;
 
 /**
- * This allows lowercase alpha characters, dashes, underscores, and brackets.
+ * This allows lowercase alpha characters, dashes, underscores and brackets.
  */
 class SanitizeName extends AbstractStringSanitizer
 {

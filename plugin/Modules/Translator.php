@@ -24,7 +24,7 @@ class Translator
     }
 
     /**
-     * Used when search/replacing a default text-domain translation.
+     * The plugin's translation of a singular or plural string.
      */
     public function getTranslation(array $args): string
     {

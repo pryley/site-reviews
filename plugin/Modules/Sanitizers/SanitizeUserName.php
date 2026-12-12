@@ -25,14 +25,14 @@ class SanitizeUserName extends AbstractStringSanitizer
 
     public function run(): string
     {
-        $value = $this->sanitizeValue($this->value()); // allow any valid name value
+        $value = $this->sanitizeValue($this->value());
         if (defined('WP_IMPORTING')) {
             return $value;
         }
         if ('' !== $value) { // allow "0"
             return $value;
         }
-        $fallback = Cast::toString($this->args[0]); // try the fallback value
+        $fallback = Cast::toString($this->args[0]);
         if ('current_user' === $fallback) {
             $fallback = $this->userValue(wp_get_current_user());
         }
@@ -42,9 +42,9 @@ class SanitizeUserName extends AbstractStringSanitizer
     protected function sanitizeValue(string $value): string
     {
         $name = (new SanitizeText($value))->run(); // remove tags and line breaks
-        $name = explode('@', ltrim($name, '@ '))[0]; // prevent exposing user email
+        $name = explode('@', ltrim($name, '@ '))[0]; // don't expose the domain of an email address
         $name = str_replace(['"', '<', '=', '>', '[', '\\', ']', '`', '{', '}'], ' ', $name);
-        $name = sanitize_text_field($name); // percent-encoded octets and extra spaces
+        $name = sanitize_text_field($name); // remove percent-encoded octets and extra spaces
         return htmlspecialchars($name, \ENT_NOQUOTES, 'UTF-8'); // only & is left to encode
     }
 

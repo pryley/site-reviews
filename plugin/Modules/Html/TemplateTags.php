@@ -15,7 +15,7 @@ use GeminiLabs\SiteReviews\Review;
 class TemplateTags
 {
     /**
-     * The title and the address of each post the review is assigned to, keyed by post id.
+     * The title and URL of each assigned post of the review keyed by post id.
      *
      * @return array<int, array{title: string, url: string}>
      */
@@ -184,7 +184,8 @@ class TemplateTags
 
     public function tagSiteTitle(): string
     {
-        return esc_html(Cast::toString(get_bloginfo('name'))); // the name is stored encoded; esc_html() doesn't encode an entity again
+        // the name is stored encoded
+        return esc_html(Cast::toString(get_bloginfo('name')));
     }
 
     public function tagSiteUrl(): string

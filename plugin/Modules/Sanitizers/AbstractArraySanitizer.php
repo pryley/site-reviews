@@ -34,7 +34,7 @@ abstract class AbstractArraySanitizer extends AbstractSanitizer
     }
 
     /**
-     * The value as an array, limited to MAX_ITEMS.
+     * The value as an array limited to MAX_ITEMS.
      */
     protected function value(): array
     {

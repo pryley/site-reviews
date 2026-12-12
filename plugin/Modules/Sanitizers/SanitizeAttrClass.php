@@ -3,9 +3,7 @@
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 /**
- * Not using sanitize_html_class() because:
- * - allow ":" in class names
- * - ensure class name does not begin with a number
+ * A class attribute value that allows ":" and does not begin with a number.
  */
 class SanitizeAttrClass extends AbstractStringSanitizer
 {
@@ -13,11 +11,11 @@ class SanitizeAttrClass extends AbstractStringSanitizer
     {
         $classes = explode(' ', $this->value());
         foreach ($classes as $index => $value) {
-            // Strip out any percent-encoded characters.
+            // remove percent-encoded characters
             $value = preg_replace('|%[a-fA-F0-9][a-fA-F0-9]|', '', $value) ?? '';
-            // Limit characters
+            // keep letters, numbers, ":", "_" and "-"
             $value = preg_replace('/[^\:\w-]/', '', $value) ?? '';
-            // Ensure value does not begins with a number
+            // remove the numbers at the start
             $value = preg_replace('/^(\d+)(.*)$/', '$2', $value) ?? '';
             $classes[$index] = trim($value);
         }

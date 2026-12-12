@@ -13,7 +13,8 @@ class CustomValidator extends AbstractValidator
 
     public function performValidation(): void
     {
-        $validated = glsr()->filter('validate/custom', true, $this->request); // value may be a string
+        // true or the error as a string
+        $validated = glsr()->filter('validate/custom', true, $this->request);
         if (true === Cast::toBool($validated)) {
             return;
         }

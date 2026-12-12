@@ -8,7 +8,7 @@ use GeminiLabs\SiteReviews\Defaults\StyleValidationDefaults;
 use GeminiLabs\SiteReviews\Helpers\Str;
 
 /**
- * The classes, stylesheet, and templates of a plugin style.
+ * The classes, stylesheet and templates of a plugin style.
  */
 class Style
 {
@@ -59,7 +59,7 @@ class Style
     }
 
     /**
-     * Get the classes of the label beside a checkbox, radio, range or toggle input.
+     * The classes of the label beside a checkbox, radio, range or toggle input.
      */
     public function fieldElementLabelClass(FieldContract $field): string
     {
@@ -69,7 +69,7 @@ class Style
     }
 
     /**
-     * Return the HTML source of a view located in the plugin (i.e. ignore theme overrides).
+     * The HTML source of the plugin's view (theme overrides are ignored).
      */
     public function source(string $view): string
     {
@@ -124,7 +124,7 @@ class Style
     protected function baseView(string $view): string
     {
         $filename = basename($view);
-        $shortName = strstr($filename, '_', true) ?: $filename; // drop _{type} suffix
+        $shortName = strstr($filename, '_', true) ?: $filename; // remove the _{type} suffix
         return dirname($view).'/'.$shortName;
     }
 
@@ -192,7 +192,8 @@ class Style
             'wrapper' => '',
         ];
         $blocks = parse_blocks(sprintf(
-            // <a> because a theme's filter may look for one (Bootscore) and text because WordPress renders nothing for an empty button
+            // Bootscore's filter looks for the <a>
+            // WordPress renders nothing for an empty button
             '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button %s --><div class="%s"><a class="wp-block-button__link wp-element-button">x</a></div><!-- /wp:button --></div><!-- /wp:buttons -->',
             $className ? wp_json_encode(['className' => $className]) : '',
             trim("wp-block-button {$className}")

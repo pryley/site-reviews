@@ -60,7 +60,6 @@ class Encryption
         try {
             $nonce = random_bytes(\SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
             $ciphertext = sodium_crypto_secretbox($message, $nonce, $this->key());
-            // Prepend nonce to ciphertext
             return $this->encode($nonce.$ciphertext);
         } catch (\Exception $e) {
             glsr_log()->error($e->getMessage());

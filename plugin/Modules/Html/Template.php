@@ -40,7 +40,7 @@ class Template implements TemplateContract
         if (empty(trim($text))) {
             return '';
         }
-        $text = $this->removeUnknownTags($text, $context); // do this before a value can bring its own braces
+        $text = $this->removeUnknownTags($text, $context); // do this before the values are added
         $replacements = [];
         foreach ($context as $key => $value) {
             $replacements['{'.$key.'}'] = $value;
@@ -50,7 +50,7 @@ class Template implements TemplateContract
     }
 
     /**
-     * This provides support for :empty in CSS rules
+     * The HTML without the space between tags.
      */
     public function minify(string $html): string
     {
@@ -94,7 +94,7 @@ class Template implements TemplateContract
     protected function removeUnknownTags(string $text, array $context): string
     {
         if (empty($context)) {
-            return $text; // the editors build a template with no context to read its tags
+            return $text; // the editors build templates without a context
         }
         return (string) preg_replace_callback(
             '/(?<!\{)\{\{\s*([a-z0-9_]+)\s*\}\}(?!\})/', // not a triple-brace underscore tag

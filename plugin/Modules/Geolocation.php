@@ -21,14 +21,9 @@ class Geolocation
         'status',
     ];
 
-    /**
-     * Transient key for rate limit tracking.
-     */
     public const RATE_LIMIT_KEY = 'glsr_ip_api_rate_limit';
 
-    /**
-     * Rate limit safety buffer in seconds.
-     */
+    /** @var int seconds added to the reset time of the rate limit */
     public const RATE_LIMIT_SAFETY_BUFFER = 5;
 
     protected Api $api;
@@ -48,7 +43,7 @@ class Geolocation
             return new Response();
         }
         if ($this->checkRateLimits()) {
-            return new Response(); // rate limited, caller should retry later
+            return new Response(); // rate limited
         }
         $path = sprintf('/batch?fields=%s', implode(',', static::FIELDS));
         $response = $this->api->post($path, [
@@ -74,7 +69,7 @@ class Geolocation
             return new Response();
         }
         if ($this->checkRateLimits()) {
-            return new Response(); // rate limited, caller should retry later
+            return new Response(); // rate limited
         }
         $path = sprintf('/json/%s?fields=%s', $entity, implode(',', static::FIELDS));
         $response = $this->api->get($path, [
@@ -91,8 +86,7 @@ class Geolocation
     }
 
     /**
-     * Check rate limits based on transient.
-     * Returns true if the rate limit is currently in effect.
+     * If the rate limit is in effect.
      */
     protected function checkRateLimits(): bool
     {
@@ -108,10 +102,7 @@ class Geolocation
     }
 
     /**
-     * Handle rate limits based on transient and response headers.
-     *
-     * `/json` GET requests are limited to 45 requests per minute.
-     * `/batch` POST requests are limited to 15 requests per minute.
+     * Store the rate limit of the response headers.
      */
     protected function handleRateLimits(Response $response): void
     {

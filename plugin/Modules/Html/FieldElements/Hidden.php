@@ -4,7 +4,7 @@ namespace GeminiLabs\SiteReviews\Modules\Html\FieldElements;
 
 class Hidden extends AbstractFieldElement
 {
-    public const MAX_LENGTH = 0; // the value is the form's own
+    public const MAX_LENGTH = 0; // no limit because the form sets the value
 
     public function required(): array
     {

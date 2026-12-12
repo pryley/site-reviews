@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Limits;
 
 /**
- * Text with no tags, can be single or multiline.
+ * Text with no tags on one line or many.
  */
 class SanitizeText extends AbstractStringSanitizer
 {

@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Modules\Html\Attributes;
 
 class UnknownElement extends AbstractFieldElement
 {
-    public const MAX_LENGTH = 0; // the feature that adds the type checks its values
+    public const MAX_LENGTH = 0; // no limit because its feature checks the value
 
     public function build(array $overrideArgs = []): string
     {

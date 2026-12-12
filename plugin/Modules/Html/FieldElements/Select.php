@@ -25,6 +25,6 @@ class Select extends AbstractFieldElement
             $this->field->value = array_keys($this->field->options); // all options are selected
             return;
         }
-        $this->field->value = Cast::toArray($this->field->value); // cast value to array as the field accepts multiple values
+        $this->field->value = Cast::toArray($this->field->value); // the field accepts multiple values
     }
 }

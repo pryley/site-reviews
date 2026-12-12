@@ -43,7 +43,7 @@ abstract class AbstractStringSanitizer extends AbstractSanitizer
     }
 
     /**
-     * The text of the value, with no tag.
+     * The text of the value with no tags.
      */
     protected function text(): string
     {

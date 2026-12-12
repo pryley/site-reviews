@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Limits;
 
 /**
- * Encoded text that allows em, mark, strong and the tags named in the key (i.e. text-html:a).
+ * Encoded text that allows em, mark, strong and the tags named in the key (text-html:a).
  * Returns unslashed data.
  */
 class SanitizeTextHtml extends AbstractStringSanitizer
@@ -34,7 +34,7 @@ class SanitizeTextHtml extends AbstractStringSanitizer
     public function allowedHtml(): array
     {
         $tags = array_merge(static::DEFAULT_TAGS, array_filter(array_map('trim', $this->args)));
-        $rules = [ // the kses rules of a link's attributes, as a WordPress comment has them
+        $rules = [ // allow the link attributes that WordPress comments allow
             'rel' => [
                 'value_callback' => fn (string $rel): bool => !in_array('opener', preg_split('/\s+/', strtolower(trim($rel))) ?: [], true),
             ],
@@ -54,7 +54,7 @@ class SanitizeTextHtml extends AbstractStringSanitizer
         foreach (glsr()->filterArray('sanitize/allowed-html', $allowedHtml) as $tag => $attributes) {
             $tag = strtolower(trim((string) $tag));
             if (!isset($postHtml[$tag]) || in_array($tag, static::REFUSED_TAGS, true)) {
-                continue; // a filter adds only a tag WordPress lets an author post
+                continue; // skip tags that WordPress doesn't allow in posts
             }
             $attributes = array_change_key_case(Arr::consolidate($attributes)); // wp_kses() accepts true for no attributes
             $filtered[$tag] = array_filter(

@@ -111,7 +111,7 @@ abstract class AbstractFieldElement implements FieldElementContract
 
     protected function normalizeOptions(): void
     {
-        // Here for child classes to override.
+        // child classes override this
     }
 
     protected function normalizeStyle(): void

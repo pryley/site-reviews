@@ -14,7 +14,7 @@ class MetaboxForm extends Form
 
     public function __construct(Review $review, array $args = [])
     {
-        // the fields of a saved review are disabled until Edit Details is ticked
+        // disable the fields until Edit Details is ticked
         $this->editable = Cast::toBool($args['editable'] ?? 'add' === glsr_current_screen()->action);
         $this->review = $review;
         parent::__construct($args, array_merge(
@@ -24,7 +24,7 @@ class MetaboxForm extends Form
     }
 
     /**
-     * This builds all fields but it does not build the form element.
+     * The HTML of the fields without the form element.
      */
     public function build(): string
     {
@@ -72,8 +72,6 @@ class MetaboxForm extends Form
 
     /**
      * Normalize the field with the form's session data.
-     * Any normalization that is not specific to the form or session data
-     * should be done in the field itself.
      */
     protected function normalizeField(FieldContract $field): void
     {
@@ -102,6 +100,6 @@ class MetaboxForm extends Form
 
     protected function signForm(): void
     {
-        // the form does not need to be signed.
+        // the metabox form isn't signed
     }
 }

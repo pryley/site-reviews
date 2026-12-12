@@ -18,7 +18,7 @@ class Pagination
         $args = glsr(PaginationDefaults::class)->restrict($args);
         $parts = explode('?', $base);
         if (wp_is_serving_rest_request() || !PaginationArgs::pagedRequest()->isEmpty()) {
-            $parts = []; // this is an AJAX request
+            $parts = []; // ignore the query string in an AJAX or REST request
         }
         if ($parts[1] ?? false) {
             $format = explode('?', str_replace('%_%', $args['format'], $args['base']));
@@ -28,7 +28,7 @@ class Pagination
             foreach ($formatArgs as $arg => $value) {
                 unset($urlQueryArgs[$arg]);
             }
-            $verificationKeys = ['review_id', 'verified']; // remove verification keys from pagination URLs
+            $verificationKeys = ['review_id', 'verified'];
             if (empty(array_diff_key(array_fill_keys($verificationKeys, ''), $urlQueryArgs))) {
                 foreach ($verificationKeys as $key) {
                     unset($urlQueryArgs[$key]);

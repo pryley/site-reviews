@@ -8,11 +8,7 @@ use GeminiLabs\SiteReviews\Helpers\Cast;
 
 class ReviewTags
 {
-    /**
-     * Guards the mock build in contextNames() against a filter that asks
-     * for the tags while the review that answers that question is still
-     * being built.
-     */
+    /** @var bool if contextNames() is building its mock review */
     protected static bool $isBuilding = false;
 
     public function all(): array
@@ -48,8 +44,7 @@ class ReviewTags
     }
 
     /**
-     * The insertable tags filed under a heading — "default" is the
-     * handful an author reaches for, "other" everything else.
+     * The insertable tags of a group: "default" or "other".
      */
     public function group(string $group): array
     {
@@ -57,7 +52,7 @@ class ReviewTags
     }
 
     /**
-     * Every reserved tag name (these cannot be use as custom field names).
+     * Every reserved tag name (a custom field can't use one).
      */
     public function names(): array
     {
@@ -65,9 +60,7 @@ class ReviewTags
     }
 
     /**
-     * The context an actual build produces. A tag that arrives through
-     * review/build/after alone is still a tag; this is what keeps the
-     * registry a description rather than a gate.
+     * The tag names in the context of a built review.
      */
     protected function contextNames(): array
     {

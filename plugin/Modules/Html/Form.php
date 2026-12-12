@@ -23,7 +23,7 @@ class Form extends \ArrayObject implements FormContract
     protected Arguments $session;
 
     /**
-     * The $args are expected to be sanitized before being passed to the form.
+     * @param array $args sanitized by the caller
      */
     public function __construct(array $args = [], array $values = [], array $config = [])
     {
@@ -35,7 +35,7 @@ class Form extends \ArrayObject implements FormContract
             'button_text_loading' => __('Submitting, please wait...', 'site-reviews'),
         ]);
         $this->args = glsr()->args($args);
-        $this->loadSession($values); // before mergeConfig(), which may read the session
+        $this->loadSession($values); // do this before mergeConfig()
         $this->config = $this->mergeConfig($config);
         parent::__construct($this->fieldsAll(), \ArrayObject::STD_PROP_LIST | \ArrayObject::ARRAY_AS_PROPS);
         array_map([$this, 'normalizeConditions'], $this->fields());
@@ -183,7 +183,8 @@ class Form extends \ArrayObject implements FormContract
      */
     public function validationRules(): array
     {
-        $fields = array_filter($this->visible(), fn ($field) => !$field->is_hidden); // field conditions may have hidden it
+        // field conditions may have hidden it
+        $fields = array_filter($this->visible(), fn ($field) => !$field->is_hidden);
         return array_filter(wp_list_pluck($fields, 'validation', 'original_name'));
     }
 
@@ -202,8 +203,7 @@ class Form extends \ArrayObject implements FormContract
     }
 
     /**
-     * An array of field names that can be overridden in the hiddenConfig array
-     * by fields with the same name in the config array.
+     * The hidden fields that can be replaced by a config field with the same name.
      *
      * @return string[]
      */
@@ -213,15 +213,7 @@ class Form extends \ArrayObject implements FormContract
     }
 
     /**
-     * The container a run of same-group fields renders inside. The group
-     * travels as a data attribute rather than a class: it is the form's
-     * own value (a page number, a step name) and has no business in the
-     * style pack's vocabulary, while the class is the pack's to set.
-     *
-     * The args are filtered rather than the rendered markup, so what is
-     * added lands inside the fieldset — a legend for the group, or
-     * anything else that belongs to it — without anyone having to cut
-     * open a string.
+     * The fieldset of a run of fields that share a group.
      */
     protected function buildFieldset(string $group, string $fields): string
     {
@@ -242,8 +234,7 @@ class Form extends \ArrayObject implements FormContract
         }
         $fields[] = glsr(Honeypot::class)->build($this->args->id);
         foreach ($this->groupedFields() as $run) {
-            // A run with no group is the ungrouped rendering: no wrapper,
-            // exactly what every form produced before groups existed.
+            // don't wrap ungrouped fields
             $fields[] = '' === $run['group']
                 ? $run['fields']
                 : $this->buildFieldset($run['group'], $run['fields']);
@@ -377,15 +368,7 @@ class Form extends \ArrayObject implements FormContract
     }
 
     /**
-     * The visible fields as rendered runs of the group they share. Runs
-     * follow the rendered order rather than the config's, and fields with
-     * no group make runs of their own, so a form that groups nothing
-     * renders exactly what it rendered before: one run, no wrapper.
-     *
-     * A list rather than a map keyed by group, because a group can be
-     * interrupted by another and resume later — that is the honest
-     * rendering of the field order the author gave, and a map would
-     * silently drop the earlier run.
+     * The visible fields in rendered order as runs of the group they share.
      *
      * @return array<array{group: string, fields: string}>
      */
@@ -411,7 +394,7 @@ class Form extends \ArrayObject implements FormContract
     {
         $config = array_merge($config, $this->config());
         $config = $this->app()->filterArray("{$this->formName()}/config", $config, $this);
-        if (!wp_is_numeric_array($config)) { // allow custom filtered field order
+        if (!wp_is_numeric_array($config)) { // allow a filter to change the field order
             $order = array_keys($config);
             $order = $this->app()->filterArray("{$this->formName()}/fields/order", $order, $this);
             $ordered = array_intersect_key(array_merge(array_flip($order), $config), $config);
@@ -419,15 +402,14 @@ class Form extends \ArrayObject implements FormContract
         }
         array_walk($config, function (&$field, $key) {
             if (!is_numeric($key)) {
-                // ensure all fields include a name value to allow the field check below.
-                $field['name'] = $key;
+                $field['name'] = $key; // make sure every field has a name
             }
         });
         foreach ($this->configHidden() as $name => $value) {
             if (in_array($name, $this->allowedHiddenFieldOverrides())) {
                 $search = Arr::searchByKey($name, $config, 'name');
                 if (false !== $search) {
-                    continue; // skip this hidden field
+                    continue; // the config already has this field
                 }
             }
             $config[$name] = [
@@ -448,7 +430,7 @@ class Form extends \ArrayObject implements FormContract
         $results = [];
         foreach ($conditions['conditions'] as $args) {
             if (!$triggerField = $this->offsetGet($args['name'])) {
-                $results[] = true; // ignore if the condition's field does not exist
+                $results[] = true; // ignore the condition if its field doesn't exist
                 continue;
             }
             $results[] = (new FieldCondition($args, $triggerField))->isValid();
@@ -461,13 +443,10 @@ class Form extends \ArrayObject implements FormContract
             return; // some conditions valid
         }
         $field->is_hidden = true;
-        // reset value
     }
 
     /**
      * Normalize the field with the form's session data.
-     * Any normalization that is not specific to the form or session data
-     * should be done in the field itself.
      */
     protected function normalizeField(FieldContract $field): void
     {

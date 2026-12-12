@@ -22,8 +22,6 @@ class AkismetValidator extends AbstractValidator
             'referrer' => filter_input(\INPUT_SERVER, 'HTTP_REFERER'),
             'user_agent' => filter_input(\INPUT_SERVER, 'HTTP_USER_AGENT'),
             'user_ip' => $this->request->ip_address,
-            // 'user_role' => 'administrator',
-            // 'is_test' => 1,
         ];
         foreach ($_SERVER as $key => $value) { // as the Akismet plugin sends it
             if (!is_array($value) && !in_array($key, ['HTTP_COOKIE', 'HTTP_COOKIE2', 'PHP_AUTH_PW'])) {

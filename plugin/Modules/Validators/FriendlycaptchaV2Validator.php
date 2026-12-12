@@ -16,12 +16,12 @@ class FriendlycaptchaV2Validator extends AbstractCaptchaValidator
     {
         return glsr(CaptchaConfigDefaults::class)->merge([
             'class' => glsr_get_option('forms.captcha.theme').' frc-captcha',
-            'language' => '', // v2 automatically matches the language on the website
+            'language' => '', // v2 uses the language of the website
             'sitekey' => $this->siteKey(),
             'theme' => glsr_get_option('forms.captcha.theme'),
             'token_field' => 'frc-captcha-response',
             'type' => 'friendlycaptcha_v2',
-            'urls' => [ // order is intentional, module should always load first
+            'urls' => [ // order is intentional: the module loads first
                 'module' => 'https://unpkg.com/@friendlycaptcha/sdk@0.2.0/site.min.js',
                 'nomodule' => 'https://unpkg.com/@friendlycaptcha/sdk@0.2.0/site.compat.min.js',
             ],

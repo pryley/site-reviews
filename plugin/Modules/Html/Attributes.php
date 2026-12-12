@@ -325,7 +325,8 @@ class Attributes
             }
             $isOn = wp_validate_boolean($value);
             $keyword = current(array_intersect($isOn ? ['on', 'true', 'yes'] : ['false', 'no', 'off'], $keywords));
-            $this->attributes[$key] = false === $keyword ? $isOn : $keyword; // the name alone, or left out
+            // use true or false if there is no keyword
+            $this->attributes[$key] = false === $keyword ? $isOn : $keyword;
         }
     }
 

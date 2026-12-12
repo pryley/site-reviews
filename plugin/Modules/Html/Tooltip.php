@@ -11,7 +11,7 @@ use GeminiLabs\SiteReviews\Defaults\TooltipPopoverDefaults;
 class Tooltip
 {
     /**
-     * The button that opens a tooltip or popover on click, hover, and focus.
+     * The button that opens a tooltip or popover on click, hover and focus.
      */
     public function button(string $id, string $label, array $args = []): string
     {
@@ -35,8 +35,7 @@ class Tooltip
     }
 
     /**
-     * Popovers are larger tooltips that can hold links, lists, or code; they stay open
-     * until clicked outside or Escape is pressed.
+     * A popover: a larger tooltip that can hold links, lists or code.
      */
     public function popover(string $id, string $content, array $args = []): string
     {
@@ -53,8 +52,7 @@ class Tooltip
     }
 
     /**
-     * Tooltips are displayed inline in a span. They are meant for short text
-     * and are shown on hover or focus of the element naming it in data-tooltip.
+     * A tooltip: short text shown for the element with a matching data-tooltip.
      */
     public function tooltip(string $id, string $content, array $args = []): string
     {

@@ -18,9 +18,9 @@ class SanitizeAttrStyle extends AbstractStringSanitizer
         if ($isAllowed) {
             return true;
         }
-        // rgb(), rgba(), hsl() and hsla() that hold numbers, percentages, angles and separators
+        // remove rgb(), rgba(), hsl() and hsla() with plain values
         $css = preg_replace('/\b(?:rgb|hsl)a?\((?:[\d\s.,%\/+-]++|deg|grad|rad|turn|none)++\)/i', '', $css) ?? $css;
-        return 0 === preg_match('%[\\\(&=}]|/\*%', $css); // the test WordPress runs, on what is left
+        return 0 === preg_match('%[\\\(&=}]|/\*%', $css); // the test WordPress runs
     }
 
     public function run(): string

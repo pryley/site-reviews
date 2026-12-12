@@ -33,7 +33,7 @@ class SanitizeJson extends AbstractArraySanitizer
                 glsr_log()->error(sprintf('JSON Error: The value is longer than %d characters', static::MAX_LENGTH));
                 return [];
             }
-            $result = json_decode($json, true); // associative array!
+            $result = json_decode($json, true); // as an associative array
             // decode a value that was sent encoded
             if (\JSON_ERROR_NONE !== json_last_error()) {
                 // @phpstan-ignore siteReviews.decodedText (JSON, decoded before it is parsed)

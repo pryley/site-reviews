@@ -13,7 +13,7 @@ class SanitizeColor extends AbstractStringSanitizer
     {
         $value = $this->value();
         if ('' === $value) {
-            return ''; // don't log an invalid color error for an empty value
+            return ''; // don't log an error for an empty value
         }
         if (null === Color::new($value)) {
             $value = '';

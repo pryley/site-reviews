@@ -93,7 +93,8 @@ class Schema
         ]);
         $schema = $this->buildSummaryForCustom();
         if (empty($schema->toArray()['@id'])) {
-            $schema->setProperty('identifier', $this->getSchemaOptionValue('url').'#product'); // this is converted to @id
+            // converted to @id
+            $schema->setProperty('identifier', $this->getSchemaOptionValue('url').'#product');
         }
         return $schema->doIf(!empty($offers->getProperties()), function ($schema) use ($offers) {
             $schema->offers($offers);
@@ -113,7 +114,7 @@ class Schema
     }
 
     /**
-     * A summary assigned to nothing is a rating of the site.
+     * If the summary is assigned to nothing.
      */
     public function isSiteWide(): bool
     {
@@ -125,7 +126,7 @@ class Schema
     }
 
     /**
-     * Attaches the rating and the reviews of a generated schema to a schema.org node.
+     * A schema.org node with the rating and the reviews of a generated schema.
      */
     public function rate(array $node, array $schema): array
     {
@@ -180,7 +181,6 @@ class Schema
             ->datePublished(new \DateTime($review->date))
             // decode the &amp; in the name
             ->author($this->getSchemaType('Person')->name(Text::decode($review->author())))
-            // ->url($this->getSchemaOptionValue('url')."#review-{$review->ID}")
             ->itemReviewed($this->getSchemaType()->name($this->getSchemaOptionValue('name')));
         if (!empty($review->rating)) {
             $schema->reviewRating(
@@ -197,8 +197,8 @@ class Schema
     {
         $reviews = [];
         foreach ($this->reviews as $review) {
-            // Only include critic reviews that have been directly produced by your site, not reviews from third-party sites or syndicated reviews.
-            // @see https://developers.google.com/search/docs/data-types/review
+            // Google only allows reviews produced by the site
+            // https://developers.google.com/search/docs/data-types/review
             if ('local' === $review->type) {
                 $reviews[] = $this->buildReview($review);
             }
@@ -243,7 +243,7 @@ class Schema
         if (is_array($setting)) {
             return Text::decode($this->getSchemaOptionDefault($setting, $fallback));
         }
-        return Text::decode(Helper::ifEmpty($setting, $fallback, true)); // use strict comparison
+        return Text::decode(Helper::ifEmpty($setting, $fallback, true)); // strict
     }
 
     protected function getSchemaOptionDefault(array $setting, string $fallback): string
@@ -316,8 +316,7 @@ class Schema
         if (is_singular()) {
             return (string) get_the_post_thumbnail_url(null, 'large');
         }
-        // You will need to use the "site-reviews/schema/<schema_type>"
-        // filter hook to set the image for archive pages.
+        // use the site-reviews/schema/<schema_type> filter for archive pages
         return '';
     }
 

@@ -101,7 +101,7 @@ class Sanitizer
             $values = array_map('trim', explode('|', (string) $value));
             $methods = array_filter($values, fn (string $method) => '' !== $method);
             $sanitizers[$key] = [];
-            foreach ($methods ?: [''] as $sanitizer) { // '' will fallback to default sanitizer
+            foreach ($methods ?: [''] as $sanitizer) { // '' is the default sanitizer
                 $sanitizers[$key][] = $this->buildSanitizer($sanitizer);
             }
         }

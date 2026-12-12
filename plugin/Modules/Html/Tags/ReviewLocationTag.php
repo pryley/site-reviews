@@ -23,7 +23,7 @@ class ReviewLocationTag extends AbstractReviewTag
             $location['region'] = '';
         }
         $parts = array_filter([
-            esc_html(trim($location['city'])), // a looked-up value, encoded at the print
+            esc_html(trim($location['city'])), // the looked-up value isn't stored encoded
             esc_html(trim($location['region'])),
         ]);
         return implode(', ', $parts);

@@ -13,8 +13,7 @@ use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Modules\Html\FieldElements\UnknownElement;
 
 /**
- * This class normalizes the DOM markup surrounding the field element.
- * Styled class attributes for the field are merged here.
+ * A form field: its element and the markup around it.
  *
  * @property string       $after
  * @property bool         $checked
@@ -56,15 +55,15 @@ class Field extends \ArrayObject implements FieldContract
         $field = glsr(FieldDefaults::class)->merge($args);
         $field = wp_parse_args($field, [
             'errors' => [],
-            'is_custom' => false, // is this a custom field?
-            'is_hidden' => false, // is this visibly hidden based on field conditions?
-            'is_raw' => false, // only build the field element?
-            'is_valid' => false, // does it have a field name and type?
+            'is_custom' => false, // if it is a custom field
+            'is_hidden' => false, // if the field conditions hide it
+            'is_raw' => false, // if only the field element is built
+            'is_valid' => false, // if it has a name and type
             'original_name' => $field['name'],
             'original_type' => $field['type'],
         ]);
         parent::__construct($field, \ArrayObject::STD_PROP_LIST | \ArrayObject::ARRAY_AS_PROPS);
-        $this->normalize(); // this sets the initial field tag property.
+        $this->normalize(); // sets the tag property
     }
 
     public function __toString(): string
@@ -161,7 +160,7 @@ class Field extends \ArrayObject implements FieldContract
     public function isMultiField(): bool
     {
         if ($this->multiple && in_array($this->type, ['email', 'file', 'select'])) {
-            return true; // these field types don't need [] after the name for multi selection
+            return true; // these types don't need [] after the name
         }
         if ('checkbox' === $this->type && count($this->options) > 1) {
             return true;
@@ -237,8 +236,7 @@ class Field extends \ArrayObject implements FieldContract
         if (!$this->validate()) {
             return;
         }
-        // The field tag and type may be modified here
-        $this->fieldElement()->merge();
+        $this->fieldElement()->merge(); // this may change the field tag and type
         glsr()->action("field/{$this->original_type}", $this);
     }
 

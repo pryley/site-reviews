@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 use GeminiLabs\SiteReviews\Limits;
 
 /**
- * This allows lowercase alphannumeric characters, dashes, and underscores.
+ * This allows lowercase alphanumeric characters, dashes and underscores.
  */
 class SanitizeId extends AbstractStringSanitizer
 {

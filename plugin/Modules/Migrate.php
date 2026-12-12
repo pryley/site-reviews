@@ -10,7 +10,8 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 
 /**
- * Do not use OptionManager non-static methods here!
+ * Runs the migrations and records which have run.
+ * Do not use OptionManager's get() or set() here!
  */
 class Migrate
 {
@@ -31,7 +32,7 @@ class Migrate
             return false;
         }
         $cooldown = glsr()->filterInt('migration/cooldown', \HOUR_IN_SECONDS);
-        // use the same timestamp set by updateMigrationStatus()
+        // same timestamp as updateMigrationStatus()
         return current_time('timestamp') - $this->lastRun() >= $cooldown;
     }
 
@@ -41,14 +42,13 @@ class Migrate
             return false;
         }
         if (!empty($this->pendingMigrations())) {
-            // check if this is a fresh install of the plugin
-            return '0.0.0' !== $this->versionUpgradedFrom();
+            return '0.0.0' !== $this->versionUpgradedFrom(); // false on a fresh install
         }
         return false;
     }
 
     /**
-     * Returns a UNIX timestamp
+     * The UNIX timestamp of the last migration run.
      */
     public function lastRun(): int
     {
@@ -64,7 +64,7 @@ class Migrate
     }
 
     /**
-     * Used by Notices\MigrationNotice::class.
+     * The versions of the pending migrations.
      */
     public function pendingVersions(): string
     {
@@ -140,7 +140,7 @@ class Migrate
         if (!empty($this->pendingMigrations())) {
             return; // a pending migration may set the DB version
         }
-        // Every migration is recorded as run but the DB version is wrong (a database restore can do this)
+        // fix a wrong DB version (i.e. after a database restore)
         $this->runAll();
     }
 

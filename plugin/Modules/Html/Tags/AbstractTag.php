@@ -66,7 +66,7 @@ abstract class AbstractTag implements TagContract
         if ('' === $content) {
             return '';
         }
-        $wrapped = glsr()->filterString("{$this->for}/wrapped", $content, $value, $this); // the content that is wrapped
+        $wrapped = glsr()->filterString("{$this->for}/wrapped", $content, $value, $this);
         if (!$this->isRaw()) {
             $wrapped = glsr(Builder::class)->div([
                 'class' => sprintf('glsr-%s-%s', $this->for, $this->tag),
@@ -77,14 +77,14 @@ abstract class AbstractTag implements TagContract
     }
 
     /**
-     * Return the tag's unwrapped content
+     * The content of the tag before it is wrapped.
      */
     protected function content(string $value, ?string $wrapWith): string
     {
         $notice = $this->isRaw() ? '' : $this->slot('notice', 'div');
         $value = $this->slot('value', $wrapWith, $value, $this->valueAttributes);
         if ('' === $value) {
-            return $notice; // value is empty but a notice need showing
+            return $notice;
         }
         $label = $this->slot('label', 'span', $this->label());
         return $notice.$label.$value;
@@ -106,7 +106,7 @@ abstract class AbstractTag implements TagContract
     }
 
     /**
-     * Fill the notice, label, or value slot of the tag.
+     * The notice, label or value slot of the tag.
      */
     protected function slot(string $slot, ?string $htmlTag, string $default = '', array $attributes = []): string
     {
@@ -116,7 +116,7 @@ abstract class AbstractTag implements TagContract
             return '';
         }
         if (empty($htmlTag)) {
-            return $text; // i.e. rating and avatar tags provide their own markup
+            return $text; // the rating and avatar tags provide the markup
         }
         return glsr(Builder::class)->$htmlTag($attributes + [
             'class' => "glsr-tag-{$slot}",

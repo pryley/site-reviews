@@ -72,7 +72,7 @@ class SettingField extends Field
     public function buildFieldElement(): string
     {
         $element = $this->fieldElement()->build([
-            'label' => '', // prevent the field label from being built
+            'label' => '', // don't build the field label here
         ]);
         $after = $this->buildFieldAfter();
         $description = $this->buildFieldDescription();

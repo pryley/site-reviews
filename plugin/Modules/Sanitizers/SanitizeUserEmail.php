@@ -23,14 +23,14 @@ class SanitizeUserEmail extends AbstractStringSanitizer
 
     public function run(): string
     {
-        $value = $this->sanitizeValue($this->value()); // allow any valid email value
+        $value = $this->sanitizeValue($this->value());
         if (defined('WP_IMPORTING')) {
             return $value;
         }
         if (!empty($value)) {
             return $value;
         }
-        $fallback = Cast::toString($this->args[0]); // try the fallback value
+        $fallback = Cast::toString($this->args[0]);
         if ('current_user' === $fallback) {
             $fallback = $this->userValue(wp_get_current_user());
         }

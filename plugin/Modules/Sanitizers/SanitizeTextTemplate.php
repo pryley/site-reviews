@@ -7,7 +7,7 @@ use GeminiLabs\SiteReviews\Modules\Html\HtmlParser;
 use GeminiLabs\SiteReviews\Modules\Html\Kses;
 
 /**
- * Template content with the HTML tags allowed in a post, shortcodes and block comments are removed.
+ * Template content with the HTML tags allowed in a post. Shortcodes and block comments are removed.
  * Returns unslashed data.
  */
 class SanitizeTextTemplate extends AbstractStringSanitizer
@@ -20,7 +20,7 @@ class SanitizeTextTemplate extends AbstractStringSanitizer
         $value = (new HtmlParser($value))->withoutBlockComments();
         // convert an unclosed block comment to text
         $value = preg_replace('/<!--(?=\s*\/?wp:)/', '&lt;!--', $value) ?? $value;
-        // wp_kses_post() allows plugins to rewrite tags used in href attributes
+        // wp_kses_post() lets a plugin rewrite a tag in an href
         return glsr(Kses::class)->filter($value, wp_kses_allowed_html('post'));
     }
 }

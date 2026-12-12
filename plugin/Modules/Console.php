@@ -164,7 +164,7 @@ class Console
             $backtraceLine
         );
         file_put_contents($this->file, $entry.\PHP_EOL, \FILE_APPEND | \LOCK_EX);
-        apply_filters('console', $message, $levelName, $backtraceLine); // Show in Blackbar plugin if installed
+        apply_filters('console', $message, $levelName, $backtraceLine); // show in the Blackbar plugin
         $this->reset();
         return $this;
     }
@@ -240,7 +240,7 @@ class Console
     {
         $levelExists = array_key_exists($level, $this->getLevels());
         if (!Str::contains($backtraceLine, [glsr()->path(), 'GeminiLabs\SiteReviews'])) {
-            return $levelExists; // ignore level restriction if triggered outside of the plugin
+            return $levelExists; // log every level outside of the plugin
         }
         return $levelExists && $level >= $this->getLevel();
     }
@@ -256,7 +256,7 @@ class Console
     }
 
     /**
-     * Interpolates context values into the message placeholders.
+     * The message with its placeholders replaced by the context values.
      */
     protected function interpolate(string $message, array $context = []): string
     {
@@ -309,7 +309,7 @@ class Console
     {
         $uploads = wp_upload_dir();
         if (!file_exists($uploads['basedir'])) {
-            $uploads = wp_upload_dir(null, true, true); // maybe the site has been moved, so refresh the cached uploads path
+            $uploads = wp_upload_dir(null, true, true); // refresh the cached uploads path
         }
         $base = trailingslashit($uploads['basedir'].'/'.glsr()->id);
         $this->file = $base.'logs/'.sanitize_file_name('console-'.Str::hash(glsr()->id).'.log');

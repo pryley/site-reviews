@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Limits;
 use GeminiLabs\SiteReviews\Modules\Html\Kses;
 
 /**
- * Post content with the HTML tags allowed in a post, blocks and shortcodes are kept.
+ * Post content with the HTML tags allowed in a post. Blocks and shortcodes are kept.
  * Returns unslashed data.
  */
 class SanitizeTextPost extends AbstractStringSanitizer
@@ -15,7 +15,7 @@ class SanitizeTextPost extends AbstractStringSanitizer
 
     public function run(): string
     {
-        // wp_kses_post() allows plugins to rewrite tags used in href attributes
+        // wp_kses_post() lets a plugin rewrite a tag in an href
         return glsr(Kses::class)->filter($this->value(), wp_kses_allowed_html('post'));
     }
 }

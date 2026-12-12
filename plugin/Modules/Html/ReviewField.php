@@ -49,7 +49,7 @@ class ReviewField extends Field
     {
         return $this->fieldElement()->build([
             'class' => $this->classAttrElement(), // merge the styled class attribute
-            'label' => '', // prevent the field label from being built
+            'label' => '', // don't build the field label here
         ]);
     }
 
@@ -58,7 +58,7 @@ class ReviewField extends Field
         return glsr(Template::class)->build('templates/form/field-errors', [
             'context' => [
                 'class' => $this->classAttrErrors(),
-                'errors' => implode('<br>', Arr::consolidate($this->errors)), // because <br> is used in validation.js
+                'errors' => implode('<br>', Arr::consolidate($this->errors)), // as validation.js does
             ],
             'field' => $this,
         ]);
@@ -97,7 +97,7 @@ class ReviewField extends Field
     protected function classAttrElement(): string
     {
         $classes = [
-            $this->class, // already merged with fieldElement on construct
+            $this->class, // merged with the field element's class in the constructor
             glsr(Style::class)->fieldElementClass($this),
         ];
         if ('yes_no' === $this->original_type) {
