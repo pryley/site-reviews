@@ -157,7 +157,7 @@ class Controller extends AbstractController
     }
 
     /**
-     * Use this hook in addons to remove the group if unsupported.
+     * Add a theme style group for each Site Reviews element.
      *
      * @filter bricks/theme_styles/control_groups
      */
@@ -183,7 +183,7 @@ class Controller extends AbstractController
     }
 
     /**
-     * Use this hook in addons to remove the contolrs group if unsupported.
+     * Add the theme style controls of each Site Reviews element.
      *
      * @filter bricks/theme_styles/controls
      */

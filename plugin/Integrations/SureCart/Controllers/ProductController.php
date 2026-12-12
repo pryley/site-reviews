@@ -275,7 +275,7 @@ class ProductController implements ControllerContract
     public function filterShortcodeAttributes(array $attributes, ShortcodeContract $shortcode): array
     {
         $refererQuery = wp_parse_args(wp_parse_url((string) wp_get_referer(), \PHP_URL_QUERY));
-        $template = $refererQuery['p'] ?? ''; // Get the current Site Editor template
+        $template = $refererQuery['p'] ?? ''; // the current Site Editor template
         if (!str_starts_with((string) $template, '/wp_template/surecart/') && 'sc_product' !== get_post_type()) {
             return $attributes;
         }

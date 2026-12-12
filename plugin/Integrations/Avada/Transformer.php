@@ -44,7 +44,7 @@ class Transformer
             $control['type'] = 'radio_button_set';
             $control['value'] = [
                 0 => esc_html_x('No', 'admin-text', 'site-reviews'),
-                'yes' => esc_html_x('Yes', 'admin-text', 'site-reviews'), // because the dependency option doesn't work well with numerical values
+                'yes' => esc_html_x('Yes', 'admin-text', 'site-reviews'), // numbers break dependencies
             ];
         }
         return $control;

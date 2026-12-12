@@ -3,12 +3,11 @@
 namespace GeminiLabs\SiteReviews\Integrations\MultilingualPress;
 
 /**
- * Whether a review is being copied or synced to another site right now.
- * A plugin that acts on review events asks it to tell a synced write from an event on the site.
+ * Tracks if a review is being copied or synced to another site.
  */
 class SyncState
 {
-    protected static int $depth = 0; // one state for the request, whichever instance asks
+    protected static int $depth = 0; // shared by every instance
 
     /**
      * Run the callback as a sync and return what it returns.

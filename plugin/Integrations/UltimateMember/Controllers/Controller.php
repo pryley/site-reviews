@@ -74,7 +74,7 @@ class Controller extends AbstractController
     {
         $path = 'settings.integrations.ultimatemember.enabled';
         $isEnabling = 'yes' === Arr::get($input, $path)
-            && !glsr_get_option($path, false, 'bool'); // only a fresh enable attempt is gated; an enabled integration is never disabled here
+            && !glsr_get_option($path, false, 'bool');
         if ($isEnabling && !$this->gatekeeper()->allowsEnabling()) { // this renders any error notices
             $settings = Arr::set($settings, $path, 'no');
         }
@@ -109,8 +109,7 @@ class Controller extends AbstractController
             $old = glsr_get_option("settings.integrations.ultimatemember.{$key}");
             $new = Arr::get($settings, "settings.integrations.ultimatemember.{$key}");
             if ($new !== $old) {
-                // This is a simpler way to force rewrite rules to be recreated
-                // instead of using flush_rewrite_rules().
+                // rebuild the rewrite rules on the next request
                 delete_option('rewrite_rules');
                 break;
             }

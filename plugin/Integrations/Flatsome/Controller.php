@@ -143,7 +143,7 @@ class Controller extends AbstractController
             $css = file_get_contents(glsr()->path('assets/styles/integrations/flatsome-inline.css'));
             wp_add_inline_style('ux-builder-core', $css);
         } else {
-            // This fixes JS errors on mouseover events
+            // fix the JS errors on mouseover
             wp_add_inline_style('ux-builder-core', '.uxb-draggable>.glsr{pointer-events:none;}');
         }
     }

@@ -12,13 +12,9 @@ use function Inpsyde\MultilingualPress\resolve;
 
 class Hooks extends AbstractHooks
 {
-    /**
-     * The "multilingualpress.modules" hook is triggered on plugins_loaded:0
-     * so we need to run earlier than that.
-     */
     public function levelPluginsLoaded(): ?int
     {
-        return -10;
+        return -10; // run before multilingualpress.modules (0)
     }
 
     /**
@@ -27,7 +23,7 @@ class Hooks extends AbstractHooks
     public function onPluginsLoaded(): void
     {
         add_action('multilingualpress.add_service_providers', function (ServiceProvidersCollection $providers) {
-            // if we get this far then we know the plugin is installed.
+            // MultilingualPress is installed if this runs
             if ($this->isVersionSupported()) {
                 $providers->add(new ServiceProvider());
             }

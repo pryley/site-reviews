@@ -71,8 +71,7 @@ class Controller extends AbstractController
             $old = glsr_get_option("settings.integrations.profilepress.{$key}");
             $new = Arr::get($settings, "settings.integrations.profilepress.{$key}");
             if ($new !== $old) {
-                // This is a simpler way to force rewrite rules to be recreated
-                // instead of using flush_rewrite_rules().
+                // rebuild the rewrite rules on the next request
                 delete_option('rewrite_rules');
                 break;
             }

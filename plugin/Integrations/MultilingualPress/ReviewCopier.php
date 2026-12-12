@@ -73,7 +73,7 @@ class ReviewCopier
         if (empty($data['terms'])) {
             unset($data['terms']); // see ReviewManager::duplicate()
         }
-        // The custom field values under their own keys: CreateReview reads the top level and guards "custom".
+        // add the custom fields at the top level for CreateReview
         return wp_parse_args($data, $review->custom()->toArray());
     }
 
@@ -117,9 +117,9 @@ class ReviewCopier
     public function syncData(Review $review): array
     {
         $data = wp_parse_args($review->toArray(), $review->custom()->toArray());
-        // Guarded on the source site: the site-reviews/defaults/sync-review filter reads the review's form here.
+        // filtered by site-reviews/defaults/sync-review on the source site
         $data = glsr(SyncReviewDefaults::class)->merge($data);
-        $data['assigned_posts'] = $review->assigned_posts; // the source ids mapped by syncUpdate() on each remote site
+        $data['assigned_posts'] = $review->assigned_posts; // syncUpdate() maps the ids on each site
         $data['assigned_users'] = $review->assigned_users;
         return $data;
     }
