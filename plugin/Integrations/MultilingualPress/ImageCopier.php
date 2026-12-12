@@ -85,7 +85,7 @@ class ImageCopier
         $altMeta = glsr(PostMeta::class)->get($attachment->ID, '_wp_attachment_image_alt', 'string');
         $sourceUrl = glsr(PostMeta::class)->get($attachment->ID, '_source_url', 'string');
         return array_filter([
-            '_source_url' => sanitize_url($sourceUrl), // this will exist if the image was imported from a CSV file
+            '_source_url' => sanitize_url($sourceUrl), // set by a CSV import
             '_wp_attachment_image_alt' => sanitize_text_field($altMeta),
         ]);
     }

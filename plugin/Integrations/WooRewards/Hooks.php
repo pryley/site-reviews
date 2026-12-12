@@ -18,7 +18,8 @@ class Hooks extends AbstractHooks
                 return;
             }
             glsr()->store('\LWS\WOOREWARDS\Events\ProductReview', $callback['function'][0]);
-            Hook::remove('comment_post', 'trigger', '\LWS\WOOREWARDS\Events\ProductReview'); // this is commented out in WooRewards, but it's here just in case
+            // WooRewards has this hook commented out
+            Hook::remove('comment_post', 'trigger', '\LWS\WOOREWARDS\Events\ProductReview');
             Hook::remove('comment_unapproved_to_approved', 'delayedApproval', '\LWS\WOOREWARDS\Events\ProductReview');
             Hook::remove('wp_insert_comment', 'review', '\LWS\WOOREWARDS\Events\ProductReview');
             $this->hook(Controller::class, [

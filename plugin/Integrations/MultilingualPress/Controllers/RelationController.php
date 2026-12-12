@@ -22,10 +22,7 @@ use Inpsyde\MultilingualPress\TranslationUi\Post\RelationshipContext;
 class RelationController extends AbstractController
 {
     /**
-     * Field keys from `AdditionalFieldsDefaults::class` should not be synced
-     * automatically because we need to prevent translations with empty field
-     * values from overwriting a source review containing filled field values.
-     *
+     * Add the _excluded and _submitted_hash meta keys of a review to the synced meta keys.
      * Important: executes on the source site.
      *
      * @filter multilingualpress.sync_post_meta_keys
@@ -180,7 +177,8 @@ class RelationController extends AbstractController
     }
 
     /**
-     * The Remote site is the current site when using this hook.
+     * Sync the source review's values to the remote review.
+     * The remote site is the current site in this hook.
      *
      * @action multilingualpress.metabox_after_relate_posts
      *
@@ -204,7 +202,7 @@ class RelationController extends AbstractController
             }
             $helper->syncAssignedPosts($sourcePostIds);
             $helper->syncAssignedUsers($sourceUserIds);
-            // A user who can't edit others' reviews has no Author box
+            // skip if there is no Author box
             if (is_numeric($author)) {
                 $helper->syncAuthor((int) $author);
             }

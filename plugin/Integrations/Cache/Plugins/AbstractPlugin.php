@@ -10,7 +10,7 @@ abstract class AbstractPlugin
     }
 
     /**
-     * No assigned posts means the whole cache.
+     * Purge the cache of the given posts or the whole cache if there are none.
      */
     public function purge(array $postIds): void
     {

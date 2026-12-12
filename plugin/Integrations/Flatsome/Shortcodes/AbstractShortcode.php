@@ -48,7 +48,7 @@ abstract class AbstractShortcode
             }
             $groupedcontrols[$group]['options'][$control['name']] = $control;
         }
-        return array_combine( // we need to prefix the group names in order to target them with CSS
+        return array_combine( // prefix the group names for our CSS
             array_map(fn ($k) => glsr()->prefix.$k, array_keys($groupedcontrols)),
             $groupedcontrols
         );

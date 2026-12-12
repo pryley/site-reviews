@@ -7,7 +7,7 @@ use GeminiLabs\SiteReviews\Controllers\AbstractController;
 class Controller extends AbstractController
 {
     /**
-     * Adds a warning notice to the Flywheel Migrations page.
+     * Add a warning notice to the Flywheel Migrations page.
      *
      * @action toplevel_page_flywheel
      *

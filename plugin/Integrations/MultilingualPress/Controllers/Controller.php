@@ -163,8 +163,7 @@ class Controller extends AbstractController
     }
 
     /**
-     * Report every review post type as supported, so none waits on a save of MultilingualPress's settings.
-     * Settings > Post Types hides them (Hooks::onPluginsLoaded).
+     * Add the review post types to the supported post types.
      *
      * @filter multilingualpress.supported_post_types
      *
@@ -184,7 +183,7 @@ class Controller extends AbstractController
     }
 
     /**
-     * Report the review category as supported, as filterSupportedPostTypes does the review post types.
+     * Add the review category to the supported taxonomies.
      *
      * @filter multilingualpress.supported_taxonomies
      *

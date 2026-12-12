@@ -16,7 +16,7 @@ class ControlDefaults extends AbstractDefaults
 
     public array $sanitize = [
         'description' => 'text', // Flatsome does not support HTML in descriptions
-        'group' => 'text', // Support passing a title instead of a slug
+        'group' => 'text', // allow a title instead of a slug
         'type' => 'slug',
     ];
 

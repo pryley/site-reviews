@@ -222,13 +222,13 @@ class MainController extends AbstractController
     }
 
     /**
-     * This is only done on the admin side because otherwise it breaks product
-     * ratings on Divi product pages (and possibly on other page builder product pages).
+     * Remove comment support from products in wp-admin.
      *
      * @action admin_init
      */
     public function removeCommentSupport(): void
     {
+        // doing this on the frontend breaks Divi product ratings
         remove_post_type_support('product', 'comments');
     }
 

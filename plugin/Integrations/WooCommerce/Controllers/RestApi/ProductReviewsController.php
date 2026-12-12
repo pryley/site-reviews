@@ -238,14 +238,12 @@ class ProductReviewsController extends \WC_REST_Product_Reviews_Controller
         if ($error) {
             return $error;
         }
-        // update review post
         if (!glsr(Post::class)->update($review->ID, $postValues)) {
             return new \WP_Error('woocommerce_rest_comment_failed_edit', 'Updating review failed.', ['status' => 500]);
         }
-        // update rating entry
         $values['review_id'] = $review->ID;
         glsr(ReviewManager::class)->update(new UpdateReview(new Request($values)));
-        $review->refresh(); // refresh the review!
+        $review->refresh();
         glsr()->action('woocommerce/rest-api/insert_product_review', $review, $request, false);
         $updateAdditionalFields = $this->update_additional_fields_for_object($review, $request);
         if (is_wp_error($updateAdditionalFields)) {

@@ -57,7 +57,7 @@ class MigrateProductRatings extends AbstractCommand
     }
 
     /**
-     * Delete all existing "rated-*"" product_visibility terms from Products.
+     * Delete the "rated-*" product_visibility terms from the products.
      */
     protected function deleteTerms(array $ttids): int
     {
@@ -103,7 +103,7 @@ class MigrateProductRatings extends AbstractCommand
     }
 
     /**
-     * Bulk-insert the "rated-*"" product_visibility terms for Products.
+     * Insert the "rated-*" product_visibility terms for the products.
      */
     protected function insertTerms(array $ttids): int
     {

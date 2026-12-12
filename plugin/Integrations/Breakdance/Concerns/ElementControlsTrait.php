@@ -32,8 +32,7 @@ trait ElementControlsTrait
     }
 
     /**
-     * This must return false if the element has no default properties
-     * otherwise SSR will not trigger when control values are changed.
+     * The default properties, false if there are none.
      *
      * @return array|false
      */
@@ -47,7 +46,7 @@ trait ElementControlsTrait
         $properties = glsr()->filterArray('breakdance/default_properties', $properties, $shortcode);
         $properties = Arr::unflatten($properties);
         if (empty($properties)) {
-            return false;
+            return false; // an empty array stops Breakdance's SSR
         }
         return $properties;
     }
@@ -72,7 +71,7 @@ trait ElementControlsTrait
     }
 
     /**
-     * Return an array of saved keyed values.
+     * The shortcode arguments from the saved element data.
      */
     public static function ssrArgs(array $data): array
     {
@@ -147,7 +146,7 @@ trait ElementControlsTrait
     }
 
     /**
-     * Returns an array with dot notation (i.e. design.general.*) keys
+     * The design defaults with dot notation keys (i.e. design.general.*).
      */
     protected static function defaultsForDesign(): array
     {

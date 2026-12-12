@@ -66,7 +66,7 @@ class Controller extends AbstractController
     protected function maybeEarnPoints(Review $review): void
     {
         if (defined('WP_IMPORTING')) {
-            return; // an import replays history; it must not mint new rewards
+            return; // don't reward imported reviews
         }
         foreach ($review->assigned_posts as $postId) {
             if ('product' !== get_post_type($postId)) {

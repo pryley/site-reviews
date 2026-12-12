@@ -18,17 +18,13 @@ class ControlDefaults extends AbstractDefaults
     }
 
     /**
-     * Normalize provided values, this always runs first.
-     *
-     * Elementor throws a JS error when removing a widget from the page if it
-     * has a control with "id" as the name. To fix this, we need to transform
-     * "id" to "shortcode_id" and "class" to "shortcode_class" (just in case).
+     * Rename the "id" and "class" controls to "shortcode_id" and "shortcode_class".
      */
     protected function normalize(array $values = []): array
     {
         $name = $values['name'] ?? '';
         if (in_array($name, ['class', 'id'])) {
-            $values['name'] = "shortcode_{$name}";
+            $values['name'] = "shortcode_{$name}"; // Elementor throws a JS error for "id"
         }
         return $values;
     }

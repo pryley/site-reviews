@@ -76,7 +76,7 @@ class ServiceProvider implements ModuleServiceProvider
                 $container->get(ExistingAttachmentsNotice::class)
             );
         });
-        // very hacky class override...
+        // replace MultilingualPress's Copier with ours
         $property = (new \ReflectionClass($container))->getProperty('values');
         $property->setAccessible(true);
         $values = $property->getValue($container);

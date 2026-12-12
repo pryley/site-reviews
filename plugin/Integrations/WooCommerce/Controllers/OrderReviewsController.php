@@ -9,14 +9,12 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Request;
 
 /**
- * WooCommerce's "Customer review request" feature (10.8+) collects reviews
- * as comments on its own Review Order page, outside the plugin's pipeline.
+ * Creates reviews from the comments submitted on WooCommerce's Review Order page (10.8+).
  */
 class OrderReviewsController extends AbstractController
 {
     /**
-     * WooCommerce keeps the comment as its own record; the "imported" mark
-     * makes the batch importer skip it. A marked comment is an edit.
+     * Create a review from each comment submitted on the Review Order page.
      *
      * @param \WC_Order $order
      *
@@ -33,8 +31,7 @@ class OrderReviewsController extends AbstractController
     }
 
     /**
-     * WooCommerce applies this filter on all of the feature's entry points:
-     * an excluded item is not requested and not accepted.
+     * Remove the order items that already have a review.
      *
      * @param mixed     $items
      * @param \WC_Order $order
