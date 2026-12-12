@@ -58,6 +58,12 @@ class ProcessCsvFile extends AbstractCommand
     /** @var ReviewForm[] the form of each value in the form column */
     protected array $forms = [];
 
+    /** @var string[] */
+    protected array $header = [];
+
+    /** @var array[] the skipped rows that can be fixed */
+    protected array $rows = [];
+
     protected int $skipped;
 
     protected int $total;
@@ -110,7 +116,10 @@ class ProcessCsvFile extends AbstractCommand
     {
         return [
             'errors' => $this->errors,
+            'fixable' => count($this->rows),
+            'header' => glsr(ImportManager::class)->encodeRows([$this->header]),
             'notices' => glsr(Notice::class)->get(), // this should be empty on success
+            'rows' => glsr(ImportManager::class)->encodeRows($this->rows),
             'skipped' => $this->skipped,
             'total' => $this->total,
         ];
@@ -144,6 +153,7 @@ class ProcessCsvFile extends AbstractCommand
             $filePath = glsr(ImportManager::class)->tempFilePath();
             $writer = $this->writer($filePath);
             $writer->insertOne($header);
+            $this->header = $header;
             $records = (new Statement())
                 ->where(fn (array $record) => !empty(array_filter($record, 'trim'))) // remove empty rows
                 ->where(fn (array $record) => $this->validateRecord($record))
@@ -151,9 +161,10 @@ class ProcessCsvFile extends AbstractCommand
             $writer->insertAll((function () use ($records) {
                 $escaper = static::escaper();
                 $staged = [];
-                foreach ($records as $record) {
-                    $record = $this->formatRecord($escaper->unescapeRecord($record));
+                foreach ($records as $row) {
+                    $record = $this->formatRecord($escaper->unescapeRecord($row));
                     if (!$this->validateLength($record)) {
+                        $this->rows[] = $row;
                         continue;
                     }
                     $hash = $this->submittedHash($record);
@@ -253,7 +264,7 @@ class ProcessCsvFile extends AbstractCommand
         }
         foreach (array_keys($validator->errors()) as $column) {
             /* translators: %s: column name */
-            $this->errors["{$column}_length"] = sprintf(_x('The %s is too long', 'admin-text', 'site-reviews'), $column);
+            $this->errors["{$column}_length"] = sprintf(_x('Too many characters in the "%s" column', 'admin-text', 'site-reviews'), $column);
         }
         ++$this->skipped;
         return false;
@@ -275,6 +286,7 @@ class ProcessCsvFile extends AbstractCommand
         ];
         $errors = array_intersect_key($errorMessages, array_diff_key($required, array_filter($required)));
         $this->errors = array_merge($this->errors, $errors);
+        $this->rows[] = $record;
         ++$this->skipped;
         return false;
     }

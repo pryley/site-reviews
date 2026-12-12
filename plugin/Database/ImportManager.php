@@ -5,6 +5,7 @@ namespace GeminiLabs\SiteReviews\Database;
 use GeminiLabs\League\Csv\Reader;
 use GeminiLabs\League\Csv\Statement;
 use GeminiLabs\League\Csv\TabularDataReader;
+use GeminiLabs\League\Csv\Writer;
 use GeminiLabs\SiteReviews\Commands\Import\ProcessCsvFile;
 use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
 use GeminiLabs\SiteReviews\Database;
@@ -23,6 +24,19 @@ class ImportManager
     public const LOCK_EXPIRATION = 120;
 
     public const LOOKUP_CHUNK = 50;
+
+    /**
+     * The rows as CSV text in base64.
+     *
+     * @param array[] $rows
+     */
+    public function encodeRows(array $rows): string
+    {
+        $writer = Writer::fromString('');
+        $writer->setEscape(''); // a backslash is text
+        $writer->insertAll($rows);
+        return base64_encode($writer->toString());
+    }
 
     public function flush(): void
     {
@@ -180,10 +194,10 @@ class ImportManager
                 ++$result['skipped'];
                 continue;
             }
-            $items[] = [$request, $command, $submitted['submitted_hash']];
+            $items[] = [$request, $command, $submitted['submitted_hash'], $values];
         }
         $reviewIds = $this->importedReviewIds(array_unique(array_column($items, 2)));
-        foreach ($items as [$request, $command, $hash]) {
+        foreach ($items as [$request, $command, $hash, $values]) {
             $review = empty($reviewIds[$hash]) ? null : glsr_get_review($reviewIds[$hash]);
             if ($review?->isValid()) {
                 $result['attachments'] += glsr()->filterInt('import/review/attachments', 0, $request, $review, false);
@@ -197,7 +211,9 @@ class ImportManager
                 ++$result['imported'];
                 continue;
             }
+            $result['rows'][] = $values;
             ++$result['failed'];
+            ++$result['fixable'];
             ++$result['skipped'];
         }
     }

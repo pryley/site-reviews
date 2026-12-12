@@ -4,7 +4,7 @@
  *
  * Needs wp-env running. Run: npm run test:browser -- tools
  */
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ENGINE, adminUrl, launch, login, pageErrorsOf, reporter, wpCli } from './harness.mjs';
@@ -122,6 +122,13 @@ try {
     equal(attachmentStatus, 'Imported 1 images', 'the progress bar fills in the count of an addon\'s attachment message');
     assert((await page.locator('#glsr-notices .bulk-action-errors').textContent()).includes('Incorrect date format'), 'the notice\'s details name the warning of the row it skipped');
     equal(wpCli(['post', 'list', '--post_type=site-review', '--post_status=any', `--s=${TITLE}`, '--format=count']), '2', 'the two rows are reviews now');
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#glsr-notices .glsr-import-rows').click()]);
+    const file = readFileSync(await download.path());
+    equal(download.suggestedFilename(), 'reviews-to-fix.csv', 'the notice\'s link downloads a file of the rows to fix');
+    equal([...file.subarray(0, 3)].join(), '239,187,191', 'which starts with a UTF-8 BOM');
+    const lines = file.subarray(3).toString().trim().split('\n');
+    equal(lines.length, 2, 'and holds the header and the row it skipped');
+    assert(lines[0].startsWith('date,rating,title') && lines[1].includes(`${TITLE} three`), 'as the file wrote them');
 
     // a cancelled import; every stage is answered here, so nothing reaches the site
     await page.route(url => decodeURIComponent(url.href).includes('/site-reviews/v1/reviews/import'), async route => {
