@@ -70,7 +70,7 @@ class AddonSettings
             }
             $stored = get_option($addon->storageKey());
             if (!$this->hasSettings($stored)) {
-                continue; // the option is created when the settings are first saved
+                continue; // created when the settings are first saved
             }
             $storedVersion = Arr::getAs('string', $stored, 'version', '0.0.0') ?: '0.0.0';
             if ($addon->version !== $storedVersion) {

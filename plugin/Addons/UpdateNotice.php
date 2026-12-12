@@ -31,7 +31,7 @@ class UpdateNotice
     }
 
     /**
-     * For the plugin row on the Plugins screen.
+     * The notice as HTML for the plugin row on the Plugins screen.
      */
     public function html(): string
     {
@@ -41,7 +41,7 @@ class UpdateNotice
     }
 
     /**
-     * For the upgrade notice and the failed-update email.
+     * The notice as text for the upgrade notice and the failed-update email.
      */
     public function text(): string
     {
@@ -50,7 +50,7 @@ class UpdateNotice
     }
 
     /**
-     * Where to go to fix the license error.
+     * The URL of the page that fixes the license error.
      */
     public function url(): string
     {

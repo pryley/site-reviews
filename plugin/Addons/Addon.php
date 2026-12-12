@@ -49,7 +49,7 @@ abstract class Addon implements PluginContract
 
     public function __construct(?PluginContract $host = null)
     {
-        $this->host = $host; // settings storage routing follows the host, independent of file shape
+        $this->host = $host; // settings are stored with the host
         $file = wp_normalize_path((new \ReflectionClass($this))->getFileName());
         $derived = dirname(dirname($file)).'/'.$this->id.'.php';
         if (file_exists($derived) || !$host instanceof PluginContract) {
@@ -69,13 +69,11 @@ abstract class Addon implements PluginContract
             : '';
         $this->version = is_string($version) && '' !== $version
             ? $version // module version fetched at build time
-            : $host->version; // fallback to the host version
+            : $host->version;
     }
 
     /**
-     * Hosted, every hook also fires under the addon's own id first, so a
-     * snippet written against the standalone addon keeps working. Silent
-     * unless something is listening — apply_filters_deprecated() checks.
+     * Fire the action after the deprecated {id}/{hook} action of the standalone addon.
      *
      * @param mixed ...$args
      */
@@ -126,10 +124,7 @@ abstract class Addon implements PluginContract
     }
 
     /**
-     * A hosted addon's hooks are namespaced by its HOST, with its own slug as
-     * the next segment: site-reviews-premium/{slug}/{hook}. Flattening to the
-     * host alone would collide — core fires {prefix}/activated once per addon,
-     * and every addon binds its installer to it.
+     * The prefix of the addon's hooks.
      */
     public function hookPrefix(): string
     {
@@ -165,9 +160,6 @@ abstract class Addon implements PluginContract
         return $this;
     }
 
-    /**
-     * Whether this addon hosts other addon modules.
-     */
     public function isHost(): bool
     {
         return $this->isHost;
@@ -186,9 +178,6 @@ abstract class Addon implements PluginContract
         return glsr($class, $parameters);
     }
 
-    /**
-     * Marks this addon as a host of other addon modules.
-     */
     public function markAsHost(): void
     {
         $this->isHost = true;
@@ -243,9 +232,7 @@ abstract class Addon implements PluginContract
     }
 
     /**
-     * Accepts the standalone-era spelling too, so `settings.addons.{slug}.x`
-     * and a bare `x` both answer `settings.{hostSlug}.{slug}.x` when the addon
-     * runs hosted — the same paths OptionManager::get()/set() remap.
+     * The full path of one of the addon's settings.
      */
     public function settingPath(string $path = ''): string
     {
@@ -288,8 +275,7 @@ abstract class Addon implements PluginContract
     }
 
     /**
-     * Updates one of this addon's settings; the write is routed to the addon's
-     * own storage option (or its host's option when the addon is hosted).
+     * Update one of the addon's settings.
      */
     public function updateOption(string $path, $value = ''): bool
     {
@@ -307,9 +293,7 @@ abstract class Addon implements PluginContract
     }
 
     /**
-     * Fires the addon's own {id}/{hook} before the hosted one and answers with
-     * the filtered arguments. WordPress only warns when something is actually
-     * listening, so a site with no legacy snippets sees nothing.
+     * The arguments after the deprecated {id}/{hook} filter of the standalone addon.
      */
     protected function deprecatedHook(string $hook, array $args): array
     {
@@ -320,10 +304,7 @@ abstract class Addon implements PluginContract
     }
 
     /**
-     * Whether standalone releases of this addon exist whose {id}/{hook} tags
-     * third-party code may still listen on. An addon that only ever shipped
-     * as a beta overrides this to false: there is no legacy surface to
-     * bridge, so its hooks fire under the hosted prefix alone.
+     * If a standalone release of the addon fired {id}/{hook} hooks.
      */
     protected function hasLegacyHooks(): bool
     {
@@ -331,7 +312,7 @@ abstract class Addon implements PluginContract
     }
 
     /**
-     * Maps a standalone-shaped file path to its location inside the host's merged file tree.
+     * The path of a standalone addon's file inside the host's file tree.
      */
     protected function hostedFile(string $file): string
     {
@@ -340,16 +321,14 @@ abstract class Addon implements PluginContract
             return $file;
         }
         if (str_starts_with($file, 'plugin/')) {
-            // Namespaces outside the premium prefix fall back to the last segment
             $namespace = (new \ReflectionClass($this))->getNamespaceName();
             $prefix = 'GeminiLabs\\SiteReviews\\Premium\\';
             $relative = str_starts_with($namespace, $prefix)
                 ? substr($namespace, strlen($prefix))
-                : substr((string) strrchr($namespace, '\\'), 1);
+                : substr((string) strrchr($namespace, '\\'), 1); // the namespace's last segment
             return sprintf('plugin/%s/%s', str_replace('\\', '/', $relative), substr($file, strlen('plugin/')));
         }
-        // The "settings" config name is slug-mapped,  every other config path passes through as-is
-        if ('config/settings.php' === $file) {
+        if ('config/settings.php' === $file) { // only the settings config is slug-mapped
             return 'config/settings/'.static::SLUG.'.php';
         }
         if (str_starts_with($file, 'config/')) {
@@ -358,8 +337,7 @@ abstract class Addon implements PluginContract
         if ('assets/blocks' === $file || str_starts_with($file, 'assets/blocks/')) {
             return rtrim('assets/blocks/'.static::SLUG.'/'.substr($file, strlen('assets/blocks/')), '/');
         }
-        // Shared asset trees are not slug-mapped
-        foreach ([
+        foreach ([ // shared asset trees are not slug-mapped
             'assets/css/',
             'assets/images/',
             'assets/integrations/',
@@ -369,7 +347,6 @@ abstract class Addon implements PluginContract
                 return $file;
             }
         }
-        // Per-addon (standalone) assets live under assets/standalone/{slug}/
         if (str_starts_with($file, 'assets/')) {
             return 'assets/standalone/'.static::SLUG.'/'.substr($file, strlen('assets/'));
         }

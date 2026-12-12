@@ -74,9 +74,7 @@ abstract class Hooks extends AbstractHooks
     }
 
     /**
-     * What the addon namespaces the hooks it FIRES with — its id standalone,
-     * its host's plus its own slug when bundled. Not interchangeable with
-     * id(), which still names the text domain, asset handles and option keys.
+     * The prefix of the hooks the addon fires.
      */
     protected function hookPrefix(): string
     {
