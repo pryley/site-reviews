@@ -55,7 +55,7 @@ class Kses
     }
 
     /**
-     * The HTML without the content of the raw text elements that aren't allowed,
+     * The HTML without the content of the raw text elements that aren't allowed
      * and with the < and > of its attribute values written as entities.
      *
      * @param array<string, array<string, mixed>> $allowedHtml

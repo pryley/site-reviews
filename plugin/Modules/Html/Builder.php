@@ -12,7 +12,7 @@ use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Helpers\Str;
 
 /**
- * This class generates HTML tags without additional DOM markup.
+ * Builds an HTML tag from its name and arguments.
  *
  * @method string a(string|array ...$params)
  * @method string button(string|array ...$params)
@@ -67,7 +67,7 @@ class Builder implements BuilderContract
     protected string $tag;
 
     /**
-     * This creates a new Builder instance to build an element.
+     * Build the element named by the method with a new Builder.
      */
     public function __call(string $method, array $arguments): string
     {
@@ -89,8 +89,7 @@ class Builder implements BuilderContract
     }
 
     /**
-     * This uses the existing Builder instance to build an element and
-     * overwrites existing tag and arguments with the passed arguments.
+     * Build an element with this Builder.
      */
     public function build(string $tag, array $args = []): string
     {
@@ -103,9 +102,6 @@ class Builder implements BuilderContract
         return $this->process();
     }
 
-    /**
-     * This uses the Field's builder instance/build method to build the element.
-     */
     public function buildField(FieldContract $field): string
     {
         return $field->build();
@@ -226,8 +222,7 @@ class Builder implements BuilderContract
         if (!is_array($args['text'])) {
             return $this->option($args);
         }
-        // If $args['text'] is an array and has a title and text key then create an option tag
-        // with a title attribute to provide accessibility when the text is made up of symbols.
+        // add a title when the option text is only symbols
         if (Arr::compare(array_keys($args['text']), ['text', 'title'])) {
             return $this->option(wp_parse_args($args['text'], $args));
         }
@@ -293,7 +288,7 @@ class Builder implements BuilderContract
 
     protected function process(): string
     {
-        glsr()->action('builder', $this); // This hook is used in PublicController to add styled classes
+        glsr()->action('builder', $this); // PublicController adds the style classes
         if (in_array($this->tag(), static::TAGS_FIELD)) { // check this first
             $result = $this->buildFieldElement();
         } elseif (in_array($this->tag(), static::TAGS_VOID)) {

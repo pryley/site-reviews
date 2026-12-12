@@ -15,6 +15,6 @@ class SanitizeTimestamp extends AbstractStringSanitizer
         if (glsr(Date::class)->isTimestamp($timestamp)) {
             return $timestamp;
         }
-        return ''; // this is why it needs to be sanitized as a string!
+        return ''; // return an empty string if invalid
     }
 }

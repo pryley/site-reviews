@@ -12,7 +12,7 @@ class MetaboxField extends Field
 
     public function __construct(array $args = [])
     {
-        $this->review = glsr_get_review(get_the_ID()); // review is cached
+        $this->review = glsr_get_review(get_the_ID()); // the review is cached
         parent::__construct($args);
     }
 
@@ -43,7 +43,7 @@ class MetaboxField extends Field
     {
         return $this->fieldElement()->build([
             'class' => 'glsr-input-value',
-            'label' => '', // prevent the field label from being built
+            'label' => '', // don't build the field label here
         ]);
     }
 

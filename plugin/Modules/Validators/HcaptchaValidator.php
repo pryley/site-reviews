@@ -20,7 +20,7 @@ class HcaptchaValidator extends AbstractCaptchaValidator
             'render' => 'explicit',
         ]);
         return glsr(CaptchaConfigDefaults::class)->merge([
-            'class' => 'glsr-h-captcha', // @compat
+            'class' => 'glsr-h-captcha',
             'language' => $language,
             'sitekey' => $this->siteKey(),
             'size' => 'normal',

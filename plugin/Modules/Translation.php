@@ -19,7 +19,7 @@ class Translation
     protected array $strings = [];
 
     /**
-     * Returns all saved custom strings with translation context.
+     * All saved custom strings with their translation context.
      */
     public function all(): array
     {
@@ -76,7 +76,7 @@ class Translation
                 if (str_contains(Arr::get($entry, 'msgctxt'), static::CONTEXT_ADMIN_KEY)) {
                     continue;
                 }
-                $entry['domain'] = $domain; // the text-domain of the entry
+                $entry['domain'] = $domain;
                 $entries[Text::decode($key)] = $entry;
             }
         } catch (\Exception $e) {
@@ -180,7 +180,7 @@ class Translation
     }
 
     /**
-     * Returns a rendered string of all saved custom strings with translation context.
+     * The HTML of all saved custom strings with their translation context.
      */
     public function renderAll(): string
     {
@@ -252,12 +252,12 @@ class Translation
     }
 
     /**
-     * Store the strings to avoid unnecessary loops.
+     * The saved custom strings.
      */
     public function strings(): array
     {
         if (empty($this->strings)) {
-            // bypass the filter hooks because this is run before settings init
+            // this runs before the settings are loaded
             $settings = get_option(glsr(OptionManager::class)->optionKey());
             $strings = Arr::getAs('array', $settings, 'settings.strings');
             $this->strings = $this->normalizeStrings($strings);

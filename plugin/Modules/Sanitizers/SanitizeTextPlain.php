@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 use GeminiLabs\SiteReviews\Helpers\Text;
 
 /**
- * Encoded text with no tags, can be single or multiline.
+ * Encoded text with no tags on one line or many.
  * Returns unslashed data.
  */
 class SanitizeTextPlain extends SanitizeTextHtml

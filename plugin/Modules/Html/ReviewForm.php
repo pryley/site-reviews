@@ -25,7 +25,7 @@ class ReviewForm extends Form
 
     public function configHidden(): array
     {
-        do_action('litespeed_nonce', 'submit-review'); // @litespeedcache
+        do_action('litespeed_nonce', 'submit-review'); // tell LiteSpeed Cache about the nonce
         $referer = glsr()->filterString('review-form/referer', $this->referer());
         $config = [
             '_action' => 'submit-review',
@@ -58,12 +58,6 @@ class ReviewForm extends Form
         ]);
     }
 
-    /**
-     * An array of field names that can be overridden in the hiddenConfig array
-     * by fields with the same name in the config array.
-     * 
-     * @return string[]
-     */
     /**
      * The saved values of the review that the form was built to update.
      */

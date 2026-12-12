@@ -97,7 +97,7 @@ class SchemaParser
             return [];
         }
         $attributes = $matches[0][3] ?? '';
-        return shortcode_parse_atts($attributes); // always an array at the plugin's WP floor (6.8)
+        return shortcode_parse_atts($attributes); // always an array since WordPress 6.5
     }
 
     protected function storeArgs(array $args): void

@@ -17,9 +17,6 @@ class SettingForm extends Form
 {
     protected array $groups;
 
-    /**
-     * Field dependencies are set after all fields have been added and normalized.
-     */
     public function __construct(array $groups = [])
     {
         $this->groups = $groups;
@@ -31,7 +28,7 @@ class SettingForm extends Form
     }
 
     /**
-     * This builds all fields into tabbed groups but it does not build the form element.
+     * The HTML of the fields in tabbed groups without the form element.
      */
     public function build(): string
     {
@@ -80,8 +77,7 @@ class SettingForm extends Form
     }
 
     /**
-     * Set the data-depends attribute of each field. This is done in the form
-     * because field dependencies reference other field names.
+     * Set the data-depends attribute of each field.
      */
     protected function normalizeDependencies(): void
     {
@@ -105,8 +101,6 @@ class SettingForm extends Form
 
     /**
      * Normalize the field with the form's session data.
-     * Any normalization that is not specific to the form or session data
-     * should be done in the field itself.
      */
     protected function normalizeField(FieldContract $field): void
     {
@@ -119,8 +113,7 @@ class SettingForm extends Form
     }
 
     /**
-     * Prefix the field id with the form id then hash it to prevent
-     * a really long value since it is based on the setting path.
+     * Shorten the field id to a prefixed hash.
      */
     protected function normalizeFieldId(FieldContract $field): void
     {
@@ -137,8 +130,7 @@ class SettingForm extends Form
     }
 
     /**
-     * Set the is_hidden property of the field. This is done in the form
-     * because value is based on other field values from the session.
+     * Set the is_hidden property of the field.
      */
     protected function normalizeFieldIsHidden(FieldContract $field): void
     {
@@ -219,8 +211,7 @@ class SettingForm extends Form
         $fields = $this->fieldsFor($group);
         $results = [];
         foreach ($fields as $field) {
-            // The section is the slug after the mount point — parts[2] for
-            // both mounts (settings.addons.{slug}.* and settings.{hostSlug}.{slug}.*).
+            // parts[2] is the addon slug in both setting paths
             $parts = explode('.', $field->original_name);
             $addon = $parts[2] ?? '';
             $results[$addon] ??= '';

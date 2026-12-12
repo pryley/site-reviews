@@ -3,7 +3,7 @@
 namespace GeminiLabs\SiteReviews\Modules\Sanitizers;
 
 /**
- * The regex pattern is used for a search/replace.
+ * A regex pattern for a search and replace.
  */
 class SanitizeRegex extends AbstractStringSanitizer
 {

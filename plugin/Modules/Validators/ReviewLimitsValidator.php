@@ -37,7 +37,7 @@ class ReviewLimitsValidator extends AbstractValidator
 
     protected function normalizeArgs(array $args): array
     {
-        $assignments = glsr_get_option('forms.limit_assignments', ['assigned_posts'], 'array'); // assigned_posts is the default
+        $assignments = glsr_get_option('forms.limit_assignments', ['assigned_posts'], 'array');
         $limitToDays = max(0, glsr_get_option('forms.limit_time', 0, 'int'));
         if (in_array('assigned_posts', $assignments)) {
             $args['assigned_posts'] = $this->request->assigned_posts;
@@ -51,7 +51,7 @@ class ReviewLimitsValidator extends AbstractValidator
         if ($limitToDays > 0) {
             $args['date'] = [
                 'after' => wp_date('Y-m-d H:i:s', time() - (\DAY_IN_SECONDS * $limitToDays)),
-                'inclusive' => true, // all reviews after and on this exact date
+                'inclusive' => true, // include reviews on this date
             ];
         }
         $args['status'] = 'all';

@@ -89,8 +89,8 @@ class Checkbox extends AbstractFieldElement
         if (empty($this->field->options)) {
             $label = $this->field->label ?: $this->field->text;
             $value = $this->field->value ?: 1;
-            $this->field->label = ''; // clear the label
-            $this->field->text = ''; // clear the text
+            $this->field->label = '';
+            $this->field->text = '';
             $this->field->options = [$value => $label];
             return;
         }
@@ -104,7 +104,7 @@ class Checkbox extends AbstractFieldElement
             if (1 === count($values)) {
                 $options[$key] = Cast::toString($values);
             } elseif (2 === count($values)) {
-                // this allows individual input label descriptions
+                // allow each option to have a description
                 $level = 0;
                 $values = array_reduce($values, function ($carry, $text) use (&$level) {
                     return $carry . $this->field->builder()->span([
@@ -127,6 +127,6 @@ class Checkbox extends AbstractFieldElement
             $this->field->value = array_keys($this->field->options); // all options are checked
             return;
         }
-        $this->field->value = Cast::toArray($this->field->value); // cast value to array as the field accepts multiple values
+        $this->field->value = Cast::toArray($this->field->value); // the field accepts multiple values
     }
 }

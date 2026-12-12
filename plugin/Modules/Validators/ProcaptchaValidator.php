@@ -24,7 +24,7 @@ class ProcaptchaValidator extends AbstractCaptchaValidator
             'theme' => glsr_get_option('forms.captcha.theme'),
             'token_field' => 'procaptcha-response',
             'type' => 'procaptcha',
-            'urls' => [ // order is intentional, the module always loads first
+            'urls' => [ // order is intentional: the module loads first
                 'module' => 'https://js.prosopo.io/js/procaptcha.bundle.js',
             ],
         ]);
