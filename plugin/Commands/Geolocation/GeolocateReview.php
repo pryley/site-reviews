@@ -21,9 +21,6 @@ class GeolocateReview extends AbstractCommand
      */
     public const MAX_RETRIES = 3;
 
-    /**
-     * Key used for the queued action.
-     */
     public const QUEUED_ACTION_KEY = 'queue/geolocation';
 
     public array $location;
@@ -81,8 +78,7 @@ class GeolocateReview extends AbstractCommand
     }
 
     /**
-     * Reschedule a failed lookup instead of giving up.
-     * Gives up after MAX_RETRIES consecutive failures.
+     * Reschedule a failed lookup up to MAX_RETRIES times.
      */
     protected function retryLookup(Response $response): void
     {
@@ -94,11 +90,7 @@ class GeolocateReview extends AbstractCommand
         }
         set_transient($this->retryKey(), $retries + 1, \HOUR_IN_SECONDS);
         $delay = max((int) ($response->headers['x-ttl'] ?? 0), 60);
-        // The $unique argument must be false here: when this runs inside the
-        // queued action, that action is still "in-progress" and Action Scheduler's
-        // uniqueness check (which matches pending AND running actions, including
-        // args since v4.0.0) would silently drop the retry. The retry-count
-        // transient above already prevents unbounded rescheduling.
+        // not unique because Action Scheduler counts the running action
         glsr(Queue::class)->once(time() + $delay, static::QUEUED_ACTION_KEY, ['review_id' => $this->review->ID], false);
     }
 

@@ -92,7 +92,8 @@ class ToggleStatus extends AbstractCommand
         $hookName = 'edit-'.glsr()->post_type;
         set_current_screen($hookName);
         $table = new \WP_Posts_List_Table(['screen' => $hookName]);
-        $views = apply_filters("views_{$hookName}", $table->get_views()); // get_views() is in the $compat_methods array for public access
+        // get_views() is public through $compat_methods
+        $views = apply_filters("views_{$hookName}", $table->get_views());
         if (empty($views)) {
             return '';
         }
