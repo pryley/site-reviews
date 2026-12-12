@@ -211,7 +211,8 @@ class Registry
                 \ARRAY_FILTER_USE_BOTH
             );
             if (empty($free)) {
-                $free = array_slice($undecided, 0, 1, true); // where two addons replace each other, the first wins
+                // use the first addon if two replace each other
+                $free = array_slice($undecided, 0, 1, true);
             }
             foreach ($free as $index => $entry) {
                 $this->recordReplacements($entry);
@@ -242,7 +243,7 @@ class Registry
     protected function start(array $entry): void
     {
         if ($entry['licensed']) {
-            // before the version gate, so an outdated addon's key can still fetch its update
+            // do this before the supported check
             glsr()->append('licensed', $entry['addon'], $entry['id']);
         }
         if (!$entry['supported']) {
@@ -265,7 +266,6 @@ class Registry
         glsr()->alias($entry['id'], $instance);
         $instance->init();
         glsr()->append('addons', $instance->version, $instance->id);
-        // recompose the settings view now that this addon's option is mounted
-        glsr(OptionManager::class)->forget();
+        glsr(OptionManager::class)->forget(); // reload the settings view
     }
 }

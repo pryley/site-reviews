@@ -19,7 +19,7 @@ class Compat
         }
         $pluginData = get_file_data($file, ['update_url' => 'Update URI'], 'plugin');
         if (empty($pluginData['update_url'])) {
-            glsr()->append('compat', $file, $addonId); // this addon needs updating in compatibility mode.
+            glsr()->append('compat', $file, $addonId); // update the addon in compatibility mode
         }
         if (true === $reflection->getConstant('LICENSED')) {
             glsr()->append('licensed', $addon, $addonId);
