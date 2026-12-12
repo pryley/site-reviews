@@ -249,8 +249,8 @@ test('a row whose value is over a field\'s limit is skipped and the notice names
         ->and(importedReviewCount())->toBe(1)
         ->and($cleanup->response()['notices'])
             ->toContain('2 entries were skipped')
-            ->toContain('<mark>The content is too long</mark>')
-            ->toContain('<mark>The title is too long</mark>');
+            ->toContain('<mark>Too many characters in the &quot;content&quot; column</mark>')
+            ->toContain('<mark>Too many characters in the &quot;title&quot; column</mark>');
 });
 
 test('the same csv imported twice does not make the reviews twice', function () {
@@ -1090,3 +1090,93 @@ test('a hostile csv row becomes a review of text, encoded for a page', function 
         ->and(do_shortcode('[site_review post_id="'.$review->ID.'"]'))->not->toContain('<img src=x');
 });
 
+
+/*
+ * The rows to fix: what each stage returns for the download and the notice's link to it.
+ */
+
+function decodedRows(string $encoded): array
+{
+    return array_map(fn ($line) => str_getcsv($line, ',', '"', ''), explode("\n", trim(base64_decode($encoded))));
+}
+
+test('stage 1 returns the rows that can be fixed as the file wrote them and not a duplicate row', function () {
+    $long = "'=".str_repeat('t', 250); // 251 characters without the escape
+    $rows = [
+        'date,rating,title',
+        '15/01/2024,5,Twin',
+        'the fifteenth,4,Bad date',
+        '01/03/2024,9,Bad rating',
+        "02/03/2024,4,{$long}",
+        '15/01/2024,5,Twin',
+    ];
+    $response = processCsv(implode("\n", $rows)."\n", ['date_format' => 'd/m/Y'])->response();
+
+    expect($response['total'])->toBe(1)
+        ->and($response['skipped'])->toBe(4)
+        ->and($response['fixable'])->toBe(3)
+        ->and(decodedRows($response['header']))->toBe([['date', 'rating', 'title']])
+        ->and(decodedRows($response['rows']))->toBe([
+            ['the fifteenth', '4', 'Bad date'],
+            ['01/03/2024', '9', 'Bad rating'],
+            ['02/03/2024', '4', $long],
+        ]);
+});
+
+test('stage 1 returns no rows when every skipped row is a duplicate', function () {
+    $response = processCsv("date,rating,title\n2024-01-15,5,Twin\n2024-01-15,5,Twin\n")->response();
+
+    expect($response['skipped'])->toBe(1)
+        ->and($response['fixable'])->toBe(0)
+        ->and($response['rows'])->toBe('');
+});
+
+test('stage 2 returns a row whose review could not be created with its date and its formula as the file wrote them', function () {
+    processCsv("date,rating,title\n15/01/2024,5,'=Loved it\n", ['date_format' => 'd/m/Y']);
+    add_filter('wp_insert_post_empty_content', '__return_true'); // every insert now fails
+    $import = new ImportReviews(new Request(['date_format' => 'd/m/Y', 'page' => 1, 'per_page' => 10]));
+    $import->handle();
+    remove_filter('wp_insert_post_empty_content', '__return_true');
+
+    expect($import->response()['failed'])->toBe(1)
+        ->and($import->response()['fixable'])->toBe(1)
+        ->and(decodedRows($import->response()['rows']))->toBe([['15/01/2024', '5', "'=Loved it"]]);
+});
+
+test('stage 2 returns no row for a review that already exists or for a row that submits nothing', function () {
+    $csv = "date,rating,title,ip_address\n2024-01-15 00:00:00,5,Loved it,\n,,,127.0.0.2\n";
+    file_put_contents(glsr(ImportManager::class)->tempFilePath(), $csv);
+    glsr(ImportManager::class)->import(10, 0);
+    $import = new ImportReviews(new Request(['page' => 1, 'per_page' => 10]));
+    $import->handle();
+
+    expect($import->response()['duplicates'])->toBe(1)
+        ->and($import->response()['skipped'])->toBe(2)
+        ->and($import->response()['fixable'])->toBe(0)
+        ->and($import->response()['rows'])->toBe('');
+});
+
+test('the cleanup notice links to the rows to fix when there are some', function () {
+    $cleanup = new ImportReviewsCleanup(new Request(['fixable' => 2, 'imported' => 1, 'skipped' => 3]));
+    $cleanup->handle();
+
+    expect($cleanup->response()['notices'])
+        ->toContain('3 entries were skipped. 2 rows need fixing. <a')
+        ->toContain('class="glsr-import-rows"')
+        ->toContain('href="#"')
+        ->toContain('Download the rows to fix</a> then correct them and import that file.');
+
+    glsr(Notice::class)->clear();
+    $cleanup = new ImportReviewsCleanup(new Request(['fixable' => 1, 'imported' => 1, 'skipped' => 1]));
+    $cleanup->handle();
+
+    expect($cleanup->response()['notices'])
+        ->toContain('1 row needs fixing.')
+        ->toContain('Download the row to fix</a> then correct it and import that file.');
+
+    glsr(Notice::class)->clear();
+    $cleanup = new ImportReviewsCleanup(new Request(['duplicates' => 1, 'imported' => 1, 'skipped' => 1]));
+    $cleanup->handle();
+
+    expect($cleanup->response()['notices'])->not->toContain('glsr-import-rows');
+});

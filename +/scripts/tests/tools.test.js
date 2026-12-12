@@ -82,6 +82,53 @@ test('an import sends the warnings of stage 1 to stage 4 under their keys', asyn
     assert.deepEqual(sent[2].errors, { 'errors[date]': errors.date, 'errors[rating]': errors.rating })
 });
 
+// jsdom has no object URLs and follows no link: keep the file and the name of a download
+const DOWNLOAD = `
+window.scrollTo = () => {};
+window.URL.createObjectURL = (blob) => { window.blob = blob; return 'blob:rows' };
+window.URL.revokeObjectURL = () => {};
+HTMLAnchorElement.prototype.click = function () { window.downloaded = this.download };`;
+
+const encode = (text) => Buffer.from(text).toString('base64');
+
+// the notice of stage 4 with its link to the rows to fix
+const LINK = '<div class="notice"><p><a class="glsr-import-rows" href="#">Download the rows to fix</a></p></div>';
+
+// run an import to the end and return its window
+const finish = async (selector, answers) => {
+    const { window } = loadAdmin({ before: BEFORE + DOWNLOAD, html: HTML });
+    window.answers = answers;
+    window.document.querySelector(`${selector} button`).click()
+    for (let i = 0; i < 100 && !window.document.querySelector('#glsr-notices .notice'); i++) {
+        await new Promise(resolve => setTimeout(resolve, 10))
+    }
+    return window;
+};
+
+test('the link of the import result downloads the rows of stages 1 and 2 after a BOM and the header', async () => {
+    const window = await finish('#csv-import', {
+        1: { fixable: 1, header: encode('date,rating\n'), rows: encode('yesterday,5\n'), skipped: 1, total: 2 },
+        2: { failed: 1, fixable: 1, rows: encode('15/01/2024,5\n'), skipped: 1 },
+        4: { notices: LINK },
+    });
+    const link = window.document.querySelector('#glsr-notices .glsr-import-rows');
+    link.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }))
+    const file = Buffer.from(await new Promise(resolve => { // jsdom's Blob has no arrayBuffer()
+        const reader = new window.FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsArrayBuffer(window.blob)
+    }));
+    assert.equal(window.sent.at(-1).options.body.get('fixable'), '2')
+    assert.equal(window.downloaded, 'reviews-to-fix.csv')
+    assert.deepEqual([...file.subarray(0, 3)], [0xEF, 0xBB, 0xBF])
+    assert.equal(file.subarray(3).toString(), 'date,rating\nyesterday,5\n15/01/2024,5\n')
+});
+
+test('an import whose stages return no rows as text sends no rows to fix', async () => {
+    const window = await finish('#product-import', { 1: { total: 1 }, 2: { failed: 1, rows: [], skipped: 1 }, 4: { notices: LINK } });
+    assert.equal(window.sent.at(-1).options.body.get('fixable'), '0')
+});
+
 // run the CSV import up to stage 4, which never answers, and return what the progress bar says
 const progressText = async (answers) => {
     const { window } = loadAdmin({ before: BEFORE, html: HTML });
