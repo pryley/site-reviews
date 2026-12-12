@@ -39,10 +39,10 @@ class UpdateReview extends AbstractCommand implements \ArrayAccess
     {
         $review = glsr(ReviewManager::class)->update($this);
         if (false === $review) {
-            $this->fail();
             return;
         }
         $this->review = $review;
+        $this->pass();
     }
 
     public function isFormSubmission(): bool

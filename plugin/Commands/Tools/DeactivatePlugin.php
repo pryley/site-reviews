@@ -28,6 +28,7 @@ class DeactivatePlugin extends AbstractCommand
         ]);
         if (empty($request['reason'])) {
             glsr_log()->warning('Deactivation reason missing.');
+            $this->pass();
             return;
         }
         glsr(Api::class)->post('insights', [
@@ -37,6 +38,7 @@ class DeactivatePlugin extends AbstractCommand
             'timeout' => 10,
             'user-agent' => sprintf('SiteReviews/%s/%s;', glsr()->version, md5(esc_url(home_url()))),
         ]);
+        $this->pass();
     }
 
     protected function insights(): array

@@ -27,5 +27,6 @@ class SearchAssignedUsers extends AbstractSearchCommand
             ] + $formatted;
         }
         $this->response = $formatted;
+        $this->pass();
     }
 }

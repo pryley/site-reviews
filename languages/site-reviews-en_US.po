@@ -110,7 +110,7 @@ msgstr "Select a Rating"
 msgid "Close Modal"
 msgstr "Close Modal"
 
-#: plugin/Commands/Verification/SendVerificationEmail.php:86
+#: plugin/Commands/Verification/SendVerificationEmail.php:83
 msgid "Please verify your review"
 msgstr "Please verify your review"
 
@@ -262,7 +262,7 @@ msgid "Edit Review"
 msgstr "Edit Review"
 
 #. translators: %s: star rating
-#: plugin/Commands/SendNotification.php:128
+#: plugin/Commands/SendNotification.php:127
 #, php-format
 msgid "New %s-star review"
 msgstr "New %s-star review"
@@ -2885,13 +2885,13 @@ msgctxt "admin-text"
 msgid "You do not have permission to change the console level."
 msgstr "You do not have permission to change the console level."
 
-#: plugin/Commands/Tools/ChangeLogLevel.php:37
+#: plugin/Commands/Tools/ChangeLogLevel.php:36
 msgctxt "admin-text"
 msgid "Console level could not be changed."
 msgstr "Console level could not be changed."
 
 #. translators: %s: console log level
-#: plugin/Commands/Tools/ChangeLogLevel.php:45
+#: plugin/Commands/Tools/ChangeLogLevel.php:43
 #, php-format
 msgctxt "admin-text"
 msgid "Console logging has been set to: Level %s"
@@ -2902,7 +2902,7 @@ msgctxt "admin-text"
 msgid "You do not have permission to clear the console."
 msgstr "You do not have permission to clear the console."
 
-#: plugin/Commands/Tools/ClearConsole.php:21
+#: plugin/Commands/Tools/ClearConsole.php:20
 msgctxt "admin-text"
 msgid "Console cleared."
 msgstr "Console cleared."
@@ -2918,14 +2918,14 @@ msgid "You do not have permission to modify the database."
 msgstr "You do not have permission to modify the database."
 
 #. translators: %s: database table name
-#: plugin/Commands/Tools/ConvertTableEngine.php:33
+#: plugin/Commands/Tools/ConvertTableEngine.php:32
 #, php-format
 msgctxt "admin-text"
 msgid "The <code>%s</code> table was either not found in the database, or does not use the MyISAM engine."
 msgstr "The <code>%s</code> table was either not found in the database, or does not use the MyISAM engine."
 
 #. translators: %s: database table name
-#: plugin/Commands/Tools/ConvertTableEngine.php:41
+#: plugin/Commands/Tools/ConvertTableEngine.php:39
 #, php-format
 msgctxt "admin-text"
 msgid "The <code>%s</code> table could not be converted to InnoDB."
@@ -3163,12 +3163,12 @@ msgctxt "admin-text"
 msgid "You do not have permission to export reviews."
 msgstr "You do not have permission to export reviews."
 
-#: plugin/Commands/Import/ExportReviews.php:40
+#: plugin/Commands/Import/ExportReviews.php:39
 msgctxt "admin-text"
 msgid "No reviews were found to export."
 msgstr "No reviews were found to export."
 
-#: plugin/Commands/Geolocation/GeolocateReview.php:64
+#: plugin/Commands/Geolocation/GeolocateReview.php:68
 msgctxt "admin-text"
 msgid "Review geolocated."
 msgstr "Review geolocated."
@@ -3178,27 +3178,27 @@ msgctxt "admin-text"
 msgid "Geolocation processing is already in progress."
 msgstr "Geolocation processing is already in progress."
 
-#: plugin/Commands/Geolocation/GeolocateReviews.php:64
+#: plugin/Commands/Geolocation/GeolocateReviews.php:65
 msgctxt "admin-text"
 msgid "All valid IP addresses have already been geolocated."
 msgstr "All valid IP addresses have already been geolocated."
 
 #. translators: %d: number of IP addresses
-#: plugin/Commands/Geolocation/GeolocateReviews.php:72
+#: plugin/Commands/Geolocation/GeolocateReviews.php:74
 #, php-format
 msgctxt "admin-text"
 msgid "Successfully queued geolocation processing of %d IP addresses."
 msgstr "Successfully queued geolocation processing of %d IP addresses."
 
 #. translators: %d: number of attachments imported
-#: plugin/Commands/Import/ImportReviewsAttachments.php:33
+#: plugin/Commands/Import/ImportReviewsAttachments.php:34
 #, php-format
 msgctxt "admin-text"
 msgid "Imported %d attachments"
 msgstr "Imported %d attachments"
 
 #. translators: %s: number of imported reviews
-#: plugin/Commands/Import/ImportReviewsCleanup.php:110
+#: plugin/Commands/Import/ImportReviewsCleanup.php:111
 #, php-format
 msgctxt "admin-text"
 msgid "%s review was imported."
@@ -3207,7 +3207,7 @@ msgstr[0] "%s review was imported."
 msgstr[1] "%s reviews were imported."
 
 #. translators: %s: number of skipped entries
-#: plugin/Commands/Import/ImportReviewsCleanup.php:119
+#: plugin/Commands/Import/ImportReviewsCleanup.php:120
 #, php-format
 msgctxt "admin-text"
 msgid "%s entry was skipped."
@@ -3216,13 +3216,13 @@ msgstr[0] "%s entry was skipped."
 msgstr[1] "%s entries were skipped."
 
 #. translators: %s: list of warning messages
-#: plugin/Commands/Import/ImportReviewsCleanup.php:130
+#: plugin/Commands/Import/ImportReviewsCleanup.php:131
 #, php-format
 msgctxt "admin-text"
 msgid "One or more warnings were triggered during import: %s"
 msgstr "One or more warnings were triggered during import: %s"
 
-#: plugin/Commands/Import/ImportSettings.php:33
+#: plugin/Commands/Import/ImportSettings.php:32
 msgctxt "admin-text"
 msgid "Settings imported."
 msgstr "Settings imported."
@@ -3233,72 +3233,72 @@ msgid "You do not have permission to migrate the plugin."
 msgstr "You do not have permission to migrate the plugin."
 
 #. translators: %s: link to reload the page
-#: plugin/Commands/Tools/MigratePlugin.php:48
+#: plugin/Commands/Tools/MigratePlugin.php:47
 #, php-format
 msgctxt "admin-text"
 msgid "The plugin has been migrated sucessfully, please %s the page."
 msgstr "The plugin has been migrated sucessfully, please %s the page."
 
 #. translators: %s: link to reload the page
-#: plugin/Commands/Tools/MigratePlugin.php:41
+#: plugin/Commands/Tools/MigratePlugin.php:40
 #, php-format
 msgctxt "admin-text"
 msgid "All plugin migrations have been run successfully, please %s the page."
 msgstr "All plugin migrations have been run successfully, please %s the page."
 
-#: plugin/Commands/Import/ProcessCsvFile.php:220
+#: plugin/Commands/Import/ProcessCsvFile.php:218
 msgctxt "admin-text"
 msgid "The CSV file could not be imported. Please verify the following details and try again:"
 msgstr "The CSV file could not be imported. Please verify the following details and try again:"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:254
+#: plugin/Commands/Import/ProcessCsvFile.php:252
 msgctxt "admin-text"
 msgid "Unable to process a row in the CSV document:"
 msgstr "Unable to process a row in the CSV document:"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:259
+#: plugin/Commands/Import/ProcessCsvFile.php:257
 msgctxt "admin-text"
 msgid "Does the CSV file include all required columns?"
 msgstr "Does the CSV file include all required columns?"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:260
+#: plugin/Commands/Import/ProcessCsvFile.php:258
 msgctxt "admin-text"
 msgid "Have you named all of the columns in the CSV file?"
 msgstr "Have you named all of the columns in the CSV file?"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:261
+#: plugin/Commands/Import/ProcessCsvFile.php:259
 msgctxt "admin-text"
 msgid "Have you removed all empty columns from the CSV file?"
 msgstr "Have you removed all empty columns from the CSV file?"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:262
+#: plugin/Commands/Import/ProcessCsvFile.php:260
 msgctxt "admin-text"
 msgid "Have you selected the correct delimiter?"
 msgstr "Have you selected the correct delimiter?"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:263
+#: plugin/Commands/Import/ProcessCsvFile.php:261
 msgctxt "admin-text"
 msgid "Is the CSV file encoded as UTF-8?"
 msgstr "Is the CSV file encoded as UTF-8?"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:283
+#: plugin/Commands/Import/ProcessCsvFile.php:281
 msgctxt "admin-text"
 msgid "Cannot detect the delimiter used in the CSV file (supported delimiters are comma and semicolon)."
 msgstr "Cannot detect the delimiter used in the CSV file (supported delimiters are comma and semicolon)."
 
 #. translators: %s: detected mime type
-#: plugin/Commands/Import/ProcessCsvFile.php:335
+#: plugin/Commands/Import/ProcessCsvFile.php:333
 #, php-format
 msgctxt "admin-text"
 msgid "The import file does not look like a valid CSV file (detected: %s). If this is incorrect, make sure that your server is configured to detect mime types."
 msgstr "The import file does not look like a valid CSV file (detected: %s). If this is incorrect, make sure that your server is configured to detect mime types."
 
-#: plugin/Commands/Import/ProcessCsvFile.php:369
+#: plugin/Commands/Import/ProcessCsvFile.php:367
 msgctxt "admin-text"
 msgid "Incorrect date format"
 msgstr "Incorrect date format"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:370
+#: plugin/Commands/Import/ProcessCsvFile.php:368
 msgctxt "admin-text"
 msgid "Empty or invalid rating"
 msgstr "Empty or invalid rating"
@@ -3313,7 +3313,7 @@ msgctxt "admin-text"
 msgid "You do not have permission to repair permissions."
 msgstr "You do not have permission to repair permissions."
 
-#: plugin/Commands/Tools/RepairPermissions.php:34
+#: plugin/Commands/Tools/RepairPermissions.php:33
 msgctxt "admin-text"
 msgid "The permissions have been repaired."
 msgstr "The permissions have been repaired."
@@ -3323,7 +3323,7 @@ msgctxt "admin-text"
 msgid "You do not have permission to repair the review relationships."
 msgstr "You do not have permission to repair the review relationships."
 
-#: plugin/Commands/Tools/RepairReviewRelations.php:22
+#: plugin/Commands/Tools/RepairReviewRelations.php:21
 msgctxt "admin-text"
 msgid "The review relationships have been repaired."
 msgstr "The review relationships have been repaired."
@@ -3333,7 +3333,7 @@ msgctxt "admin-text"
 msgid "You do not have permission to reset the assigned meta values."
 msgstr "You do not have permission to reset the assigned meta values."
 
-#: plugin/Commands/Tools/ResetAssignedMeta.php:22
+#: plugin/Commands/Tools/ResetAssignedMeta.php:21
 msgctxt "admin-text"
 msgid "The assigned meta values have been reset."
 msgstr "The assigned meta values have been reset."
@@ -3343,38 +3343,38 @@ msgctxt "admin-text"
 msgid "The email could not be sent because the review is invalid."
 msgstr "The email could not be sent because the review is invalid."
 
-#: plugin/Commands/Verification/SendVerificationEmail.php:36
+#: plugin/Commands/Verification/SendVerificationEmail.php:35
 msgctxt "admin-text"
 msgid "The email could not be sent because the Request Verification setting is disabled."
 msgstr "The email could not be sent because the Request Verification setting is disabled."
 
-#: plugin/Commands/Verification/SendVerificationEmail.php:44
+#: plugin/Commands/Verification/SendVerificationEmail.php:42
 msgctxt "admin-text"
 msgid "The email could not be sent because the review does not have a valid email."
 msgstr "The email could not be sent because the review does not have a valid email."
 
-#: plugin/Commands/Verification/SendVerificationEmail.php:64
+#: plugin/Commands/Verification/SendVerificationEmail.php:60
 msgctxt "admin-text"
 msgid "The verification request email was sent."
 msgstr "The verification request email was sent."
 
-#: plugin/Commands/Verification/SendVerificationEmail.php:72
+#: plugin/Commands/Verification/SendVerificationEmail.php:69
 #: plugin/Controllers/VerificationController.php:33
 msgctxt "admin-text"
 msgid "Resend Verification Request"
 msgstr "Resend Verification Request"
 
-#: plugin/Commands/Review/TogglePinned.php:52
+#: plugin/Commands/Review/TogglePinned.php:50
 msgctxt "admin-text"
 msgid "Review unpinned."
 msgstr "Review unpinned."
 
-#: plugin/Commands/Review/TogglePinned.php:49
+#: plugin/Commands/Review/TogglePinned.php:47
 msgctxt "admin-text"
 msgid "Review pinned."
 msgstr "Review pinned."
 
-#: plugin/Commands/Review/ToggleStatus.php:63
+#: plugin/Commands/Review/ToggleStatus.php:61
 #: views/partials/editor/pinned.php:9
 #: views/partials/editor/verified.php:10
 msgctxt "admin-text"
@@ -3382,7 +3382,7 @@ msgid "Edit"
 msgstr "Edit"
 
 #. translators: %s: number of approved reviews
-#: plugin/Commands/Review/ToggleStatus.php:76
+#: plugin/Commands/Review/ToggleStatus.php:74
 #: plugin/Controllers/TranslationController.php:153
 #, php-format
 msgctxt "admin-text"
@@ -3392,7 +3392,7 @@ msgstr[0] "Approved <span class=\"count\">(%s)</span>"
 msgstr[1] "Approved <span class=\"count\">(%s)</span>"
 
 #. translators: %s: number of unapproved reviews
-#: plugin/Commands/Review/ToggleStatus.php:85
+#: plugin/Commands/Review/ToggleStatus.php:83
 #: plugin/Controllers/TranslationController.php:149
 #, php-format
 msgctxt "admin-text"
@@ -3401,12 +3401,12 @@ msgid_plural "Unapproved <span class=\"count\">(%s)</span>"
 msgstr[0] "Unapproved <span class=\"count\">(%s)</span>"
 msgstr[1] "Unapproved <span class=\"count\">(%s)</span>"
 
-#: plugin/Commands/Review/ToggleVerified.php:61
+#: plugin/Commands/Review/ToggleVerified.php:58
 msgctxt "admin-text"
 msgid "Review unverified."
 msgstr "Review unverified."
 
-#: plugin/Commands/Review/ToggleVerified.php:58
+#: plugin/Commands/Review/ToggleVerified.php:55
 msgctxt "admin-text"
 msgid "Review verified."
 msgstr "Review verified."
@@ -3576,13 +3576,13 @@ msgid "Rate Site Reviews ★★★★★ on Wordpress"
 msgstr "Rate Site Reviews ★★★★★ on Wordpress"
 
 #. translators: %s: the relative expiry date (e.g. 3 days ago)
-#: plugin/Licensing/Commands/ValidateLicenseKeys.php:86
+#: plugin/Licensing/Commands/ValidateLicenseKeys.php:87
 #, php-format
 msgctxt "admin-text"
 msgid "A license you entered has expired: %s."
 msgstr "A license you entered has expired: %s."
 
-#: plugin/Licensing/Commands/ValidateLicenseKeys.php:73
+#: plugin/Licensing/Commands/ValidateLicenseKeys.php:74
 msgctxt "admin-text"
 msgid "A license you entered has not been activated for your website."
 msgstr "A license you entered has not been activated for your website."
@@ -3681,7 +3681,7 @@ msgid "Settings updated."
 msgstr "Settings updated."
 
 #. translators: %s: the missing placeholder tag
-#: plugin/Commands/ValidateSettings.php:119
+#: plugin/Commands/ValidateSettings.php:120
 #, php-format
 msgctxt "admin-text"
 msgid "You forgot to include the %s placeholder tags in your Custom Text."
@@ -6162,12 +6162,12 @@ msgctxt "admin-text"
 msgid "Skipped migrating of WooCommerce product ratings because the integration is disabled."
 msgstr "Skipped migrating of WooCommerce product ratings because the integration is disabled."
 
-#: plugin/Integrations/WooCommerce/Commands/MigrateProductRatings.php:47
+#: plugin/Integrations/WooCommerce/Commands/MigrateProductRatings.php:48
 msgctxt "admin-text"
 msgid "Reverted the WooCommerce product ratings."
 msgstr "Reverted the WooCommerce product ratings."
 
-#: plugin/Integrations/WooCommerce/Commands/MigrateProductRatings.php:48
+#: plugin/Integrations/WooCommerce/Commands/MigrateProductRatings.php:49
 msgctxt "admin-text"
 msgid "Migrated the product ratings."
 msgstr "Migrated the product ratings."
@@ -7148,20 +7148,20 @@ msgid "Maybe one of the %s provide this feature."
 msgstr "Maybe one of the %s provide this feature."
 
 #. translators: %s: link to the Console page
-#: plugin/Commands/AbstractCommand.php:62
+#: plugin/Commands/AbstractCommand.php:67
 #, php-format
 msgctxt "link to Console page (admin-text)"
 msgid "Something went wrong, check the %s page for errors."
 msgstr "Something went wrong, check the %s page for errors."
 
 #. translators: %s: link to the Console page
-#: plugin/Commands/Verification/SendVerificationEmail.php:55
+#: plugin/Commands/Verification/SendVerificationEmail.php:52
 #, php-format
 msgctxt "link to Console page (admin-text)"
 msgid "The email could not be sent, check the %s page for errors."
 msgstr "The email could not be sent, check the %s page for errors."
 
-#: plugin/Commands/Tools/MigratePlugin.php:34
+#: plugin/Commands/Tools/MigratePlugin.php:33
 msgctxt "(admin-text) e.g. please reload the page"
 msgid "reload"
 msgstr "reload"
@@ -8114,14 +8114,14 @@ msgid "Google limits the schema types that can trigger review rich results in se
 msgstr ""
 
 #. translators: %1$s: opening link tag to edit the review, %2$s: closing link tag
-#: plugin/Commands/Review/ApproveReview.php:45
+#: plugin/Commands/Review/ApproveReview.php:41
 #, php-format
 msgctxt "admin-text"
 msgid "The %1$sreview%2$s was approved successfully."
 msgstr ""
 
 #. translators: %1$s: detected IP address, %2$s: link to the FAQ page
-#: plugin/Commands/Tools/DetectIpAddress.php:26
+#: plugin/Commands/Tools/DetectIpAddress.php:27
 #, php-format
 msgctxt "admin-text"
 msgid "Your detected IP address is %1$s. If this looks incorrect, please see the %2$s."
@@ -8152,7 +8152,7 @@ msgid "Site Reviews was unable to fetch the System Info because your server thre
 msgstr ""
 
 #. translators: %1$s: star rating, %2$s: assigned post titles
-#: plugin/Commands/SendNotification.php:133
+#: plugin/Commands/SendNotification.php:132
 #, php-format
 msgid "New %1$s-star review of %2$s"
 msgstr ""
@@ -8476,12 +8476,12 @@ msgctxt "admin-text"
 msgid "async"
 msgstr ""
 
-#: plugin/Commands/Import/ProcessCsvFile.php:106
+#: plugin/Commands/Import/ProcessCsvFile.php:104
 msgctxt "admin-text"
 msgid "Another import is already running. Please try again in a couple of minutes."
 msgstr ""
 
-#: plugin/Commands/Import/ProcessCsvFile.php:242
+#: plugin/Commands/Import/ProcessCsvFile.php:240
 msgctxt "admin-text"
 msgid "Duplicate row"
 msgstr ""
@@ -8495,15 +8495,15 @@ msgid "The review does not exist."
 msgstr ""
 
 #. translators: %1$d: number of reviews processed, %2$d: total number of reviews
-#: plugin/Commands/Import/ImportReviews.php:36
-#: plugin/Integrations/WooCommerce/Commands/ImportProductReviews.php:64
+#: plugin/Commands/Import/ImportReviews.php:37
+#: plugin/Integrations/WooCommerce/Commands/ImportProductReviews.php:65
 #, php-format
 msgctxt "admin-text"
 msgid "Processed %1$d of %2$d reviews"
 msgstr ""
 
 #. translators: %s: number of skipped entries
-#: plugin/Commands/Import/ImportReviewsCleanup.php:57
+#: plugin/Commands/Import/ImportReviewsCleanup.php:58
 #, php-format
 msgctxt "admin-text"
 msgid "%s entry was skipped because a review with the same details already exists."
@@ -8511,18 +8511,18 @@ msgid_plural "%s entries were skipped because a review with the same details alr
 msgstr[0] ""
 msgstr[1] ""
 
-#: plugin/Commands/Import/ImportReviewsCleanup.php:60
+#: plugin/Commands/Import/ImportReviewsCleanup.php:61
 msgctxt "admin-text"
 msgid "A review in the Trash also counts as an existing review."
 msgstr ""
 
-#: plugin/Commands/Import/ImportReviewsCleanup.php:65
+#: plugin/Commands/Import/ImportReviewsCleanup.php:66
 msgctxt "admin-text"
 msgid "Trash"
 msgstr ""
 
 #. translators: %1$s: number of reviews, %2$s: link to the Trash
-#: plugin/Commands/Import/ImportReviewsCleanup.php:69
+#: plugin/Commands/Import/ImportReviewsCleanup.php:70
 #, php-format
 msgctxt "admin-text"
 msgid "%1$s review is in the %2$s. Empty the Trash to import it again."
@@ -8531,7 +8531,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of skipped entries
-#: plugin/Commands/Import/ImportReviewsCleanup.php:81
+#: plugin/Commands/Import/ImportReviewsCleanup.php:82
 #, php-format
 msgctxt "admin-text"
 msgid "%s entry could not be saved as a review."
@@ -8540,7 +8540,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: link to the Console page
-#: plugin/Commands/Import/ImportReviewsCleanup.php:86
+#: plugin/Commands/Import/ImportReviewsCleanup.php:87
 #, php-format
 msgctxt "admin-text"
 msgid "Check the %s page for the reason."
@@ -8565,7 +8565,7 @@ msgid "A valid %s is required to update this plugin."
 msgstr ""
 
 #: plugin/Addons/UpdateNotice.php:80
-#: plugin/Licensing/Commands/ValidateLicenseKeys.php:64
+#: plugin/Licensing/Commands/ValidateLicenseKeys.php:65
 #: plugin/Licensing/LicenseRow.php:280
 msgctxt "admin-text"
 msgid "contact support"
@@ -8679,8 +8679,8 @@ msgctxt "admin-text"
 msgid "Location"
 msgstr ""
 
-#: plugin/Licensing/Commands/ValidateLicenseKeys.php:126
-#: plugin/Licensing/Commands/Verify.php:142
+#: plugin/Licensing/Commands/ValidateLicenseKeys.php:127
+#: plugin/Licensing/Commands/Verify.php:143
 #: plugin/Licensing/LicenseRow.php:263
 msgctxt "admin-text"
 msgid "The license server could not be reached. Please try again later."
@@ -8716,21 +8716,21 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %1$s: the name of the HTTP header, %2$s: IP address
-#: plugin/Commands/Tools/DetectIpAddress.php:58
+#: plugin/Commands/Tools/DetectIpAddress.php:60
 #, php-format
 msgctxt "admin-text"
 msgid "The %1$s header was not sent with this request which came from %2$s."
 msgstr ""
 
 #. translators: %1$s: the name of the HTTP header, %2$s: IP address
-#: plugin/Commands/Tools/DetectIpAddress.php:66
+#: plugin/Commands/Tools/DetectIpAddress.php:68
 #, php-format
 msgctxt "admin-text"
 msgid "The %1$s header is ignored because Trusted Proxies is empty. This request came from %2$s."
 msgstr ""
 
 #. translators: %1$s: the name of the HTTP header, %2$s: IP address
-#: plugin/Commands/Tools/DetectIpAddress.php:73
+#: plugin/Commands/Tools/DetectIpAddress.php:75
 #, php-format
 msgctxt "admin-text"
 msgid "The %1$s header is ignored because this request came from %2$s which is not in Trusted Proxies."
@@ -8856,13 +8856,13 @@ msgid "You are not allowed to manage license keys on this site."
 msgstr ""
 
 #: plugin/Licensing/Commands/AbstractCommand.php:48
-#: plugin/Licensing/Commands/Install.php:141
+#: plugin/Licensing/Commands/Install.php:142
 msgctxt "admin-text"
 msgid "Open the License Keys page of your account"
 msgstr ""
 
 #: plugin/Licensing/Commands/AbstractCommand.php:58
-#: plugin/Licensing/Commands/Install.php:151
+#: plugin/Licensing/Commands/Install.php:152
 msgctxt "admin-text"
 msgid "Download Site Reviews Premium from your account and install it manually"
 msgstr ""
@@ -8872,44 +8872,44 @@ msgctxt "admin-text"
 msgid "Contact support"
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:91
+#: plugin/Licensing/Commands/Authorize.php:92
 msgctxt "admin-text"
 msgid "You are not allowed to install plugins on this site."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:97
+#: plugin/Licensing/Commands/Authorize.php:98
 #: plugin/Licensing/Commands/Install.php:40
 msgctxt "admin-text"
 msgid "Plugin installation is disabled on this site."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:102
+#: plugin/Licensing/Commands/Authorize.php:103
 msgctxt "admin-text"
 msgid "Please verify your license key first."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:119
+#: plugin/Licensing/Commands/Authorize.php:120
 msgctxt "admin-text"
 msgid "This site's addresses are on different hosts, so the store cannot send you back to it."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:134
+#: plugin/Licensing/Commands/Authorize.php:135
 msgctxt "admin-text"
 msgid "The license server did not name a page to install from. Please install Site Reviews Premium manually."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:154
+#: plugin/Licensing/Commands/Authorize.php:155
 msgctxt "admin-text"
 msgid "Site Reviews Premium cannot be installed from here because WordPress needs FTP credentials to write files on this site."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:165
+#: plugin/Licensing/Commands/Authorize.php:166
 #, php-format
 msgctxt "admin-text"
 msgid "Site Reviews Premium requires WordPress %s or later."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:170
+#: plugin/Licensing/Commands/Authorize.php:171
 #, php-format
 msgctxt "admin-text"
 msgid "Site Reviews Premium requires PHP %s or later."
@@ -8925,62 +8925,62 @@ msgctxt "admin-text"
 msgid "This install request has been used or has expired. Please start again from your website."
 msgstr ""
 
-#: plugin/Licensing/Commands/Install.php:67
+#: plugin/Licensing/Commands/Install.php:68
 #: plugin/Licensing/Controllers/Controller.php:39
 msgctxt "admin-text"
 msgid "Site Reviews Premium is installed and active."
 msgstr ""
 
-#: plugin/Licensing/Commands/Install.php:76
+#: plugin/Licensing/Commands/Install.php:77
 #, php-format
 msgctxt "admin-text"
 msgid "Site Reviews Premium is installed but could not be activated: %s"
 msgstr ""
 
-#: plugin/Licensing/Commands/Install.php:115
+#: plugin/Licensing/Commands/Install.php:116
 msgctxt "admin-text"
 msgid "The license server refused the download: your license is no longer valid for this website."
 msgstr ""
 
-#: plugin/Licensing/Commands/Install.php:165
+#: plugin/Licensing/Commands/Install.php:166
 msgctxt "admin-text"
 msgid "The license server did not provide a download for your license."
 msgstr ""
 
-#: plugin/Licensing/Commands/Install.php:184
+#: plugin/Licensing/Commands/Install.php:185
 #, php-format
 msgctxt "admin-text"
 msgid "Site Reviews Premium could not be installed: %s"
 msgstr ""
 
-#: plugin/Licensing/Commands/Install.php:184
+#: plugin/Licensing/Commands/Install.php:185
 msgctxt "admin-text"
 msgid "the download failed."
 msgstr ""
 
-#: plugin/Licensing/Commands/ValidateLicenseKeys.php:61
+#: plugin/Licensing/Commands/ValidateLicenseKeys.php:62
 msgctxt "admin-text"
 msgid "A license you entered has been disabled."
 msgstr ""
 
 #. translators: %s: link with the text "contact support"
-#: plugin/Licensing/Commands/ValidateLicenseKeys.php:63
+#: plugin/Licensing/Commands/ValidateLicenseKeys.php:64
 #, php-format
 msgctxt "admin-text"
 msgid "Please %s for more information."
 msgstr ""
 
-#: plugin/Licensing/Commands/ValidateLicenseKeys.php:110
+#: plugin/Licensing/Commands/ValidateLicenseKeys.php:111
 msgctxt "admin-text"
 msgid "A license you entered is invalid."
 msgstr ""
 
-#: plugin/Licensing/Commands/ValidateLicenseKeys.php:117
+#: plugin/Licensing/Commands/ValidateLicenseKeys.php:118
 msgctxt "admin-text"
 msgid "A license you entered is for a different product."
 msgstr ""
 
-#: plugin/Licensing/Commands/ValidateLicenseKeys.php:118
+#: plugin/Licensing/Commands/ValidateLicenseKeys.php:119
 msgctxt "admin-text"
 msgid "Please enter each license key in the field of the addon it was purchased for."
 msgstr ""
@@ -9000,18 +9000,18 @@ msgctxt "admin-text"
 msgid "Your license has expired. Please renew it to use Site Reviews Premium."
 msgstr ""
 
-#: plugin/Licensing/Commands/Verify.php:126
+#: plugin/Licensing/Commands/Verify.php:127
 #: plugin/Licensing/LicenseRow.php:283
 msgctxt "admin-text"
 msgid "This appears to be an invalid license key for Site Reviews Premium."
 msgstr ""
 
-#: plugin/Licensing/Commands/Verify.php:134
+#: plugin/Licensing/Commands/Verify.php:135
 msgctxt "admin-text"
 msgid "This license key is for a different product."
 msgstr ""
 
-#: plugin/Licensing/Commands/Verify.php:135
+#: plugin/Licensing/Commands/Verify.php:136
 msgctxt "admin-text"
 msgid "Get Site Reviews Premium"
 msgstr ""
@@ -9295,14 +9295,14 @@ msgid "Enter the license key here. Your license can be found on the %s page of y
 msgstr ""
 
 #. translators: %s: link to the License Keys page
-#: plugin/Licensing/Commands/ValidateLicenseKeys.php:75
+#: plugin/Licensing/Commands/ValidateLicenseKeys.php:76
 #, php-format
 msgctxt "link to License Keys page (admin-text)"
 msgid "To activate your license, please visit the %s page on your account and click the \"Manage Sites\" button to activate it for your website."
 msgstr ""
 
 #. translators: %s: link to the License Keys page
-#: plugin/Licensing/Commands/ValidateLicenseKeys.php:90
+#: plugin/Licensing/Commands/ValidateLicenseKeys.php:91
 #, php-format
 msgctxt "link to License Keys page (admin-text)"
 msgid "To renew your license and enable updates, please visit the %s on your account."
@@ -9493,14 +9493,14 @@ msgid "Enable this setting to keep code working that was written for earlier ver
 msgstr ""
 
 #. translators: %s: database table name
-#: plugin/Commands/Tools/ConvertTableEngine.php:49
+#: plugin/Commands/Tools/ConvertTableEngine.php:46
 #, php-format
 msgctxt "admin-text"
 msgid "The <code>%s</code> table was successfully converted to InnoDB."
 msgstr ""
 
 #. translators: %s: the labels of the settings
-#: plugin/Commands/Import/ImportSettings.php:57
+#: plugin/Commands/Import/ImportSettings.php:56
 #, php-format
 msgctxt "admin-text"
 msgid "The file could not be imported. These settings are too long: %s"
@@ -9535,7 +9535,7 @@ msgctxt "admin-text"
 msgid "Whether to answer with the rendered HTML instead of the data."
 msgstr ""
 
-#: plugin/Commands/Import/ImportReviewsCleanup.php:96
+#: plugin/Commands/Import/ImportReviewsCleanup.php:97
 msgctxt "admin-text"
 msgid "Download the row to fix"
 msgid_plural "Download the rows to fix"
@@ -9543,7 +9543,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %1$s: number of rows, %2$s: link that downloads the rows
-#: plugin/Commands/Import/ImportReviewsCleanup.php:100
+#: plugin/Commands/Import/ImportReviewsCleanup.php:101
 #, php-format
 msgctxt "admin-text"
 msgid "%1$s row needs fixing. %2$s then correct it and import that file."
@@ -9552,7 +9552,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: column name
-#: plugin/Commands/Import/ProcessCsvFile.php:352
+#: plugin/Commands/Import/ProcessCsvFile.php:350
 #, php-format
 msgctxt "admin-text"
 msgid "Too many characters in the \"%s\" column"
@@ -9628,20 +9628,20 @@ msgctxt "admin-text"
 msgid "Vietnamese (Windows-1258)"
 msgstr ""
 
-#: plugin/Commands/Import/ProcessCsvFile.php:141
+#: plugin/Commands/Import/ProcessCsvFile.php:139
 msgctxt "admin-text"
 msgid "This file isn't saved as UTF-8 so its letters can't be read safely. Choose the file's language under File Encoding and import it again. You can also save the file as \"CSV UTF-8\" in your spreadsheet app."
 msgstr ""
 
 #. translators: %s: the selected File Encoding
-#: plugin/Commands/Import/ProcessCsvFile.php:163
+#: plugin/Commands/Import/ProcessCsvFile.php:161
 #, php-format
 msgctxt "admin-text"
 msgid "This file doesn't match \"%s\". Choose a different File Encoding and import it again. You can also save the file as \"CSV UTF-8\" in your spreadsheet app."
 msgstr ""
 
 #. translators: %s: column name
-#: plugin/Commands/Import/ProcessCsvFile.php:319
+#: plugin/Commands/Import/ProcessCsvFile.php:317
 #, php-format
 msgctxt "admin-text"
 msgid "Invalid characters in the \"%s\" column"

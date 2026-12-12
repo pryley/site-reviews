@@ -8,6 +8,8 @@ interface CommandContract
 {
     public function fail(): void;
 
+    public function failed(): bool;
+
     public function handle(): void;
 
     public function hasRequest(): bool;

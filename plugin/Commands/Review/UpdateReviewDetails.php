@@ -45,6 +45,7 @@ class UpdateReviewDetails extends AbstractCommand
         glsr(ResponseMetabox::class)->save($this->review);
         $this->review->refresh();
         glsr()->action('review/updated', $this->review, new UpdateReview(new Request(array_merge($data, ['review_id' => $this->review->ID]))), $this->oldPost);
+        $this->pass();
     }
 
     protected function data(): array

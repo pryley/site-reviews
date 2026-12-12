@@ -24,5 +24,6 @@ class AssignPosts extends AbstractCommand
         foreach ($this->postIds as $postId) {
             glsr(ReviewManager::class)->assignPost($this->review, $postId);
         }
+        $this->pass();
     }
 }

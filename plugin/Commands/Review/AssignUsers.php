@@ -24,5 +24,6 @@ class AssignUsers extends AbstractCommand
         foreach ($this->userIds as $userId) {
             glsr(ReviewManager::class)->assignUser($this->review, $userId);
         }
+        $this->pass();
     }
 }

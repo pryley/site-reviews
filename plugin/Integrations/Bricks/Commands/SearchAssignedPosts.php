@@ -32,5 +32,6 @@ class SearchAssignedPosts extends AbstractSearchCommand
             ] + $formatted;
         }
         $this->response = $formatted;
+        $this->pass();
     }
 }

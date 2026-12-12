@@ -21,7 +21,6 @@ class VerifyReview extends AbstractCommand
     public function handle(): void
     {
         if ($this->review->is_verified) {
-            $this->fail();
             return;
         }
         $result = glsr(ReviewManager::class)->updateRating($this->review->ID, [
@@ -34,8 +33,7 @@ class VerifyReview extends AbstractCommand
                 glsr(PostMeta::class)->set($this->review->ID, '_verified_on', current_datetime()->getTimestamp());
             }
             glsr()->action('cache/flush', "review_{$this->review->ID}_verified", $this->review);
-        } else {
-            $this->fail();
+            $this->pass();
         }
     }
 }

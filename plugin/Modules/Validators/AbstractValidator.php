@@ -21,11 +21,6 @@ abstract class AbstractValidator implements ValidatorContract
         $this->request = $request;
     }
 
-    public function alreadyFailed(): bool
-    {
-        return glsr()->session()->cast('form_invalid', 'bool');
-    }
-
     public function fail(string $message, ?string $loggedMessage = null): void
     {
         glsr()->sessionSet('form_errors', $this->errors);
@@ -35,6 +30,11 @@ abstract class AbstractValidator implements ValidatorContract
         if (!empty($loggedMessage)) {
             glsr_log()->info($loggedMessage)->debug($this->request->toArray());
         }
+    }
+
+    public function failed(): bool
+    {
+        return glsr()->session()->cast('form_invalid', 'bool');
     }
 
     public function request(): Request
@@ -47,7 +47,7 @@ abstract class AbstractValidator implements ValidatorContract
      */
     public function validate()
     {
-        if (!$this->alreadyFailed()) {
+        if (!$this->failed()) {
             $this->performValidation();
         }
         return $this;

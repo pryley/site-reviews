@@ -26,6 +26,7 @@ class ImportReviews extends AbstractCommand
     public function handle(): void
     {
         $this->response = glsr(ImportManager::class)->import($this->limit, $this->offset);
+        $this->pass();
     }
 
     public function response(): array

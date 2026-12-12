@@ -18,7 +18,7 @@ abstract class AbstractCommand extends AbstractBaseCommand
 
     public function response(): array
     {
-        if (!$this->successful()) {
+        if ($this->failed()) {
             return array_filter([
                 'code' => $this->code,
                 'html' => $this->redraw ? glsr(LicenseRow::class)->render() : '',

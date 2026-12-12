@@ -38,6 +38,7 @@ class CountProductReviews extends AbstractCommand
             )
         ");
         $this->total = (int) glsr(Database::class)->dbGetVar($sql);
+        $this->pass();
     }
 
     public function response(): array

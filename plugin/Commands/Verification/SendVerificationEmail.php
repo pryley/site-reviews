@@ -28,14 +28,12 @@ class SendVerificationEmail extends AbstractCommand
             glsr(Notice::class)->addError(
                 _x('The email could not be sent because the review is invalid.', 'admin-text', 'site-reviews')
             );
-            $this->fail();
             return;
         }
         if (!glsr_get_option('settings.general.request_verification', false, 'bool')) {
             glsr(Notice::class)->addError(
                 _x('The email could not be sent because the Request Verification setting is disabled.', 'admin-text', 'site-reviews')
             );
-            $this->fail();
             return;
         }
         $recipient = $this->review->email ?: Arr::get($this->review->user(), 'data.user_email');
@@ -43,7 +41,6 @@ class SendVerificationEmail extends AbstractCommand
             glsr(Notice::class)->addError(
                 _x('The email could not be sent because the review does not have a valid email.', 'admin-text', 'site-reviews')
             );
-            $this->fail();
             return;
         }
         $email = glsr(Email::class)->compose($this->buildEmail($recipient), [
@@ -56,13 +53,13 @@ class SendVerificationEmail extends AbstractCommand
                     glsr_admin_link('tools.console')
                 )
             );
-            $this->fail();
             return;
         }
         glsr(PostMeta::class)->set($this->review->ID, '_verified_requested', 1);
         glsr(Notice::class)->addSuccess(
             _x('The verification request email was sent.', 'admin-text', 'site-reviews')
         );
+        $this->pass();
     }
 
     public function response(): array

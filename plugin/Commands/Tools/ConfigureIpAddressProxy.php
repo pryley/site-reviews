@@ -43,6 +43,7 @@ class ConfigureIpAddressProxy extends AbstractCommand
                 number_format_i18n($removed)
             ));
         }
+        $this->pass();
     }
 
     public function response(): array

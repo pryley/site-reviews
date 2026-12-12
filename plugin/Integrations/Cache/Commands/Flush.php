@@ -22,6 +22,7 @@ class Flush extends AbstractCommand
     public function handle(): void
     {
         if ([] === $this->postIds && !glsr()->filterBool('cache/flush_when_empty_assigned_posts', true)) {
+            $this->pass();
             return;
         }
         $postIds = Arr::consolidate($this->postIds);
@@ -29,6 +30,7 @@ class Flush extends AbstractCommand
             $plugin->purge($postIds);
         }
         $this->log($postIds);
+        $this->pass();
     }
 
     protected function log(array $postIds): void

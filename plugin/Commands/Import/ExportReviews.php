@@ -30,7 +30,6 @@ class ExportReviews extends AbstractCommand
             glsr(Notice::class)->addError(
                 _x('You do not have permission to export reviews.', 'admin-text', 'site-reviews')
             );
-            $this->fail();
             return;
         }
         try {
@@ -38,7 +37,6 @@ class ExportReviews extends AbstractCommand
             $firstRecord = $records->current();
             if (empty($firstRecord)) {
                 glsr(Notice::class)->addWarning(_x('No reviews were found to export.', 'admin-text', 'site-reviews'));
-                $this->fail();
                 return;
             }
             nocache_headers();
@@ -47,9 +45,9 @@ class ExportReviews extends AbstractCommand
             $writer->insertOne(array_keys($firstRecord));
             $writer->insertAll($records);
             $writer->download($filename);
+            $this->pass();
             glsr_exit();
         } catch (CannotInsertRecord $e) {
-            $this->fail();
             glsr(Notice::class)->addError(esc_html($e->getMessage()));
             glsr_log()
                 ->warning('Unable to insert row into CSV export file')

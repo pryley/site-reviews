@@ -33,5 +33,6 @@ class RegisterPostMeta extends AbstractCommand
                 ]);
             }
         }
+        $this->pass();
     }
 }
