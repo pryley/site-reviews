@@ -79,7 +79,7 @@ abstract class AbstractBlock implements BlockContract
         $block = str_replace('_block', '', Str::snakeCase($block));
         // the collection is keyed by the plugins-folder path
         $path = $this->app()->path("assets/blocks/{$block}", false);
-        // a plugin outside the plugins folder, such as a test fixture, has no path there
+        // for a plugin outside the plugins folder
         return is_dir($path) ? $path : $this->app()->path("assets/blocks/{$block}");
     }
 
@@ -95,16 +95,12 @@ abstract class AbstractBlock implements BlockContract
     }
 
     /**
-     * A theme preset variable is undefined once the theme that provided it is no longer
-     * active. Without a fallback the declaration is invalid at computed-value time and
-     * the element it colours becomes transparent. The colour the preset was picked as is
-     * stored alongside the slug, so it is preferred; $fallback covers markup that carries
-     * a slug and nothing else.
+     * The preset's CSS variable with the custom colour or $fallback as its fallback.
      */
     protected function resolveColor(array $attributes, string $presetKey, string $customKey, string $fallback = 'currentColor'): string
     {
         $custom = (string) ($attributes[$customKey] ?? '');
-        // A ; would start a second declaration.
+        // characters that would end the declaration
         $custom = preg_match('/[;{}\\\\<>"\']/', $custom) ? '' : $custom;
         $preset = sanitize_key($attributes[$presetKey] ?? '');
         if (empty($preset)) {
