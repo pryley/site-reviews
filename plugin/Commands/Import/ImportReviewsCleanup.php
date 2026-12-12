@@ -17,6 +17,7 @@ class ImportReviewsCleanup extends AbstractCommand
     /** @var string[] */
     protected array $errors = [];
     protected int $failed = 0;
+    protected int $fixable = 0;
     protected int $imported = 0;
     protected int $skipped = 0;
 
@@ -25,6 +26,7 @@ class ImportReviewsCleanup extends AbstractCommand
         $this->duplicates = $request->cast('duplicates', 'int');
         $this->errors = $request->cast('errors', 'array-string');
         $this->failed = $request->cast('failed', 'int');
+        $this->fixable = $request->cast('fixable', 'int');
         $this->imported = $request->cast('imported', 'int');
         $this->skipped = $request->cast('skipped', 'int');
     }
@@ -86,6 +88,21 @@ class ImportReviewsCleanup extends AbstractCommand
         );
     }
 
+    protected function fixableDetail(): string
+    {
+        $link = glsr(Builder::class)->a([
+            'class' => 'glsr-import-rows',
+            'href' => '#',
+            'text' => _nx('Download the row to fix', 'Download the rows to fix', $this->fixable, 'admin-text', 'site-reviews'),
+        ]);
+        return sprintf(
+            /* translators: %1$s: number of rows, %2$s: link that downloads the rows */
+            _nx('%1$s row needs fixing. %2$s then correct it and import that file.', '%1$s rows need fixing. %2$s then correct them and import that file.', $this->fixable, 'admin-text', 'site-reviews'),
+            number_format_i18n($this->fixable),
+            $link
+        );
+    }
+
     protected function notices(): void
     {
         $notice = sprintf(
@@ -103,6 +120,9 @@ class ImportReviewsCleanup extends AbstractCommand
             number_format_i18n($this->skipped)
         );
         $notice = sprintf('<strong>%s</strong> %s', $notice, $skipped);
+        if (0 < $this->fixable) {
+            $notice .= ' '.$this->fixableDetail();
+        }
         $details = [];
         if (!empty($this->errors)) {
             natsort($this->errors);

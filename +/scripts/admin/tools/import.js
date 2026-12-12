@@ -22,8 +22,20 @@ export default class Import {
         this.args = buttonArgs(button);
         this.controller = null;
         this.progressbar = null;
+        this.rows = []; // the header row and the rows to fix as base64 CSV text
         button.addEventListener('click', this.onImport.bind(this))
         this.form.addEventListener('glsr-cancel-import', () => this.controller?.abort())
+    }
+
+    download (ev) {
+        ev.preventDefault()
+        const bom = new Uint8Array([0xEF, 0xBB, 0xBF]); // UTF-8
+        const rows = this.rows.map(text => Uint8Array.from(atob(text), char => char.charCodeAt(0)));
+        const link = document.createElement('a');
+        link.download = 'reviews-to-fix.csv';
+        link.href = URL.createObjectURL(new Blob([bom, ...rows], { type: 'text/csv' }));
+        link.click()
+        URL.revokeObjectURL(link.href)
     }
 
     async import (perPage = 50) {
@@ -41,10 +53,12 @@ export default class Import {
         }
         const stage2 = await this.process(2, total, Number(perPage) || 50); // 50 reviews per request by default
         const stage3 = await this.process(3, stage2.attachments, 1); // 1 attachment per request
+        this.rows = [stage1.data.header, stage1.data.rows, ...stage2.rows].filter(Boolean);
         const stage4 = await this.send({
             duplicates: stage2.duplicates,
             errors: stage1.data.errors || [],
             failed: stage2.failed,
+            fixable: stage2.fixable + (stage1.data.fixable ?? 0),
             imported: stage2.imported,
             skipped: stage2.skipped + (stage1.data.skipped ?? 0),
             stage: 4,
@@ -64,6 +78,7 @@ export default class Import {
         window.setTimeout(() => {
             if (data?.notices) {
                 Notice.render(data.notices)
+                document.querySelector('#glsr-notices .glsr-import-rows')?.addEventListener('click', this.download.bind(this))
             } else if (data?.message) {
                 Notice.error(data.message) // a refusal or a failure answers with a WP_Error body
             }
@@ -98,12 +113,16 @@ export default class Import {
     }
 
     results (settled) {
-        const totals = { attachments: 0, duplicates: 0, failed: 0, imported: 0, skipped: 0 };
+        const totals = { attachments: 0, duplicates: 0, failed: 0, fixable: 0, imported: 0, skipped: 0 };
+        const rows = [];
         settled.forEach(result => {
             if ('fulfilled' !== result.status || !result.value.success) return;
             Object.keys(totals).forEach(key => (totals[key] += result.value.data[key] ?? 0))
+            if ('string' === typeof result.value.data.rows) { // only the CSV import returns text
+                rows.push(result.value.data.rows)
+            }
         })
-        return totals;
+        return { ...totals, rows };
     }
 
     async send (values) {

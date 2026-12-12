@@ -253,6 +253,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed the search fields in blocks ignoring some searches and opening their results when focused
 - Fixed the settings of blocks saved before version 8.0 being ignored
 - Improved review excerpts, they now work better with Chinese, Japanese and Thai text
+- Improved the Import Reviews tool
 - Improved the notice shown for missing integration plugins
 - Improved the Rollback Plugin tool
 - Improved the search fields in the admin and blocks
