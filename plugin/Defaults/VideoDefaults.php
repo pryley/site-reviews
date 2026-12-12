@@ -4,10 +4,6 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 class VideoDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'duration' => 'regex:/[^\d\:]/',
         'id' => 'regex:/[^\w\-]/',

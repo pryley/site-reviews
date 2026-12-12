@@ -4,10 +4,6 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 class TutorialDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'videos' => 'array',
     ];
@@ -19,9 +15,6 @@ class TutorialDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         foreach ($values['videos'] as &$video) {

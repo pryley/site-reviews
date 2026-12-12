@@ -6,10 +6,6 @@ use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
 class CheckLicenseDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'activations_left' => 'int',
         'is_premium_license' => 'bool',
@@ -19,10 +15,6 @@ class CheckLicenseDefaults extends AbstractDefaults
         'success' => 'bool',
     ];
 
-    /**
-     * The values that should be constrained after sanitization is run.
-     * This is done after $casts and $sanitize.
-     */
     public array $enums = [
         'license' => [
             'disabled',
@@ -35,10 +27,6 @@ class CheckLicenseDefaults extends AbstractDefaults
         ],
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'checksum' => 'text',
         'connect_url' => 'url',
@@ -68,9 +56,6 @@ class CheckLicenseDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Normalize provided values, this always runs first.
-     */
     protected function normalize(array $values = []): array
     {
         if (empty($values['expires'])) {

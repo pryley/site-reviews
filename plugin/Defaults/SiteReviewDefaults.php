@@ -6,28 +6,15 @@ use GeminiLabs\SiteReviews\Helpers\Cast;
 
 class SiteReviewDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'debug' => 'bool',
         'post_id' => 'int',
     ];
 
-    /**
-     * The keys that should be mapped to other keys.
-     * Keys are mapped before the values are normalized and sanitized.
-     * Note: Mapped keys should not be included in the defaults!
-     */
     public array $mapped = [
         'className' => 'class',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'class' => 'attr-class',
         'hide' => 'array-string',
@@ -45,9 +32,6 @@ class SiteReviewDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Normalize provided values, this always runs first.
-     */
     protected function normalize(array $args = []): array
     {
         if (empty($args['post_id'])) {

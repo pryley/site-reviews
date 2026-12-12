@@ -11,9 +11,6 @@ use GeminiLabs\SiteReviews\Role;
 
 class Migrate_5_25_0 implements MigrateContract
 {
-    /**
-     * Run migration.
-     */
     public function run(): bool
     {
         glsr(MigrateSettings::class)->run(); // 1

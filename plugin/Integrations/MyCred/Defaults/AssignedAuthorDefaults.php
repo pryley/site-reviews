@@ -6,10 +6,6 @@ use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
 class AssignedAuthorDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'log' => 'text',
         'log_deduction' => 'text',

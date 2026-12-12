@@ -6,10 +6,6 @@ use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
 class ModuleStylesDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'baseOrderClass' => 'string',
         'id' => 'string',
@@ -19,10 +15,6 @@ class ModuleStylesDefaults extends AbstractDefaults
         'wrapperOrderClass' => 'string',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'attrs' => 'array-consolidate',
         'defaultPrintedStyleAttrs' => 'array-consolidate',

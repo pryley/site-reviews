@@ -6,10 +6,6 @@ use GeminiLabs\SiteReviews\Defaults\AbstractDefaults;
 
 class SectionDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'children' => 'array-consolidate',
         'fields' => 'array-string',
@@ -27,9 +23,6 @@ class SectionDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         if (empty($values['children'])) {

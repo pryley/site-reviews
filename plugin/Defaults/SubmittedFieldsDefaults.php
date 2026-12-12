@@ -4,11 +4,6 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 class SubmittedFieldsDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be guarded.
-     *
-     * @var string[]
-     */
     public array $guarded = [
         '_action',
         '_ajax_request',

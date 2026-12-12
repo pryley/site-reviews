@@ -7,10 +7,6 @@ use GeminiLabs\SiteReviews\Helper;
 
 class VersionDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'banners' => 'array',
         'contributors' => 'array',
@@ -23,19 +19,10 @@ class VersionDefaults extends AbstractDefaults
         'warnings' => 'array',
     ];
 
-    /**
-     * The keys that should be mapped to other keys.
-     * Keys are mapped before the values are normalized and sanitized.
-     * Note: Mapped keys should not be included in the defaults!
-     */
     public array $mapped = [
         'new_version' => 'version',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'donate_link' => 'url',
         'download_link' => 'url',
@@ -91,9 +78,6 @@ class VersionDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         global $wp_version;

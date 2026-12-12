@@ -6,10 +6,6 @@ use GeminiLabs\SiteReviews\Modules\Rating;
 
 class SiteReviewsDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'debug' => 'bool',
         'pagination' => 'string',
@@ -18,39 +14,21 @@ class SiteReviewsDefaults extends AbstractDefaults
         'verified' => 'string',
     ];
 
-    /**
-     * The values that should be constrained after sanitization is run.
-     * This is done after $casts and $sanitize.
-     */
     public array $enums = [
         'pagination' => ['ajax', 'loadmore', '1', 'true'],
         'terms' => ['0', 'false', '1', 'true'],
         'verified' => ['0', 'false', '1', 'true'],
     ];
 
-    /**
-     * The values that should be guarded.
-     *
-     * @var string[]
-     */
     public array $guarded = [
         'fallback',
     ];
 
-    /**
-     * The keys that should be mapped to other keys.
-     * Keys are mapped before the values are normalized and sanitized.
-     * Note: Mapped keys should not be included in the defaults!
-     */
     public array $mapped = [
         'className' => 'class',
         'per_page' => 'display',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'author' => 'user-id',
         'class' => 'attr-class',

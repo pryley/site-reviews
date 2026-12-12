@@ -12,9 +12,6 @@ use GeminiLabs\SiteReviews\Install;
 
 class MigrateDatabase implements MigrateContract
 {
-    /**
-     * Run migration.
-     */
     public function run(): bool
     {
         $this->repairDatabase();

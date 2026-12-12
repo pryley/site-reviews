@@ -18,9 +18,6 @@ class MigrateReviews implements MigrateContract
         $this->limit = 200;
     }
 
-    /**
-     * Run migration.
-     */
     public function run(): bool
     {
         $this->createDatabaseTable();

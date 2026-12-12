@@ -7,10 +7,6 @@ namespace GeminiLabs\SiteReviews\Defaults;
  */
 class BreakpointsDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'desktop' => 'int',
         'mobile' => 'int',

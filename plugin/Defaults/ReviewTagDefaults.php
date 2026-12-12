@@ -9,10 +9,6 @@ namespace GeminiLabs\SiteReviews\Defaults;
  */
 class ReviewTagDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'display' => 'bool',
         'insert' => 'bool',
@@ -27,10 +23,6 @@ class ReviewTagDefaults extends AbstractDefaults
         'group' => ['default', 'other'],
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'description' => 'text',
         'group' => 'text',

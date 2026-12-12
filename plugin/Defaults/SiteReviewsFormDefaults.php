@@ -4,36 +4,18 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 class SiteReviewsFormDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'debug' => 'bool',
     ];
 
-    /**
-     * The values that should be guarded.
-     *
-     * @var string[]
-     */
     public array $guarded = [
         'description',
     ];
 
-    /**
-     * The keys that should be mapped to other keys.
-     * Keys are mapped before the values are normalized and sanitized.
-     * Note: Mapped keys should not be included in the defaults!
-     */
     public array $mapped = [
         'className' => 'class',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'class' => 'attr-class',
         'description' => 'text',
@@ -60,9 +42,6 @@ class SiteReviewsFormDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         $values['form_id'] = $values['id']; // used for the validation session key and to generate the honeypot hash

@@ -6,10 +6,6 @@ use GeminiLabs\SiteReviews\Helpers\Color;
 
 class DiscordDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'assigned_links' => 'string',
         'color' => 'string',

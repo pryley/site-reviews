@@ -6,20 +6,12 @@ use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 class TooltipPopoverDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'inline' => 'bool',
         'placement' => 'string',
         'syntax' => 'string',
     ];
 
-    /**
-     * The values that should be constrained after sanitization is run.
-     * This is done after $casts and $sanitize.
-     */
     public array $enums = [
         'placement' => ['bottom', 'top', 'top-start'],
         'syntax' => ['bash', 'css', 'html', 'js', 'php', 'shortcode'],
@@ -35,9 +27,6 @@ class TooltipPopoverDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         $syntax = !empty($values['syntax']) ? 'is-code' : '';

@@ -6,19 +6,11 @@ use GeminiLabs\SiteReviews\Modules\Rating;
 
 class StarRatingDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be cast before sanitization is run.
-     * This is done before $sanitize and $enums.
-     */
     public array $casts = [
         'args' => 'array',
         'rating' => 'float',
     ];
 
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'reviews' => 'min:0',
     ];
@@ -36,9 +28,6 @@ class StarRatingDefaults extends AbstractDefaults
         ];
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         $max = Rating::max();

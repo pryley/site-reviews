@@ -33,9 +33,6 @@ class ControlDefaults extends AbstractDefaults
         return $values;
     }
 
-    /**
-     * Finalize provided values, this always runs last.
-     */
     protected function finalize(array $values = []): array
     {
         $types = [

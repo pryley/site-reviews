@@ -4,10 +4,6 @@ namespace GeminiLabs\SiteReviews\Defaults;
 
 class DependencyDefaults extends AbstractDefaults
 {
-    /**
-     * The values that should be sanitized.
-     * This is done after $casts and before $enums.
-     */
     public array $sanitize = [
         'minimum_version' => 'version',
         'name' => 'text',
