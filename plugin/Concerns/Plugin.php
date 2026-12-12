@@ -84,6 +84,7 @@ trait Plugin
     }
 
     /**
+     * If the property is set or the constant exists.
      * isset()/empty() on an inaccessible property consult THIS, never __get() — without it
      * they answer false/true regardless of what the property holds, and a guard like
      * !empty(glsr()->settings) can never pass.
@@ -129,7 +130,7 @@ trait Plugin
         if (\E_ERROR !== Arr::get($error, 'type')) {
             return;
         }
-        // PHP's memory and time-limit messages name no path, so the file is checked too.
+        // PHP's memory and time limit messages have no path
         $path = $this->path();
         if (str_contains(Arr::get($error, 'file'), $path) || str_contains(Arr::get($error, 'message'), $path)) {
             glsr_log()->error($error['message']);
@@ -144,8 +145,7 @@ trait Plugin
             ? include $configFile
             : [];
         $config = Arr::consolidate($config);
-        // Don't filter the settings config!
-        // They can be filtered with the "site-reviews/settings" filter hook
+        // the settings config is filtered by site-reviews/settings
         if ($filtered && !Str::contains($name, ['integrations', 'settings'])) {
             $config = $this->filterArray("config/{$name}", $config);
         }
@@ -227,17 +227,15 @@ trait Plugin
     }
 
     /**
-     * Whether this plugin registers its own post type. The parent plugin always
-     * does; only around half of the addons do.
+     * If the plugin registers a post type.
      */
     public function hasPostType(): bool
     {
-        return !empty($this->post_type); // the raw constant, unfiltered
+        return !empty($this->post_type); // the unfiltered constant
     }
 
     /**
-     * What every hook this plugin fires is namespaced with. The plugin id,
-     * unless the plugin runs inside another one (see Addons\Addon).
+     * The prefix of the plugin's hooks.
      */
     public function hookPrefix(): string
     {
@@ -266,10 +264,7 @@ trait Plugin
     }
 
     /**
-     * Resolves a settings path against this plugin's mount in the composed
-     * view. For the raw arrays that never reach OptionManager::get()/set():
-     * a site-reviews/settings/sanitize callback is handed the composed tree
-     * and the submitted form, and both are keyed by the mount.
+     * The full path of one of the plugin's settings.
      */
     public function settingPath(string $path = ''): string
     {
@@ -278,9 +273,7 @@ trait Plugin
     }
 
     /**
-     * The plugin's mount point inside the composed settings view (without the
-     * leading "settings."). The core plugin owns the root; addons override
-     * this with their own mount (see Addons\Addon::settingsPath()).
+     * The path of the plugin's settings inside the settings array.
      */
     public function settingsPath(): string
     {

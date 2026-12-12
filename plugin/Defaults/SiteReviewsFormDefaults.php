@@ -44,7 +44,7 @@ class SiteReviewsFormDefaults extends AbstractDefaults
 
     protected function finalize(array $values = []): array
     {
-        $values['form_id'] = $values['id']; // used for the validation session key and to generate the honeypot hash
+        $values['form_id'] = $values['id']; // used for the session key and the honeypot hash
         return $values;
     }
 }

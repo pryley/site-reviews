@@ -44,14 +44,12 @@ class Svg
             $filename = glsr()->path($path);
         }
         if (!file_exists($filename)) {
-            // glsr_log()->error("Invalid SVG path: $filename");
             return '';
         }
         $check = wp_check_filetype($filename, [
             'svg' => 'image/svg+xml',
         ]);
         if ('svg' !== $check['ext'] || 'image/svg+xml' !== $check['type']) {
-            // glsr_log()->error("Invalid SVG file: $filename");
             return '';
         }
         return $filename;

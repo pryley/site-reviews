@@ -28,7 +28,7 @@ class Arr
     public static function consolidate($value, array $fallback = []): array
     {
         if ($value instanceof Arguments) {
-            return $value->getArrayCopy(); // This ensures we don't convert array values.
+            return $value->getArrayCopy(); // don't convert the array values
         }
         if (is_object($value)) {
             $values = get_object_vars($value);
@@ -229,6 +229,7 @@ class Arr
     }
 
     /**
+     * The list without the value.
      * This reindexes the array!
      */
     public static function removeValue(mixed $value, array $array): array
@@ -263,7 +264,7 @@ class Arr
         $keys = array_keys($haystack);
         $values = array_column($haystack, $key);
         if (count($keys) !== count($values)) {
-            return false; // Avoid array_combine failure
+            return false; // array_combine() needs equal counts
         }
         $column = array_combine($keys, $values);
         $index = array_search($needle, $column, true);
@@ -313,6 +314,7 @@ class Arr
     }
 
     /**
+     * The unique integers of the values.
      * This reindexes the array!
      *
      * @param array|string $values
@@ -328,6 +330,7 @@ class Arr
     }
 
     /**
+     * The unique strings of the values.
      * This reindexes the array!
      *
      * @param array|string $values

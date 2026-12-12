@@ -9,7 +9,7 @@ use GeminiLabs\SiteReviews\Modules\Sanitizers\SanitizeTextPlain;
 class Text
 {
     /**
-     * Get the value of an attribute from the first $tag in the HTML.
+     * The value of an attribute from the first $tag in the HTML.
      */
     public static function attribute(string $html, string $tag, string $name): string
     {
@@ -72,7 +72,7 @@ class Text
     }
 
     /**
-     * Get the excerpt of the text.
+     * The excerpt of the text.
      *
      * @param string[] $allowedTags
      */
@@ -82,7 +82,7 @@ class Text
     }
 
     /**
-     * Get the initials of a name.
+     * The initials of a name.
      */
     public static function initials(?string $name, string $initialPunctuation = ''): string
     {
@@ -96,7 +96,7 @@ class Text
     }
 
     /**
-     * Get the text with extra spaces removed and line breaks normalized.
+     * The text with extra spaces removed and line breaks normalized.
      */
     public static function multiline(string $text): string
     {
@@ -148,7 +148,7 @@ class Text
         $text = $sanitizer->run();
         $text = str_replace(']]>', ']]&gt;', $text);
         $text = static::multiline($text);
-        $text = wptexturize($text); // straight quotes to curly quotes, etc.
+        $text = wptexturize($text); // straight quotes to curly quotes
         $text = ent2ncr($text); // named entities to numbered entities
         $text = convert_chars($text); // lone & characters to &#038;
         $text = convert_invalid_entities($text);
@@ -167,7 +167,7 @@ class Text
     }
 
     /**
-     * Get the text with line breaks and extra spaces removed.
+     * The text with line breaks and extra spaces removed.
      */
     public static function singleline(string $text): string
     {

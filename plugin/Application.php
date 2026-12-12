@@ -48,7 +48,7 @@ final class Application implements PluginContract
     public const EXPORT_KEY = '_glsr_export';
     public const ID = 'site-reviews';
     public const PAGED_HANDLE = 'pagination_request';
-    public const PAGED_QUERY_VAR = 'reviews-page'; // filtered
+    public const PAGED_QUERY_VAR = 'reviews-page'; // filtered by site-reviews/const/PAGED_QUERY_VAR
     public const POST_TYPE = 'site-review';
     public const PREFIX = 'glsr_';
     public const TAXONOMY = 'site-review-category';
@@ -112,7 +112,7 @@ final class Application implements PluginContract
     }
 
     /**
-     * This is the entry point to the plugin, it runs before "plugins_loaded".
+     * This is the entry point to the plugin. It runs before "plugins_loaded".
      * If this is a new major version, settings are copied over here and a migration is run.
      */
     public function init(): void
@@ -121,14 +121,13 @@ final class Application implements PluginContract
             return;
         }
         $args = [];
-        // Ensure the custom database tables exist, this is needed in cases
-        // where the plugin has been updated instead of activated.
+        // create the tables if the plugin was updated and not activated
         if (empty(get_option(static::PREFIX.'db_version'))
             && false === get_transient(static::PREFIX.'install_cooldown')) {
             set_transient(static::PREFIX.'install_cooldown', 1, 15 * \MINUTE_IN_SECONDS);
             $this->make(Install::class)->run();
         }
-        // If this is a new major version, copy over the previous version settings
+        // copy the settings of the previous major version
         if (empty(get_option(glsr(OptionManager::class)->optionKey()))) {
             $previous = $this->make(OptionManager::class)->previous();
             if (!empty($previous)) {
@@ -136,7 +135,7 @@ final class Application implements PluginContract
                 $args['settings'] = true;
             }
         }
-        // Force a plugin migration on database version upgrades
+        // migrate when the database version changes
         if (static::DB_VERSION !== get_option(static::PREFIX.'db_version')) {
             $args['database'] = true;
         }
@@ -156,6 +155,7 @@ final class Application implements PluginContract
     }
 
     /**
+     * Add the License Key setting of the plugin or an addon.
      * This is triggered on init:5 by $this->settings().
      *
      * @param PluginContract|string $addon
@@ -185,12 +185,12 @@ final class Application implements PluginContract
             ];
             $this->settings = array_merge($license, $settings);
         } catch (\ReflectionException $e) {
-            // Fail silently
+            // fail silently
         }
     }
 
     /**
-     * Queues the plugin migration that init() detected was needed.
+     * Queue the plugin migration that init() detected was needed.
      * Hooked on "init" as a named method, so a site can remove_action() it.
      */
     public function queueMigration(): void

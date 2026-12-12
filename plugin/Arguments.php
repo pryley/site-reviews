@@ -71,6 +71,7 @@ class Arguments extends \ArrayObject
     }
 
     /**
+     * Merge the data into the arguments.
      * Deliberately not wp_parse_args() as it uses array_merge() which reindexes
      * and moves numeric keys to the end of the array. array_replace()
      * overwrites by key and is otherwise identical.

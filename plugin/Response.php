@@ -68,8 +68,8 @@ class Response
 
     public function shouldRetry(): bool
     {
-        return 429 === $this->code // Too-Many-Requests
-            || $this->code >= 500; // Internal errors
+        return 429 === $this->code // too many requests
+            || $this->code >= 500; // server errors
     }
 
     public function successful(): bool
@@ -80,7 +80,7 @@ class Response
     }
 
     /**
-     * Fail the request to a host that is being skipped without sending it.
+     * The failed response of a request to a host that is being skipped.
      */
     public static function unreachable(string $message): Response
     {
@@ -92,6 +92,7 @@ class Response
     }
 
     /**
+     * The values with any serialized PHP unserialized.
      * Some APIs send values as serialized PHP. The bytes arrive over the network, so
      * they must never restore an object: unserialize() runs its magic methods first.
      */

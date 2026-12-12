@@ -15,7 +15,7 @@ class GatekeeperNotice extends AbstractNotice
     protected string $type = 'notice-error';
 
     /**
-     * This notice can render on screens without the admin script.
+     * If there are dependency errors to show.
      */
     protected function canLoad(): bool
     {
@@ -31,7 +31,7 @@ class GatekeeperNotice extends AbstractNotice
         $this->errors = $errors;
         delete_transient($transient);
         if (empty($this->errors(Gatekeeper::BLOCKING_ERRORS))) {
-            $this->type = 'notice-warning'; // untested versions only: a warning, not a failure
+            $this->type = 'notice-warning'; // a warning for untested versions
         }
         return true;
     }

@@ -13,7 +13,7 @@ class StylesFeaturesDefaults extends AbstractDefaults
     }
 
     /**
-     * A slug must be a key and its class must exist.
+     * Remove the records with an invalid slug or a class that doesn't exist.
      */
     protected function finalize(array $values = []): array
     {

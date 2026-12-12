@@ -21,10 +21,10 @@ class AdditionalFieldsDefaults extends AbstractDefaults
     protected function defaults(): array
     {
         return [
-            'geolocation' => '', // geolocation of review
-            'response' => '', // review response
+            'geolocation' => '',
+            'response' => '',
             'response_by' => '', // ID of User who wrote the review response
-            'verified' => '', // this is the meta_key used by WooCommerce for verified owner
+            'verified' => '', // WooCommerce's meta key for a verified owner
             'verified_on' => '', // timestamp of when review was verified
             'verified_requested' => '',
         ];

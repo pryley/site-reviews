@@ -24,7 +24,7 @@ class ValidateLicenseKeys extends AbstractBaseCommand
 
     public function __construct(array $saved, array $posted)
     {
-        $this->licenses = array_replace($saved, $posted); // keep saved keys that do not have a field in the form
+        $this->licenses = array_replace($saved, $posted); // keep the saved keys that have no field
         $this->posted = array_filter($posted);
     }
 
@@ -33,7 +33,7 @@ class ValidateLicenseKeys extends AbstractBaseCommand
         foreach ($this->posted as $addonId => $license) {
             $this->addonId = $addonId;
             $this->license = $license;
-            // A person saved the key: ask the server now.
+            // skip the cached answer
             $this->check = glsr(LicenseServer::class)->check($addonId, $license, true);
             $method = Helper::buildMethodName('onStatus', $this->check->verdict->value);
             if (!method_exists($this, $method)) {

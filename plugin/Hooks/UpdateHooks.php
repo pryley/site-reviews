@@ -47,7 +47,7 @@ class UpdateHooks extends AbstractHooks
             ['filterPluginsApi', 'plugins_api', 10, 3],
             ['filterUpdatePluginsTransient', 'site_transient_update_plugins', 50],
         ]);
-        // WordPress names the hook after the host in the addon's Update URI header
+        // WordPress names the hook after the Update URI host
         $hosts = array_unique(array_map(
             fn ($url) => (string) wp_parse_url($url, \PHP_URL_HOST),
             [LicenseServer::BASE_URL, LicenseServer::baseUrl()]

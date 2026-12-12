@@ -16,6 +16,7 @@ class Gatekeeper
     public const ERROR_NOT_TESTED = 'not_tested';
 
     /**
+     * The errors that stop an integration from being enabled.
      * ERROR_NOT_TESTED is absent because an untested version is a
      * warning, not an enforcement (see allowsEnabling).
      */

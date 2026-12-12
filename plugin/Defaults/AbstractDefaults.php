@@ -81,21 +81,13 @@ abstract class AbstractDefaults implements DefaultsContract
      */
     public array $sanitize = [];
 
-    /**
-     * The methods that are callable.
-     */
+    /** @var string[] */
     protected array $callable = [
         'dataAttributes', 'defaults', 'filter', 'merge', 'restrict',
     ];
 
-    /**
-     * The method being called.
-     */
     protected string $called = '';
 
-    /**
-     * The default data.
-     */
     protected array $defaults = [];
 
     /**
@@ -119,7 +111,7 @@ abstract class AbstractDefaults implements DefaultsContract
     }
 
     /**
-     * Use this if you need to call a method from within another Defaults class.
+     * Call a Defaults method by name.
      */
     public function call(string $name, array $values = []): array
     {
@@ -138,7 +130,7 @@ abstract class AbstractDefaults implements DefaultsContract
     }
 
     /**
-     * Use this to get the filtered value of a public class property.
+     * The filtered value of a public property.
      */
     public function property($key): array
     {
@@ -200,14 +192,13 @@ abstract class AbstractDefaults implements DefaultsContract
     }
 
     /**
-     * Restrict provided values to defaults, remove empty and unchanged values,
-     * and return data attribute keys with JSON encoded values.
+     * The changed values as data attributes with JSON encoded values.
      */
     protected function dataAttributes(array $values = []): array
     {
         $values = shortcode_atts($this->defaults, $values);
         $sanitized = $this->sanitize($values);
-        $guarded = $this->guard($sanitized); // this after sanitize for a more unique id
+        $guarded = $this->guard($sanitized); // do this after sanitize for a more unique id
         $values = $this->finalize($guarded);
         $filtered = array_filter(array_diff_assoc(
             $this->flattenArrayValues($values),
@@ -222,9 +213,6 @@ abstract class AbstractDefaults implements DefaultsContract
         return $filteredJson;
     }
 
-    /**
-     * The default values.
-     */
     protected function defaults(): array
     {
         return [];
@@ -330,7 +318,7 @@ abstract class AbstractDefaults implements DefaultsContract
                 $parsed[$key] = $default;
                 continue;
             }
-            if (is_array($default)) { // if the default value is supposed to be an array
+            if (is_array($default)) {
                 $parsed[$key] = $this->parse($values[$key], $default);
                 continue;
             }

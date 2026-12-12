@@ -53,8 +53,7 @@ class CustomFieldsDefaults extends AbstractDefaults
     ];
 
     /**
-     * Finalize provided values, this always runs last.
-     * A custom field name becomes a meta key. A name that sanitize_key() changes is refused.
+     * Remove the custom fields with a name that sanitize_key() changes.
      */
     protected function finalize(array $values = []): array
     {
