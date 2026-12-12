@@ -39,7 +39,7 @@
         </form>
 
         <h3><?php echo esc_html_x('Step 2: Enter reviews into the CSV file', 'admin-text', 'site-reviews'); ?></h3>
-        <p><?php echo esc_html_x('Enter the reviews details into the template file and then save it. The CSV file should be encoded as UTF-8 and may contain the following columns:', 'admin-text', 'site-reviews'); ?></p>
+        <p><?php echo esc_html_x('Enter the review details into the template file and save it as "CSV UTF-8". The file may contain the following columns:', 'admin-text', 'site-reviews'); ?></p>
         <table class="glsr-table wp-list-table widefat striped">
             <thead>
                 <tr>
@@ -78,16 +78,6 @@
                     <input type="file" id="csv_import_file" name="import-files" accept="text/csv">
                 </div>
                 <div>
-                    <label for="csv_delimiter">
-                        <?php echo esc_html_x('Delimiter', 'admin-text', 'site-reviews'); ?>
-                    </label>
-                    <select id="csv_delimiter" name="{{ id }}[delimiter]">
-                        <option value=""><?php echo _x('Detect automatically', 'admin-text', 'site-reviews'); ?></option>
-                        <option value=","><?php echo _x('Comma (,)', 'admin-text', 'site-reviews'); ?></option>
-                        <option value=";"><?php echo _x('Semicolon (;)', 'admin-text', 'site-reviews'); ?></option>
-                    </select>
-                </div>
-                <div>
                     <label for="csv_date_format">
                         <?php echo esc_html_x('Date Format', 'admin-text', 'site-reviews'); ?>
                     </label>
@@ -117,6 +107,28 @@
                             <option value="d/m/Y H:i">13/01/2021 12:00</option>
                             <option value="d/m/Y H:i:s">13/01/2021 12:00:00</option>
                         </optgroup>
+                    </select>
+                </div>
+                <div>
+                    <label for="csv_delimiter">
+                        <?php echo esc_html_x('Delimiter', 'admin-text', 'site-reviews'); ?>
+                    </label>
+                    <select id="csv_delimiter" name="{{ id }}[delimiter]">
+                        <option value=""><?php echo _x('Detect automatically', 'admin-text', 'site-reviews'); ?></option>
+                        <option value=","><?php echo _x('Comma (,)', 'admin-text', 'site-reviews'); ?></option>
+                        <option value=";"><?php echo _x('Semicolon (;)', 'admin-text', 'site-reviews'); ?></option>
+                    </select>
+                </div>
+                <div>
+                    <label for="csv_encoding">
+                        <?php echo esc_html_x('File Encoding', 'admin-text', 'site-reviews'); ?>
+                    </label>
+                    <select id="csv_encoding" name="{{ id }}[encoding]">
+                        <option value=""><?php echo _x('Detect automatically', 'admin-text', 'site-reviews'); ?></option>
+                        <option value="UTF-8"><?php echo _x('Unicode (UTF-8)', 'admin-text', 'site-reviews'); ?></option>
+                        <?php foreach (glsr('Database\ImportManager')->encodings() as $encoding => $label) { ?>
+                            <option value="<?php echo esc_attr($encoding); ?>"><?php echo esc_html($label); ?></option>
+                        <?php } ?>
                     </select>
                 </div>
             </fieldset>

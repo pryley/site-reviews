@@ -1361,7 +1361,7 @@ msgid "If you are sending notifications to Slack then this template will only be
 msgstr "If you are sending notifications to Slack then this template will only be used as a fallback in the event that <a href=\"https://api.slack.com/docs/attachments\" target=\"_blank\">Message Attachments</a> have been disabled."
 
 #: config/settings.php:256
-#: views/pages/tools/general/import-reviews.php:92
+#: views/pages/tools/general/import-reviews.php:82
 msgctxt "admin-text"
 msgid "Date Format"
 msgstr "Date Format"
@@ -2813,7 +2813,7 @@ msgstr "This will completely replace the default WooCommerce review system with 
 #: config/integrations/woocommerce.php:10
 #: views/integrations/woocommerce/tools/import-product-reviews.php:34
 #: views/pages/tools/general/import-reviews.php:6
-#: views/pages/tools/general/import-reviews.php:128
+#: views/pages/tools/general/import-reviews.php:140
 msgctxt "admin-text"
 msgid "Import Reviews"
 msgstr "Import Reviews"
@@ -3246,59 +3246,59 @@ msgctxt "admin-text"
 msgid "All plugin migrations have been run successfully, please %s the page."
 msgstr "All plugin migrations have been run successfully, please %s the page."
 
-#: plugin/Commands/Import/ProcessCsvFile.php:151
+#: plugin/Commands/Import/ProcessCsvFile.php:220
 msgctxt "admin-text"
 msgid "The CSV file could not be imported. Please verify the following details and try again:"
 msgstr "The CSV file could not be imported. Please verify the following details and try again:"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:184
+#: plugin/Commands/Import/ProcessCsvFile.php:254
 msgctxt "admin-text"
 msgid "Unable to process a row in the CSV document:"
 msgstr "Unable to process a row in the CSV document:"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:189
+#: plugin/Commands/Import/ProcessCsvFile.php:259
 msgctxt "admin-text"
 msgid "Does the CSV file include all required columns?"
 msgstr "Does the CSV file include all required columns?"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:190
+#: plugin/Commands/Import/ProcessCsvFile.php:260
 msgctxt "admin-text"
 msgid "Have you named all of the columns in the CSV file?"
 msgstr "Have you named all of the columns in the CSV file?"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:191
+#: plugin/Commands/Import/ProcessCsvFile.php:261
 msgctxt "admin-text"
 msgid "Have you removed all empty columns from the CSV file?"
 msgstr "Have you removed all empty columns from the CSV file?"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:192
+#: plugin/Commands/Import/ProcessCsvFile.php:262
 msgctxt "admin-text"
 msgid "Have you selected the correct delimiter?"
 msgstr "Have you selected the correct delimiter?"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:193
+#: plugin/Commands/Import/ProcessCsvFile.php:263
 msgctxt "admin-text"
 msgid "Is the CSV file encoded as UTF-8?"
 msgstr "Is the CSV file encoded as UTF-8?"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:213
+#: plugin/Commands/Import/ProcessCsvFile.php:283
 msgctxt "admin-text"
 msgid "Cannot detect the delimiter used in the CSV file (supported delimiters are comma and semicolon)."
 msgstr "Cannot detect the delimiter used in the CSV file (supported delimiters are comma and semicolon)."
 
 #. translators: %s: detected mime type
-#: plugin/Commands/Import/ProcessCsvFile.php:250
+#: plugin/Commands/Import/ProcessCsvFile.php:335
 #, php-format
 msgctxt "admin-text"
 msgid "The import file does not look like a valid CSV file (detected: %s). If this is incorrect, make sure that your server is configured to detect mime types."
 msgstr "The import file does not look like a valid CSV file (detected: %s). If this is incorrect, make sure that your server is configured to detect mime types."
 
-#: plugin/Commands/Import/ProcessCsvFile.php:284
+#: plugin/Commands/Import/ProcessCsvFile.php:369
 msgctxt "admin-text"
 msgid "Incorrect date format"
 msgstr "Incorrect date format"
 
-#: plugin/Commands/Import/ProcessCsvFile.php:285
+#: plugin/Commands/Import/ProcessCsvFile.php:370
 msgctxt "admin-text"
 msgid "Empty or invalid rating"
 msgstr "Empty or invalid rating"
@@ -6264,7 +6264,7 @@ msgid "Import your WooCommerce product reviews. Review replies and comments will
 msgstr "Import your WooCommerce product reviews. Review replies and comments will be skipped."
 
 #: views/integrations/woocommerce/tools/import-product-reviews.php:32
-#: views/pages/tools/general/import-reviews.php:126
+#: views/pages/tools/general/import-reviews.php:138
 msgctxt "admin-text"
 msgid "Importing reviews, please wait..."
 msgstr "Importing reviews, please wait..."
@@ -6425,11 +6425,6 @@ msgctxt "admin-text"
 msgid "Step 2: Enter reviews into the CSV file"
 msgstr "Step 2: Enter reviews into the CSV file"
 
-#: views/pages/tools/general/import-reviews.php:42
-msgctxt "admin-text"
-msgid "Enter the reviews details into the template file and then save it. The CSV file should be encoded as UTF-8 and may contain the following columns:"
-msgstr "Enter the reviews details into the template file and then save it. The CSV file should be encoded as UTF-8 and may contain the following columns:"
-
 #: views/pages/tools/general/import-reviews.php:46
 msgctxt "admin-text"
 msgid "Column Name"
@@ -6450,43 +6445,44 @@ msgctxt "admin-text"
 msgid "Step 3: Upload the CSV file"
 msgstr "Step 3: Upload the CSV file"
 
-#: views/pages/tools/general/import-reviews.php:82
+#: views/pages/tools/general/import-reviews.php:114
 msgctxt "admin-text"
 msgid "Delimiter"
 msgstr "Delimiter"
 
-#: views/pages/tools/general/import-reviews.php:85
+#: views/pages/tools/general/import-reviews.php:117
+#: views/pages/tools/general/import-reviews.php:127
 msgctxt "admin-text"
 msgid "Detect automatically"
 msgstr "Detect automatically"
 
-#: views/pages/tools/general/import-reviews.php:86
+#: views/pages/tools/general/import-reviews.php:118
 msgctxt "admin-text"
 msgid "Comma (,)"
 msgstr "Comma (,)"
 
-#: views/pages/tools/general/import-reviews.php:87
+#: views/pages/tools/general/import-reviews.php:119
 msgctxt "admin-text"
 msgid "Semicolon (;)"
 msgstr "Semicolon (;)"
 
-#: views/pages/tools/general/import-reviews.php:96
-#: views/pages/tools/general/import-reviews.php:104
-#: views/pages/tools/general/import-reviews.php:112
+#: views/pages/tools/general/import-reviews.php:86
+#: views/pages/tools/general/import-reviews.php:94
+#: views/pages/tools/general/import-reviews.php:102
 msgctxt "admin-text"
 msgid "Year"
 msgstr "Year"
 
-#: views/pages/tools/general/import-reviews.php:96
-#: views/pages/tools/general/import-reviews.php:104
-#: views/pages/tools/general/import-reviews.php:112
+#: views/pages/tools/general/import-reviews.php:86
+#: views/pages/tools/general/import-reviews.php:94
+#: views/pages/tools/general/import-reviews.php:102
 msgctxt "admin-text"
 msgid "Month"
 msgstr "Month"
 
-#: views/pages/tools/general/import-reviews.php:96
-#: views/pages/tools/general/import-reviews.php:104
-#: views/pages/tools/general/import-reviews.php:112
+#: views/pages/tools/general/import-reviews.php:86
+#: views/pages/tools/general/import-reviews.php:94
+#: views/pages/tools/general/import-reviews.php:102
 msgctxt "admin-text"
 msgid "Day"
 msgstr "Day"
@@ -8480,12 +8476,12 @@ msgctxt "admin-text"
 msgid "async"
 msgstr ""
 
-#: plugin/Commands/Import/ProcessCsvFile.php:103
+#: plugin/Commands/Import/ProcessCsvFile.php:106
 msgctxt "admin-text"
 msgid "Another import is already running. Please try again in a couple of minutes."
 msgstr ""
 
-#: plugin/Commands/Import/ProcessCsvFile.php:172
+#: plugin/Commands/Import/ProcessCsvFile.php:242
 msgctxt "admin-text"
 msgid "Duplicate row"
 msgstr ""
@@ -8788,7 +8784,7 @@ msgctxt "admin-text"
 msgid "Import File"
 msgstr ""
 
-#: views/pages/tools/general/import-reviews.php:95
+#: views/pages/tools/general/import-reviews.php:85
 msgctxt "admin-text"
 msgid "Select the date format"
 msgstr ""
@@ -9556,8 +9552,112 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: column name
-#: plugin/Commands/Import/ProcessCsvFile.php:267
+#: plugin/Commands/Import/ProcessCsvFile.php:352
 #, php-format
 msgctxt "admin-text"
 msgid "Too many characters in the \"%s\" column"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:49
+msgctxt "admin-text"
+msgid "Thai (Windows-874)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:50
+msgctxt "admin-text"
+msgid "Japanese (Windows-932)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:51
+msgctxt "admin-text"
+msgid "Chinese Simplified (Windows-936)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:52
+msgctxt "admin-text"
+msgid "Korean (Windows-949)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:53
+msgctxt "admin-text"
+msgid "Chinese Traditional (Windows-950)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:54
+msgctxt "admin-text"
+msgid "Central European (Windows-1250)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:55
+msgctxt "admin-text"
+msgid "Cyrillic (Windows-1251)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:56
+msgctxt "admin-text"
+msgid "Western European (Windows-1252)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:57
+msgctxt "admin-text"
+msgid "Greek (Windows-1253)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:58
+msgctxt "admin-text"
+msgid "Turkish (Windows-1254)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:59
+msgctxt "admin-text"
+msgid "Hebrew (Windows-1255)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:60
+msgctxt "admin-text"
+msgid "Arabic (Windows-1256)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:61
+msgctxt "admin-text"
+msgid "Baltic (Windows-1257)"
+msgstr ""
+
+#: plugin/Database/ImportManager.php:62
+msgctxt "admin-text"
+msgid "Vietnamese (Windows-1258)"
+msgstr ""
+
+#: plugin/Commands/Import/ProcessCsvFile.php:141
+msgctxt "admin-text"
+msgid "This file isn't saved as UTF-8 so its letters can't be read safely. Choose the file's language under File Encoding and import it again. You can also save the file as \"CSV UTF-8\" in your spreadsheet app."
+msgstr ""
+
+#. translators: %s: the selected File Encoding
+#: plugin/Commands/Import/ProcessCsvFile.php:163
+#, php-format
+msgctxt "admin-text"
+msgid "This file doesn't match \"%s\". Choose a different File Encoding and import it again. You can also save the file as \"CSV UTF-8\" in your spreadsheet app."
+msgstr ""
+
+#. translators: %s: column name
+#: plugin/Commands/Import/ProcessCsvFile.php:319
+#, php-format
+msgctxt "admin-text"
+msgid "Invalid characters in the \"%s\" column"
+msgstr ""
+
+#: views/pages/tools/general/import-reviews.php:42
+msgctxt "admin-text"
+msgid "Enter the review details into the template file and save it as \"CSV UTF-8\". The file may contain the following columns:"
+msgstr ""
+
+#: views/pages/tools/general/import-reviews.php:124
+msgctxt "admin-text"
+msgid "File Encoding"
+msgstr ""
+
+#: views/pages/tools/general/import-reviews.php:128
+msgctxt "admin-text"
+msgid "Unicode (UTF-8)"
 msgstr ""

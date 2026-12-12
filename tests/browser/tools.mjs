@@ -94,6 +94,9 @@ try {
     }
     await page.setInputFiles('#csv_import_file', csv);
     await page.selectOption('#csv_date_format', 'Y-m-d H:i:s');
+    equal(await importCard.locator('#csv_encoding option').count(), 16, 'File Encoding lists Detect automatically, Unicode and the 14 encodings');
+    equal(await importCard.locator('#csv_encoding option').nth(1).innerText(), 'Unicode (UTF-8)', 'Unicode follows Detect automatically');
+    equal(await importCard.locator('#csv_encoding option').nth(2).innerText(), 'Arabic (Windows-1256)', 'and the encodings are sorted by language');
     const importButton = importCard.locator('button[data-ajax-import]');
     assert(await importButton.isEnabled(), 'choosing a file enables the Import button');
     // core's import has an attachment stage only with an addon: stage 2 says one waits and stage 3 answers as an addon does

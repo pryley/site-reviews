@@ -222,6 +222,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Changed the minimum required WordPress version to 7.1
 - Fixed a PHP warning in the review form
 - Fixed an addon's default settings not applying until its settings were saved
+- Fixed accented letters being removed from imported reviews
 - Fixed an apostrophe being added to imported reviews
 - Fixed backslashes being removed from review values
 - Fixed cached API responses slowly filling up the database

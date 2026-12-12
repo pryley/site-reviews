@@ -38,6 +38,33 @@ class ImportManager
         return base64_encode($writer->toString());
     }
 
+    /**
+     * The iconv name and label of each encoding in the File Encoding dropdown.
+     *
+     * @return array<string, string>
+     */
+    public function encodings(): array
+    {
+        $encodings = [
+            'CP874' => _x('Thai (Windows-874)', 'admin-text', 'site-reviews'),
+            'CP932' => _x('Japanese (Windows-932)', 'admin-text', 'site-reviews'),
+            'CP936' => _x('Chinese Simplified (Windows-936)', 'admin-text', 'site-reviews'),
+            'CP949' => _x('Korean (Windows-949)', 'admin-text', 'site-reviews'),
+            'CP950' => _x('Chinese Traditional (Windows-950)', 'admin-text', 'site-reviews'),
+            'WINDOWS-1250' => _x('Central European (Windows-1250)', 'admin-text', 'site-reviews'),
+            'WINDOWS-1251' => _x('Cyrillic (Windows-1251)', 'admin-text', 'site-reviews'),
+            'WINDOWS-1252' => _x('Western European (Windows-1252)', 'admin-text', 'site-reviews'),
+            'WINDOWS-1253' => _x('Greek (Windows-1253)', 'admin-text', 'site-reviews'),
+            'WINDOWS-1254' => _x('Turkish (Windows-1254)', 'admin-text', 'site-reviews'),
+            'WINDOWS-1255' => _x('Hebrew (Windows-1255)', 'admin-text', 'site-reviews'),
+            'WINDOWS-1256' => _x('Arabic (Windows-1256)', 'admin-text', 'site-reviews'),
+            'WINDOWS-1257' => _x('Baltic (Windows-1257)', 'admin-text', 'site-reviews'),
+            'WINDOWS-1258' => _x('Vietnamese (Windows-1258)', 'admin-text', 'site-reviews'),
+        ];
+        asort($encodings);
+        return $encodings;
+    }
+
     public function flush(): void
     {
         glsr(TableTmp::class)->drop();
