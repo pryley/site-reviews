@@ -26,9 +26,6 @@ class GeolocateReviews extends AbstractCommand
      */
     public const INSERT_CHUNK_SIZE = 500;
 
-    /**
-     * Transient key for processing lock.
-     */
     public const LOCK_KEY = 'glsr_geolocation_processing_lock';
 
     /**
@@ -36,9 +33,6 @@ class GeolocateReviews extends AbstractCommand
      */
     public const MAX_RETRIES = 3;
 
-    /**
-     * Key used for the queued action.
-     */
     public const QUEUED_ACTION_KEY = 'queue/geolocations';
 
     /**
@@ -47,19 +41,19 @@ class GeolocateReviews extends AbstractCommand
     public const RETRY_KEY = 'glsr_geolocation_retry_count';
 
     /**
-     * Integer number of rows to fetch per database query in generator.
+     * The rows to fetch per database query.
      */
     public const ROW_BATCH_SIZE = 500;
 
     /**
-     * Start processing via WP-Cron.
+     * Queue the first batch of IP addresses.
      */
     public function handle(): void
     {
         if (!glsr(Queue::class)->isPending(static::QUEUED_ACTION_KEY)) {
             $this->releaseLock();
         }
-        if (get_transient(static::LOCK_KEY)) { // Prevent concurrent processing
+        if (get_transient(static::LOCK_KEY)) { // prevent concurrent processing
             glsr(Notice::class)->addWarning(
                 _x('Geolocation processing is already in progress.', 'admin-text', 'site-reviews')
             );
@@ -83,8 +77,6 @@ class GeolocateReviews extends AbstractCommand
 
     /**
      * Process a batch of IPs for geolocation data.
-     *
-     * Fetches IPs, retrieves geolocation data, inserts stats, and updates post meta.
      *
      * @param int $offset Offset for IP query
      */
@@ -232,17 +224,13 @@ class GeolocateReviews extends AbstractCommand
         $this->prepareAndInsert($generator, $results);
     }
 
-    /**
-     * Release the processing lock.
-     */
     protected function releaseLock(): void
     {
         delete_transient(static::LOCK_KEY);
     }
 
     /**
-     * Reschedule a failed batch instead of blocking the worker with sleep().
-     * Aborts and releases the lock after MAX_RETRIES consecutive failures.
+     * Reschedule a failed batch up to MAX_RETRIES times.
      */
     protected function retryBatch(int $offset, Response $response): void
     {
@@ -256,17 +244,12 @@ class GeolocateReviews extends AbstractCommand
         set_transient(static::RETRY_KEY, $retries + 1, \HOUR_IN_SECONDS);
         $delay = max((int) ($response->headers['x-ttl'] ?? 0), 60);
         glsr_log()->warning("Geolocation: Request failed with code {$response->code}, retrying batch at offset {$offset} in {$delay} seconds.");
-        // The $unique argument must be false here: this runs inside the queued
-        // action, which is still "in-progress" and has identical args, so Action
-        // Scheduler's uniqueness check (which matches pending AND running actions,
-        // including args since v4.0.0) would silently drop the retry. The
-        // RETRY_KEY transient above already prevents unbounded rescheduling.
+        // not unique because Action Scheduler counts the running action
         glsr(Queue::class)->once(time() + $delay, static::QUEUED_ACTION_KEY, ['offset' => $offset], false);
     }
 
     /**
-     * Generator to yield ratings data for a list of IP addresses.
-     * Uses pagination to handle large result sets efficiently.
+     * The ratings data for a list of IP addresses.
      *
      * @param string[] $ipAddresses List of IPs to query
      */
@@ -289,7 +272,7 @@ class GeolocateReviews extends AbstractCommand
                 }
                 $offset += static::ROW_BATCH_SIZE;
                 $hasResults = !empty($results);
-                unset($results); // Free memory
+                unset($results); // free memory
             } while ($hasResults);
         }
     }

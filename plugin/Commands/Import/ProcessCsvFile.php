@@ -119,10 +119,9 @@ class ProcessCsvFile extends AbstractCommand
     protected function formatRecord(array $record): array
     {
         if (!empty($record['date'])) {
-            // The "!" resets every field the format does not mention. Without it,
-            // DateTime::createFromFormat() fills them from the CURRENT time.
+            // "!" resets the fields missing from the format
             $date = \DateTime::createFromFormat('!'.$this->dateFormat, $record['date']);
-            $record['date'] = $date->format('Y-m-d H:i:s'); // format the provided date
+            $record['date'] = $date->format('Y-m-d H:i:s');
         }
         if (glsr(InitialsAvatar::class)->isGeneratedUrl($record['avatar'] ?? '')) {
             $record['avatar'] = ''; // discard locally generated avatar SVG URLs
@@ -134,7 +133,7 @@ class ProcessCsvFile extends AbstractCommand
     {
         glsr(ImportManager::class)->markImporting();
         glsr(ImportManager::class)->flush(); // flush the temporary table in the database
-        glsr(ImportManager::class)->unlinkTempFile(); // delete the temporary import file if it exists
+        glsr(ImportManager::class)->unlinkTempFile();
         try {
             wp_raise_memory_limit('admin');
             $reader = $this->reader($file->getPathname());
@@ -164,7 +163,7 @@ class ProcessCsvFile extends AbstractCommand
                         continue;
                     }
                     $staged[$hash] = true;
-                    ++$this->total; // count them on the way past: they are only read once
+                    ++$this->total; // count the rows while reading them
                     yield $record;
                 }
             })());
@@ -210,8 +209,7 @@ class ProcessCsvFile extends AbstractCommand
         $reader->addFormatter(fn (array $record) => array_map('trim', $record));
         if ($reader->supportsStreamFilterOnRead()) {
             $bom = Bom::tryFromSequence($reader);
-            // A UTF-8 BOM needs no transcoding, so only UTF-16 and UTF-32 are converted.
-            // addTo() appends the filter to the reader and hands back the same object.
+            // only convert UTF-16 and UTF-32
             if (null !== $bom && ($bom->isUtf16() || $bom->isUtf32())) {
                 CharsetConverter::addTo($reader, $bom->encoding(), 'utf-8');
             }
@@ -220,9 +218,7 @@ class ProcessCsvFile extends AbstractCommand
     }
 
     /**
-     * The staging copy of CreateReview::submitted()'s hash. It hashes the
-     * request before the review/request action fires, so rows that only a
-     * listener mutation makes identical are left to the stage 2 lookup.
+     * The hash CreateReview::submitted() gives the record.
      */
     protected function submittedHash(array $record): string
     {

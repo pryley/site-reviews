@@ -69,7 +69,7 @@ class UpdateReviewDetails extends AbstractCommand
     }
 
     /**
-     * The initials fallback avatar follows the author's name.
+     * The avatar URL with an initials avatar regenerated for a new author name.
      */
     protected function refreshAvatar(array $data): string
     {

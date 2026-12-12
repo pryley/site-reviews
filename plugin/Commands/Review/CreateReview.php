@@ -106,9 +106,6 @@ class CreateReview extends AbstractCommand
         return $this->validation->cast('blacklisted', 'bool') && 'local' === $this->type;
     }
 
-    /**
-     * If the review comes from an actual review form.
-     */
     public function isFormSubmission(): bool
     {
         return $this->isFormSubmission;
@@ -144,7 +141,7 @@ class CreateReview extends AbstractCommand
         );
         if (!empty($args) && $this->successful() && $this->review->is_approved) {
             $paginationArgs = $this->request->cast('_pagination_atts', 'array');
-            glsr()->store(glsr()->paged_handle, $paginationArgs); // Same store as FetchPagedReviews
+            glsr()->store(glsr()->paged_handle, $paginationArgs); // same store as FetchPagedReviews
             return glsr(SiteReviewsShortcode::class)
                 ->normalize($args, $args['from'] ?? 'shortcode')
                 ->buildTemplate();
@@ -238,7 +235,7 @@ class CreateReview extends AbstractCommand
     }
 
     /**
-     * Validate a request that was not submitted from a form, as glsr_create_review() does.
+     * Validate a request that was not submitted from a form as glsr_create_review() does.
      */
     public function validateRequest(): bool
     {

@@ -40,7 +40,7 @@ class ImportRatings extends AbstractCommand
             $this->importRatings($values);
             $this->importAssignedPosts($values);
             $this->importAssignedUsers($values);
-            // It is unecessary to import term assignments as this is done in Migration
+            // the migration imports the term assignments
             ++$page;
         }
     }
