@@ -79,8 +79,7 @@ class Rating
     }
 
     /**
-     * Get the lower bound for up/down ratings
-     * Method receives an up/down ratings array: [1, -1, -1, 1, 1, -1].
+     * The lower bound of the Wilson score for the up and down counts.
      *
      * @see http://www.evanmiller.org/how-not-to-sort-by-average-rating.html
      * @see https://news.ycombinator.com/item?id=10481507
@@ -109,7 +108,7 @@ class Rating
     }
 
     /**
-     * @param array $noopedPlural The result of _n_noop()
+     * @param array $noopedPlural the result of _n_noop()
      */
     public function optionsArray(array $noopedPlural = [], int $minRating = 1): array
     {
@@ -122,7 +121,7 @@ class Rating
         foreach (range(static::max(), $min) as $rating) {
             $title = translate_nooped_plural($noopedPlural, $rating, 'site-reviews');
             if (!str_contains($title, '%s')) {
-                $title = "%s {$title}"; // because Arr::unique() is used for array values when defaults are merged.
+                $title = "%s {$title}"; // Arr::unique() drops equal titles when defaults are merged
             }
             $options[$rating] = wp_sprintf($title, $rating);
         }
@@ -167,8 +166,7 @@ class Rating
     }
 
     /**
-     * Get the bayesian ranking for an array of reviews
-     * This formula is the same one used by IMDB to rank their top 250 films.
+     * The Bayesian ranking of the rating counts (the formula IMDB uses for its top 250).
      *
      * @see https://www.xkcd.com/937/
      * @see https://districtdatalabs.silvrback.com/computing-a-bayesian-estimate-of-star-rating-means
@@ -178,11 +176,8 @@ class Rating
     public function rankingUsingImdb(array $ratingCounts, int $confidencePercentage = 70): float
     {
         $avgRating = $this->average($ratingCounts);
-        // Represents a prior (your prior opinion without data) for the average star rating. A higher prior also means a higher margin for error.
-        // This could also be the average score of all items instead of a fixed value.
-        $bayesMean = ($confidencePercentage / 100) * static::max(); // prior, 70% = 3.5
-        // Represents the number of ratings expected to begin observing a pattern that would put confidence in the prior.
-        $bayesMinimal = 10; // confidence
+        $bayesMean = ($confidencePercentage / 100) * static::max(); // the prior (70% is 3.5 stars)
+        $bayesMinimal = 10; // ratings needed to trust the prior
         $numOfReviews = $this->totalCount($ratingCounts);
         return $avgRating > 0
             ? (float) (($bayesMinimal * $bayesMean) + ($avgRating * $numOfReviews)) / ($bayesMinimal + $numOfReviews)
@@ -190,9 +185,7 @@ class Rating
     }
 
     /**
-     * The quality of a 5 star rating depends not only on the average number of stars but also on
-     * the number of reviews. This method calculates the bayesian ranking of a page by its number
-     * of reviews and their rating.
+     * The Bayesian ranking of the rating counts using z-scores.
      *
      * @see http://www.evanmiller.org/ranking-items-with-star-ratings.html
      * @see https://stackoverflow.com/questions/1411199/what-is-a-better-way-to-sort-by-a-5-star-rating/1411268
@@ -217,13 +210,13 @@ class Rating
         $values = array_filter($ratingCounts, 'is_numeric');
         $values = array_map('intval', $values);
         if (isset($values[0]) && glsr()->filterBool('rating/ignore-zero-stars', true)) {
-            $values[0] = 0; // ignore 0-star ratings when calculating the average and ranking
+            $values[0] = 0; // ignore 0-star ratings
         }
         return (int) array_sum($values);
     }
 
     /**
-     * Returns array sorted by key DESC.
+     * The percentages rounded to total $totalPercent and sorted by key DESC.
      *
      * @param float[] $percentages
      */
@@ -236,7 +229,7 @@ class Rating
                 'remainder' => round(fmod($percent, 1), 10),
             ];
         });
-        // The largest remainder first; an equal remainder goes to the higher rating.
+        // largest remainder first then the higher rating
         usort($percentages, fn ($a, $b) => [$b['remainder'], $b['index']] <=> [$a['remainder'], $a['index']]);
         $i = 0;
         if (array_sum(wp_list_pluck($percentages, 'percent')) > 0) {

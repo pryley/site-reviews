@@ -15,7 +15,7 @@ class Stylesheets
     public const SHARED = ['variables', 'keyframes', 'base', 'loaders'];
 
     /**
-     * @var array{components: string[], styles: array<string, array<string, string>>} the components in page order, and the file of each component by style
+     * @var array{components: string[], styles: array<string, array<string, string>>} the components in page order and the file of each component by style
      */
     protected array $manifest;
 
@@ -79,7 +79,7 @@ class Stylesheets
         $style = $style ?: glsr(Style::class)->name;
         $files = $this->manifest['styles'][$style] ?? [];
         if (empty($this->manifest['styles'][$style])) {
-            // a custom style added by a config filter has no files of its own
+            // use the base files for a custom style
             $files = array_combine($this->components(), array_map(fn ($c) => "base/{$c}.css", $this->components()));
         }
         return $files[$component] ?? '';
@@ -92,7 +92,7 @@ class Stylesheets
      */
     public function print(array $components): string
     {
-        // an admin-ajax or REST fragment is inserted into a page that has the stylesheets or adds them from data-glsr-styles
+        // don't print styles in an AJAX or REST response
         if (0 < $this->suspended || !$this->isPageRender() || !glsr()->filterBool('assets/css', true)) {
             return '';
         }
@@ -101,7 +101,7 @@ class Stylesheets
             $this->printed[] = 'shared';
             $html .= sprintf('<style id="%s">%s</style>', $this->id('shared'), $this->shared());
         }
-        $components = [ // in the manifest's order, then the components of other plugins
+        $components = [ // order is intentional: the manifest's components then other plugins'
             ...array_intersect($this->components(), $components),
             ...array_diff($components, $this->components()),
         ];

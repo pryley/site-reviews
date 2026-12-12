@@ -21,7 +21,7 @@ class FriendlycaptchaValidator extends AbstractCaptchaValidator
             'theme' => glsr_get_option('forms.captcha.theme'),
             'token_field' => 'frc-captcha-solution',
             'type' => 'friendlycaptcha',
-            'urls' => [ // order is intentional, module should always load first
+            'urls' => [ // order is intentional: the module loads first
                 'module' => 'https://unpkg.com/friendly-challenge@0.9.4/widget.module.min.js',
                 'nomodule' => 'https://unpkg.com/friendly-challenge@0.9.4/widget.min.js',
             ],

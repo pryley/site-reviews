@@ -17,14 +17,14 @@ class HtmlParser
     }
 
     /**
-     * Get the value as HTML with only the allowed tags and attributes.
+     * The value as HTML with only the allowed tags and attributes.
      *
      * @param array<string, array<string, mixed>> $allowedHtml
      */
     public function html(array $allowedHtml): string
     {
         $html = $this->withoutHtmlComments();
-        // remove markup declarations (i.e. <!doctype html>)
+        // remove markup declarations such as <!doctype html>
         $html = preg_replace('/<!(?!--)[^<>]*>/', '', $html) ?? $html;
         // normalize line breaks typed as a reference
         $html = preg_replace('/&#(?:0*1[03]|x0*[ad]);/i', "\n", $html) ?? $html;
@@ -45,12 +45,12 @@ class HtmlParser
     }
 
     /**
-     * Get the value as plain text.
+     * The value as plain text.
      */
     public function text(): string
     {
         $text = Text::decode($this->html([]));
-        // remove < before a tag name or shortcode, or at the end
+        // remove < at the end or before a tag or shortcode
         $text = preg_replace('/<+(?=[a-zA-Z\/!?\[])|(?:<\s*)+$/', '', $text) ?? str_replace('<', '', $text);
         return trim($text);
     }

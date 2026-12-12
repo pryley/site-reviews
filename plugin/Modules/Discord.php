@@ -56,7 +56,6 @@ class Discord implements WebhookContract
                     'description' => $this->description(), // rating and content
                     'fields' => $this->fields(),
                     'title' => $this->title(),
-                    // 'url' => '',
                 ],
             ],
         ];

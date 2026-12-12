@@ -40,7 +40,7 @@ class Avatar
             if (method_exists($this, $method)) {
                 $url = call_user_func([$this, $method], $review);
             }
-            $this->type = 'mm'; // fallback to the mystery man avatar if the custom/initials/pixels URL is invalid
+            $this->type = 'mm'; // the mystery man avatar
         }
         if ($this->isUrl($url)) {
             $this->type = '404'; // fallback to the custom/initials/pixels URL

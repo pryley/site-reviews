@@ -126,7 +126,7 @@ class LengthValidator extends AbstractValidator
         }
         foreach (array_keys(glsr(CustomFieldsDefaults::class)->merge($values)) as $key) {
             if (array_key_exists($key, $values) && !in_array($key, $names, true)) {
-                $withoutField[$key] = Cast::toString($values[$key]); // a flat list is joined, as the key stores it
+                $withoutField[$key] = Cast::toString($values[$key]); // joins a flat list
             }
         }
         return $withoutField;

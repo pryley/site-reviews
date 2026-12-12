@@ -24,7 +24,7 @@ class ClientIp
             $whip->addCustomHeader($proxyHeader);
         }
         glsr()->action('whip', $whip);
-        // Whip throws when it checks a missing address against the trusted proxies.
+        // Whip throws when the address is missing
         if ($this->hasPeer() && false !== ($clientAddress = $whip->getValidIpAddress())) {
             return (string) $clientAddress;
         }
@@ -39,8 +39,7 @@ class ClientIp
     }
 
     /**
-     * Checks if the Trusted Proxies list was saved by version 8.3.4 or earlier.
-     * A later version saves its version number with the list.
+     * If the Trusted Proxies list was saved by version 8.3.4 or earlier.
      */
     public function hasUnverifiedProxies(): bool
     {
@@ -70,7 +69,7 @@ class ClientIp
     }
 
     /**
-     * Checks that the request has the selected proxy header.
+     * If the request has the selected proxy header.
      */
     public function isProxyHeaderSent(): bool
     {
@@ -96,7 +95,7 @@ class ClientIp
     }
 
     /**
-     * E.g. "HTTP_X_REAL_IP" is "x-real-ip".
+     * The name of a header from its $_SERVER key: "HTTP_X_REAL_IP" is "x-real-ip".
      */
     public function normalizeHeader(string $header): string
     {
@@ -105,7 +104,7 @@ class ClientIp
     }
 
     /**
-     * Returns the IP address that connected to the web server, or an empty string.
+     * The IP address that connected to the web server or an empty string.
      */
     public function peer(): string
     {
@@ -129,15 +128,15 @@ class ClientIp
     protected function entryAddress(string $entry): string
     {
         $entry = trim($entry);
-        // The "for" parameter of a Forwarded entry, with or without quotes: for="203.0.113.5"
+        // the "for" parameter of a Forwarded entry
         if (1 === preg_match('/(?:^|;)\s*for\s*=\s*"?([^";]*)/i', $entry, $matches)) {
             $entry = trim($matches[1]);
         }
-        // An address in brackets, with or without a port: [2001:db8::7]:4711
+        // an address in brackets like [2001:db8::7]:4711
         if (1 === preg_match('/^\[([^\]]*)\](?::\d+)?$/', $entry, $matches)) {
             return $matches[1];
         }
-        // An IPv4 address with a port: 203.0.113.5:4711
+        // an IPv4 address with a port
         if (1 === preg_match('/^(\d{1,3}(?:\.\d{1,3}){3}):\d+$/', $entry, $matches)) {
             return $matches[1];
         }
@@ -162,7 +161,7 @@ class ClientIp
     }
 
     /**
-     * Checks that an IP address connected to the web server (WP-CLI will return false).
+     * If an IP address connected to the web server (false in WP-CLI).
      */
     protected function hasPeer(): bool
     {
@@ -170,8 +169,7 @@ class ClientIp
     }
 
     /**
-     * Checks that a range is an IP address or CIDR range with a valid mask.
-     * Whip does not validate the mask.
+     * If a range is an IP address or a CIDR range with a valid mask.
      */
     protected function isRange(string $range): bool
     {
@@ -190,9 +188,7 @@ class ClientIp
     }
 
     /**
-     * Returns a copy of $_SERVER with the proxy header changed to hold only the address
-     * of the visitor. Whip uses the first address in a proxy header which is not always
-     * the visitor.
+     * A copy of $_SERVER with only the visitor's address in the proxy header.
      *
      * @param array{ipv4: string[], ipv6: string[]} $trustedProxies
      */
@@ -205,14 +201,14 @@ class ClientIp
         }
         $proxies = new IpWhitelist($trustedProxies);
         if ($proxies->isIpWhitelisted($server['REMOTE_ADDR'])) {
-            // WordPress adds slashes to $_SERVER: a quoted Forwarded value is for=\"203.0.113.5\".
+            // WordPress adds slashes to $_SERVER
             $server[$key] = $this->visitorAddress(wp_unslash($server[$key]), $proxies);
         }
         return $server;
     }
 
     /**
-     * Returns the $_SERVER key of the selected proxy header: "x-real-ip" is "HTTP_X_REAL_IP".
+     * The $_SERVER key of the selected proxy header: "x-real-ip" is "HTTP_X_REAL_IP".
      */
     protected function serverKey(): string
     {
@@ -225,7 +221,7 @@ class ClientIp
     }
 
     /**
-     * Returns the proxy servers that a HTTP header can be read from.
+     * The proxy servers that an HTTP header can be read from.
      *
      * @return array{ipv4: string[], ipv6: string[]}
      */
@@ -245,7 +241,7 @@ class ClientIp
     }
 
     /**
-     * Returns the visitor address from the header.
+     * The address of the visitor in the header.
      */
     protected function visitorAddress(string $header, IpWhitelist $proxies): string
     {

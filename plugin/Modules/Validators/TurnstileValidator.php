@@ -10,7 +10,7 @@ class TurnstileValidator extends AbstractCaptchaValidator
     public const API_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
     /**
-     * @see https://developers.google.com/recaptcha/docs/v3
+     * @see https://developers.cloudflare.com/turnstile
      */
     public function config(): array
     {

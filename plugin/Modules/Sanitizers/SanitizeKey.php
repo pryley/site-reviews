@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Limits;
 
 /**
- * This allows lowercase alphannumeric characters and underscores.
+ * This allows lowercase alphanumeric characters and underscores.
  */
 class SanitizeKey extends AbstractStringSanitizer
 {

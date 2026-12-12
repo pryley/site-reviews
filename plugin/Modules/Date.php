@@ -82,8 +82,7 @@ class Date
     {
         $tense = Str::restrictTo(['future', 'past'], $tense, '');
         if ($seconds <= 0) {
-            // make-pot cannot parse a parenthesized expression argument; the
-            // number is hoisted so the call stays extractable.
+            // make-pot cannot parse an expression in parentheses
             $number = (int) ('past' === $tense);
             return _nx('A moment ago', 'Now', $number, 'The past and present/future tense of now', 'site-reviews');
         }

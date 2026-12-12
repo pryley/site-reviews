@@ -40,7 +40,7 @@ class Textarea extends AbstractFieldElement
 
     protected function autosizeStyle(): string
     {
-        // CSS field-sizing ignores the rows attribute. Set the start height from it.
+        // CSS field-sizing ignores the rows attribute
         $rows = max(2, (int) $this->field->rows);
         return "min-height:{$rows}lh";
     }

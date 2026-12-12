@@ -98,7 +98,7 @@ class SystemInfo implements \Stringable
             if ($addon = glsr($addonId)) {
                 $version = $addon->version;
                 if (method_exists($addon, 'storageKey')) {
-                    // version (upgraded-from); a hosted storageKey resolves to the host's row
+                    // get the version the addon was upgraded from
                     $stored = Arr::consolidate(get_option($addon->storageKey()));
                     $version = sprintf('%s (%s)', $version, Arr::getAs('string', $stored, 'version_upgraded_from', '0.0.0') ?: '0.0.0');
                 }
@@ -281,7 +281,7 @@ class SystemInfo implements \Stringable
         ksort($details);
         foreach ($details as $key => $value) {
             $key = Text::decode((string) $key);
-            $pad = $padding - (mb_strlen($key, 'UTF-8') - strlen($key)); // handle unicode character lengths
+            $pad = $padding - (mb_strlen($key, 'UTF-8') - strlen($key)); // str_pad() counts bytes
             $label = str_pad($key, $pad, '.');
             $strings[] = "{$label} : {$value}";
         }
@@ -297,9 +297,7 @@ class SystemInfo implements \Stringable
     }
 
     /**
-     * Local environments (LocalWP, Valet, MAMP) point paths like sendmail_path
-     * into the user's home directory, which puts an OS username into a report
-     * that gets pasted in public.
+     * The value with the user's home directory masked.
      */
     protected function maskedHomePath(string $value): string
     {

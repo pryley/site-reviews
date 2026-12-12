@@ -30,12 +30,13 @@ class Mutex
         }
         $key = $this->key($action);
         if (get_transient($key)) {
-            return false; // is parallel request
+            return false; // another request has the lock
         }
-        $expiration = glsr()->filterInt('router/mutex/expiration', 5, Helper::clientIp()); // for a request that dies before shutdown
+        // for a request that dies before shutdown
+        $expiration = glsr()->filterInt('router/mutex/expiration', 5, Helper::clientIp());
         $token = wp_generate_password(12, false);
         if (!set_transient($key, $token, $expiration)) {
-            return false; // parallel requests cannot set transient
+            return false; // another request got the lock first
         }
         $this->tokens[$action] = $token;
         add_action('shutdown', fn () => $this->release($action));
