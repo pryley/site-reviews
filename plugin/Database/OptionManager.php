@@ -75,7 +75,7 @@ class OptionManager
         $alloptions = wp_load_alloptions(true);
         $flushed = false;
         foreach (array_unique($options) as $option) {
-            wp_cache_delete($option, 'options'); // the single-option cache can hold a stale copy
+            wp_cache_delete($option, 'options'); // delete the stale copy in the option cache
             if (isset($alloptions[$option])) {
                 unset($alloptions[$option]);
                 $flushed = true;
@@ -135,7 +135,7 @@ class OptionManager
         $version = intval(glsr()->version('major')) + 1;
         while (--$version) {
             if ($version >= 7) {
-                $keys[$version] = $slug; // the settings key has no version since 7.0
+                $keys[$version] = $slug; // use the unversioned key from 7.0
             } elseif (1 === $version) {
                 $keys[$version] = sprintf('geminilabs_%s_settings', $slug);
             } elseif (2 === $version) {
@@ -266,7 +266,7 @@ class OptionManager
         $this->saving = true;
         try {
             $settings = $this->addonSettings()->save($settings, $changed);
-            // update_option() returns false when only an addon's option changed
+            // also true when only an addon's option changed
             return update_option($this->optionKey(), $settings, true) || $changed;
         } finally {
             $this->saving = $wasSaving;

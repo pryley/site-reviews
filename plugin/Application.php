@@ -121,7 +121,7 @@ final class Application implements PluginContract
             return;
         }
         $args = [];
-        // create the tables if the plugin was updated and not activated
+        // create the tables when the plugin wasn't activated
         if (empty(get_option(static::PREFIX.'db_version'))
             && false === get_transient(static::PREFIX.'install_cooldown')) {
             set_transient(static::PREFIX.'install_cooldown', 1, 15 * \MINUTE_IN_SECONDS);
@@ -140,8 +140,7 @@ final class Application implements PluginContract
             $args['database'] = true;
         }
         if (!empty($args)) {
-            // a named method rather than a closure, so that a site owner or an
-            // addon can remove_action() it if the migration must not be queued
+            // keep the callback removable with remove_action()
             $this->migrationArgs = $args;
             add_action('init', [$this, 'queueMigration']);
         }
@@ -190,8 +189,7 @@ final class Application implements PluginContract
     }
 
     /**
-     * Queue the plugin migration that init() detected was needed.
-     * Hooked on "init" as a named method, so a site can remove_action() it.
+     * Queue the plugin migration that init() found was needed.
      */
     public function queueMigration(): void
     {

@@ -18,7 +18,7 @@ class Pagination
         $args = glsr(PaginationDefaults::class)->restrict($args);
         $parts = explode('?', $base);
         if (wp_is_serving_rest_request() || !PaginationArgs::pagedRequest()->isEmpty()) {
-            $parts = []; // ignore the query string in an AJAX or REST request
+            $parts = []; // ignore the query string in AJAX and REST
         }
         if ($parts[1] ?? false) {
             $format = explode('?', str_replace('%_%', $args['format'], $args['base']));

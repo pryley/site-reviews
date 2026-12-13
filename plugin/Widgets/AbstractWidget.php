@@ -142,6 +142,6 @@ abstract class AbstractWidget extends \WP_Widget
     {
         $title = glsr(Sanitizer::class)->sanitizeText($instance['title'] ?? '');
         $title = Cast::toString(apply_filters('widget_title', $title, $instance, $this->id_base));
-        return Text::escapeShortcodes($title); // a block widget area runs shortcodes
+        return Text::escapeShortcodes($title); // because a block widget area runs shortcodes
     }
 }

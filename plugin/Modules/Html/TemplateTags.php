@@ -23,7 +23,7 @@ class TemplateTags
     {
         $links = [];
         foreach ($review->assignedPosts() as $post) {
-            $title = trim(wp_scrub_utf8(get_the_title($post->ID))); // a filter can cut a title by bytes
+            $title = trim(wp_scrub_utf8(get_the_title($post->ID))); // scrub a title that a filter cut by bytes
             $links[$post->ID] = [
                 'title' => (string) ($title ?: $post->post_name ?: $post->ID),
                 'url' => (string) get_the_permalink($post->ID),

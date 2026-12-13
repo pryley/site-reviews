@@ -2579,7 +2579,7 @@ msgid "Your license is not activated for this site. %s to update this plugin."
 msgstr ""
 
 #. translators: %s: link to the License Keys page
-#: plugin/Application.php:180
+#: plugin/Application.php:179
 #: plugin/Licensing/LicenseRow.php:114
 #, php-format
 msgctxt "link to License Keys page (admin-text)"

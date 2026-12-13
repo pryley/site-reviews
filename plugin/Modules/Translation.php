@@ -257,7 +257,7 @@ class Translation
     public function strings(): array
     {
         if (empty($this->strings)) {
-            // this runs before the settings are loaded
+            // read the option before the settings are loaded
             $settings = get_option(glsr(OptionManager::class)->optionKey());
             $strings = Arr::getAs('array', $settings, 'settings.strings');
             $this->strings = $this->normalizeStrings($strings);

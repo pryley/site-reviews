@@ -36,8 +36,8 @@ class RelationController extends AbstractController
             return $keys;
         }
         $metaKeys = [
-            '_excluded', // the fields that were hidden in the review form
-            '_submitted_hash', // used to prevent duplicates when importing reviews
+            '_excluded', // the fields hidden in the review form
+            '_submitted_hash', // prevents duplicates when importing reviews
         ];
         foreach ($metaKeys as $key) {
             if (glsr(PostMeta::class)->exists($sourcePostId, $key)) {
@@ -99,12 +99,12 @@ class RelationController extends AbstractController
             return; // review status was updated on the wp_admin side
         }
         if (!empty(array_diff([$status, $prevStatus], ['draft', 'pending', 'publish']))) {
-            return; // reviews transition to draft when untrashed...
+            return; // skip an untrashed review's move to draft
         }
         $copier = new ReviewCopier($review->ID, get_current_blog_id());
         $copier->run(function ($context) use ($prevStatus, $status) {
             if ($prevStatus !== get_post_status($context->remotePostId())) {
-                return; // only sync the status if it was previously in sync
+                return; // only sync a status that was in sync
             }
             glsr(Post::class)->update($context->remotePostId(), ['post_status' => $status]);
         });
@@ -196,7 +196,7 @@ class RelationController extends AbstractController
         glsr(SyncState::class)->during(function () use ($author, $context, $sourceData, $sourcePostIds, $sourceUserIds) {
             $helper = new RelationSaveHelper($context);
             $isNewReview = $helper->isNewRemoteReview(); // before syncRating() gives it a rating row
-            $helper->syncRating($sourceData); // do this first in case it's a new review
+            $helper->syncRating($sourceData); // do this first for a new review
             if ($isNewReview) {
                 $helper->syncCustomFields();
             }

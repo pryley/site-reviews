@@ -33,7 +33,7 @@ class ImportManager
     public function encodeRows(array $rows): string
     {
         $writer = Writer::fromString('');
-        $writer->setEscape(''); // a backslash is text
+        $writer->setEscape(''); // write a backslash as text
         $writer->insertAll($rows);
         return base64_encode($writer->toString());
     }
@@ -173,7 +173,7 @@ class ImportManager
     {
         $this->prepare();
         $reader = Reader::from($this->tempFilePath());
-        $reader->setEscape(''); // a backslash is text
+        $reader->setEscape(''); // read a backslash as text
         $reader->setHeaderOffset(0);
         $reader->addFormatter(ProcessCsvFile::escaper()->unescapeRecord(...));
         return (new Statement())

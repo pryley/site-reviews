@@ -14,7 +14,7 @@ class ProductsRoute extends Route
     {
         $response = new \WP_REST_Response();
         $product_query = new ProductQuery();
-        // Only get objects during GET requests.
+        // only get objects during GET requests
         if (\WP_REST_Server::READABLE === $request->get_method()) {
             $query_results = $product_query->get_objects($request);
             $response_objects = [];

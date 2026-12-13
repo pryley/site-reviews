@@ -23,7 +23,7 @@ class DashboardController extends AbstractController
     public function flushMonthlyCountCache(string $newStatus, string $oldStatus, ?\WP_Post $post): void
     {
         if (is_null($post)) {
-            return; // a plugin can pass a null post
+            return; // skip a null post from a plugin
         }
         if (glsr()->post_type !== $post->post_type) {
             return;

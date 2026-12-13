@@ -202,7 +202,7 @@ class Helper
      */
     public static function input(int $type, string $key, int $filter = \FILTER_DEFAULT)
     {
-        // filter_input() misses added values and INPUT_SERVER on FastCGI (PHP #49184)
+        // fall back where filter_input() misses a value (PHP #49184)
         $fallback = match ($type) {
             \INPUT_GET => $_GET,
             \INPUT_POST => $_POST,

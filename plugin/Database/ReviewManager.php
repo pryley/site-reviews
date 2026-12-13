@@ -171,11 +171,11 @@ class ReviewManager
         if (!$review->isValid()) {
             return false;
         }
-        $data = $review->toArray(['form']); // the form is copied with the meta
+        $data = $review->toArray(['form']); // exclude the form (copied with the meta)
         $data['author_id'] = get_current_user_id();
         $data['is_approved'] = $data['is_approved'] && glsr()->can('publish_posts');
         if (empty($data['terms'])) {
-            // remove the key or the form's "accepted" rule rejects false
+            // remove the key so "accepted" doesn't reject false
             unset($data['terms']);
         }
         if (!$duplicate = glsr_create_review($data)) {

@@ -139,7 +139,7 @@ class CountManager
     {
         $metaId = $this->metaId($metaGroup);
         $metaTable = glsr(Tables::class)->table($this->metaTable($metaGroup));
-        return Arr::uniqueInt( // because the SQL statement can be filtered with hook
+        return Arr::uniqueInt( // unique because a hook can filter the SQL
             glsr(Database::class)->dbGetCol(glsr(Query::class)->sql("
                 SELECT DISTINCT %i
                 FROM %i

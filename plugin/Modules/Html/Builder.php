@@ -222,7 +222,7 @@ class Builder implements BuilderContract
         if (!is_array($args['text'])) {
             return $this->option($args);
         }
-        // add a title when the option text is only symbols
+        // add a title when the text is symbols
         if (Arr::compare(array_keys($args['text']), ['text', 'title'])) {
             return $this->option(wp_parse_args($args['text'], $args));
         }

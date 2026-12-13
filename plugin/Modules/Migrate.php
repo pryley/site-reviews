@@ -138,9 +138,9 @@ class Migrate
             return;
         }
         if (!empty($this->pendingMigrations())) {
-            return; // a pending migration may set the DB version
+            return; // wait for a pending migration
         }
-        // fix a wrong DB version (i.e. after a database restore)
+        // fix a wrong DB version (after a restore)
         $this->runAll();
     }
 

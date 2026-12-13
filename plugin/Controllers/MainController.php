@@ -29,7 +29,7 @@ class MainController extends AbstractController
         try {
             glsr(Tables::class)->dropForeignConstraints();
         } finally {
-            restore_current_blog(); // core deletes the site in the context it started in
+            restore_current_blog(); // restore the context before core deletes the site
         }
     }
 

@@ -53,12 +53,12 @@ abstract class Addon implements PluginContract
         $file = wp_normalize_path((new \ReflectionClass($this))->getFileName());
         $derived = dirname(dirname($file)).'/'.$this->id.'.php';
         if (file_exists($derived) || !$host instanceof PluginContract) {
-            $this->initPlugin(); // this is a standalone addon
+            $this->initPlugin(); // init as a standalone addon
             return;
         }
         $this->basename = $host->basename;
         $this->file = $host->file;
-        $this->isModule = true; // this is a premium plugin module
+        $this->isModule = true; // mark as a premium plugin module
         $this->languages = $host->languages;
         $this->testedTo = $host->testedTo;
         $this->updateUrl = $host->updateUrl;

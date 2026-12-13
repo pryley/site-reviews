@@ -41,7 +41,7 @@ class Migrate_6_2_1 implements MigrateContract
                 WHERE CONSTRAINT_SCHEMA = '{$table->database}' AND TABLE_NAME = '{$table->tablename}'
             ");
             if (!in_array('PRIMARY', $constraints)) {
-                // a foreign key stops the unique index from being dropped
+                // drop the foreign keys before the unique index
                 $table->dropForeignConstraints();
                 $uniqueIndex = sprintf('%s%s_rating_id_%s_unique', glsr()->prefix, $table->name, $columnName);
                 if (in_array($uniqueIndex, $constraints)) {
@@ -54,7 +54,7 @@ class Migrate_6_2_1 implements MigrateContract
                     ALTER TABLE {$table->tablename} ADD PRIMARY KEY (rating_id,{$columnName})
                 ");
             }
-            // also adds the constraints that an older install is missing
+            // also adds constraints missing from older installs
             $table->addForeignConstraints();
         }
     }

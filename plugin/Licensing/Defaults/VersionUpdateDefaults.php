@@ -44,7 +44,7 @@ class VersionUpdateDefaults extends AbstractDefaults
             'license_renewal_url' => '',
             'license_status' => '',
             'package' => '',
-            'replaced_by' => '', // the slug of the plugin that replaces a retired addon
+            'replaced_by' => '', // the slug of a retired addon's replacement
             'replaced_by_name' => '',
             'replaced_by_url' => '',
             'requires' => '',

@@ -77,7 +77,7 @@ abstract class AbstractBlock implements BlockContract
     {
         $block = (new \ReflectionClass($this))->getShortName();
         $block = str_replace('_block', '', Str::snakeCase($block));
-        // the collection is keyed by the plugins-folder path
+        // key the collection by the plugins-folder path
         $path = $this->app()->path("assets/blocks/{$block}", false);
         // for a plugin outside the plugins folder
         return is_dir($path) ? $path : $this->app()->path("assets/blocks/{$block}");
