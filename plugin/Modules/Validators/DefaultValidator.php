@@ -6,7 +6,7 @@ use GeminiLabs\SiteReviews\Defaults\ValidateReviewDefaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
-use GeminiLabs\SiteReviews\Modules\Validator;
+use GeminiLabs\SiteReviews\Modules\ValidationRules;
 use GeminiLabs\SiteReviews\Request;
 
 class DefaultValidator extends AbstractValidator
@@ -29,7 +29,7 @@ class DefaultValidator extends AbstractValidator
 
     protected function performValidation(): void
     {
-        $this->errors = glsr(Validator::class)->validate(
+        $this->errors = glsr(ValidationRules::class)->validate(
             $this->request->toArray(),
             $this->rules(),
         );
