@@ -20,7 +20,7 @@ class Limits
     public const IDS = 2000; // max chars of IDs joined by commas
     public const IP = self::SANITIZER_IP_ADDRESS;
     public const ITEMS = 100; // max number of items in an array
-    public const ITEMS_MANY = 1000; // max number of IDs in a larger array (i.e. include, exclude)
+    public const ITEMS_MANY = 1000; // max IDs in a larger array (include, exclude)
     public const KEY = 100; // max chars of a license key or one-time token
     public const PROPERTIES = 100; // max properties of an object
     public const SEARCH = 200; // max chars in a search term
@@ -48,7 +48,7 @@ class Limits
     public const SANITIZER_KEY = 32;
     public const SANITIZER_NAME = 100;
     public const SANITIZER_SLUG = 200; // the post_name column
-    public const SANITIZER_STRING = 1000; // a string sanitizer with no limit of its own
+    public const SANITIZER_STRING = 1000; // a string sanitizer without a limit
     public const SANITIZER_TEXT = 1000;
     public const SANITIZER_TEXT_HTML = 20000; // text-html and text-plain keys
     public const SANITIZER_TEXT_MULTILINE = 10000;

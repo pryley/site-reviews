@@ -48,7 +48,7 @@ class VerificationController extends AbstractController
             return;
         }
         if (!in_array($review->status, ['pending', 'publish'])) {
-            return; // this review is likely a draft made in the wp-admin
+            return; // skip a draft made in the wp-admin
         }
         $path = Cast::toString(wp_parse_url((string) get_permalink($command->post_id), \PHP_URL_PATH));
         $verifyUrl = $review->verifyUrl($path);

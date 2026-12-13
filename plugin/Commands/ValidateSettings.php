@@ -79,7 +79,7 @@ class ValidateSettings extends AbstractCommand
                 continue;
             }
             if ($this->isImport && null === Arr::get($this->input, $key, null)) {
-                continue; // the import doesn't have this setting
+                continue; // skip a setting missing from the import
             }
             $this->options = Arr::set($this->options, $key, Arr::get($this->input, $key, []));
         }

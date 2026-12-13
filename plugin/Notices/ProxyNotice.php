@@ -17,7 +17,7 @@ class ProxyNotice extends AbstractNotice
         if ($clientIp->hasTrustedProxies()) {
             return false;
         }
-        // a snippet can add a proxy header to Whip
+        // also check for a snippet's proxy header
         return !empty($clientIp->proxyHeader())
             || false !== has_action(glsr()->hookPrefix().'/whip');
     }

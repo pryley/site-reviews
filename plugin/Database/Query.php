@@ -275,7 +275,7 @@ class Query
     {
         $orderBy = !empty($this->args['order']) ? $this->sqlOrderBy() : '';
         $postType = glsr()->post_type;
-        $reviewIds = implode(',', wp_parse_id_list($reviewIds)); // the statement below is not prepared
+        $reviewIds = implode(',', wp_parse_id_list($reviewIds)); // sanitize the IDs for the unprepared statement
         // @phpstan-ignore siteReviews.querySql (addons filter this statement as text and read its IDs, so it takes no arguments)
         return $this->sql("
             SELECT

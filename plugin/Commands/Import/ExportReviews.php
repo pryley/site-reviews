@@ -117,7 +117,7 @@ class ExportReviews extends AbstractCommand
                 $results[$key] = $value;
                 continue;
             }
-            // geolocation values need their own columns
+            // put each geolocation value in a column
             $geolocation = glsr(StatDefaults::class)->restrict(
                 Arr::consolidate(maybe_unserialize($value))
             );
@@ -132,7 +132,7 @@ class ExportReviews extends AbstractCommand
     protected function writer(): Writer
     {
         $writer = Writer::fromString('');
-        $writer->setEscape(''); // a backslash is text
+        $writer->setEscape(''); // write a backslash as text
         $writer->addFormatter(ProcessCsvFile::escaper()->escapeRecord(...));
         return $writer;
     }

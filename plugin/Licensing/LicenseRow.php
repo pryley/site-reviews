@@ -309,7 +309,7 @@ class LicenseRow
         if (null !== $check) {
             return 'refused';
         }
-        if ('' !== $this->key()) { // the key's addon is licensed but not registered
+        if ('' !== $this->key()) { // check for a licensed addon that isn't registered
             return empty($addons) ? 'flagged' : 'flagged-addons';
         }
         return empty($addons) ? 'upsell' : 'upsell-addons';

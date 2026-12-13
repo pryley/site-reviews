@@ -145,7 +145,7 @@ class Excerpt
                 continue;
             }
             [$at, $remaining] = $this->tokenOffset($token, $remaining);
-            if (0 === $remaining && $at < strlen($token['html'])) { // the cut is in this token
+            if (0 === $remaining && $at < strlen($token['html'])) { // check if the cut is in this token
                 $closed = $this->tokensToHtml($this->closingTags($open));
                 $reopened = $this->tokensToHtml([...$open, ...$late]);
                 $rest = $this->tokensToHtml(array_slice($tokens, $index + 1));
@@ -231,7 +231,7 @@ class Excerpt
             // match an entity or the text before it
             preg_match('/\G(?:&(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);|&|[^&]+)/i', $html, $matches, 0, $at);
             $decoded = Text::decode($matches[0]);
-            // the offset is in this text
+            // check if the offset is in this text
             if ('&' !== $matches[0][0] && strlen($decoded) >= $remaining) {
                 return [$at + $remaining, 0];
             }
@@ -362,7 +362,7 @@ class Excerpt
             return $this->htmlOffset($token['html'], $offset);
         }
         if ('element' === $token['kind'] && 0 === $offset) {
-            return [0, 0]; // the cut is before the element
+            return [0, 0]; // cut before the element
         }
         return [
             strlen($token['html']),
@@ -488,7 +488,7 @@ class Excerpt
     protected function wordEnds(string $run): array
     {
         if (1 !== preg_match('/^\p{P}*['.static::NO_SPACES.']/u', $run)) {
-            return [strlen($run)]; // the run is one word
+            return [strlen($run)]; // return the run as one word
         }
         $iterator = $this->iterator();
         if (null === $iterator) {

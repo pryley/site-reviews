@@ -12,7 +12,7 @@ class MetaboxField extends Field
 
     public function __construct(array $args = [])
     {
-        $this->review = glsr_get_review(get_the_ID()); // the review is cached
+        $this->review = glsr_get_review(get_the_ID()); // get the cached review
         parent::__construct($args);
     }
 

@@ -9287,7 +9287,7 @@ msgid "Connecting, please wait..."
 msgstr ""
 
 #. translators: %s: link to the License Keys page
-#: plugin/Application.php:180
+#: plugin/Application.php:179
 #: plugin/Licensing/LicenseRow.php:114
 #, php-format
 msgctxt "link to License Keys page (admin-text)"

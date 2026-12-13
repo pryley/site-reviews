@@ -100,7 +100,7 @@ class Migrate_8_1_0 implements MigrateContract
             $from = ((int) $transition['ts']) + $offset;
             if (isset($transitions[$index + 1])) {
                 $next = $transitions[$index + 1];
-                // the larger offset includes the times a spring-forward skips
+                // use the larger offset to cover a spring-forward
                 $to = ((int) $next['ts']) + max($offset, (int) $next['offset']);
             } else {
                 $to = $end + $offset;

@@ -116,7 +116,7 @@ trait Sql
     public function sqlOrderBy(): string
     {
         $values = [
-            // seed RAND() by the hour so pages don't repeat reviews
+            // change the order hourly so pages don't repeat reviews
             'random' => $this->db->prepare('RAND(%d)', (int) floor(time() / \HOUR_IN_SECONDS)),
         ];
         $order = $this->args['order'];

@@ -18,7 +18,7 @@ use GeminiLabs\SiteReviews\Modules\Sanitizer;
 class LicenseServer
 {
     public const BASE_URL = 'https://niftyplugins.com';
-    // how long a check is kept if the server is unreachable
+    // kept this long when the server is down
     protected const LAST_CHECK_LIFETIME = 3 * \DAY_IN_SECONDS;
 
     /** @var array<string, string> addon id => the address its Update URI header names, unsanitised */
@@ -126,7 +126,7 @@ class LicenseServer
             $plugin = array_shift($plugins) ?? [];
             $this->urls[$addonId] = ($plugin['UpdateURI'] ?? '') ?: static::BASE_URL;
         }
-        return $this->sanitizeUrl($this->urls[$addonId]); // the base-url filter can change
+        return $this->sanitizeUrl($this->urls[$addonId]); // sanitize again because a filter can change it
     }
 
     /**

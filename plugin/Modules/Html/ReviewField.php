@@ -97,7 +97,7 @@ class ReviewField extends Field
     protected function classAttrElement(): string
     {
         $classes = [
-            $this->class, // merged with the field element's class in the constructor
+            $this->class, // merged with the field element's class
             glsr(Style::class)->fieldElementClass($this),
         ];
         if ('yes_no' === $this->original_type) {
@@ -183,7 +183,7 @@ class ReviewField extends Field
     protected function normalizeMaxLength(): void
     {
         if ($this->maxLength() > 0) {
-            $this->maxlength = $this->maxLength(); // Attributes drops it where HTML has no maxlength
+            $this->maxlength = $this->maxLength(); // Attributes drops it from fields without maxlength
         }
     }
 

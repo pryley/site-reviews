@@ -30,15 +30,15 @@ class HtmlParser
         $html = preg_replace('/&#(?:0*1[03]|x0*[ad]);/i', "\n", $html) ?? $html;
         // normalize no-break spaces typed as a reference
         $html = preg_replace('/&(?:nbsp|#0*160|#[xX]0*[aA]0);/', "\u{00A0}", $html) ?? $html;
-        // convert < to an entity if it doesn't start a tag
+        // convert a < that doesn't start a tag
         $html = preg_replace('/<(?!\/?[a-zA-Z]|\?)/', '&lt;', $html) ?? $html;
         $html = glsr(Kses::class)->filter($html, $allowedHtml);
         if ([] !== $allowedHtml) {
             $html = force_balance_tags($html);
-            // convert a lone carriage return to a line break
+            // convert a lone carriage return to a newline
             return trim(preg_replace('/\r(?!\n)/', "\n", $html) ?? $html);
         }
-        // decode the quotes of text that has no tags
+        // decode the quotes of text without tags
         $html = str_replace(['&quot;', '&#034;', '&#34;'], '"', $html);
         $html = str_replace(['&apos;', '&#039;', '&#39;'], "'", $html);
         return trim($html);

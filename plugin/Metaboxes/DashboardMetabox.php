@@ -25,7 +25,7 @@ class DashboardMetabox
             'text' => $icon.__('Site Reviews Overview', 'site-reviews'),
         ]);
         wp_add_dashboard_widget($id, $title, [$this, 'render']);
-        // make the widget title in screen options text only
+        // make the title text only in screen options
         global $wp_meta_boxes;
         if (isset($wp_meta_boxes['dashboard']['normal']['core'][$id])) {
             $wp_meta_boxes['dashboard']['normal']['core'][$id]['args'] = [

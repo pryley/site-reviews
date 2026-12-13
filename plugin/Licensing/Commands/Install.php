@@ -119,7 +119,7 @@ class Install extends AbstractBaseCommand
             }
             return $this->refuseInstall($file->get_error_message());
         }
-        // remove it because it prints into the JSON body
+        // remove it because it prints into the response
         remove_action('upgrader_process_complete', ['Language_Pack_Upgrader', 'async_upgrade'], 20);
         $skin = new \WP_Ajax_Upgrader_Skin();
         $upgrader = new \Plugin_Upgrader($skin);

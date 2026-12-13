@@ -92,7 +92,7 @@ class Stylesheets
      */
     public function print(array $components): string
     {
-        // don't print styles in an AJAX or REST response
+        // don't print styles in AJAX or REST
         if (0 < $this->suspended || !$this->isPageRender() || !glsr()->filterBool('assets/css', true)) {
             return '';
         }

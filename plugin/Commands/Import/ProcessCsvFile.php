@@ -134,7 +134,7 @@ class ProcessCsvFile extends AbstractCommand
     protected function applyEncoding(Reader $reader): void
     {
         if ($this->isUtf8($reader)) {
-            $this->encoding = ''; // the file needs no conversion
+            $this->encoding = ''; // don't convert a UTF-8 file
         } elseif ('' === $this->encoding) {
             throw new \UnexpectedValueException(_x('This file isn\'t saved as UTF-8 so its letters can\'t be read safely. Choose the file\'s language under File Encoding and import it again. You can also save the file as "CSV UTF-8" in your spreadsheet app.', 'admin-text', 'site-reviews'));
         }
@@ -250,7 +250,7 @@ class ProcessCsvFile extends AbstractCommand
             return true;
         } catch (CannotInsertRecord $e) {
             glsr(Notice::class)->addError(_x('Unable to process a row in the CSV document:', 'admin-text', 'site-reviews'), [
-                esc_html(glsr(Dump::class)->dump($e->getRecord())), // the record is the file's text
+                esc_html(glsr(Dump::class)->dump($e->getRecord())), // escape text that comes from the file
             ]);
         } catch (Exception $e) {
             glsr(Notice::class)->addError(esc_html($e->getMessage()), [
@@ -273,7 +273,7 @@ class ProcessCsvFile extends AbstractCommand
     protected function reader(string $filepath): Reader
     {
         $reader = Reader::from($filepath);
-        $reader->setEscape(''); // a backslash is text
+        $reader->setEscape(''); // read a backslash as text
         if (empty($this->delimiter)) {
             $delimiters = Info::getDelimiterStats($reader, static::ALLOWED_DELIMITERS);
             $delimiters = array_keys(array_filter($delimiters));
@@ -377,7 +377,7 @@ class ProcessCsvFile extends AbstractCommand
     protected function writer(string $filePath): Writer
     {
         $writer = Writer::from($filePath, 'w+');
-        $writer->setEscape(''); // a backslash is text
+        $writer->setEscape(''); // write a backslash as text
         $writer->addFormatter(static::escaper()->escapeRecord(...));
         return $writer;
     }

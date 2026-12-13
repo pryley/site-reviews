@@ -128,7 +128,7 @@ class ReviewController extends AbstractController
             }
             $value = (string) (new Sanitizer([$key => $posted], [$key => $keys[$key]]))->run()[$key];
             if ($value === $posted) {
-                continue; // the sanitizer keeps the posted value
+                continue; // skip a value the sanitizer didn't change
             }
             $value = wp_unslash(sanitize_post_field($field, wp_slash($value), $postId, 'db'));
             $data[$field] = wp_slash($value);
@@ -198,7 +198,7 @@ class ReviewController extends AbstractController
     public function onAfterChangeStatus(string $new, string $old, ?\WP_Post $post): void
     {
         if (is_null($post)) {
-            return; // a plugin can pass a null post
+            return; // skip a null post from a plugin
         }
         if (in_array($old, ['new', $new])) {
             return;
@@ -386,7 +386,7 @@ class ReviewController extends AbstractController
     public function onEditReview(int $postId, ?\WP_Post $post, ?\WP_Post $oldPost): void
     {
         if (is_null($post) || is_null($oldPost)) {
-            return; // a plugin can pass a null post
+            return; // skip a null post from a plugin
         }
         if ('auto-draft' === $oldPost->post_status) {
             return; // onAfterChangeStatus creates the ratings row
@@ -398,7 +398,7 @@ class ReviewController extends AbstractController
             return; // the fallback approve/unapprove action is being run
         }
         if (!in_array(glsr_current_screen()->base, ['edit', 'post'])) {
-            return; // only trigger this action from the Site Reviews edit/post screens
+            return; // only run on the edit and post screens
         }
         $review = glsr(ReviewManager::class)->get($postId);
         $command = 'edit' === glsr_current_screen()->base
@@ -438,7 +438,7 @@ class ReviewController extends AbstractController
             return;
         }
         if (!in_array($review->status, ['pending', 'publish'])) {
-            return; // this review is likely a draft made in the wp-admin
+            return; // skip a draft made in the wp-admin
         }
         glsr(Queue::class)->async('queue/notification', ['review_id' => $review->ID]);
     }

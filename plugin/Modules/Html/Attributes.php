@@ -209,7 +209,7 @@ class Attributes
             && !str_contains($url, ':')
             && !in_array($url[0], ['#', '/', '?'], true);
         if ($isRelativeFile) {
-            return substr(esc_url("/{$url}"), 1); // esc_url() reads a path with no slash as a host
+            return substr(esc_url("/{$url}"), 1); // esc_url() reads a slashless path as a host
         }
         return esc_url($url);
     }
@@ -325,7 +325,7 @@ class Attributes
             }
             $isOn = wp_validate_boolean($value);
             $keyword = current(array_intersect($isOn ? ['on', 'true', 'yes'] : ['false', 'no', 'off'], $keywords));
-            // use true or false if there is no keyword
+            // use true or false without a keyword
             $this->attributes[$key] = false === $keyword ? $isOn : $keyword;
         }
     }

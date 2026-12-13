@@ -59,7 +59,7 @@ class ImportReviewsCleanup extends AbstractCommand
             number_format_i18n($this->duplicates)
         );
         $detail .= ' '._x('A review in the Trash also counts as an existing review.', 'admin-text', 'site-reviews');
-        $trashed = Cast::toInt(wp_count_posts(glsr()->post_type)->trash ?? 0); // the count comes back as a string
+        $trashed = Cast::toInt(wp_count_posts(glsr()->post_type)->trash ?? 0); // cast because WordPress returns a string
         if (0 < $trashed) {
             $link = glsr(Builder::class)->a([
                 'href' => add_query_arg('post_status', 'trash', glsr_admin_url()),

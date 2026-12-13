@@ -211,7 +211,7 @@ class Registry
                 \ARRAY_FILTER_USE_BOTH
             );
             if (empty($free)) {
-                // use the first addon if two replace each other
+                // use the first when two replace each other
                 $free = array_slice($undecided, 0, 1, true);
             }
             foreach ($free as $index => $entry) {

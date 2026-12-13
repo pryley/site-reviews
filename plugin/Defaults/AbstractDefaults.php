@@ -118,7 +118,7 @@ abstract class AbstractDefaults implements DefaultsContract
         $this->called = $name;
         $this->hook = $this->currentHook();
         $this->method = Helper::buildMethodName(Str::removePrefix($name, 'unguarded'));
-        if (!in_array($this->method, $this->callable)) { // this also means that the callable method exists
+        if (!in_array($this->method, $this->callable)) { // check if the method can be called
             glsr_log()->error("Invalid method [$this->method].");
             return $values;
         }
@@ -138,7 +138,7 @@ abstract class AbstractDefaults implements DefaultsContract
             $reflection = new \ReflectionClass($this);
             $property = $reflection->getProperty($key);
             $value = $property->getValue($this);
-            if ($property->isPublic()) { // all public properties are expected to be an array
+            if ($property->isPublic()) { // treat a public property as an array
                 $this->hook = $this->hook ?: $this->currentHook();
                 return $this->app()->filterArray("defaults/{$this->hook}/{$key}", $value, $this->method, $this->hook);
             }
@@ -157,7 +157,7 @@ abstract class AbstractDefaults implements DefaultsContract
     {
         $this->app()->action('defaults', $this, $this->hook, $this->method, $normalized);
         $values = 'defaults' === $this->method
-            ? $this->defaults // use the filtered defaults instead of the normalized values
+            ? $this->defaults // use the filtered defaults
             : call_user_func([$this, $this->method], $normalized);
         if ('dataAttributes' !== $this->method) {
             $sanitized = $this->sanitize($values);
@@ -198,7 +198,7 @@ abstract class AbstractDefaults implements DefaultsContract
     {
         $values = shortcode_atts($this->defaults, $values);
         $sanitized = $this->sanitize($values);
-        $guarded = $this->guard($sanitized); // do this after sanitize for a more unique id
+        $guarded = $this->guard($sanitized); // do this after sanitize
         $values = $this->finalize($guarded);
         $filtered = array_filter(array_diff_assoc(
             $this->flattenArrayValues($values),

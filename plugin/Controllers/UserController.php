@@ -26,11 +26,11 @@ class UserController extends AbstractController
         $caps = [];
         $respondToReviews = glsr(Role::class)->capability('respond_to_posts');
         if ($userId == $review->author_id) {
-            $caps[] = $respondToReviews; // they are the author of the review
+            $caps[] = $respondToReviews; // allow the author of the review
         }
         foreach ($review->assignedPosts() as $assignedPost) {
             if ($userId == $assignedPost->post_author) {
-                $caps[] = $respondToReviews; // they are the author of the assigned post
+                $caps[] = $respondToReviews; // allow the author of the assigned post
                 break;
             }
         }

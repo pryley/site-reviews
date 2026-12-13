@@ -351,7 +351,7 @@ abstract class Controller extends AbstractController
             return;
         }
         if ($addon->isHost()) {
-            return; // hosts import their own state
+            return; // leave the import to the host
         }
         $key = $addon->storageKey();
         $stored = get_option($key);
@@ -387,7 +387,7 @@ abstract class Controller extends AbstractController
         $option = glsr()->prefix."activated_{$this->app()->id}";
         if (empty(get_option($option))) {
             update_option($option, true);
-            // this is a fresh install
+            // save the version on a fresh install
             add_option($this->versionOption(), $this->app()->version, '', true);
             if ($this->app()->post_type) {
                 glsr(Role::class)->reset($this->filterRoles([

@@ -221,9 +221,6 @@ class ImageCopier
         return array_filter($remoteAttachments);
     }
 
-    /**
-     * Create an attachment post by the attachment path.
-     */
     protected function createAttachmentPostByPath(
         AttachmentData $sourceAttachmentData,
         string $remoteAttachmentRealPath,

@@ -28,7 +28,7 @@ class ReviewContentTag extends AbstractReviewTag
     protected function value(): string
     {
         if ('' === $this->value) {
-            return ''; // an excerpt of nothing is an empty paragraph
+            return ''; // don't print an empty paragraph
         }
         $useExcerpts = glsr_get_option('reviews.excerpts', false, 'bool');
         if ($this->isRaw() || !$useExcerpts) {

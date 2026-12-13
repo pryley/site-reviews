@@ -203,7 +203,7 @@ class Api
      */
     protected function send(string $url, array $args)
     {
-        // WP_Http only passes timeout to Requests (connect_timeout stays at 10 seconds)
+        // set connect_timeout because WP_Http only passes timeout
         $connectTimeout = function (&$url, &$headers, &$data, &$type, &$options) use ($args) {
             $options['connect_timeout'] = max(1, min((int) $args['timeout'], static::CONNECT_TIMEOUT));
         };

@@ -105,7 +105,7 @@ trait Container
         $this->buildStack[] = $concrete;
         if (is_null($constructor = $reflector->getConstructor())) {
             array_pop($this->buildStack);
-            return new $concrete(); // class has no __construct
+            return new $concrete(); // build a class without a constructor
         }
         try {
             $instances = $this->resolveDependencies($constructor->getParameters());

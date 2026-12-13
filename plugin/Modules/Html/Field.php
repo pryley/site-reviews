@@ -160,7 +160,7 @@ class Field extends \ArrayObject implements FieldContract
     public function isMultiField(): bool
     {
         if ($this->multiple && in_array($this->type, ['email', 'file', 'select'])) {
-            return true; // these types don't need [] after the name
+            return true; // don't add [] to these types
         }
         if ('checkbox' === $this->type && count($this->options) > 1) {
             return true;
@@ -185,7 +185,7 @@ class Field extends \ArrayObject implements FieldContract
     {
         $limit = $this->fieldElement()->maxLength();
         if ($limit < 1) {
-            return 0; // the field doesn't restrict character length
+            return 0; // 0 when the field doesn't limit length
         }
         return min(array_filter([$limit, (int) $this->maxlength]));
     }
@@ -236,7 +236,7 @@ class Field extends \ArrayObject implements FieldContract
         if (!$this->validate()) {
             return;
         }
-        $this->fieldElement()->merge(); // this may change the field tag and type
+        $this->fieldElement()->merge(); // can change the field tag and type
         glsr()->action("field/{$this->original_type}", $this);
     }
 

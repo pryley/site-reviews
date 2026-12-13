@@ -187,7 +187,7 @@ class MigrateSidebars implements MigrateContract
         $sidebars = array_filter($sidebars, 'is_array');
         $sidebars = array_values($sidebars);
         $widgets = call_user_func_array('array_merge', $sidebars);
-        $widgets = Arr::consolidate($widgets); // ensure this is an array in case call_user_func_array() errors
+        $widgets = Arr::consolidate($widgets); // cast in case call_user_func_array() errors
         foreach ($widgets as $widget) {
             if (str_starts_with($widget, glsr()->id.'_')) {
                 return true;

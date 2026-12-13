@@ -98,7 +98,7 @@ class RestController
      */
     public function filterParameterOrder(array $order, \WP_REST_Request $request): array
     {
-        if (empty($request->get_url_params())) { // the route has not matched yet
+        if (empty($request->get_url_params())) { // check if the route has matched
             return $order;
         }
         if (!str_starts_with($request->get_route(), sprintf('/%s/v1/', glsr()->id))) {

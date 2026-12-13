@@ -135,7 +135,7 @@ class DownloadCsvTemplate extends AbstractCommand
     protected function writer(): Writer
     {
         $writer = Writer::fromString('');
-        $writer->setEscape(''); // a backslash is text
+        $writer->setEscape(''); // write a backslash as text
         $writer->addFormatter(ProcessCsvFile::escaper()->escapeRecord(...));
         return $writer;
     }

@@ -73,7 +73,7 @@ class ReviewCopier
         if (empty($data['terms'])) {
             unset($data['terms']); // see ReviewManager::duplicate()
         }
-        // add the custom fields at the top level for CreateReview
+        // add the custom fields at the top level
         return wp_parse_args($data, $review->custom()->toArray());
     }
 

@@ -34,7 +34,7 @@ class PrivacyController extends AbstractController
      */
     public function erasePersonalDataCallback(string $email): array
     {
-        $reviews = $this->reviews($email, 1); // page 1 because erased reviews are no longer found
+        $reviews = $this->reviews($email, 1); // page 1 because erased reviews aren't found again
         $erased = array_filter(array_map([$this, 'erasePersonalData'], $reviews));
         return [
             'done' => count($reviews) < $this->perPage || empty($erased),

@@ -409,7 +409,7 @@ class Form extends \ArrayObject implements FormContract
             if (in_array($name, $this->allowedHiddenFieldOverrides())) {
                 $search = Arr::searchByKey($name, $config, 'name');
                 if (false !== $search) {
-                    continue; // the config already has this field
+                    continue; // skip a field the config already has
                 }
             }
             $config[$name] = [

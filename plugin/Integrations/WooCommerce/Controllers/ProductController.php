@@ -178,7 +178,7 @@ class ProductController implements ControllerContract
             return Cast::toString($blockContent);
         }
         if (apply_filters('woocommerce_disable_compatibility_layer', false)) {
-            // keep the block when it is the only reviews UI
+            // keep the block as the only reviews UI
             return Cast::toString($blockContent);
         }
         return '';

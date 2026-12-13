@@ -203,13 +203,13 @@ class Email implements EmailContract
         $string = preg_replace('@</(div|h[1-9]|p|pre|tr)@iu', "\r\n\$0", $string) ?? $string;
         // replace other elements with a space
         $string = preg_replace('@</(td|th)@iu', ' $0', $string) ?? $string;
-        // add a placeholder for plain-text bullets to list elements
+        // mark list items for a plain-text bullet
         $string = preg_replace('@<(li)[^>]*?>@siu', '$0-o-^-o-', $string) ?? $string;
         // strip all remaining HTML tags
         $string = wp_strip_all_tags($string);
         $string = preg_replace('/\v(?:[\v\h]+){2,}/u', "\r\n\r\n", $string) ?? $string;
         $string = str_replace('-o-^-o-', ' - ', $string);
-        return Text::decode($string); // plain text has no entities
+        return Text::decode($string); // decode the entities for plain text
     }
 
     protected function validate(): bool

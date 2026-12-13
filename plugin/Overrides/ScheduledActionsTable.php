@@ -506,7 +506,7 @@ class ScheduledActionsTable extends \ActionScheduler_Abstract_ListTable
         if ($schedule instanceof \ActionScheduler_NullSchedule) {
             return _x('async', 'admin-text', 'site-reviews');
         }
-        // The ActionScheduler_Schedule interface requires next() and is_recurring() only.
+        // get_date() isn't in the ActionScheduler_Schedule interface
         if (!method_exists($schedule, 'get_date') || !$schedule->get_date()) {
             return '0000-00-00 00:00:00';
         }
@@ -526,7 +526,7 @@ class ScheduledActionsTable extends \ActionScheduler_Abstract_ListTable
      */
     protected function get_search_box_button_text()
     {
-        return ''; // we are not displaying the search box
+        return ''; // don't display the search box
     }
 
     /**
@@ -589,7 +589,7 @@ class ScheduledActionsTable extends \ActionScheduler_Abstract_ListTable
                     break;
                 case 'retry':
                     $action = $this->store->fetch_action((string) $action_id);
-                    // don't use Queue because we want to keep the original hook
+                    // not Queue because we keep the original hook
                     as_schedule_single_action(time(), $action->get_hook(), $action->get_args(), glsr()->id);
                     $this->store->delete_action((string) $action_id);
                     break;
