@@ -6,42 +6,6 @@ use GeminiLabs\SiteReviews\Database\OptionManager;
 
 class AkismetValidator extends AbstractValidator
 {
-    public function isValid(): bool
-    {
-        if (!$this->isActive()) {
-            return true;
-        }
-        $submission = [
-            'blog' => glsr(OptionManager::class)->wp('home'),
-            'blog_charset' => glsr(OptionManager::class)->wp('blog_charset', 'UTF-8'),
-            'blog_lang' => get_locale(),
-            'comment_author' => $this->request->name,
-            'comment_author_email' => $this->request->email,
-            'comment_content' => $this->request->title."\n\n".$this->request->content,
-            'comment_type' => 'review',
-            'referrer' => filter_input(\INPUT_SERVER, 'HTTP_REFERER'),
-            'user_agent' => filter_input(\INPUT_SERVER, 'HTTP_USER_AGENT'),
-            'user_ip' => $this->request->ip_address,
-        ];
-        foreach ($_SERVER as $key => $value) { // as the Akismet plugin sends it
-            if (!is_array($value) && !in_array($key, ['HTTP_COOKIE', 'HTTP_COOKIE2', 'PHP_AUTH_PW'])) {
-                $submission[$key] = $value;
-            }
-        }
-        $submission = glsr()->filterArray('validate/akismet/submission', $submission, $this->request);
-        return $this->validateAkismet($submission);
-    }
-
-    public function performValidation(): void
-    {
-        if (!$this->isValid()) {
-            $this->fail(
-                __('This review has been flagged as possible spam and cannot be submitted.', 'site-reviews'),
-                'Akismet caught a spam submission (consider adding the IP address to the blacklist).'
-            );
-        }
-    }
-
     protected function buildUrlQuery(array $data): string
     {
         $query = [];
@@ -69,6 +33,43 @@ class AkismetValidator extends AbstractValidator
             ? false
             : !empty(\Akismet::get_api_key());
         return glsr()->filterBool('validate/akismet/is-active', $check);
+    }
+
+    protected function performValidation(): void
+    {
+        if (!$this->isActive() || $this->validateAkismet($this->submission())) {
+            $this->pass();
+            return;
+        }
+        $this->fail(
+            __('This review has been flagged as possible spam and cannot be submitted.', 'site-reviews'),
+            'Akismet caught a spam submission (consider adding the IP address to the blacklist).'
+        );
+    }
+
+    /**
+     * The values sent to Akismet.
+     */
+    protected function submission(): array
+    {
+        $submission = [
+            'blog' => glsr(OptionManager::class)->wp('home'),
+            'blog_charset' => glsr(OptionManager::class)->wp('blog_charset', 'UTF-8'),
+            'blog_lang' => get_locale(),
+            'comment_author' => $this->request->name,
+            'comment_author_email' => $this->request->email,
+            'comment_content' => $this->request->title."\n\n".$this->request->content,
+            'comment_type' => 'review',
+            'referrer' => filter_input(\INPUT_SERVER, 'HTTP_REFERER'),
+            'user_agent' => filter_input(\INPUT_SERVER, 'HTTP_USER_AGENT'),
+            'user_ip' => $this->request->ip_address,
+        ];
+        foreach ($_SERVER as $key => $value) { // as the Akismet plugin sends it
+            if (!is_array($value) && !in_array($key, ['HTTP_COOKIE', 'HTTP_COOKIE2', 'PHP_AUTH_PW'])) {
+                $submission[$key] = $value;
+            }
+        }
+        return glsr()->filterArray('validate/akismet/submission', $submission, $this->request);
     }
 
     protected function validateAkismet(array $submission): bool

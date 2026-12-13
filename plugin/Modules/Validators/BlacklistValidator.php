@@ -7,31 +7,14 @@ use GeminiLabs\SiteReviews\Limits;
 
 class BlacklistValidator extends AbstractValidator
 {
-    public function isValid(): bool
-    {
-        $target = implode("\n", array_filter([
-            $this->request->name,
-            $this->request->content,
-            $this->request->email,
-            $this->request->ip_address,
-            $this->request->title,
-        ]));
-        $isValid = $this->validateBlacklist($target);
-        return glsr()->filterBool('validate/blacklist', $isValid, $target, $this->request);
-    }
+    protected bool $blacklisted = false;
 
-    public function performValidation(): void
+    /**
+     * If the review matched the blacklist and was not rejected.
+     */
+    public function isBlacklisted(): bool
     {
-        if (!$this->isValid()) {
-            if ('reject' !== glsr_get_option('forms.blacklist.action')) {
-                glsr()->sessionSet('form_blacklisted', true);
-                return;
-            }
-            $this->fail(
-                __('Your review cannot be submitted at this time.', 'site-reviews'),
-                'Blacklisted submission detected.'
-            );
-        }
+        return $this->blacklisted;
     }
 
     /**
@@ -42,6 +25,31 @@ class BlacklistValidator extends AbstractValidator
         return 'comments' === glsr_get_option('forms.blacklist.integration')
             ? trim(glsr(OptionManager::class)->wp('disallowed_keys', '', 'string'))
             : trim(glsr_get_option('forms.blacklist.entries', '', 'string'));
+    }
+
+    protected function performValidation(): void
+    {
+        $target = implode("\n", array_filter([
+            $this->request->name,
+            $this->request->content,
+            $this->request->email,
+            $this->request->ip_address,
+            $this->request->title,
+        ]));
+        $isValid = $this->validateBlacklist($target);
+        if (glsr()->filterBool('validate/blacklist', $isValid, $target, $this->request)) {
+            $this->pass();
+            return;
+        }
+        if ('reject' !== glsr_get_option('forms.blacklist.action')) {
+            $this->blacklisted = true;
+            $this->pass();
+            return;
+        }
+        $this->fail(
+            __('Your review cannot be submitted at this time.', 'site-reviews'),
+            'Blacklisted submission detected.'
+        );
     }
 
     protected function validateBlacklist(string $target): bool

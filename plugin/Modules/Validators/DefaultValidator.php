@@ -11,23 +11,6 @@ use GeminiLabs\SiteReviews\Request;
 
 class DefaultValidator extends AbstractValidator
 {
-    public function isValid(): bool
-    {
-        $this->errors = glsr(Validator::class)->validate(
-            $this->request->toArray(),
-            $this->rules(),
-        );
-        return empty($this->errors);
-    }
-
-    public function performValidation(): void
-    {
-        if ($this->isValid()) {
-            return;
-        }
-        $this->fail(__('Please fix the form errors.', 'site-reviews'));
-    }
-
     public function request(): Request
     {
         $values = glsr(ValidateReviewDefaults::class)->merge($this->request->toArray());
@@ -42,5 +25,18 @@ class DefaultValidator extends AbstractValidator
         $excluded = Arr::convertFromString($this->request->cast('excluded', 'string'));
         $rules = array_diff_key($rules, array_flip($excluded));
         return glsr()->filterArray('validation/rules', $rules, $this->request);
+    }
+
+    protected function performValidation(): void
+    {
+        $this->errors = glsr(Validator::class)->validate(
+            $this->request->toArray(),
+            $this->rules(),
+        );
+        if (empty($this->errors)) {
+            $this->pass();
+            return;
+        }
+        $this->fail(__('Please fix the form errors.', 'site-reviews'));
     }
 }

@@ -6,64 +6,93 @@ use GeminiLabs\SiteReviews\Arguments;
 use GeminiLabs\SiteReviews\Contracts\CommandContract;
 use GeminiLabs\SiteReviews\Contracts\FormContract;
 use GeminiLabs\SiteReviews\Contracts\ValidatorContract;
-use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Request;
 
 class ValidateForm
 {
+    protected bool $blacklisted = false;
     protected CommandContract $command;
+    protected array $errors = [];
+    protected string $message = '';
     protected Request $request;
+    protected bool $valid = false;
 
     public function __construct()
     {
-        glsr()->sessionPluck('form_blacklisted');
         glsr()->sessionPluck('form_errors');
         glsr()->sessionPluck('form_invalid');
         glsr()->sessionPluck('form_message');
         glsr()->sessionPluck('form_success');
     }
 
+    public function isValid(): bool
+    {
+        return $this->valid;
+    }
+
     public function result(): Arguments
     {
         return glsr()->args([
-            'blacklisted' => glsr()->session()->cast('form_blacklisted', 'bool'),
-            'errors' => glsr()->session()->array('form_errors'),
-            'failed' => glsr()->session()->cast('form_invalid', 'bool'),
-            'message' => glsr()->session()->cast('form_message', 'string'),
+            'blacklisted' => $this->blacklisted,
+            'errors' => $this->errors,
+            'failed' => !$this->valid,
+            'message' => $this->message,
         ]);
-    }
-
-    public function isValid(): bool
-    {
-        if (false === $this->result()->failed) {
-            glsr()->sessionClear();
-            return true;
-        }
-        return false;
     }
 
     public function validate(CommandContract $command, ?array $validators = null, ?FormContract $form = null): static
     {
         $this->command = $command;
         $this->request = $command->request();
+        $this->valid = true;
         foreach ($this->validators($validators) as $className) {
-            try {
-                $validator = new \ReflectionClass($className);
-            } catch (\ReflectionException $e) {
-                glsr_log()->error("Validator not found [$className]");
+            $validator = $this->validator($className, $form);
+            if (null === $validator) {
                 continue;
             }
-            if (!$validator->implementsInterface(ValidatorContract::class)) {
-                glsr_log()->error("Validator implementation invalid [$className]");
-                continue;
+            if (!$validator->validate()->isValid()) {
+                $this->errors = $validator->errors();
+                $this->message = $validator->message();
+                $this->valid = false;
+                break;
             }
-            $args = [
-                'form' => $form,
-                'request' => $this->request,
-            ];
-            $this->request = glsr($className, $args)->validate()->request();
+            if ($validator instanceof BlacklistValidator) {
+                $this->blacklisted = $validator->isBlacklisted();
+            }
+            $this->request = $validator->request();
         }
+        $this->saveToSession();
         return $this;
+    }
+
+    protected function saveToSession(): void
+    {
+        if ($this->valid) {
+            glsr()->sessionClear();
+            return;
+        }
+        glsr()->sessionSet('form_errors', $this->errors);
+        glsr()->sessionSet('form_invalid', true);
+        glsr()->sessionSet('form_message', $this->message);
+        glsr()->sessionSet('form_values', $this->request->toArray());
+    }
+
+    protected function validator(string $className, ?FormContract $form): ?ValidatorContract
+    {
+        try {
+            $reflection = new \ReflectionClass($className);
+        } catch (\ReflectionException $e) {
+            glsr_log()->error("Validator not found [$className]");
+            return null;
+        }
+        if (!$reflection->implementsInterface(ValidatorContract::class)) {
+            glsr_log()->error("Validator implementation invalid [$className]");
+            return null;
+        }
+        return glsr($className, [
+            'form' => $form,
+            'request' => $this->request,
+        ]);
     }
 
     protected function validators(?array $validators = null): array

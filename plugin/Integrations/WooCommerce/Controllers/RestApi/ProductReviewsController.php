@@ -350,7 +350,7 @@ class ProductReviewsController extends \WC_REST_Product_Reviews_Controller
     protected function lengthError(array $values, int $reviewId = 0): ?\WP_Error
     {
         $form = new ReviewForm(['review_id' => $reviewId], $values);
-        $validator = new LengthValidator(new Request($values), $form);
+        $validator = (new LengthValidator(new Request($values), $form))->validate();
         if ($validator->isValid()) {
             return null;
         }

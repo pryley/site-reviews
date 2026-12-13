@@ -23,7 +23,7 @@ const BLACKLIST_TYPED = "<script>\n<a href=\"http://spam.example\">\n<a href=\n5
 function blacklistMatches(string $text): bool
 {
     $validator = new BlacklistValidator(new Request(['content' => $text, 'email' => '', 'ip_address' => '', 'name' => '', 'title' => '']));
-    return !$validator->isValid();
+    return !$validator->validate()->isValid() || $validator->isBlacklisted();
 }
 
 test('the raw settings are the paths whose key is text-raw', function () {

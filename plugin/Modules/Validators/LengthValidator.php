@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Modules\Validators;
 
 use GeminiLabs\SiteReviews\Contracts\FieldContract;
+use GeminiLabs\SiteReviews\Contracts\FormContract;
 use GeminiLabs\SiteReviews\Defaults\CustomFieldsDefaults;
 use GeminiLabs\SiteReviews\Defaults\ValidationStringsDefaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
@@ -14,51 +15,6 @@ use GeminiLabs\SiteReviews\Modules\Html\FieldElements\Textarea;
  */
 class LengthValidator extends AbstractValidator
 {
-    /**
-     * @return array<string, string[]>
-     */
-    public function errors(): array
-    {
-        return $this->errors;
-    }
-
-    public function isValid(): bool
-    {
-        $this->errors = [];
-        if (null === $this->form) {
-            return true; // no limit for a review created in code
-        }
-        $values = $this->request->toArray();
-        $stored = $this->form->storedValues();
-        $names = [];
-        foreach ($this->form->fields() as $field) {
-            $name = (string) $field->original_name;
-            $names[] = $name;
-            $limit = $field->maxLength();
-            if ($limit < 1 || !array_key_exists($name, $values)) {
-                continue;
-            }
-            $error = $this->error($values[$name], $field, $limit, $stored[$name] ?? null);
-            if ('' !== $error) {
-                $this->errors[$name] = [$error];
-            }
-        }
-        $strings = glsr(ValidationStringsDefaults::class)->defaults();
-        foreach ($this->valuesWithoutField($values, $names) as $name => $value) {
-            if ($this->isTooLong($value, Textarea::MAX_LENGTH, $stored[$name] ?? null)) {
-                $this->errors[$name] = [$strings['toolong']];
-            }
-        }
-        return empty($this->errors);
-    }
-
-    public function performValidation(): void
-    {
-        if (!$this->isValid()) {
-            $this->fail(__('Please fix the form errors.', 'site-reviews'));
-        }
-    }
-
     /**
      * The error for a value over the limit of its field.
      *
@@ -75,7 +31,7 @@ class LengthValidator extends AbstractValidator
             return !is_scalar($value) || $this->isTooLong((string) $value, $limit, $stored) ? $tooLong : '';
         }
         if (!$field->isMultiField()) {
-            return $tooLong; // a list where one value is expected
+            return $tooLong; // fail a list where one value is expected
         }
         $options = count(Arr::consolidate($field->options));
         if ($options > 0 && count($value) > $options) {
@@ -87,6 +43,38 @@ class LengthValidator extends AbstractValidator
             }
         }
         return '';
+    }
+
+    /**
+     * The errors of the values that are too long.
+     *
+     * @return array<string, string[]>
+     */
+    protected function findErrors(FormContract $form): array
+    {
+        $errors = [];
+        $values = $this->request->toArray();
+        $stored = $form->storedValues();
+        $names = [];
+        foreach ($form->fields() as $field) {
+            $name = (string) $field->original_name;
+            $names[] = $name;
+            $limit = $field->maxLength();
+            if ($limit < 1 || !array_key_exists($name, $values)) {
+                continue;
+            }
+            $error = $this->error($values[$name], $field, $limit, $stored[$name] ?? null);
+            if ('' !== $error) {
+                $errors[$name] = [$error];
+            }
+        }
+        $strings = glsr(ValidationStringsDefaults::class)->defaults();
+        foreach ($this->valuesWithoutField($values, $names) as $name => $value) {
+            if ($this->isTooLong($value, Textarea::MAX_LENGTH, $stored[$name] ?? null)) {
+                $errors[$name] = [$strings['toolong']];
+            }
+        }
+        return $errors;
     }
 
     /**
@@ -109,6 +97,19 @@ class LengthValidator extends AbstractValidator
     protected function length(string $value): int
     {
         return mb_strlen(str_replace("\r\n", "\n", $value)); // count a line break as one character
+    }
+
+    protected function performValidation(): void
+    {
+        $this->errors = [];
+        if (null !== $this->form) { // skip a review created in code
+            $this->errors = $this->findErrors($this->form);
+        }
+        if (empty($this->errors)) {
+            $this->pass();
+            return;
+        }
+        $this->fail(__('Please fix the form errors.', 'site-reviews'));
     }
 
     /**
