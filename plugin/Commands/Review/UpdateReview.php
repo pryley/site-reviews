@@ -6,10 +6,10 @@ use GeminiLabs\SiteReviews\Commands\AbstractCommand;
 use GeminiLabs\SiteReviews\Compat\Concerns\ReadsAsArray;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
+use GeminiLabs\SiteReviews\Modules\Validator;
 use GeminiLabs\SiteReviews\Modules\Validators\CustomValidator;
 use GeminiLabs\SiteReviews\Modules\Validators\DefaultValidator;
 use GeminiLabs\SiteReviews\Modules\Validators\LengthValidator;
-use GeminiLabs\SiteReviews\Modules\Validators\ValidateForm;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
 
@@ -86,7 +86,7 @@ class UpdateReview extends AbstractCommand implements \ArrayAccess
             }
         }
         $command->request->merge(compact('excluded'));
-        $validator = glsr(ValidateForm::class)->validate($command, [ // order is intentional
+        $validator = glsr(Validator::class)->validate($command, [ // order is intentional
             LengthValidator::class,
             DefaultValidator::class,
             CustomValidator::class,

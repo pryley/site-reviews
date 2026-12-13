@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Modules\Validator;
+use GeminiLabs\SiteReviews\Modules\ValidationRules;
 
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 
@@ -13,7 +13,7 @@ use function GeminiLabs\SiteReviews\Tests\resetPluginState;
  *
  * The one non-obvious piece is what `size` means. `min:3` on a name means THREE CHARACTERS; on a
  * rating, THREE STARS. Same rule, same syntax, two questions — decided by whether the field also
- * carries the `number` rule (Validator::$numericRules). Wrong, and `min:1` on a rating accepts any
+ * carries the `number` rule (ValidationRules::$numericRules). Wrong, and `min:1` on a rating accepts any
  * rating, because "1" is one character long.
  */
 
@@ -26,7 +26,7 @@ beforeEach(function () {
  */
 function validationErrors(array $data, array $rules): array
 {
-    return glsr(Validator::class)->validate($data, $rules);
+    return glsr(ValidationRules::class)->validate($data, $rules);
 }
 
 function passes(array $data, array $rules): bool
@@ -191,7 +191,7 @@ test('the error message names the limit it was given', function () {
 test('a value of the wrong shape fails cleanly instead of warning', function () {
     // The rules receive whatever the request contained — an array where a string
     // was expected must be a plain "no", not a preg_match() warning.
-    $rules = new Validator(); // ValidationRules is the trait Validator validates with
+    $rules = new ValidationRules();
 
     expect($rules->validateRegex([], 'field', ['/x/']))->toBeFalse()
         ->and($rules->validateTel([]))->toBeFalse()
@@ -201,7 +201,7 @@ test('a value of the wrong shape fails cleanly instead of warning', function () 
 test('an empty json array counts as nothing entered', function () {
     // A multi-select submits '[]' when everything is deselected; required must
     // treat that exactly as it treats ''.
-    $rules = new Validator();
+    $rules = new ValidationRules();
 
     expect($rules->validateRequired('[]'))->toBeFalse()
         ->and($rules->validateRequired('  '))->toBeFalse()
@@ -215,7 +215,7 @@ test('an empty json array counts as nothing entered', function () {
  */
 
 test('sizes are counted by what the value is: characters, items, or a json list', function () {
-    $validator = new Validator();
+    $validator = new ValidationRules();
 
     expect($validator->validate(['list' => ['a', 'b', 'c']], ['list' => 'max:2']))
         ->toHaveKey('list'); // three items in a two-item field
@@ -224,12 +224,12 @@ test('sizes are counted by what the value is: characters, items, or a json list'
 });
 
 test('an optional field left empty is not validated at all', function () {
-    expect((new Validator())->validate(['email' => ''], ['email' => 'email|max:5']))
+    expect((new ValidationRules())->validate(['email' => ''], ['email' => 'email|max:5']))
         ->toBe([]); // not required, empty: every rule stands down
 });
 
 test('a blank rule is skipped and an unknown rule is refused loudly', function () {
-    $validator = new Validator();
+    $validator = new ValidationRules();
 
     $validator->validateAttribute('field', ''); // a stray pipe in a rule string
     expect(fn () => $validator->validateAttribute('field', 'bogus'))

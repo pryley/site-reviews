@@ -210,7 +210,7 @@ test('the form validator stops at the first validator that fails and saves its r
         return $isValid;
     });
     $command = new \GeminiLabs\SiteReviews\Commands\Review\CreateReview(new Request(['name' => 'Jane']));
-    $form = (new \GeminiLabs\SiteReviews\Modules\Validators\ValidateForm())->validate($command, [CustomValidator::class, HoneypotValidator::class]);
+    $form = (new \GeminiLabs\SiteReviews\Modules\Validator())->validate($command, [CustomValidator::class, HoneypotValidator::class]);
 
     expect($form->isValid())->toBeFalse()
         ->and($form->result()->failed)->toBeTrue()
@@ -225,12 +225,12 @@ test('a blacklisted review is flagged in the result and fails only when the acti
     glsr(OptionManager::class)->set('settings.forms.blacklist.entries', 'spamword');
     glsr(OptionManager::class)->set('settings.forms.blacklist.integration', '');
     $command = new \GeminiLabs\SiteReviews\Commands\Review\CreateReview(new Request(['content' => 'It has a spamword in it.']));
-    $form = (new \GeminiLabs\SiteReviews\Modules\Validators\ValidateForm())->validate($command, [BlacklistValidator::class]);
+    $form = (new \GeminiLabs\SiteReviews\Modules\Validator())->validate($command, [BlacklistValidator::class]);
     expect($form->isValid())->toBeTrue()
         ->and($form->result()->blacklisted)->toBeTrue();
 
     glsr(OptionManager::class)->set('settings.forms.blacklist.action', 'reject');
-    $form = (new \GeminiLabs\SiteReviews\Modules\Validators\ValidateForm())->validate($command, [BlacklistValidator::class]);
+    $form = (new \GeminiLabs\SiteReviews\Modules\Validator())->validate($command, [BlacklistValidator::class]);
     expect($form->isValid())->toBeFalse()
         ->and($form->result()->blacklisted)->toBeFalse();
 });
@@ -238,7 +238,7 @@ test('a blacklisted review is flagged in the result and fails only when the acti
 test('a validator that does not exist, or is not a validator, is logged and skipped', function () {
     $command = new \GeminiLabs\SiteReviews\Commands\Review\CreateReview(new Request([]));
     $validators = ['\GeminiLabs\NoSuch\Validator', Helper::class, CustomValidator::class]; // Helper is a real class with the wrong contract
-    $form = glsr(\GeminiLabs\SiteReviews\Modules\Validators\ValidateForm::class)->validate($command, $validators);
+    $form = glsr(\GeminiLabs\SiteReviews\Modules\Validator::class)->validate($command, $validators);
 
     expect($form->isValid())->toBeTrue()
         ->and(glsr(\GeminiLabs\SiteReviews\Modules\Console::class)->get())->toContain('Validator not found [\GeminiLabs\NoSuch\Validator]')
