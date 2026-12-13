@@ -43,12 +43,12 @@ class ProcaptchaValidator extends AbstractCaptchaValidator
         ];
     }
 
-    protected function errors(array $errors): array
+    protected function errorDescriptions(array $errors): array
     {
         if (empty($this->siteKey())) {
             $errors[] = 'sitekey_missing';
         }
-        return parent::errors($errors);
+        return parent::errorDescriptions($errors);
     }
 
     protected function requestArgs(array $body): array
@@ -78,7 +78,7 @@ class ProcaptchaValidator extends AbstractCaptchaValidator
         $status = $body['status'] ?? '';
         return [
             'action' => '', // unused
-            'errors' => $this->errors(array_filter([$body['error'] ?? ''])),
+            'errors' => $this->errorDescriptions(array_filter([$body['error'] ?? ''])),
             'score' => 0, // unused
             'success' => 'ok' === $status && wp_validate_boolean($body['verified'] ?? false),
         ];

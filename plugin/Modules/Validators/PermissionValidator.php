@@ -4,18 +4,12 @@ namespace GeminiLabs\SiteReviews\Modules\Validators;
 
 class PermissionValidator extends AbstractValidator
 {
-    public function isValid(): bool
+    protected function performValidation(): void
     {
-        if (glsr_get_option('general.require.login', false, 'bool')) {
-            return is_user_logged_in();
+        if (!glsr_get_option('general.require.login', false, 'bool') || is_user_logged_in()) {
+            $this->pass();
+            return;
         }
-        return true;
-    }
-
-    public function performValidation(): void
-    {
-        if (!$this->isValid()) {
-            $this->fail(__('You must be logged in to submit a review.', 'site-reviews'));
-        }
+        $this->fail(__('You must be logged in to submit a review.', 'site-reviews'));
     }
 }

@@ -59,12 +59,12 @@ class HcaptchaValidator extends AbstractCaptchaValidator
         ];
     }
 
-    protected function errors(array $errors): array
+    protected function errorDescriptions(array $errors): array
     {
         if (empty($this->siteKey())) {
             $errors[] = 'sitekey_missing';
         }
-        return parent::errors($errors);
+        return parent::errorDescriptions($errors);
     }
 
     /**

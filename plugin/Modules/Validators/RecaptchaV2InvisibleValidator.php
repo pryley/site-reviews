@@ -60,7 +60,7 @@ class RecaptchaV2InvisibleValidator extends AbstractCaptchaValidator
         ];
     }
 
-    protected function errors(array $errors): array
+    protected function errorDescriptions(array $errors): array
     {
         if (empty($this->siteSecret())) {
             $errors[] = 'missing-input-secret';
@@ -70,7 +70,7 @@ class RecaptchaV2InvisibleValidator extends AbstractCaptchaValidator
         } elseif ('sitekey_invalid' === $this->token()) {
             $errors[] = 'sitekey_invalid';
         }
-        return parent::errors(array_unique($errors));
+        return parent::errorDescriptions(array_unique($errors));
     }
 
     /**

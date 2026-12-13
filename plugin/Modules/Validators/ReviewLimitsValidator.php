@@ -11,21 +11,6 @@ class ReviewLimitsValidator extends AbstractValidator
         return 'AND';
     }
 
-    public function isValid(): bool
-    {
-        $method = Helper::buildMethodName('validateBy', (string) glsr_get_option('forms.limit'));
-        return method_exists($this, $method)
-            ? call_user_func([$this, $method])
-            : true;
-    }
-
-    public function performValidation(): void
-    {
-        if (!$this->isValid()) {
-            $this->fail(__('You have already submitted a review.', 'site-reviews'));
-        }
-    }
-
     protected function isWhitelisted(string $value, string $whitelist): bool
     {
         if (empty($whitelist)) {
@@ -56,6 +41,16 @@ class ReviewLimitsValidator extends AbstractValidator
         }
         $args['status'] = 'all';
         return $args;
+    }
+
+    protected function performValidation(): void
+    {
+        $method = Helper::buildMethodName('validateBy', (string) glsr_get_option('forms.limit'));
+        if (!method_exists($this, $method) || call_user_func([$this, $method])) {
+            $this->pass();
+            return;
+        }
+        $this->fail(__('You have already submitted a review.', 'site-reviews'));
     }
 
     protected function validateByEmail(): bool

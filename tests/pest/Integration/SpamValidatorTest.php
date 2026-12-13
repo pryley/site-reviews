@@ -70,17 +70,17 @@ function akismetPayload(): array
 test('a site without akismet is not asked, and nothing is rejected', function () {
     // Three ways to be "not set up", and all three must pass the review AND stay silent.
     // Getting this wrong rejects every review on a site that never asked for spam checking.
-    expect(akismet()->isValid())->toBeTrue(); // setting off, no key
+    expect(akismet()->validate()->isValid())->toBeTrue(); // setting off, no key
     expect(Akismet::$lastRequest)->toBe('');
 
     glsr(OptionManager::class)->set('settings.forms.akismet', 'yes'); // setting on, still no key
-    expect(akismet()->isValid())->toBeTrue();
+    expect(akismet()->validate()->isValid())->toBeTrue();
     expect(Akismet::$lastRequest)->toBe('');
 
     glsr(OptionManager::class)->set('settings.forms.akismet', 'no'); // key, but the setting is off
     Akismet::$apiKey = 'a-real-akismet-key';
     Akismet::$verdict = 'true'; // it WOULD say spam
-    expect(akismet()->isValid())->toBeTrue();
+    expect(akismet()->validate()->isValid())->toBeTrue();
     expect(Akismet::$lastRequest)->toBe('');
 });
 
@@ -91,7 +91,7 @@ test('a site without akismet is not asked, and nothing is rejected', function ()
 test('a review akismet calls ham is submitted', function () {
     enableAkismet('false');
 
-    expect(akismet()->isValid())->toBeTrue();
+    expect(akismet()->validate()->isValid())->toBeTrue();
     expect(Akismet::$lastRequest)->not->toBe(''); // and it really was asked
 });
 
@@ -102,7 +102,7 @@ test('a review akismet calls spam is refused, and the person is told', function 
     $validator->validate();
 
     expect($validator->isValid())->toBeFalse();
-    expect(glsr()->sessionGet('form_message'))->toContain('flagged as possible spam');
+    expect($validator->message())->toContain('flagged as possible spam');
 });
 
 test('akismet is given the review, and who wrote it', function () {
@@ -110,7 +110,7 @@ test('akismet is given the review, and who wrote it', function () {
     // review and not a blog comment, which is what its model is trained on.
     enableAkismet();
 
-    akismet()->isValid();
+    akismet()->validate();
     $payload = akismetPayload();
 
     expect($payload['comment_type'])->toBe('review')
@@ -132,7 +132,7 @@ test('the visitor\'s cookies and http auth password are never sent to akismet', 
     $_SERVER['PHP_AUTH_PW'] = 'the-http-auth-password';
     $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0';
 
-    akismet()->isValid();
+    akismet()->validate();
 
     expect(Akismet::$lastRequest)->not->toContain('secrettoken')
         ->and(Akismet::$lastRequest)->not->toContain('the-http-auth-password');
@@ -150,12 +150,12 @@ test('a site can overrule akismet, in either direction', function () {
     // of its own customers needs to be able to say so.
     enableAkismet('true'); // spam
     add_filter('site-reviews/validate/akismet', '__return_true');
-    expect(akismet()->isValid())->toBeTrue();
+    expect(akismet()->validate()->isValid())->toBeTrue();
 
     remove_all_filters('site-reviews/validate/akismet');
     enableAkismet('false'); // ham
     add_filter('site-reviews/validate/akismet', '__return_false');
-    expect(akismet()->isValid())->toBeFalse();
+    expect(akismet()->validate()->isValid())->toBeFalse();
 });
 
 /*
@@ -180,7 +180,7 @@ test('a submission that comes back as it was sent is accepted', function () {
         'form_id' => 'a-form-id',
     ]);
 
-    expect($validator->isValid())->toBeTrue();
+    expect($validator->validate()->isValid())->toBeTrue();
 });
 
 test('a signed value that holds markup characters comes back as it was sent and is accepted', function () {
@@ -191,8 +191,8 @@ test('a signed value that holds markup characters comes back as it was sent and 
         'title' => 'Tom & Jerry <b>bold</b> it\'s "fine"',
     ]);
 
-    expect($validator->isValid())->toBeTrue();
-    expect(signed(['title' => 'Tom & Jerry'], ['title' => 'Tom &amp; Jerry'])->isValid())->toBeFalse(); // a changed spelling is a changed value
+    expect($validator->validate()->isValid())->toBeTrue();
+    expect(signed(['title' => 'Tom & Jerry'], ['title' => 'Tom &amp; Jerry'])->validate()->isValid())->toBeFalse(); // a changed spelling is a changed value
 });
 
 test('a review cannot be pointed at a post it was not written about', function () {
@@ -207,7 +207,7 @@ test('a review cannot be pointed at a post it was not written about', function (
     $validator->validate();
 
     expect($validator->isValid())->toBeFalse();
-    expect(glsr()->sessionGet('form_message'))->toContain('refresh the page');
+    expect($validator->message())->toContain('refresh the page');
 });
 
 test('a field that was signed as one value cannot come back as a list', function () {
@@ -216,7 +216,7 @@ test('a field that was signed as one value cannot come back as a list', function
         ['assigned_users' => ['x' => '1']]
     );
 
-    expect($validator->isValid())->toBeFalse();
+    expect($validator->validate()->isValid())->toBeFalse();
 });
 
 test('a field that was signed as one value cannot come back as an empty list', function () {
@@ -225,7 +225,7 @@ test('a field that was signed as one value cannot come back as an empty list', f
         ['assigned_users' => []]
     );
 
-    expect($validator->isValid())->toBeFalse();
+    expect($validator->validate()->isValid())->toBeFalse();
 });
 
 /*
@@ -239,7 +239,7 @@ test('a list that holds every hidden value and the choice of a visible field is 
         ['assigned_posts' => ['13', '14,15', '99']]
     );
 
-    expect($validator->isValid())->toBeTrue();
+    expect($validator->validate()->isValid())->toBeTrue();
 });
 
 test('a list cannot hold more values than the form has fields for', function () {
@@ -248,7 +248,7 @@ test('a list cannot hold more values than the form has fields for', function () 
         ['assigned_posts' => ['13', '14,15', '99']]
     );
 
-    expect($validator->isValid())->toBeFalse();
+    expect($validator->validate()->isValid())->toBeFalse();
 });
 
 test('a hidden value in a list cannot be changed', function () {
@@ -257,7 +257,7 @@ test('a hidden value in a list cannot be changed', function () {
         ['assigned_posts' => ['99', '14,15', '']]
     );
 
-    expect($validator->isValid())->toBeFalse();
+    expect($validator->validate()->isValid())->toBeFalse();
 });
 
 test('a list is refused when it is not a plain list of single values', function ($sent) {
@@ -266,7 +266,7 @@ test('a list is refused when it is not a plain list of single values', function 
         ['assigned_posts' => $sent]
     );
 
-    expect($validator->isValid())->toBeFalse();
+    expect($validator->validate()->isValid())->toBeFalse();
 })->with([
     'a keyed entry' => [['first' => '13', 'second' => '14,15']],
     'a nested entry' => [['13', ['14,15'], '']],
@@ -281,7 +281,7 @@ test('a signature from a different form is not accepted', function () {
         ['form_id' => 'a-different-form']
     );
 
-    expect($validator->isValid())->toBeFalse();
+    expect($validator->validate()->isValid())->toBeFalse();
 });
 
 test('a submission with no signature at all is not accepted', function () {
@@ -290,7 +290,7 @@ test('a submission with no signature at all is not accepted', function () {
     // scraped, without the hidden signature, gets nowhere.
     $validator = new SignatureValidator(new Request(['form_id' => 'a-form-id']));
 
-    expect($validator->isValid())->toBeFalse();
+    expect($validator->validate()->isValid())->toBeFalse();
 });
 
 test('a signature that has been tampered with is worth nothing', function () {
@@ -301,14 +301,14 @@ test('a signature that has been tampered with is worth nothing', function () {
         'form_signature' => 'tampered'.glsr(Encryption::class)->encrypt(maybe_serialize(['form_id' => 'a-form-id'])),
     ]));
 
-    expect($validator->isValid())->toBeFalse();
+    expect($validator->validate()->isValid())->toBeFalse();
 });
 
 test('a site can overrule the signature check', function () {
     $validator = signed(['form_id' => 'a-form'], ['form_id' => 'another-form']);
     add_filter('site-reviews/validate/signature', '__return_true');
 
-    expect($validator->isValid())->toBeTrue();
+    expect($validator->validate()->isValid())->toBeTrue();
 });
 
 test('a signature holding a serialized object is refused, and the object is never restored', function () {
@@ -321,6 +321,6 @@ test('a signature holding a serialized object is refused, and the object is neve
         'form_signature' => glsr(Encryption::class)->encrypt(serialize(new UnserializeProbe())),
     ]));
 
-    expect($validator->isValid())->toBeFalse();
+    expect($validator->validate()->isValid())->toBeFalse();
     expect(UnserializeProbe::$awoken)->toBeFalse();
 });

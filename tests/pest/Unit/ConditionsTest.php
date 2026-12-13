@@ -219,7 +219,7 @@ test('condition overrides required', function () {
     $request = new Request([
         'rating' => 1,
     ]);
-    expect(glsr(DefaultValidator::class, compact('request'))->isValid())->toBeTrue();
+    expect(glsr(DefaultValidator::class, compact('request'))->validate()->isValid())->toBeTrue();
     restoreConfig();
 });
 
@@ -249,12 +249,12 @@ test('multi field condition overrides required', function () {
         'rating' => 1,
         'foo' => 'Bar',
     ]);
-    expect(glsr(DefaultValidator::class, compact('request'))->isValid())->toBeFalse();
+    expect(glsr(DefaultValidator::class, compact('request'))->validate()->isValid())->toBeFalse();
     $request = new Request([
         'rating' => 1,
         'foo' => 'Xyz',
     ]);
-    expect(glsr(DefaultValidator::class, compact('request'))->isValid())->toBeTrue();
+    expect(glsr(DefaultValidator::class, compact('request'))->validate()->isValid())->toBeTrue();
     restoreConfig();
 });
 

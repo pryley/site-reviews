@@ -121,7 +121,7 @@ test('a token the service rejects fails, and the person is told to try again', f
     $validator = turnstile();
 
     expect(failedValidation($validator))->toBeTrue();
-    expect(glsr()->sessionGet('form_message'))->toContain('verification failed');
+    expect($validator->message())->toContain('verification failed');
 });
 
 test('no token at all is refused, without asking the service', function () {
@@ -145,8 +145,8 @@ test('a captcha service that is down rejects the review rather than waving it th
 
     expect(failedValidation($validator))->toBeTrue();
     // and the message says what to DO, which is different from "you failed"
-    expect(glsr()->sessionGet('form_message'))->toContain('failed to load')
-        ->and(glsr()->sessionGet('form_message'))->toContain('refresh the page');
+    expect($validator->message())->toContain('failed to load')
+        ->and($validator->message())->toContain('refresh the page');
 });
 
 test('the visitor is not made to wait while the plugin retries a broken captcha service', function () {
@@ -173,7 +173,7 @@ test('a captcha with no keys fails rather than silently passing everything', fun
     $validator = turnstile();
 
     expect(failedValidation($validator))->toBeTrue();
-    expect(glsr()->sessionGet('form_message'))->toContain('failed to load');
+    expect($validator->message())->toContain('failed to load');
 });
 
 test('the secret key is never written to the console in the clear', function () {

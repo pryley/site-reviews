@@ -341,7 +341,7 @@ class ProcessCsvFile extends AbstractCommand
     protected function validateLength(array $record): bool
     {
         $form = $this->forms[$record['form'] ?? ''] ??= new ReviewForm([], $record);
-        $validator = new LengthValidator(new Request($record), $form);
+        $validator = (new LengthValidator(new Request($record), $form))->validate();
         if ($validator->isValid()) {
             return true;
         }

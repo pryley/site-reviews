@@ -10,7 +10,9 @@ abstract class AbstractValidator implements ValidatorContract
 {
     protected array $errors = [];
     protected ?FormContract $form;
+    protected string $message = '';
     protected Request $request;
+    protected bool $valid = false;
 
     /**
      * @param FormContract|null $form the form the request was submitted from, none for a review created in code
@@ -21,20 +23,22 @@ abstract class AbstractValidator implements ValidatorContract
         $this->request = $request;
     }
 
-    public function fail(string $message, ?string $loggedMessage = null): void
+    /**
+     * @return array<string, string[]>
+     */
+    public function errors(): array
     {
-        glsr()->sessionSet('form_errors', $this->errors);
-        glsr()->sessionSet('form_invalid', true);
-        glsr()->sessionSet('form_message', $message);
-        glsr()->sessionSet('form_values', $this->request->toArray());
-        if (!empty($loggedMessage)) {
-            glsr_log()->info($loggedMessage)->debug($this->request->toArray());
-        }
+        return $this->errors;
     }
 
-    public function failed(): bool
+    public function isValid(): bool
     {
-        return glsr()->session()->cast('form_invalid', 'bool');
+        return $this->valid;
+    }
+
+    public function message(): string
+    {
+        return $this->message;
     }
 
     public function request(): Request
@@ -47,9 +51,24 @@ abstract class AbstractValidator implements ValidatorContract
      */
     public function validate()
     {
-        if (!$this->failed()) {
-            $this->performValidation();
-        }
+        $this->performValidation();
         return $this;
     }
+
+    protected function fail(string $message, ?string $loggedMessage = null): void
+    {
+        $this->message = $message;
+        $this->valid = false;
+        if (!empty($loggedMessage)) {
+            glsr_log()->info($loggedMessage)->debug($this->request->toArray());
+        }
+    }
+
+    protected function pass(): void
+    {
+        $this->message = '';
+        $this->valid = true;
+    }
+
+    abstract protected function performValidation(): void;
 }

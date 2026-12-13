@@ -100,6 +100,20 @@ echo '&lt;/div&gt;';</code></pre>
             </li>
         </ol>
 
+        <h2>Changes to validators</h2>
+        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <ol>
+            <li>
+                <p><strong>The code snippet that hides the review form from users who have already submitted a review needs to be updated.</strong></p>
+                <p>If you use this snippet from the FAQ, replace the line that contains <code>ReviewLimitsValidator</code>. With the previous line, the review form is hidden from every visitor.</p>
+                <pre><code class="language-php">/* version 8.3 */
+return glsr('Modules\Validator\ReviewLimitsValidator', ['request' => $request])->isValid()
+
+/* version 9.0 */
+return glsr('Modules\Validators\ReviewLimitsValidator', ['request' => $request])->validate()->isValid()</code></pre>
+            </li>
+        </ol>
+
         <h2>Changes to Javascript events</h2>
         <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
         <ol>

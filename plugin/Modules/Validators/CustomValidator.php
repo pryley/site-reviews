@@ -6,16 +6,12 @@ use GeminiLabs\SiteReviews\Helpers\Cast;
 
 class CustomValidator extends AbstractValidator
 {
-    public function isValid(): bool
-    {
-        return Cast::toBool(glsr()->filter('validate/custom', true, $this->request));
-    }
-
-    public function performValidation(): void
+    protected function performValidation(): void
     {
         // true or the error as a string
         $validated = glsr()->filter('validate/custom', true, $this->request);
         if (true === Cast::toBool($validated)) {
+            $this->pass();
             return;
         }
         if (!is_string($validated)) {

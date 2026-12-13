@@ -26,28 +26,12 @@ abstract class AbstractCaptchaValidator extends AbstractValidator
         return false;
     }
 
-    public function isValid(): bool
+    protected function errorCodes(): array
     {
-        if (in_array($this->status, [static::CAPTCHA_DISABLED, static::CAPTCHA_VALID])) {
-            return true;
-        }
-        return false;
+        return [];
     }
 
-    public function performValidation(): void
-    {
-        $this->status = $this->verifyStatus();
-        if ($this->isValid()) {
-            return;
-        }
-        $error = Helper::ifTrue($this->status === static::CAPTCHA_FAILED,
-            __('The CAPTCHA failed to load, please refresh the page and try again.', 'site-reviews'),
-            __('The CAPTCHA verification failed, please try again.', 'site-reviews')
-        );
-        $this->fail($error);
-    }
-
-    protected function errors(array $errors): array
+    protected function errorDescriptions(array $errors): array
     {
         $codes = $this->errorCodes();
         $errors = array_fill_keys($errors, '');
@@ -55,11 +39,6 @@ abstract class AbstractCaptchaValidator extends AbstractValidator
             array_intersect_key($codes, $errors), // known errors
             array_diff_key($errors, $codes) // unknown errors
         );
-    }
-
-    protected function errorCodes(): array
-    {
-        return [];
     }
 
     protected function getLocale(): string
@@ -77,6 +56,20 @@ abstract class AbstractCaptchaValidator extends AbstractValidator
     protected function isTokenValid(array $responseBody): bool
     {
         return $responseBody['success'];
+    }
+
+    protected function performValidation(): void
+    {
+        $this->status = $this->verifyStatus();
+        if (in_array($this->status, [static::CAPTCHA_DISABLED, static::CAPTCHA_VALID])) {
+            $this->pass();
+            return;
+        }
+        $error = Helper::ifTrue($this->status === static::CAPTCHA_FAILED,
+            __('The CAPTCHA failed to load, please refresh the page and try again.', 'site-reviews'),
+            __('The CAPTCHA verification failed, please try again.', 'site-reviews')
+        );
+        $this->fail($error);
     }
 
     protected function requestArgs(array $body): array
@@ -98,7 +91,7 @@ abstract class AbstractCaptchaValidator extends AbstractValidator
         $errors = Arr::consolidate($body['error-codes'] ?? $body['errors'] ?? $body['error'] ?? []);
         return [
             'action' => $body['action'] ?? '',
-            'errors' => $this->errors($errors),
+            'errors' => $this->errorDescriptions($errors),
             'score' => $body['score'] ?? 0,
             'success' => wp_validate_boolean($body['success'] ?? false),
         ];
