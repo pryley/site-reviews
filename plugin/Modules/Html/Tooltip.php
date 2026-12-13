@@ -56,7 +56,7 @@ class Tooltip
      */
     public function tooltip(string $id, string $content, array $args = []): string
     {
-        unset($args['syntax']); // a tooltip doesn't show code
+        unset($args['syntax']); // don't show code in a tooltip
         $args = glsr(TooltipPopoverDefaults::class)->restrict($args);
         return glsr(Builder::class)->span([
             'class' => $args['class'],

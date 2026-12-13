@@ -50,6 +50,6 @@ class SettingsController extends AbstractController
         }
         glsr(Notice::class)->store(); // store the notices before the page reloads
         glsr()->action('settings/updated', $options, $input);
-        return glsr(AddonSettings::class)->save($options); // save addon settings to their own options
+        return glsr(AddonSettings::class)->save($options); // save each addon's settings in its option
     }
 }

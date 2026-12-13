@@ -49,7 +49,7 @@ class PaginationArgs extends Arguments
     {
         $args = static::pagedRequest();
         if (!$args->isEmpty()) {
-            $urlPath = Url::path((string) $args->url); // the url may be missing
+            $urlPath = Url::path((string) $args->url); // cast because the url may be missing
             if (Url::path(Url::home()) === $urlPath) {
                 $urlPath = ''; // the home page
             }

@@ -56,7 +56,7 @@ class Request extends Arguments
         $action = Helper::filterInput('action');
         $values = Helper::filterInputArray(glsr()->id);
         if (glsr()->prefix.'public_action' === $action) {
-            $values['_ajax_request'] = true; // this is a public AJAX request
+            $values['_ajax_request'] = true; // mark a public AJAX request
         }
         $requestAction = Helper::filterInput('_action', $values);
         if (in_array($requestAction, glsr(Captcha::class)->actions())) {

@@ -228,7 +228,7 @@ class MainController extends AbstractController
      */
     public function removeCommentSupport(): void
     {
-        // doing this on the frontend breaks Divi product ratings
+        // not on the frontend (breaks Divi product ratings)
         remove_post_type_support('product', 'comments');
     }
 

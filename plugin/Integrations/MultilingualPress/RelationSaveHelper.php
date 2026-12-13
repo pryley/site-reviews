@@ -233,7 +233,7 @@ class RelationSaveHelper
         if (!$this->canSync()) {
             return;
         }
-        // this runs on the remote site
+        // runs on the remote site
         $values = $data;
         unset($values['assigned_posts'], $values['assigned_users']);
         if ($force || $this->canSyncAssignment(AssignedPostsField::FIELD_COPY_ASSIGNED_POSTS)) {

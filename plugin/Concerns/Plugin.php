@@ -130,7 +130,7 @@ trait Plugin
         if (\E_ERROR !== Arr::get($error, 'type')) {
             return;
         }
-        // PHP's memory and time limit messages have no path
+        // also check the file for PHP's limit errors
         $path = $this->path();
         if (str_contains(Arr::get($error, 'file'), $path) || str_contains(Arr::get($error, 'message'), $path)) {
             glsr_log()->error($error['message']);

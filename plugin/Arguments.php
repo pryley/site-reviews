@@ -71,15 +71,13 @@ class Arguments extends \ArrayObject
     }
 
     /**
-     * Merge the data into the arguments.
-     * Deliberately not wp_parse_args() as it uses array_merge() which reindexes
-     * and moves numeric keys to the end of the array. array_replace()
-     * overwrites by key and is otherwise identical.
-     * 
+     * Merge the data into the arguments and keep the numeric keys.
+     *
      * @return self
      */
     public function merge(array $data = [])
     {
+        // not wp_parse_args() because it moves numeric keys
         $storage = array_replace($this->getArrayCopy(), $data);
         $this->exchangeArray($storage);
         return $this;

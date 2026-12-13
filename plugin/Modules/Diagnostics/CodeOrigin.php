@@ -20,7 +20,7 @@ class CodeOrigin
         foreach ($frames as $frame) {
             $file = Cast::toString(Arr::get($frame, 'file'));
             if ('' === $file || $this->isOurs($file)) {
-                continue; // an internal call has no file
+                continue; // skip a frame without a file
             }
             return $this->isUserCode($file)
                 ? ['file' => $file, 'line' => Cast::toInt(Arr::get($frame, 'line'))]
@@ -75,7 +75,7 @@ class CodeOrigin
             return false;
         }
         if (str_contains($file, "eval()'d code")) {
-            return true; // Code Snippets and WPCode run a snippet with eval()
+            return true; // Code Snippets and WPCode run snippets with eval()
         }
         $file = wp_normalize_path($file);
         foreach ($this->userDirectories() as $directory) {
@@ -111,7 +111,7 @@ class CodeOrigin
             get_stylesheet_directory(),
             get_template_directory(),
             \WPMU_PLUGIN_DIR,
-            \WP_CONTENT_DIR.'/code-snippets', // Code Snippets, when it stores snippets as files
+            \WP_CONTENT_DIR.'/code-snippets', // where Code Snippets stores snippets as files
             defined('FLUENT_SNIPPETS_STORAGE_DIR') && \FLUENT_SNIPPETS_STORAGE_DIR
                 ? Cast::toString(\FLUENT_SNIPPETS_STORAGE_DIR)
                 : \WP_CONTENT_DIR.'/fluent-snippet-storage',

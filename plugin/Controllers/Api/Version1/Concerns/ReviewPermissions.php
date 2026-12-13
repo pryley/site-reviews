@@ -192,7 +192,7 @@ trait ReviewPermissions
 
     protected function is_approving(\WP_REST_Request $request, Review $review): bool
     {
-        // the status comes from is_approved
+        // map is_approved to the status
         $values = glsr(UpdateReviewDefaults::class)->restrict($request->get_params());
         return 'publish' === Arr::get($values, 'status') && !$review->is_approved;
     }

@@ -24,7 +24,7 @@ class ValidateLicenseKeys extends AbstractBaseCommand
 
     public function __construct(array $saved, array $posted)
     {
-        $this->licenses = array_replace($saved, $posted); // keep the saved keys that have no field
+        $this->licenses = array_replace($saved, $posted); // keep the saved keys without a field
         $this->posted = array_filter($posted);
     }
 

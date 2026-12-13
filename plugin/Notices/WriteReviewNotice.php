@@ -15,7 +15,7 @@ class WriteReviewNotice extends AbstractNotice
     {
         $dismissed = Arr::consolidate(glsr(UserMeta::class)->get(get_current_user_id(), static::USER_META_KEY));
         if (empty($dismissed[$this->key])) {
-            // delay the popup for a week (the defer interval is a month)
+            // delay the popup for a week
             $this->dismiss([
                 'timestamp' => current_time('timestamp') - (\MONTH_IN_SECONDS - \WEEK_IN_SECONDS),
                 'version' => '',

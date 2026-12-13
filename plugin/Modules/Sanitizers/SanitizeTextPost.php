@@ -15,7 +15,7 @@ class SanitizeTextPost extends AbstractStringSanitizer
 
     public function run(): string
     {
-        // wp_kses_post() lets a plugin rewrite a tag in an href
+        // wp_kses_post() lets a plugin rewrite an href
         return glsr(Kses::class)->filter($this->value(), wp_kses_allowed_html('post'));
     }
 }

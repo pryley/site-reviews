@@ -160,7 +160,7 @@ class OptionNormalizer
             }
         }
         foreach ($settings as $key => $value) {
-            // an empty group that has defaults
+            // check for an empty group that has defaults
             if ([] === $value && isset($parents[$key])) {
                 unset($settings[$key]);
             }
@@ -188,7 +188,7 @@ class OptionNormalizer
             if (!$addon->isHost()) {
                 continue;
             }
-            // a disabled feature has no defaults
+            // keep the saved settings of a disabled feature
             $savedTree = Arr::flatten(Arr::getAs('array', $saved, "settings.{$slug}"));
             $defaultTree = Arr::flatten(Arr::getAs('array', $defaults, "settings.{$slug}"));
             $savedTree = $this->removeEmptyGroups($savedTree, $defaultTree);

@@ -281,7 +281,7 @@ class Review extends Arguments
     #[\ReturnTypeWillChange]
     public function offsetUnset($key): void
     {
-        // the class is read-only
+        // don't set a value (read-only)
     }
 
     /**

@@ -26,7 +26,7 @@ class Text
         global $wpsmiliestrans;
         $smilies = $wpsmiliestrans;
         foreach ((array) $wpsmiliestrans as $smiley => $value) {
-            if (1 !== preg_match('/^[^\x00-\x7F]+$/', (string) $value)) { // an emoji has no ASCII character
+            if (1 !== preg_match('/^[^\x00-\x7F]+$/', (string) $value)) { // check for a value that isn't an emoji
                 $wpsmiliestrans[$smiley] = $smiley;
             }
         }
@@ -50,7 +50,7 @@ class Text
      */
     public static function escapeShortcodes(string $html): string
     {
-        $entities = [ // do_shortcode() turns &#91; back into a bracket but leaves &#091; alone
+        $entities = [ // do_shortcode() decodes &#91; but not &#091;
             '&#91;' => '&#091;',
             '&#93;' => '&#093;',
             '[' => '&#091;',
@@ -58,7 +58,7 @@ class Text
             '{' => '&#123;',
             '}' => '&#125;',
         ];
-        // skip script and style elements because browsers don't decode entities in them
+        // skip script and style where entities aren't decoded
         $result = preg_replace_callback(
             '~<(script|style)\b.*?</\1\s*>|&#9[13];|[\[\]{}]~is',
             fn ($matches) => empty($matches[1]) ? $entities[$matches[0]] : $matches[0],
@@ -101,7 +101,7 @@ class Text
     public static function multiline(string $text): string
     {
         $text = preg_replace('/[\t ]+/u', ' ', $text) ?? $text;
-        $text = preg_replace('/(?: ?\R ?)+/u', "\n\n", $text) ?? $text; // every line break is a paragraph
+        $text = preg_replace('/(?: ?\R ?)+/u', "\n\n", $text) ?? $text; // turn each line break into a paragraph
         return mb_trim($text, null, 'UTF-8');
     }
 

@@ -20,7 +20,7 @@ class SanitizeTextTemplate extends AbstractStringSanitizer
         $value = (new HtmlParser($value))->withoutBlockComments();
         // convert an unclosed block comment to text
         $value = preg_replace('/<!--(?=\s*\/?wp:)/', '&lt;!--', $value) ?? $value;
-        // wp_kses_post() lets a plugin rewrite a tag in an href
+        // wp_kses_post() lets a plugin rewrite an href
         return glsr(Kses::class)->filter($value, wp_kses_allowed_html('post'));
     }
 }

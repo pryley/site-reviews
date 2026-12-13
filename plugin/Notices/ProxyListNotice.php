@@ -17,7 +17,7 @@ class ProxyListNotice extends AbstractNotice
         if (empty($clientIp->proxyHeader())) {
             return false;
         }
-        // ProxyNotice covers a list with no valid line
+        // ProxyNotice covers a list without a valid line
         return $clientIp->hasTrustedProxies() && $clientIp->hasUnverifiedProxies();
     }
 

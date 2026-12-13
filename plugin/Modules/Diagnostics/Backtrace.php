@@ -31,7 +31,7 @@ class Backtrace
         foreach ($frames as $index => $frame) {
             $file = Cast::toString($frame['file'] ?? '');
             if ('' === $file || $this->isPassThrough($file)) {
-                continue; // a function that call_user_func_array invoked has no file
+                continue; // skip a frame without a file
             }
             // get the class from the next frame
             return [

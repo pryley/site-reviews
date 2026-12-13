@@ -135,7 +135,7 @@ class MigrateElementor implements MigrateContract
             [$baseKey, $breakpoint] = $this->splitKeyAndBreakpoint($key);
             $mappedKey = static::MAPPED_KEYS[$baseKey] ?? $baseKey;
             $results[$mappedKey.$breakpoint] = $value;
-            // copy the rating color to the summary bar color
+            // copy the rating color to the bar color
             if ('site_reviews_summary' === $widgetType && 'style_rating_color' === $mappedKey) {
                 $results['style_bar_color'.$breakpoint] = $value;
             }

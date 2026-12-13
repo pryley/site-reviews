@@ -37,7 +37,7 @@ class BlocksController extends AbstractController
         wp_enqueue_style($handle);
         foreach ($stylesheets->urls() as $component => $url) {
             if (!in_array($component, Stylesheets::SHARED, true)) {
-                wp_enqueue_style("{$handle}/{$component}", $url, [$handle], null); // the version is in the url
+                wp_enqueue_style("{$handle}/{$component}", $url, [$handle], null); // null because the url has the version
             }
         }
     }
@@ -112,7 +112,7 @@ class BlocksController extends AbstractController
     public function printCanvasImportMap(): void
     {
         if ($this->printsCanvasImportMap) {
-            $this->printsCanvasImportMap = false; // the page prints its own
+            $this->printsCanvasImportMap = false; // only print it once
             wp_script_modules()->print_import_map();
         }
     }
@@ -152,11 +152,11 @@ class BlocksController extends AbstractController
     {
         // check if the editor has removed the callback
         $loadsEveryBlock = false !== has_action('enqueue_block_assets', 'wp_enqueue_registered_block_scripts_and_styles');
-        // check if the script is registered in the Site Editor
+        // check if the Site Editor registered the script
         if ($loadsEveryBlock && !wp_script_is(glsr()->id, 'registered')) {
             $this->execute(new EnqueuePublicAssets());
         }
-        $this->printsCanvasImportMap = true; // WordPress doesn't print the import map in the canvas
+        $this->printsCanvasImportMap = true; // print the import map in the canvas
         add_action('wp_print_footer_scripts', [$this, 'printCanvasImportMap'], 1); // before footer scripts
     }
 }

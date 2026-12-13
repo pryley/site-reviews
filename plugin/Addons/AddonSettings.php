@@ -66,7 +66,7 @@ class AddonSettings
     {
         foreach (glsr(Registry::class)->instances() as $addon) {
             if ($addon->hostedBy()) {
-                continue; // the host's option holds the version
+                continue; // skip an addon versioned by its host
             }
             $stored = get_option($addon->storageKey());
             if (!$this->hasSettings($stored)) {

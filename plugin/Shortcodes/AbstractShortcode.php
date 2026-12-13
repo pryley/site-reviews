@@ -88,7 +88,7 @@ abstract class AbstractShortcode implements ShortcodeContract
 
     public function buildCallback(array $args = []): string
     {
-        // an attribute is written as HTML
+        // decode an attribute written as HTML
         $args = array_map(fn ($arg) => is_string($arg) ? Text::decode($arg) : $arg, $args);
         $this->enqueue();
         glsr()->action('shortcode/enqueue', $this);
@@ -246,11 +246,11 @@ abstract class AbstractShortcode implements ShortcodeContract
     protected function debug(array $data = []): void
     {
         if (empty($this->args['debug']) || 'shortcode' !== $this->from || !glsr()->can('edit_others_posts')) {
-            return; // the dump has emails and IP addresses
+            return; // only for users who can see emails
         }
         foreach ($data as $key => $value) {
             if ($value instanceof Review) {
-                $copy = clone $value; // the dump is plain text
+                $copy = clone $value; // decode the content for a plain text dump
                 $copy->set('content', Text::decode($value->content));
                 $copy->set('response', Text::decode($value->response));
                 $copy->set('title', Text::decode($value->title));

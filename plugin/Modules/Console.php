@@ -23,14 +23,14 @@ use GeminiLabs\SiteReviews\Modules\Diagnostics\Dump;
  */
 class Console
 {
-    public const DEBUG = 0;      // Detailed debug information
-    public const INFO = 1;       // Interesting events
-    public const NOTICE = 2;     // Normal but significant events
-    public const WARNING = 4;    // Exceptional occurrences that are not errors
-    public const ERROR = 8;      // Runtime errors that do not require immediate action
-    public const CRITICAL = 16;  // Critical conditions
-    public const ALERT = 32;     // Action must be taken immediately
-    public const EMERGENCY = 64; // System is unusable
+    public const DEBUG = 0;      // detailed debug information
+    public const INFO = 1;       // interesting events
+    public const NOTICE = 2;     // normal but significant events
+    public const WARNING = 4;    // exceptional occurrences that are not errors
+    public const ERROR = 8;      // runtime errors that can wait
+    public const CRITICAL = 16;  // critical conditions
+    public const ALERT = 32;     // action must be taken immediately
+    public const EMERGENCY = 64; // system is unusable
 
     /** The tag on an entry triggered outside the plugin by a code snippet. */
     public const CODE_SNIPPET = 'CODE SNIPPET';

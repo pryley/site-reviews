@@ -113,10 +113,10 @@ class Verify extends AbstractCommand
             $this->onStatusExhausted();
             return;
         }
-        // the activation has no connect URL or premium flag
+        // keep the check's connect URL and premium flag
         $this->check = new Check(array_replace($this->check->toArray(), $activation->toArray(), ['license' => 'valid']));
         $this->save();
-        glsr(LicenseRow::class)->flush(); // the cached check says the site is inactive
+        glsr(LicenseRow::class)->flush(); // flush the cached check of an inactive site
         $this->connect();
         $this->pass();
     }
