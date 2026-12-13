@@ -185,10 +185,54 @@ test('review limits validation', function () {
 
 test('a custom validator answers isValid from its filter', function () {
     $validator = new CustomValidator(new Request([]));
-    expect($validator->isValid())->toBeTrue();
+    expect($validator->validate()->isValid())->toBeTrue();
 
     add_filter('site-reviews/validate/custom', '__return_false');
+    expect($validator->validate()->isValid())->toBeFalse();
+});
+
+test('a validator is not valid until it has run and does not write to the session', function () {
+    $validator = new CustomValidator(new Request([]));
     expect($validator->isValid())->toBeFalse();
+
+    add_filter('site-reviews/validate/custom', fn () => 'Not today.');
+    expect($validator->validate()->isValid())->toBeFalse()
+        ->and($validator->message())->toBe('Not today.')
+        ->and(glsr()->session()->cast('form_invalid', 'bool'))->toBeFalse()
+        ->and(glsr()->sessionGet('form_message'))->toBe('');
+});
+
+test('the form validator stops at the first validator that fails and saves its result for the form', function () {
+    $ran = new \ArrayObject();
+    add_filter('site-reviews/validate/custom', fn () => 'Not today.');
+    add_filter('site-reviews/validate/honeypot', function ($isValid) use ($ran) {
+        $ran->append('honeypot');
+        return $isValid;
+    });
+    $command = new \GeminiLabs\SiteReviews\Commands\Review\CreateReview(new Request(['name' => 'Jane']));
+    $form = (new \GeminiLabs\SiteReviews\Modules\Validators\ValidateForm())->validate($command, [CustomValidator::class, HoneypotValidator::class]);
+
+    expect($form->isValid())->toBeFalse()
+        ->and($form->result()->failed)->toBeTrue()
+        ->and($form->result()->message)->toBe('Not today.')
+        ->and($ran)->toHaveCount(0)
+        ->and(glsr()->session()->cast('form_invalid', 'bool'))->toBeTrue()
+        ->and(glsr()->sessionGet('form_message'))->toBe('Not today.')
+        ->and(glsr()->session()->array('form_values'))->toHaveKey('name', 'Jane');
+});
+
+test('a blacklisted review is flagged in the result and fails only when the action is reject', function () {
+    glsr(OptionManager::class)->set('settings.forms.blacklist.entries', 'spamword');
+    glsr(OptionManager::class)->set('settings.forms.blacklist.integration', '');
+    $command = new \GeminiLabs\SiteReviews\Commands\Review\CreateReview(new Request(['content' => 'It has a spamword in it.']));
+    $form = (new \GeminiLabs\SiteReviews\Modules\Validators\ValidateForm())->validate($command, [BlacklistValidator::class]);
+    expect($form->isValid())->toBeTrue()
+        ->and($form->result()->blacklisted)->toBeTrue();
+
+    glsr(OptionManager::class)->set('settings.forms.blacklist.action', 'reject');
+    $form = (new \GeminiLabs\SiteReviews\Modules\Validators\ValidateForm())->validate($command, [BlacklistValidator::class]);
+    expect($form->isValid())->toBeFalse()
+        ->and($form->result()->blacklisted)->toBeFalse();
 });
 
 test('a validator that does not exist, or is not a validator, is logged and skipped', function () {
@@ -222,13 +266,13 @@ test('review limits can be narrowed to matching assignments', function () {
         'assigned_terms' => [$termId],
         'assigned_users' => [$userId],
     ]));
-    expect($sameThing->isValid())->toBeFalse(); // already reviewed this
+    expect($sameThing->validate()->isValid())->toBeFalse(); // already reviewed this
 
     $somethingElse = new ReviewLimitsValidator(new Request([
         'email' => 'limited@example.org',
         'assigned_posts' => [\GeminiLabs\SiteReviews\Tests\createPost()],
     ]));
-    expect($somethingElse->isValid())->toBeTrue(); // a different page is a different review
+    expect($somethingElse->validate()->isValid())->toBeTrue(); // a different page is a different review
 });
 
 test('a limit keyed on a value the visitor left blank lets the review through', function () {
@@ -240,7 +284,7 @@ test('a limit keyed on a value the visitor left blank lets the review through', 
     // review does not count against this one.
     \GeminiLabs\SiteReviews\Tests\createReview(['email' => '']);
 
-    expect((new ReviewLimitsValidator(new Request(['email' => ''])))->isValid())->toBeTrue();
+    expect((new ReviewLimitsValidator(new Request(['email' => ''])))->validate()->isValid())->toBeTrue();
 });
 
 test('the akismet request body drops what akismet cannot read', function () {
@@ -282,7 +326,7 @@ test('the assignment limits combine with AND even on a loose-assignment site', f
         'email' => 'operator@example.org',
         'assigned_posts' => [\GeminiLabs\SiteReviews\Tests\createPost()],
         'assigned_terms' => [\GeminiLabs\SiteReviews\Tests\createTerm(['taxonomy' => glsr()->taxonomy])],
-    ])))->isValid();
+    ])))->validate();
 
     expect($seen->getArrayCopy())->toContain('AND');
 });

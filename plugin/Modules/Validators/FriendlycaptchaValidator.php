@@ -50,14 +50,14 @@ class FriendlycaptchaValidator extends AbstractCaptchaValidator
         ];
     }
 
-    protected function errors(array $errors): array
+    protected function errorDescriptions(array $errors): array
     {
         if (empty($this->siteKey())) {
             $errors[] = 'sitekey_missing';
         } elseif ('sitekey_invalid' === $this->token()) {
             $errors[] = 'sitekey_invalid';
         }
-        return parent::errors($errors);
+        return parent::errorDescriptions($errors);
     }
 
     /**

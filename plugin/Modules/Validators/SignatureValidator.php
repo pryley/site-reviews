@@ -7,30 +7,6 @@ use GeminiLabs\SiteReviews\Helpers\Cast;
 
 class SignatureValidator extends AbstractValidator
 {
-    public function isValid(): bool
-    {
-        $isValid = true;
-        $signedValues = $this->request->signedValues(['form_id' => '']);
-        foreach ($signedValues as $key => $signedValue) {
-            if ($this->hasValueChanged($signedValue, $this->request->get($key))) {
-                $isValid = false;
-                glsr_log()->debug($signedValues);
-                break;
-            }
-        }
-        return glsr()->filterBool('validate/signature', $isValid, $signedValues, $this->request);
-    }
-
-    public function performValidation(): void
-    {
-        if (!$this->isValid()) {
-            $this->fail(
-                __('This review cannot be submitted, please refresh the page and try again.', 'site-reviews'),
-                'The form signature could not be verified.'
-            );
-        }
-    }
-
     /**
      * @param string|array{hidden?: string[], visible?: int} $signedValue
      * @param mixed                                          $requestValue
@@ -52,5 +28,31 @@ class SignatureValidator extends AbstractValidator
             unset($requestValue[$index]);
         }
         return count($requestValue) > Cast::toInt($signedValue['visible'] ?? 0);
+    }
+
+    /**
+     * The message for a submission whose signed values changed.
+     */
+    protected function invalidMessage(): string
+    {
+        return __('This review cannot be submitted, please refresh the page and try again.', 'site-reviews');
+    }
+
+    protected function performValidation(): void
+    {
+        $isValid = true;
+        $signedValues = $this->request->signedValues(['form_id' => '']);
+        foreach ($signedValues as $key => $signedValue) {
+            if ($this->hasValueChanged($signedValue, $this->request->get($key))) {
+                $isValid = false;
+                glsr_log()->debug($signedValues);
+                break;
+            }
+        }
+        if (glsr()->filterBool('validate/signature', $isValid, $signedValues, $this->request)) {
+            $this->pass();
+            return;
+        }
+        $this->fail($this->invalidMessage(), 'The form signature could not be verified.');
     }
 }

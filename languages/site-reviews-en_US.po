@@ -435,48 +435,48 @@ msgstr "Submitting, please wait..."
 msgid "Submit Review"
 msgstr "Submit Review"
 
-#: plugin/Modules/Validators/AkismetValidator.php:39
-#: plugin/Modules/Validators/HoneypotValidator.php:20
+#: plugin/Modules/Validators/AkismetValidator.php:45
+#: plugin/Modules/Validators/HoneypotValidator.php:14
 #: views/pages/documentation/support/common-problems-and-solutions.php:82
 msgid "This review has been flagged as possible spam and cannot be submitted."
 msgstr "This review has been flagged as possible spam and cannot be submitted."
 
-#: plugin/Modules/Validators/BlacklistValidator.php:31
+#: plugin/Modules/Validators/BlacklistValidator.php:50
 #: views/pages/documentation/support/common-problems-and-solutions.php:76
 msgid "Your review cannot be submitted at this time."
 msgstr "Your review cannot be submitted at this time."
 
-#: plugin/Modules/Validators/AbstractCaptchaValidator.php:44
+#: plugin/Modules/Validators/AbstractCaptchaValidator.php:69
 msgid "The CAPTCHA failed to load, please refresh the page and try again."
 msgstr "The CAPTCHA failed to load, please refresh the page and try again."
 
-#: plugin/Modules/Validators/AbstractCaptchaValidator.php:45
+#: plugin/Modules/Validators/AbstractCaptchaValidator.php:70
 msgid "The CAPTCHA verification failed, please try again."
 msgstr "The CAPTCHA verification failed, please try again."
 
-#: plugin/Modules/Validators/CustomValidator.php:22
+#: plugin/Modules/Validators/CustomValidator.php:18
 #: views/pages/documentation/support/common-problems-and-solutions.php:126
 msgid "The review submission failed. Please notify the site administrator."
 msgstr "The review submission failed. Please notify the site administrator."
 
-#: plugin/Modules/Validators/DefaultValidator.php:28
-#: plugin/Modules/Validators/LengthValidator.php:58
+#: plugin/Modules/Validators/DefaultValidator.php:40
+#: plugin/Modules/Validators/LengthValidator.php:112
 msgid "Please fix the form errors."
 msgstr "Please fix the form errors."
 
-#: plugin/Modules/Validators/DuplicateValidator.php:30
+#: plugin/Modules/Validators/DuplicateValidator.php:29
 msgid "Duplicate review detected. It looks like you already said that!"
 msgstr "Duplicate review detected. It looks like you already said that!"
 
-#: plugin/Modules/Validators/PermissionValidator.php:18
+#: plugin/Modules/Validators/PermissionValidator.php:13
 msgid "You must be logged in to submit a review."
 msgstr "You must be logged in to submit a review."
 
-#: plugin/Modules/Validators/ReviewLimitsValidator.php:25
+#: plugin/Modules/Validators/ReviewLimitsValidator.php:53
 msgid "You have already submitted a review."
 msgstr "You have already submitted a review."
 
-#: plugin/Modules/Validators/SignatureValidator.php:28
+#: plugin/Modules/Validators/SignatureValidator.php:38
 #: views/pages/documentation/support/common-problems-and-solutions.php:88
 msgid "This review cannot be submitted, please refresh the page and try again."
 msgstr "This review cannot be submitted, please refresh the page and try again."

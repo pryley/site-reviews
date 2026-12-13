@@ -6,15 +6,16 @@ use GeminiLabs\SiteReviews\Request;
 
 interface ValidatorContract
 {
-    public function fail(string $message, ?string $loggedMessage = null): void;
-
-    public function failed(): bool;
+    /**
+     * @return array<string, string[]>
+     */
+    public function errors(): array;
 
     public function isValid(): bool;
 
-    public function request(): Request;
+    public function message(): string;
 
-    public function performValidation(): void;
+    public function request(): Request;
 
     /**
      * @return static

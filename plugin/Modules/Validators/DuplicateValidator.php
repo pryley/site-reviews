@@ -4,10 +4,11 @@ namespace GeminiLabs\SiteReviews\Modules\Validators;
 
 class DuplicateValidator extends AbstractValidator
 {
-    public function isValid(): bool
+    protected function performValidation(): void
     {
         if ('yes' !== glsr_get_option('forms.prevent_duplicates')) {
-            return true;
+            $this->pass();
+            return;
         }
         $userId = get_current_user_id();
         $args = [
@@ -21,13 +22,10 @@ class DuplicateValidator extends AbstractValidator
             $args['email'] = $this->request->email;
         }
         $result = 0 === glsr_get_reviews($args)->total;
-        return glsr()->filterBool('validate/duplicate', $result, $this->request);
-    }
-
-    public function performValidation(): void
-    {
-        if (!$this->isValid()) {
-            $this->fail(__('Duplicate review detected. It looks like you already said that!', 'site-reviews'));
+        if (glsr()->filterBool('validate/duplicate', $result, $this->request)) {
+            $this->pass();
+            return;
         }
+        $this->fail(__('Duplicate review detected. It looks like you already said that!', 'site-reviews'));
     }
 }
