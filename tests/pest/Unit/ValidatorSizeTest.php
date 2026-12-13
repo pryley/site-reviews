@@ -1,6 +1,6 @@
 <?php
 
-use GeminiLabs\SiteReviews\Modules\Validator;
+use GeminiLabs\SiteReviews\Modules\ValidationRules;
 
 /*
  * The size rules (min, max, between) measure a number by its value, a list by its count
@@ -9,7 +9,7 @@ use GeminiLabs\SiteReviews\Modules\Validator;
 
 function sizeErrors(string $rule, $value): array
 {
-    return glsr(Validator::class)->validate(['field' => $value], ['field' => $rule]);
+    return glsr(ValidationRules::class)->validate(['field' => $value], ['field' => $rule]);
 }
 
 test('a number is compared with a limit as a decimal', function () {

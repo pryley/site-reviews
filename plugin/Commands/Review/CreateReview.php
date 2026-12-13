@@ -19,6 +19,7 @@ use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Helpers\Url;
 use GeminiLabs\SiteReviews\Modules\Avatar;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewForm;
+use GeminiLabs\SiteReviews\Modules\Validator;
 use GeminiLabs\SiteReviews\Modules\Validators\AkismetValidator;
 use GeminiLabs\SiteReviews\Modules\Validators\BlacklistValidator;
 use GeminiLabs\SiteReviews\Modules\Validators\CustomValidator;
@@ -36,7 +37,6 @@ use GeminiLabs\SiteReviews\Modules\Validators\RecaptchaV3Validator;
 use GeminiLabs\SiteReviews\Modules\Validators\ReviewLimitsValidator;
 use GeminiLabs\SiteReviews\Modules\Validators\SignatureValidator;
 use GeminiLabs\SiteReviews\Modules\Validators\TurnstileValidator;
-use GeminiLabs\SiteReviews\Modules\Validators\ValidateForm;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
 use GeminiLabs\SiteReviews\Shortcodes\SiteReviewsShortcode;
@@ -211,7 +211,7 @@ class CreateReview extends AbstractCommand
         $this->form = new ReviewForm([], $this->request->toArray());
         $this->custom = $this->custom(); // keep only the fields of the form
         $this->review = new Review($this->toArray(), false); // don't init
-        $validator = glsr(ValidateForm::class)->validate($this, [
+        $validator = glsr(Validator::class)->validate($this, [
             LengthValidator::class,
             DefaultValidator::class,
             CustomValidator::class,
@@ -246,7 +246,7 @@ class CreateReview extends AbstractCommand
         ));
         $command->request->merge(compact('excluded'));
         $form = new ReviewForm([], $command->request->toArray());
-        $validator = glsr(ValidateForm::class)->validate($command, [ // order is intentional
+        $validator = glsr(Validator::class)->validate($command, [ // order is intentional
             LengthValidator::class,
             DefaultValidator::class,
             DuplicateValidator::class,
