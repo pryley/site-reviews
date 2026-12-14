@@ -255,14 +255,6 @@ class Helper
     }
 
     /**
-     * @param mixed $value
-     */
-    public static function isNotEmpty($value): bool
-    {
-        return !static::isEmpty($value);
-    }
-
-    /**
      * @param int|string $version1
      * @param int|string $version2
      */

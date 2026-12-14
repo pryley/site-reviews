@@ -223,7 +223,7 @@ abstract class AbstractDefaults implements DefaultsContract
      */
     protected function filter(array $values = []): array
     {
-        return $this->merge(array_filter($values, Helper::class.'::isNotEmpty'));
+        return $this->merge(array_filter($values, fn ($value) => !Helper::isEmpty($value)));
     }
 
     /**
