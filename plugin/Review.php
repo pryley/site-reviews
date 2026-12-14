@@ -389,7 +389,7 @@ class Review extends Arguments
     {
         $meta = glsr(PostMeta::class)->all($this->ID);
         $meta = array_map(fn ($item) => array_shift($item), array_filter($meta));
-        $meta = array_filter($meta, '\GeminiLabs\SiteReviews\Helper::isNotEmpty');
+        $meta = array_filter($meta, fn ($value) => !Helper::isEmpty($value));
         return array_map('maybe_unserialize', $meta);
     }
 
