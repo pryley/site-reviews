@@ -64,13 +64,6 @@ test('ends with', function () {
     expect(Str::endsWith('ABCDEFG', []))->toBeFalse();
 });
 
-test('fallback', function () {
-    expect(Str::fallback('1', '2'))->toEqual('1');
-    expect(Str::fallback('', '2'))->toEqual('2');
-    expect(Str::fallback(1, '2'))->toEqual('1');
-    expect(Str::fallback([], '2'))->toEqual('2');
-});
-
 test('hash', function () {
     require_once ABSPATH.WPINC.'/pluggable.php';
     $hash = wp_hash('123', 'nonce');
@@ -157,25 +150,6 @@ test('title case', function () {
     expect(Str::titleCase('hello_world'))->toEqual('Hello World');
     expect(Str::titleCase('hello-world'))->toEqual('Hello World');
     expect(Str::titleCase('hello world'))->toEqual('Hello World');
-});
-
-test('uuidv7', function () {
-    // 32 hex chars, version nibble 7, RFC variant — and time-ordered, which is the
-    // point of v7: an id generated later sorts later.
-    $first = Str::uuidv7();
-    $second = Str::uuidv7();
-
-    expect($first)->toMatch('/^[0-9a-f]{12}7[0-9a-f]{3}[89ab][0-9a-f]{15}$/');
-    // only the 12-char timestamp prefix is ordered; the rest is random
-    expect(strcmp(substr($first, 0, 12), substr($second, 0, 12)))->toBeLessThan(1);
-    expect($first)->not->toBe($second);
-});
-
-test('truncate', function () {
-    expect(Str::truncate('abc', 1))->toEqual('a');
-    expect(Str::truncate('abc', 2))->toEqual('ab');
-    expect(Str::truncate('abc', 3))->toEqual('abc');
-    expect(Str::truncate('abc', 4))->toEqual('abc');
 });
 
 test('wp case', function () {

@@ -5280,7 +5280,7 @@ msgstr ""
 msgid "The review could not be submitted because this browser is too old. Please try again with a modern browser."
 msgstr ""
 
-#: plugin/Helpers/Str.php:104
+#: plugin/Helpers/Str.php:94
 msgid "and"
 msgstr ""
 
