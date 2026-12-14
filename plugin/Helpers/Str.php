@@ -14,7 +14,7 @@ class Str
 
     public static function contains(string $haystack, array $needles): bool
     {
-        $needles = array_filter($needles, Helper::class.'::isNotEmpty');
+        $needles = array_filter($needles, fn ($value) => !Helper::isEmpty($value));
         foreach ($needles as $needle) {
             if ('' !== $needle && str_contains($haystack, $needle)) {
                 return true;
@@ -57,7 +57,7 @@ class Str
 
     public static function endsWith(string $haystack, array $needles): bool
     {
-        $needles = array_filter($needles, Helper::class.'::isNotEmpty');
+        $needles = array_filter($needles, fn ($value) => !Helper::isEmpty($value));
         foreach ($needles as $needle) {
             if ('' !== (string) $needle && str_ends_with((string) $haystack, (string) $needle)) {
                 return true;
@@ -176,7 +176,7 @@ class Str
 
     public static function startsWith(string $haystack, array $needles): bool
     {
-        $needles = array_filter($needles, '\GeminiLabs\SiteReviews\Helper::isNotEmpty');
+        $needles = array_filter($needles, fn ($value) => !Helper::isEmpty($value));
         foreach ($needles as $needle) {
             if ('' !== (string) $needle && str_starts_with((string) $haystack, (string) $needle)) {
                 return true;

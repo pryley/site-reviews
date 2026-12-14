@@ -39,15 +39,13 @@ class Arr
 
     /**
      * @param mixed $value
-     * @param mixed $callback
      */
-    public static function convertFromString($value, $callback = null): array
+    public static function convertFromString($value): array
     {
         if (is_scalar($value)) {
             $value = array_map('trim', explode(',', Cast::toString($value)));
         }
-        $callback = Helper::ifEmpty(Cast::toString($callback), Helper::class.'::isNotEmpty');
-        return static::reindex(array_filter((array) $value, $callback));
+        return static::reindex(array_filter((array) $value, fn ($value) => !Helper::isEmpty($value)));
     }
 
     public static function flatten(array $array, bool $flattenValue = false, string $prefix = ''): array
