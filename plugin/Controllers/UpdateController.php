@@ -3,6 +3,7 @@
 namespace GeminiLabs\SiteReviews\Controllers;
 
 use GeminiLabs\SiteReviews\Addons\UpdateNotice;
+use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Licensing\LicenseServer;
 use GeminiLabs\SiteReviews\Modules\UpdateLock;
@@ -190,7 +191,7 @@ class UpdateController extends AbstractController
             $update->plugin = $plugin;
             $update->new_version = $update->version;
             unset($updates->no_update[$plugin], $updates->response[$plugin]);
-            if (version_compare($update->version, $currentVersion, '>')) {
+            if (Helper::isVersion($update->version, '>', $currentVersion)) {
                 $updates->response[$plugin] = $update;
             } else {
                 $updates->no_update[$plugin] = $update;

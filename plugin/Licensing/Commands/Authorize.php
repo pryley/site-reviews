@@ -2,6 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Licensing\Commands;
 
+use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Licensing\Check;
 use GeminiLabs\SiteReviews\Licensing\LicenseRow;
 use GeminiLabs\SiteReviews\Licensing\LicenseServer;
@@ -161,12 +162,12 @@ class Authorize extends AbstractCommand
 
     protected function checkVersions(array $version): bool
     {
-        if ('' !== $version['requires'] && version_compare(get_bloginfo('version'), $version['requires'], '<')) {
+        if ('' !== $version['requires'] && Helper::isVersion(get_bloginfo('version'), '<', $version['requires'])) {
             return $this->refuse('wordpress_version',
                 sprintf(_x('Site Reviews Premium requires WordPress %s or later.', 'admin-text', 'site-reviews'), $version['requires'])
             );
         }
-        if ('' !== $version['requires_php'] && version_compare(\PHP_VERSION, $version['requires_php'], '<')) {
+        if ('' !== $version['requires_php'] && Helper::isVersion(\PHP_VERSION, '<', $version['requires_php'])) {
             return $this->refuse('php_version',
                 sprintf(_x('Site Reviews Premium requires PHP %s or later.', 'admin-text', 'site-reviews'), $version['requires_php'])
             );

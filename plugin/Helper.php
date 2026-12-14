@@ -37,17 +37,6 @@ class Helper
     }
 
     /**
-     * @param int|string $version1
-     * @param int|string $version2
-     */
-    public static function compareVersions($version1, $version2, string $operator = '='): bool
-    {
-        $version1 = implode('.', array_pad(explode('.', $version1), 3, 0));
-        $version2 = implode('.', array_pad(explode('.', $version2), 3, 0));
-        return (bool) version_compare($version1, $version2, $operator ?: '=');
-    }
-
-    /**
      * @return mixed
      */
     public static function filterInput(string $key, array $request = [])
@@ -244,42 +233,6 @@ class Helper
         return !is_numeric($value) && !is_bool($value) && empty($value);
     }
 
-    /**
-     * @param int|string $value
-     * @param int|string $compareWithValue
-     */
-    public static function isGreaterThan($value, $compareWithValue): bool
-    {
-        return static::compareVersions($value, $compareWithValue, '>');
-    }
-
-    /**
-     * @param int|string $value
-     * @param int|string $compareWithValue
-     */
-    public static function isGreaterThanOrEqual($value, $compareWithValue): bool
-    {
-        return static::compareVersions($value, $compareWithValue, '>=');
-    }
-
-    /**
-     * @param int|string $value
-     * @param int|string $compareWithValue
-     */
-    public static function isLessThan($value, $compareWithValue): bool
-    {
-        return static::compareVersions($value, $compareWithValue, '<');
-    }
-
-    /**
-     * @param int|string $value
-     * @param int|string $compareWithValue
-     */
-    public static function isLessThanOrEqual($value, $compareWithValue): bool
-    {
-        return static::compareVersions($value, $compareWithValue, '<=');
-    }
-
     public static function isLocalIpAddress(string $ipAddress): bool
     {
         if (false !== filter_var($ipAddress, \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV4 | \FILTER_FLAG_IPV6)) {
@@ -307,6 +260,21 @@ class Helper
     public static function isNotEmpty($value): bool
     {
         return !static::isEmpty($value);
+    }
+
+    /**
+     * @param int|string $version1
+     * @param int|string $version2
+     */
+    public static function isVersion($version1, string $operator, $version2): bool
+    {
+        $versions = [];
+        foreach ([$version1, $version2] as $version) {
+            // split before a suffix such as -beta1
+            [$numbers, $suffix] = array_pad(preg_split('/(?=[-+])/', (string) $version, 2), 2, '');
+            $versions[] = implode('.', array_pad(explode('.', $numbers), 3, 0)).$suffix;
+        }
+        return (bool) version_compare($versions[0], $versions[1], $operator);
     }
 
     /**

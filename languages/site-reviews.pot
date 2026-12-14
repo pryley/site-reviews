@@ -4445,20 +4445,20 @@ msgctxt "admin-text"
 msgid "Approved on:"
 msgstr ""
 
-#: plugin/Controllers/UpdateController.php:45
+#: plugin/Controllers/UpdateController.php:46
 msgctxt "admin-text"
 msgid "The following Site Reviews addons did not update because their license does not allow it:"
 msgstr ""
 
 #. translators: %s: plugin name
-#: plugin/Controllers/UpdateController.php:215
+#: plugin/Controllers/UpdateController.php:216
 #, php-format
 msgctxt "admin-text"
 msgid "Updates are turned off for %s because its folder is a git repository."
 msgstr ""
 
 #. translators: %s: plugin name
-#: plugin/Controllers/UpdateController.php:243
+#: plugin/Controllers/UpdateController.php:244
 #, php-format
 msgctxt "admin-text"
 msgid "%s was not updated because its folder is a git repository."
@@ -5285,7 +5285,7 @@ msgid "and"
 msgstr ""
 
 #. translators: %1$s: plugin name, %2$s: plugin version
-#: plugin/Integrations/AbstractHooks.php:38
+#: plugin/Integrations/AbstractHooks.php:39
 #: plugin/Integrations/MultilingualPress/Hooks.php:82
 #, php-format
 msgctxt "admin-text"
@@ -6203,44 +6203,44 @@ msgctxt "admin-text"
 msgid "Contact support"
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:92
+#: plugin/Licensing/Commands/Authorize.php:93
 msgctxt "admin-text"
 msgid "You are not allowed to install plugins on this site."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:98
+#: plugin/Licensing/Commands/Authorize.php:99
 #: plugin/Licensing/Commands/Install.php:40
 msgctxt "admin-text"
 msgid "Plugin installation is disabled on this site."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:103
+#: plugin/Licensing/Commands/Authorize.php:104
 msgctxt "admin-text"
 msgid "Please verify your license key first."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:120
+#: plugin/Licensing/Commands/Authorize.php:121
 msgctxt "admin-text"
 msgid "This site's addresses are on different hosts, so the store cannot send you back to it."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:135
+#: plugin/Licensing/Commands/Authorize.php:136
 msgctxt "admin-text"
 msgid "The license server did not name a page to install from. Please install Site Reviews Premium manually."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:155
+#: plugin/Licensing/Commands/Authorize.php:156
 msgctxt "admin-text"
 msgid "Site Reviews Premium cannot be installed from here because WordPress needs FTP credentials to write files on this site."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:166
+#: plugin/Licensing/Commands/Authorize.php:167
 #, php-format
 msgctxt "admin-text"
 msgid "Site Reviews Premium requires WordPress %s or later."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:171
+#: plugin/Licensing/Commands/Authorize.php:172
 #, php-format
 msgctxt "admin-text"
 msgid "Site Reviews Premium requires PHP %s or later."

@@ -314,7 +314,7 @@ class MenuController extends AbstractController
         }
         $stops = [];
         foreach ($versions as $version) {
-            $stopped = array_filter($requirements, fn ($addon) => version_compare($version, $addon['requires'], '<'));
+            $stopped = array_filter($requirements, fn ($addon) => Helper::isVersion($version, '<', $addon['requires']));
             if (!empty($stopped)) {
                 $stops[$version] = array_map(fn ($addon) => $addon['name'], $stopped);
             }

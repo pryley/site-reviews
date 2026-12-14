@@ -325,7 +325,7 @@ class Database
     {
         $dbVersion = Cast::toString(get_option(glsr()->prefix.'db_version'));
         // the version should never be higher than Application::DB_VERSION
-        if (version_compare($dbVersion, Application::DB_VERSION, '>')) {
+        if (Helper::isVersion($dbVersion, '>', Application::DB_VERSION)) {
             update_option(glsr()->prefix.'db_version', '1.0'); // triggers the plugin migration
             $dbVersion = '1.0';
         }

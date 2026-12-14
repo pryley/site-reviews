@@ -2,6 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Integrations\Divi;
 
+use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Integrations\AbstractHooks;
 
 class Hooks extends AbstractHooks
@@ -46,7 +47,7 @@ class Hooks extends AbstractHooks
         $supportedVersion = str_starts_with($version, '5.0.0-')
             ? '5.0.0-public-alpha.22'
             : '5.0.0';
-        return version_compare($version, $supportedVersion, '>=');
+        return Helper::isVersion($version, '>=', $supportedVersion);
     }
 
     protected function isWooEnabled(): bool
