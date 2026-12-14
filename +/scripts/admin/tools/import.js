@@ -7,9 +7,7 @@ import ProgressBar from '@/admin/tools/progress-bar.js';
 import Request from '@/public/modules/request/request.js';
 
 /**
- * An import (data-ajax-import, from the source in the button's data-args): stage 1 uploads and
- * counts, stage 2 imports the reviews a page at a time, stage 3 their attachments, stage 4 cleans
- * up and reports.
+ * An import tool (data-ajax-import) and its four stages.
  */
 export default class Import {
     static init (root = document) {
@@ -41,7 +39,7 @@ export default class Import {
     async import (perPage = 50) {
         const stage1 = await this.send({ stage: 1 });
         if (!stage1.success) {
-            // No status, or a 5xx without a WP_Error code: the server refused the upload or the connection dropped.
+            // check if the server refused the upload or the connection dropped
             if (0 === stage1.status || (500 <= stage1.status && !stage1.data?.code)) {
                 return { message: config.text.importError };
             }
@@ -80,7 +78,7 @@ export default class Import {
                 Notice.render(data.notices)
                 document.querySelector('#glsr-notices .glsr-import-rows')?.addEventListener('click', this.download.bind(this))
             } else if (data?.message) {
-                Notice.error(data.message) // a refusal or a failure answers with a WP_Error body
+                Notice.error(data.message) // the message of a WP_Error
             }
             this.form.reset()
             state.loaded()
@@ -99,7 +97,7 @@ export default class Import {
             const page = index + 1;
             const response = await this.send({ page, per_page: perPage, stage, total });
             if (this.controller?.signal.aborted) {
-                return response; // the bar says it is cancelling
+                return response; // keep the bar's cancelling text
             }
             processed += (response.data?.imported ?? 0) + (response.data?.skipped ?? 0);
             this.progressbar.percent(Math.round((++current / pages) * 100), stage - 1)
@@ -128,13 +126,13 @@ export default class Import {
     async send (values) {
         const body = formBody(this.form, this.args);
         if (1 !== values.stage) {
-            body.delete('import-files') // the file goes with stage 1 only
+            body.delete('import-files') // only send the file with stage 1
         }
         Object.entries(values).forEach(([key, value]) => {
             if (Array.isArray(value)) {
                 body.delete(key)
                 value.forEach(item => body.append(`${key}[]`, item))
-            } else if (value === Object(value)) { // the warnings of stage 1 are keyed
+            } else if (value === Object(value)) { // a keyed object such as the warnings of stage 1
                 Object.entries(value).forEach(([subkey, item]) => body.set(`${key}[${subkey}]`, item))
             } else {
                 body.set(key, value)

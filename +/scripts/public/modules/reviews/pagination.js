@@ -98,8 +98,7 @@ class Pagination {
         button.loaded()
         const page = Number(button.el.dataset.page) + 1;
         button.el.dataset.page = page;
-        // The dataset page is the NEXT page to fetch, so the button
-        // has work left while that page still exists.
+        // the dataset page is the next page to fetch
         if (response.max_num_pages < page) {
             this.paginationEl.innerHTML = '';
         }
@@ -183,7 +182,7 @@ class Pagination {
         const elapsed = Math.min(1, (window.performance.now() - context.startTime) / scroll.time);
         const easedValue = 0.5 * (1 - Math.cos(Math.PI * elapsed));
         const currentY = context.startY + (context.endY - context.startY) * easedValue;
-        window.scroll(0, context.offset + currentY) // set the starting scoll position
+        window.scroll(0, context.offset + currentY) // set the starting scroll position
         if (currentY !== context.endY) {
             window.requestAnimationFrame(this._scrollStep.bind(this, context))
         }
@@ -199,7 +198,7 @@ class Pagination {
         })
         const clientBounds = this.reviewsEl.getBoundingClientRect();
         const offsetTop = clientBounds.top - offset;
-        if (offsetTop > 0) return; // if top is in view, don't scroll
+        if (offsetTop > 0) return; // don't scroll if the top is in view
         this._scrollStep({
             endY: offsetTop,
             offset: window.pageYOffset,

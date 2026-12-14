@@ -1,6 +1,6 @@
 /**
  * A copy of a <template>'s first element with the {{ data.key }} placeholders of its attributes and
- * text filled from `data`, as wp.template filled them.
+ * text filled from `data`.
  */
 export default (template, data) => {
     const fill = (text) => text.replace(/\{\{\s*data\.(\w+)\s*\}\}/g, (match, key) => key in data ? String(data[key]) : '');

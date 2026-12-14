@@ -13,7 +13,7 @@ const scrollIntoView = (href) => {
   return false;
 };
 
-// Singleton flag to prevent multiple GLSR event listeners
+// prevent multiple GLSR event listeners
 let isListenerRegistered = false;
 
 store('site-reviews/surecart-product-rating', {

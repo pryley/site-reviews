@@ -60,7 +60,7 @@ export async function build(configs) {
     const errors = [];
     const start = performance.now();
 
-    // Copy static files
+    // copy static files
     for (const task of copyTasks) {
         try {
             mkdirSync(task.dest, { recursive: true });
@@ -78,7 +78,7 @@ export async function build(configs) {
         }
     }
 
-    // Build Rollup bundles
+    // build Rollup bundles
     const tasks = rollupConfigs.map((config) => limit(async () => {
         const budget = config.plugins?.find((plugin) => 'site-reviews-budget' === plugin.name)?.budget || 0;
         const input = typeof config.input === 'string'

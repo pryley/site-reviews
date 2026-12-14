@@ -1,5 +1,5 @@
 /**
- * The footer notice: the page content makes room for it.
+ * The footer notice of a plugin screen.
  */
 export default class FooterNotice {
     static init (root = document) {

@@ -2,8 +2,7 @@ import { debounce } from '@/public/core/index.js';
 import Request from '@/public/modules/request/request.js';
 
 /**
- * The Filters checkboxes of the Screen Options panel: each shows or hides its dropdown, and the
- * choice is saved as the user's preference through WordPress's users route.
+ * The Filters checkboxes of the Screen Options panel.
  */
 export default class Filters {
     static init (root = document) {

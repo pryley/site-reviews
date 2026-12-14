@@ -1,4 +1,4 @@
-/* The tooltips and popovers of Modules\Html\Tooltip, in the look of WordPress's .components-tooltip */
+/* The tooltips and popovers of Modules\Html\Tooltip in the look of WordPress's .components-tooltip */
 
 .glsr-tooltip[popover] {
   background: #000;
@@ -25,7 +25,7 @@
   display: block;
 }
 
-/* a tooltip that holds HTML is spaced as a popover is */
+/* space a tooltip that holds HTML as a popover */
 .glsr-tooltip[popover]:has(*),
 .glsr-tooltip[popover="auto"] {
   line-height: 1.5;

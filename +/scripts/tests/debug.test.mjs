@@ -20,7 +20,7 @@ test('at most fifty reports are kept while the debug script loads', async () => 
 });
 
 test('a module reports to the debug script through the bootstrap', async () => {
-    // the report state is shared: the module's copy of core and the bootstrap's are one
+    // the module's copy of core and the bootstrap's share the report state
     const { infos, window } = loadPage({ debug: true });
     window.fetch = async () => ({ headers: { get: () => 'application/json' }, json: async () => ({}), ok: true, status: 200 });
     await window.GLSR.Request.send({ path: 'render/reviews' })

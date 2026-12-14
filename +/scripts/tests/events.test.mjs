@@ -28,7 +28,7 @@ const PAGE = `
 // jsdom has no layout: the validation takes offsetParent as "the field is visible"
 const VISIBLE = 'Object.defineProperty(HTMLElement.prototype, "offsetParent", { get () { return this.parentNode } });';
 
-// jsdom's showModal() is missing; this one opens the dialog and counts the calls.
+// jsdom's showModal() is missing so this one opens the dialog and counts the calls
 const SHOW_MODAL = 'window.shown = 0; HTMLDialogElement.prototype.showModal = function () { window.shown++; this.setAttribute("open", "") };';
 
 const CURRENT = [
@@ -60,7 +60,7 @@ const OLD = [
     'site-reviews/pagination/popstate',
 ];
 
-// What the pagination and the modal call, and jsdom does not have.
+// what the pagination and the modal call and jsdom does not have
 const BROWSER = 'window.requestAnimationFrame = (fn) => setTimeout(fn, 0); window.scroll = () => {}; window.ResizeObserver = class { disconnect () {} observe () {} unobserve () {} };';
 
 // the page before the bootstrap has scanned it
@@ -102,7 +102,7 @@ test('the page is set up once, and each event says what was set up', async () =>
         'site-reviews/form/initialized',
         'site-reviews/initialized',
     ])
-    // the reviews module sets each root up as its own: the list and the summary are two roots
+    // the list and the summary are two roots
     const [, list, summary, form, plugin] = fired.map(([, payload]) => payload);
     assert.equal(list.root, window.document.getElementById('reviews'))
     assert.equal(summary.root, window.document.getElementById('summary'))
@@ -138,7 +138,7 @@ test('GLSR_init(el) sets up what is inside el, and only that', async () => {
     assert.deepEqual(names(fired), ['site-reviews/form/initialized', 'site-reviews/initialized'])
     assert.equal(fired[1][1].root, form)
     assert.equal(GLSR.Form.instances.length, 1)
-    assert.equal(GLSR.Review.instances.length, 1) // the list; the summary root holds no review
+    assert.equal(GLSR.Review.instances.length, 1) // only the list holds a review
     assert.equal(form.classList.contains('glsr-'), true) // the direction, which jsdom does not compute
 });
 
@@ -185,7 +185,7 @@ test('a page change fires review/paginated and then review/initialized for that 
     assert.equal(fired[1][1].root, review.el)
     // the new reviews are set up before either event fires
     assert.equal(document.querySelectorAll('#review-2 .glsr-read-more a').length, 1)
-    // the browser's back button no longer has an event of Site Reviews
+    // the browser's back button doesn't fire an event of Site Reviews
     window.dispatchEvent(new window.PopStateEvent('popstate', { state: null }))
     assert.deepEqual(names(fired).length, 2)
 });
@@ -249,7 +249,7 @@ test('without compat mode no old name fires, and a block name sets nothing up', 
     window.GLSR_init('block:site-reviews/form', window.document.getElementById('form'), {})
     await submit(window, { reviews: REVIEWS(), success: true, summary: '<div class="glsr-summary-wrap">5 stars</div>' })
     window.GLSR.Modal.open('glsr-modal-probe', {})
-    // only the listener itself hears the name that GLSR_init triggered
+    // only the listener hears the name that GLSR_init triggered
     assert.deepEqual(names(fired), ['block:site-reviews/form'])
 });
 
@@ -333,7 +333,7 @@ test('with compat mode a block name sets nothing up, and GLSR_init(el) fires no 
     window.GLSR_init('block:site-reviews/form', form, { hide: [] })
     await settle(10)
     assert.equal(GLSR.Form?.instances.length ?? 0, 0)
-    // only the listener itself hears the name that GLSR_init triggered
+    // only the listener hears the name that GLSR_init triggered
     assert.deepEqual(names(fired), ['block:site-reviews/form'])
 
     fired.length = 0;

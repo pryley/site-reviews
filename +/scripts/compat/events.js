@@ -1,14 +1,14 @@
 /** global: GLSR */
 
 /**
- * The event names of Site Reviews before 9.0.0: each kept name is triggered beside its replacement,
+ * The event names of Site Reviews before 9.0.0: each kept name is triggered beside its replacement
  * and a script that triggers a removed name is reported.
  */
 
 import { whenAttached } from '@/public/core/index.js';
 import deprecated from '@/compat/deprecated.js';
 
-// A name that 9.0.0 removed => what to call instead.
+// a name that 9.0.0 removed => what to call instead
 const REMOVED = {
     'block:site-reviews/form': 'GLSR_init(root)',
     'block:site-reviews/review': 'GLSR_init(root)',
@@ -22,9 +22,9 @@ const element = (el) => 1 === el?.nodeType ? el : document;
 export default ({ listen, report }) => {
     const { Event } = window.GLSR;
 
-    let isRelaying = false; // an old name relayed from here must not run its command
-    let running = null; // the command that is running: its own relay is skipped
-    let paginated = null; // the list whose page changed, until it is set up again
+    let isRelaying = false; // if an old name is being relayed from here
+    let running = null; // the command that is running
+    let paginated = null; // the list whose page changed
 
     const relay = (name, ...args) => {
         if (name === running) return;
@@ -37,7 +37,7 @@ export default ({ listen, report }) => {
         }
     }
 
-    // a command that waits for its module keeps its name as running until the module has run it
+    // keep a command as running until its module has run it
     const command = (name, replacement, fn) => listen(name, (...args) => {
         if (isRelaying) return;
         deprecated(`Triggering ${name}`, replacement)
@@ -56,7 +56,7 @@ export default ({ listen, report }) => {
         }
     })
 
-    // the module may not be on the page yet: the command waits for it
+    // wait for the reviews module to load
     const review = (fn) => window.GLSR.load('reviews').then(() => fn(window.GLSR.Review))
 
     listen('site-reviews/initialized', ({ root }) => {
@@ -79,7 +79,7 @@ export default ({ listen, report }) => {
     })
     listen('site-reviews/form/submitted', ({ form, response }) => relay('site-reviews/form/handle', response, form.el))
     listen('site-reviews/modal/closed', ({ event, modal }) => relay('site-reviews/modal/close', modal, event))
-    // site-reviews/modal/open fires before the dialog is shown, site-reviews/modal/opened after.
+    // relay site-reviews/modal/open before the dialog is shown
     whenAttached('modal').then(({ hooks }) => {
         hooks.beforeOpen = (modal, event) => relay('site-reviews/modal/open', modal, event);
     })

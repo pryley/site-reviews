@@ -63,7 +63,7 @@ test('each feature has one instance for each of its elements', async () => {
     assert.equal(GLSR.Form.instances[0].el, document.querySelector('form'))
     assert.equal(GLSR.Form.find(document.querySelector('form')), GLSR.Form.instances[0])
     assert.equal(GLSR.Review.find(document.getElementById('summary')), null)
-    // a copy: the list cannot be changed from outside
+    // a copy so the list cannot be changed from outside
     assert.equal(Object.isFrozen(GLSR.Form.instances), true)
     assert.notEqual(GLSR.Form.instances, GLSR.Form.instances)
 });
@@ -145,7 +145,7 @@ test('with compat mode, a script can still start an init by triggering one of th
     container.innerHTML = '<p class="glsr-hidden-text" data-show-more="Show more" data-trigger="expand">Text</p><form class="glsr-review-form"><button type="submit">Submit</button></form>';
     document.body.appendChild(container)
     GLSR.Event.trigger('site-reviews/excerpts/init', container)
-    await settle() // the command waits for the module, which is on the page
+    await settle() // the command waits for the module
     assert.equal(container.querySelectorAll('.glsr-read-more a').length, 1)
     GLSR.Event.trigger('site-reviews/forms/init')
     await settle()
@@ -161,7 +161,7 @@ test('site-reviews/init sets up everything and ends with site-reviews/loaded', a
     const { document, GLSR } = window;
     let loaded = 0;
     GLSR.Event.on('site-reviews/loaded', () => loaded++)
-    GLSR.Event.trigger('site-reviews/init') // before GLSR_init or DOMContentLoaded: nothing listens yet
+    GLSR.Event.trigger('site-reviews/init') // nothing listens before GLSR_init or DOMContentLoaded
     assert.equal('Form' in GLSR, false)
     await ready
     assert.equal(GLSR.Form.instances.length, 1)

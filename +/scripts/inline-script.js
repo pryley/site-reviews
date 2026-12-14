@@ -6,7 +6,7 @@
 
 const isObject = (value) => value && 'object' === typeof value && !Array.isArray(value);
 
-// The block editor prints both inline scripts on one page; the first config may already be frozen.
+// merge the configs of both inline scripts in the block editor
 const merge = (first, second) => {
     if (!first) {
         return second;
@@ -20,7 +20,7 @@ const merge = (first, second) => {
     return merged;
 }
 
-// GLSR.Event.on() queues until the script runs, which replays the queue.
+// queue GLSR.Event.on() until the script runs
 const queue = (q) => ({ on: (...args) => { q.push(args) }, q });
 
 ((version, config, deprecated) => {

@@ -19,7 +19,7 @@ const { DIALOG, inlineScript, publicConfig, read } = harness;
 
 const ASSETS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../assets/scripts');
 
-// What the scripts reach as bare globals; each is the jsdom window's for the page being tested.
+// the jsdom window's globals that the scripts reach
 const GLOBALS = [
     'CSSStyleSheet', 'CustomEvent', 'DOMParser', 'Element', 'Event', 'FormData', 'HTMLDialogElement', 'HTMLElement',
     'HTMLFormElement', 'IntersectionObserver', 'KeyboardEvent', 'MouseEvent', 'MutationObserver', 'Node', 'NodeList', 'PopStateEvent', 'ResizeObserver',
@@ -35,7 +35,7 @@ const define = (name, get, set) => Object.defineProperty(globalThis, name, { con
 
 const install = (window) => {
     GLOBALS.forEach(name => define(name, () => window[name], (value) => { window[name] = value; }))
-    // the scripts call fetch and console bare, and a test replaces them on the window
+    // a test replaces fetch and console on the window
     define('fetch', () => window.fetch, (value) => { window.fetch = value; })
     define('GLSR', () => window.GLSR, (value) => { window.GLSR = value; })
     define('GLSR_init', () => window.GLSR_init, (value) => { window.GLSR_init = value; })
@@ -75,7 +75,7 @@ export const loadPage = ({ added, before = '', compat, config = {}, debug = fals
     const { window } = dom;
     install(window)
     const lines = capture();
-    // the first site-reviews/initialized for the page: the bootstrap has scanned it and loaded what it names
+    // the first site-reviews/initialized for the page
     const ready = new Promise(resolve => {
         window.GLSR = { Event: { q: [['site-reviews/initialized', ({ root }) => root === window.document && resolve()]], on (...args) { this.q.push(args) } } };
     });
@@ -91,7 +91,7 @@ export const loadPage = ({ added, before = '', compat, config = {}, debug = fals
     return { ...lines, read, ready, window };
 };
 
-// Run a built script, or a snippet, on the page as a classic script tag would.
+// run a built script or a snippet as a classic script tag would
 export const evaluate = (code) => script(code, 'snippet.js');
 
 export { publicConfig };

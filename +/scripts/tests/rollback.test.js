@@ -2,10 +2,10 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { loadAdmin } = require('./harness.js');
 
-// Values that cross the jsdom realm are compared as JSON.
+// compare values that cross the jsdom realm as JSON
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
-// The markup of views/pages/tools/general/rollback-plugin.php that the module reads.
+// the markup of views/pages/tools/general/rollback-plugin.php that the module reads
 const HTML = `
 <div id="wpwrap">
     <hr class="wp-header-end">
@@ -38,7 +38,7 @@ const HTML = `
     </div>
 </div>`;
 
-// the Tools page's body class, and a fetch that keeps each request and answers from `responses`
+// the Tools page's body class and a fetch that keeps each request and answers from `responses`
 const BEFORE = `
 document.body.className = 'site-review_page_glsr-tools';
 window.sent = [];
@@ -54,7 +54,7 @@ const page = (version = '8.4.0') => {
     const { document } = window;
     const dialog = document.querySelector('#rollback-dialog');
     const form = document.querySelector('#rollback-plugin');
-    form.version = form.elements.namedItem('version'); // browsers give a form its fields as properties, jsdom does not
+    form.version = form.elements.namedItem('version'); // jsdom does not give a form its fields as properties
     form.version.value = version;
     return {
         cancel: dialog.querySelector('[data-cancel]'),
@@ -142,7 +142,7 @@ test('the confirm button closes the popup, stores the version through the route 
     assert.equal(submitButton.disabled, true)
     assert.equal(submitButton.getAttribute('aria-busy'), 'true')
     assert.equal(submitButton.textContent, 'Rolling back to v7.9.0, please wait...')
-    // The disabled button cannot hold the focus.
+    // the disabled button cannot hold the focus
     assert.equal(document.activeElement, form.version)
     await settle()
     assert.equal(window.sent.length, 2)
@@ -151,7 +151,7 @@ test('the confirm button closes the popup, stores the version through the route 
     assert.deepEqual(JSON.parse(window.sent[0].options.body), { version: '7.9.0' })
     assert.equal(window.sent[1].url, 'https://example.org/wp-admin/admin-ajax.php')
     assert.deepEqual(plain(Object.fromEntries(window.sent[1].options.body)), update)
-    assert.equal(submitButton.disabled, false) // the update failed, so the button is back
+    assert.equal(submitButton.disabled, false) // the button is back because the update failed
     assert.match(document.querySelector('#glsr-notices')?.textContent || '', /Rollback failed: Update failed\./)
 });
 
@@ -176,7 +176,7 @@ test('the popup lists the plugins that the version stops', () => {
     assert.equal(premium.classList.contains('hidden'), false)
     cancel.click()
 
-    // The list of the earlier version does not stay.
+    // the list of the earlier version does not stay
     form.version.value = '8.4.0';
     submit()
     assert.equal(warning.classList.contains('hidden'), true)
@@ -203,7 +203,7 @@ test('the Tab key moves the focus between the buttons of the popup', () => {
     key('Tab', confirm, true)
     assert.equal(document.activeElement, cancel)
 
-    // A click on the text of the popup leaves the focus on the body.
+    // a click on the text of the popup leaves the focus on the body
     cancel.blur()
     key('Tab', document.body)
     assert.equal(document.activeElement, cancel)

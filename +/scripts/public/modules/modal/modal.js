@@ -2,12 +2,8 @@ import { config, dom } from '@/public/core/index.js';
 import css from '../../../../styles/public/modal-shadow.css'
 
 /**
- * A native <dialog> in a shadow root owns the modal chrome (frame, backdrop,
- * close button) so theme CSS cannot restyle it; deliberate styling goes
- * through the --glsr-modal-* custom properties and the dialog/close parts.
- * The header/body/footer regions are light-DOM children of the host, slotted
- * into the dialog, so page and theme CSS reaches everything injected into
- * them (reviews, forms, style-pack button classes).
+ * A native <dialog> in a shadow root that holds the modal's frame, backdrop and close button.
+ * The header, body and footer regions are light-DOM children of the host and slotted into the dialog.
  */
 
 const FOCUSABLE_ELEMENTS = [
@@ -36,8 +32,7 @@ const supported = 'undefined' !== typeof HTMLDialogElement
 
 let openCount = 0;
 
-// A third party's throwing callback degrades to a logged error; it must not
-// abort the open or close sequence.
+// log the error that a third party's callback throws
 const guard = (fn) => {
     try {
         fn()
@@ -214,8 +209,7 @@ class Modal {
         this._resizeObserver.observe(dialog)
     }
 
-    // A form with unsaved input blocks the first Esc or backdrop close and
-    // cues the refusal; the second attempt (or the close button) closes.
+    // check if a form with unsaved input blocks the first Esc or backdrop close
     _isDirtyGuarded () {
         if (this._cancelWarned) return false;
         const dirty = Array.from(this.root.querySelectorAll('input, textarea, select')).some(el => {
@@ -259,8 +253,7 @@ class Modal {
         const host = this.root;
         const dialog = this._dialog;
         this._reset()
-        // The host outlives the close so the exit transition can run; the
-        // timer covers browsers that close discretely.
+        // the timer removes the host in a browser without the exit transition
         const timer = setTimeout(() => host.remove(), 500);
         dialog.addEventListener('transitionend', () => {
             clearTimeout(timer)
@@ -269,7 +262,7 @@ class Modal {
     }
 
     _onDialogClick (event) {
-        if (event.target !== this._dialog) return; // a backdrop click targets the dialog itself
+        if (event.target !== this._dialog) return; // a backdrop click targets the dialog
         const rect = this._dialog.getBoundingClientRect();
         const inDialog = rect.top <= event.clientY && event.clientY <= rect.bottom
             && rect.left <= event.clientX && event.clientX <= rect.right;
@@ -278,9 +271,7 @@ class Modal {
         }
     }
 
-    // Once the glide lands, the pin comes off so the height is intrinsic
-    // again; px to fit-content resolves to the same used value, so nothing
-    // moves. A retargeted transition ends with transitioncancel, not here.
+    // remove the pinned height when the height transition ends
     _onTransitionEnd (event) {
         if ('height' === event.propertyName && event.target === this._dialog) {
             this._dialog.style.height = '';
@@ -300,7 +291,7 @@ class Modal {
         guard(() => this.config.onOpen(this, event)) // triggered before the modal is visible
         guard(() => hooks.beforeOpen?.(this, event))
         this._dialog.showModal()
-        // In the same task as showModal(): what a listener adds is there before the first paint.
+        // trigger in the same task as showModal() (before the first paint)
         guard(() => GLSR.Event.trigger('site-reviews/modal/opened', { event, modal: this }))
         if (this.config.focus) {
             this._setFocusToFirstNode()
@@ -310,7 +301,7 @@ class Modal {
     _region (name, html, attributes = null) {
         if (!this._regions || !this._regions[name]) return null;
         const el = this._regions[name];
-        if (undefined === html || null === html) return el; // getter: no arguments leaves the region untouched
+        if (undefined === html || null === html) return el; // get the region when no html is given
         el.textContent = '';
         if (html instanceof Node) {
             el.appendChild(dom('div', attributes || {}, html))
@@ -416,7 +407,6 @@ const open = (id, config) => {
 }
 
 // set by the compat script
-// The compat script sets this, to relay the 8.x name for a modal about to open.
 export const hooks = { beforeOpen: null };
 
 export { Modal as Instance }

@@ -1,8 +1,7 @@
 /** global: inlineEditPost, jQuery */
 
 /**
- * Quick edit on the review list: the content and the response come from the row, and Enter works in
- * the response textarea.
+ * Quick edit on the review list.
  */
 export default class QuickEdit {
     static init (root = document) {

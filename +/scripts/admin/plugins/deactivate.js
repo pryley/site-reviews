@@ -1,8 +1,7 @@
 /** global: _glsr_deactivate */
 
 /**
- * The deactivation dialog of the Plugins screen: a <dialog> drawn from the page's <template> for
- * the plugin whose Deactivate link was clicked, asking why, with the feedback posted to
+ * The deactivation dialog of the Plugins screen, which asks why and posts the feedback to
  * plugin/feedback before the browser deactivates.
  */
 import Request from '@/public/modules/request/request.js';
@@ -40,7 +39,7 @@ class Deactivate {
         this.target?.focus()
     }
 
-    // the dialog for one plugin, from the template
+    // the dialog for one plugin
     draw (plugin, href) {
         const dialog = this.template.content.firstElementChild.cloneNode(true);
         const title = dialog.querySelector('h3');
@@ -78,7 +77,7 @@ class Deactivate {
 
     onClick (ev, plugin, href) {
         const { target } = ev;
-        if (target === this.dialog || target.closest('button.close')) { // the backdrop, or the close button
+        if (target === this.dialog || target.closest('button.close')) { // the backdrop or the close button
             this.close()
         } else if (target.closest('.expand-info')) {
             const info = this.dialog.querySelector('#glsr-dp-info');

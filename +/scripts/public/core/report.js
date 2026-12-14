@@ -2,7 +2,7 @@ import config from './config.js';
 
 const LIMIT = 50;
 
-// shared with the other copies of this file on a page: the debug script attaches to one of them
+// shared with the other copies of this file on a page
 const KEY = Symbol.for('site-reviews.report');
 
 window.GLSR = window.GLSR || {};
@@ -22,7 +22,7 @@ export const attach = (fn) => {
     state.pending.splice(0).forEach(([type, data]) => report(type, data))
 }
 
-// reports are kept only while the debug script is on its way
+// keep the reports until the debug script loads
 export const expect = () => {
     state.isExpected = true;
 }
@@ -31,7 +31,7 @@ const report = (type, data) => {
     if (state.listener) {
         try {
             state.listener(type, data)
-        } catch (error) {} // debug mode never changes what the scripts do
+        } catch (error) {} // ignore what the debug script throws
     } else if (state.isExpected && state.pending.length < LIMIT) {
         state.pending.push([type, data])
     }

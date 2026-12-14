@@ -9,7 +9,7 @@ export default (elements, create) => {
 
     const find = (el) => instances.find(instance => instance.el === el) || null;
 
-    // with no root: the instances whose element has left the document
+    // without a root destroy the instances that left the document
     const destroy = (root) => {
         instances = instances.filter(instance => {
             const isGone = root ? root.contains(instance.el) : !instance.el.isConnected;
@@ -57,7 +57,7 @@ export default (elements, create) => {
     return { module, retain };
 }
 
-// The root can be the wrapper itself, or an element inside it.
+// the root can be the wrapper or an element inside it
 export const wrappers = (root, selector) => {
     const matches = [...root.querySelectorAll(selector)];
     if (root.matches?.(selector) || (!matches.length && root.closest?.(selector))) {

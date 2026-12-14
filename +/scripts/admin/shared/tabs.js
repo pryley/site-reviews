@@ -1,11 +1,8 @@
 /**
- * The tabs of a plugin page: the address, the history and the referer field follow the active tab,
- * a link to a tab of this page switches to it, and a row of tabs that wraps gets the is-wrapped class.
- *
- * A tab dispatches `site-reviews/tab` with { id, view } when it is shown.
+ * The tabs of a plugin page.
  */
 const SELECTORS = {
-    link: '.glsr-card a, #glsr-notices a', // a link to a tab of this page switches the tab
+    link: '.glsr-card a, #glsr-notices a', // the links to a tab of this page
     section: '.glsr-nav-view-section',
     subsubsub: '.glsr-subsubsub a',
     tab: 'a.glsr-nav-tab',
@@ -25,13 +22,13 @@ export default class Tabs {
         }
     }
 
-    // the wrapped row styles its tabs as separate buttons
+    // add the is-wrapped class to a row of tabs that wraps
     static watchWrapping (nav) {
         let width = null;
         const update = () => {
             if (width === nav.clientWidth) return;
             width = nav.clientWidth;
-            nav.classList.remove('is-wrapped') // measured as tabs: the buttons have margins of their own
+            nav.classList.remove('is-wrapped') // measure the row as tabs because the buttons have margins
             const tabs = [...nav.querySelectorAll('.glsr-nav-tab')];
             nav.classList.toggle('is-wrapped', tabs.some(tab => tab.offsetTop !== tabs[0].offsetTop))
         };
@@ -109,7 +106,7 @@ export default class Tabs {
         this.tabs[index].dispatchEvent(new CustomEvent('site-reviews/tab', { bubbles: true, detail: { id, view: this.views[index] } }))
     }
 
-    // the subsubsub links of a view pick one of its sections
+    // show the section of the current subsubsub link
     showSection (view) {
         const links = [...view.querySelectorAll(SELECTORS.subsubsub)];
         const sub = param(location.href, 'sub');

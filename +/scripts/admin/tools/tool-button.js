@@ -5,9 +5,7 @@ import Notice from '@/admin/shared/notice.js';
 import Request from '@/public/modules/request/request.js';
 
 /**
- * A tool's button: it sends its form to the route the button names (data-route, with data-args
- * set over the fields), shows the notices of the answer, and dispatches `site-reviews/tool` with
- * the answer for the tool's module.
+ * The button of a tool that sends its form to a REST route.
  */
 export default class ToolButton {
     static init (root = document) {
@@ -25,7 +23,7 @@ export default class ToolButton {
         const values = Object.fromEntries(fields);
         const isRead = 'GET' === (config.request.routes?.[route]?.method || 'POST');
         const { data, success } = await Request.send({
-            ...values, // fills the {placeholders} of the route's path
+            ...values, // fill the {placeholders} of the route's path
             [isRead ? 'params' : 'body']: isRead ? values : fields,
             route,
         });

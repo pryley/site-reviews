@@ -4,7 +4,7 @@ $clientIp = glsr('Modules\ClientIp');
 $setting = glsr()->args(get_option(glsr()->prefix.'ip_proxy'));
 $proxyHeader = $clientIp->proxyHeader();
 $proxyHeaders = $clientIp->headers();
-// A saved header that is not in the list was entered as a custom header.
+// check if the saved header is missing from the list
 $isCustomHeader = !empty($proxyHeader) && !array_key_exists($proxyHeader, $proxyHeaders);
 $trustedProxies = $setting->sanitize('trusted_proxies', 'text-raw');
 $trustedProxies = $clientIp->ranges($trustedProxies);
