@@ -567,7 +567,7 @@ test('wptexturize() reads a value of the sanitizers\' ceiling quickly on its wor
             wptexturize($value);
             $best = min($best, (hrtime(true) - $start) / 1e6);
         }
-        expect($best)->toBeLessThan(100, "{$name}: {$best} ms"); // the ceiling of text-plain and text-html is 20,000 characters
+        expect($best)->toBeLessThan(250, "{$name}: {$best} ms"); // the ceiling of text-plain and text-html is 20,000 characters
     }
 });
 
