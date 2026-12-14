@@ -66,16 +66,6 @@ class Str
         return false;
     }
 
-    /**
-     * @param mixed $value
-     */
-    public static function fallback($value, string $fallback): string
-    {
-        return is_scalar($value) && '' !== trim($value)
-            ? Cast::toString($value)
-            : Cast::toString($fallback);
-    }
-
     public static function hash(string $value, int $maxLength = 32): string
     {
         require_once \ABSPATH.\WPINC.'/pluggable.php';
@@ -207,28 +197,6 @@ class Str
     {
         $value = str_replace(['-', '_'], ' ', $string);
         return mb_convert_case($value, \MB_CASE_TITLE, 'UTF-8');
-    }
-
-    public static function truncate(string $value, int $length, string $end = ''): string
-    {
-        return mb_strwidth($value, 'UTF-8') > $length
-            ? mb_substr($value, 0, $length, 'UTF-8').$end
-            : $value;
-    }
-
-    public static function uuidv7(): string
-    {
-        $value = random_bytes(16);
-        $timestamp = (int) (microtime(true) * 1000);
-        $value[0] = chr(($timestamp >> 40) & 0xff);
-        $value[1] = chr(($timestamp >> 32) & 0xff);
-        $value[2] = chr(($timestamp >> 24) & 0xff);
-        $value[3] = chr(($timestamp >> 16) & 0xff);
-        $value[4] = chr(($timestamp >> 8) & 0xff);
-        $value[5] = chr($timestamp & 0xff);
-        $value[6] = chr((ord($value[6]) & 0x0f) | 0x70);
-        $value[8] = chr((ord($value[8]) & 0x3f) | 0x80);
-        return bin2hex($value);
     }
 
     public static function wpCase(string $value): string
