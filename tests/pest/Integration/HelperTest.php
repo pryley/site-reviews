@@ -19,10 +19,31 @@ test('build method name', function () {
     expect(Helper::buildMethodName('get', 'Hello-Doll'))->toEqual('getHelloDoll');
 });
 
-test('compare versions', function () {
-    expect(Helper::compareVersions('1.0', '1'))->toBeTrue();
-    expect(Helper::compareVersions('1.0', '1.00'))->toBeTrue();
-    expect(Helper::compareVersions('1.0', '1.0.10'))->toBeFalse();
+test('is version', function () {
+    expect(Helper::isVersion('1.0', '=', '1'))->toBeTrue();
+    expect(Helper::isVersion('1.0', '=', '1.00'))->toBeTrue();
+    expect(Helper::isVersion('1.0', '=', '1.0.10'))->toBeFalse();
+    expect(Helper::isVersion('9', '=', '9.0.0'))->toBeTrue();
+    expect(Helper::isVersion('', '>', '9.0'))->toBeFalse();
+});
+
+test('is version with each operator', function () {
+    expect(Helper::isVersion('1.0.0', '>', '1.0'))->toBeFalse();
+    expect(Helper::isVersion('1.0.1', '>', '1.0'))->toBeTrue();
+    expect(Helper::isVersion('1.0', '>=', '1.0.0'))->toBeTrue();
+    expect(Helper::isVersion('1.0.0', '>=', '1.0.1'))->toBeFalse();
+    expect(Helper::isVersion('1.0', '<', '1.0.0'))->toBeFalse();
+    expect(Helper::isVersion('1.0', '<', '1.0.1'))->toBeTrue();
+    expect(Helper::isVersion('1', '<=', '1.0'))->toBeTrue();
+    expect(Helper::isVersion('1.0.1', '<=', '1.0.0'))->toBeFalse();
+});
+
+test('is version with a suffix', function () {
+    expect(Helper::isVersion('9.0-beta1', '=', '9.0.0-beta1'))->toBeTrue();
+    expect(Helper::isVersion('9.0.0-beta2', '>', '9.0-beta1'))->toBeTrue();
+    expect(Helper::isVersion('7.2-beta1', '<', '7.2.0'))->toBeTrue();
+    expect(Helper::isVersion('7.2-RC1-59000', '<', '7.2'))->toBeTrue();
+    expect(Helper::isVersion('7.2.0', '>', '7.2-RC1'))->toBeTrue();
 });
 
 test('filter input', function () {
@@ -218,34 +239,6 @@ test('if empty', function () {
     expect(Helper::ifEmpty(null, 'abc', $strict = true))->toEqual('abc');
     expect(Helper::ifEmpty('', 'abc'))->toEqual('abc');
     expect(Helper::ifEmpty('', 'abc', $strict = true))->toEqual('abc');
-});
-
-test('is greater then', function () {
-    expect(Helper::isGreaterThan('1.0', '1'))->toBeFalse();
-    expect(Helper::isGreaterThan('1.0.0', '1.0'))->toBeFalse();
-    expect(Helper::isGreaterThan('1.0.0', '1.0.0'))->toBeFalse();
-    expect(Helper::isGreaterThan('1.0.0', '1.0.1'))->toBeFalse();
-});
-
-test('is greater then or equal', function () {
-    expect(Helper::isGreaterThanOrEqual('1.0', '1'))->toBeTrue();
-    expect(Helper::isGreaterThanOrEqual('1.0.0', '1.0'))->toBeTrue();
-    expect(Helper::isGreaterThanOrEqual('1.0.0', '1.0.0'))->toBeTrue();
-    expect(Helper::isGreaterThanOrEqual('1.0.0', '1.0.1'))->toBeFalse();
-});
-
-test('is less then', function () {
-    expect(Helper::isLessThan('1', '1.0'))->toBeFalse();
-    expect(Helper::isLessThan('1.0', '1.0.0'))->toBeFalse();
-    expect(Helper::isLessThan('1.0.0', '1.0.0'))->toBeFalse();
-    expect(Helper::isLessThan('1.0.1', '1.0.0'))->toBeFalse();
-});
-
-test('is less then or equal', function () {
-    expect(Helper::isLessThanOrEqual('1', '1.0'))->toBeTrue();
-    expect(Helper::isLessThanOrEqual('1.0', '1.0.0'))->toBeTrue();
-    expect(Helper::isLessThanOrEqual('1.0.0', '1.0.0'))->toBeTrue();
-    expect(Helper::isLessThanOrEqual('1.0.1', '1.0.0'))->toBeFalse();
 });
 
 test('filter input falls back to the superglobal when the SAPI has no answer', function () {

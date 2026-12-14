@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Addons;
 
 use GeminiLabs\SiteReviews\Contracts\PluginContract;
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 
 /**
@@ -123,8 +124,8 @@ class Registry
             'id' => $addonId,
             'licensed' => true === $reflection->getConstant('LICENSED'),
             'replaces' => Arr::consolidate($reflection->getConstant('REPLACES')),
-            'supported' => version_compare(glsr()->version, $pluginData['version_required'], '>=')
-                && version_compare(glsr()->version, $pluginData['version_unsupported'], '<'),
+            'supported' => Helper::isVersion(glsr()->version, '>=', $pluginData['version_required'])
+                && Helper::isVersion(glsr()->version, '<', $pluginData['version_unsupported']),
         ];
     }
 

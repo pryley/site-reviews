@@ -41,7 +41,7 @@ beforeEach(function () {
  * migration.php registers this, unconditionally, for the life of every request:
  *
  *   function glsr_migration_5_9_db_version_1_1(array $values) {
- *       if (version_compare(glsr(Database::class)->version(), '1.1', '<')) {
+ *       if (Helper::isVersion(glsr(Database::class)->version(), '<', '1.1')) {
  *           unset($values['terms']);
  *       }
  *       return $values;
