@@ -1,7 +1,5 @@
 /**
- * The plumbing every public module shares: @site-reviews/core in the import map, and the part
- * of the bootstrap that is not the watcher. Each piece keeps its state on window.GLSR under a
- * Symbol.for key, so the bootstrap's copy and the module's copy are one.
+ * The code every public module shares (@site-reviews/core in the import map).
  */
 import Button from './button.js';
 import config from './config.js';

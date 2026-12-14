@@ -1,4 +1,4 @@
-const labels = new WeakMap(); // a busy button's own nodes, by button
+const labels = new WeakMap(); // the child nodes of each busy button
 
 export default (el) => {
     const loaded = () => {
@@ -16,7 +16,7 @@ export default (el) => {
             labels.set(el, [...el.childNodes]);
             const spinner = document.createElement('span');
             spinner.className = 'glsr-loading';
-            el.replaceChildren(spinner, el.dataset.loading || el.textContent); // a string becomes a text node, never markup
+            el.replaceChildren(spinner, el.dataset.loading || el.textContent); // a string becomes a text node
         }
     }
     return { el, loading, loaded };

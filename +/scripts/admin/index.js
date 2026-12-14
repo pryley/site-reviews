@@ -50,7 +50,7 @@ GLSR.Request = Request;
 GLSR.Util = { debounce, dom, fadeIn, fadeOut, feature, historyState, isEmpty, parseJson, selectText, throttle };
 share()
 
-// PremiumLicense: the premium notice has an install link on every screen; ToolButton: the migration notice has a tool button
+// PremiumLicense and ToolButton serve the notices of every screen
 const SHARED = [Cards, Code, Flyout, FooterNotice, Notices, PremiumLicense, ScreenMeta, Tabs, ToolButton, Tooltip, UploadForm];
 
 // the modules of each screen determined by the classes of its body

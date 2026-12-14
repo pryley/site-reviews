@@ -13,7 +13,7 @@
             } else {
                 $title = esc_html__('Reviews', 'site-reviews');
             }
-            echo apply_filters('woocommerce_reviews_title', $title, $ratings->reviews, $product); // WPCS: XSS ok.
+            echo apply_filters('woocommerce_reviews_title', $title, $ratings->reviews, $product);
         ?>
         </h2>
         <div class="commentlist">

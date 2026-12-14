@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { loadAdmin } = require('./harness.js');
 
-// A row of the review list with its Approve action and its pin icon.
+// a row of the review list with its Approve action and its pin icon
 const HTML = `
 <div class="wrap">
     <hr class="wp-header-end">
@@ -16,7 +16,7 @@ const HTML = `
     </tbody></table>
 </div>`;
 
-// the review list's body classes, and a fetch that answers with window.answer
+// the review list's body classes and a fetch that answers with window.answer
 const BEFORE = `
 document.body.className = 'edit-php post-type-site-review';
 window.fetch = async () => ({ headers: { get: () => 'application/json' }, json: async () => window.answer.json, ok: window.answer.status < 400, status: window.answer.status, statusText: '' });`;
@@ -57,7 +57,7 @@ test('the Approve action shows the message of a failure', async () => {
     assert.equal(document.querySelector('#glsr-notices .notice-error').textContent, 'The status could not be changed.')
 });
 
-// views/partials/listtable/filter.php, beside the list table's search box.
+// views/partials/listtable/filter.php beside the list table's search box
 const FILTER = `
 <div class="wrap">
     <input type="search" id="post-search-input">
@@ -71,7 +71,7 @@ const FILTER = `
     </div>
 </div>`;
 
-// open the filter, then press the mouse on `target`, which a browser focuses
+// open the filter then press the mouse on `target`
 const pressOutside = async (target) => {
     const { window } = loadAdmin({ before: BEFORE, html: FILTER });
     const { document } = window;

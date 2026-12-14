@@ -6,7 +6,7 @@ import xhr from '@/public/modules/request/xhr.js';
 // codes that say the REST API is unavailable (security plugin, login requirement, etc.)
 const REST_UNAVAILABLE_CODES = ['rest_disabled', 'rest_forbidden', 'rest_not_logged_in'];
 
-// with Accept, WordPress answers a fatal error as JSON
+// WordPress answers a fatal error as JSON when Accept is sent
 const HEADERS = { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
 
 let nonce = config.request?.nonce;
@@ -27,7 +27,7 @@ const isInvalidNonce = (json) => 'rest_cookie_invalid_nonce' === json?.code;
 // a body that is not a FormData is sent as JSON
 const isJsonBody = (body) => !!body && !(body instanceof FormData);
 
-// a 4xx is the server saying no, any other status is a fault
+// warn of a 4xx status and log any other as an error
 const log = (status, details) => console[400 <= status && 500 > status ? 'warn' : 'error'](details);
 
 const pagedReviews = (values) => send({
@@ -62,7 +62,7 @@ const _notice = (reason) => {
     }
 }
 
-// the form's site-reviews[key] fields by key, which fill the {placeholders} of its route's path
+// the form's site-reviews[key] fields by key
 const _formValues = (formData) => {
     const prefix = `${config.nameprefix}[`;
     const values = {};
@@ -74,7 +74,7 @@ const _formValues = (formData) => {
     return values;
 };
 
-// the request to send: a route of the config by its name, or the request's own method and path
+// the request of a named route or of a method and path
 const _request = ({ body, method = 'GET', params, path, route, signal, ...values }) => {
     const named = route ? _route(route, values) : { method, path };
     if (!named) {
@@ -84,7 +84,7 @@ const _request = ({ body, method = 'GET', params, path, route, signal, ...values
     return { body, params, signal, ...named };
 }
 
-// a route of the config: a path (a POST to it) or { method, path }, with the {placeholders} of the path filled
+// a route of the config with the {placeholders} of its path filled
 const _route = (name, values = {}) => {
     const route = config.request?.routes?.[name];
     if (!route) {
@@ -105,7 +105,7 @@ const _query = (params, search = new URLSearchParams()) => {
         if ('[object Object]' === Object.prototype.toString.call(value)) {
             Object.entries(value).forEach(([k, v]) => search.append(`${key}[${k}]`, v));
         } else if (Array.isArray(value)) {
-            value.forEach(v => search.append(`${key}[]`, v)); // one entry each, as PHP reads a list
+            value.forEach(v => search.append(`${key}[]`, v)); // one entry each as PHP reads a list
         } else {
             search.append(key, value);
         }
@@ -154,18 +154,18 @@ const _rest = async (request, isRetry = false) => {
     }
     if (!(response.headers.get('content-type') || '').includes('application/json')) {
         if (500 <= response.status) {
-            return { data: { message: `HTTP ${response.status}` }, status: response.status, success: false }; // the route failed: not run a second time over admin-ajax
+            return { data: { message: `HTTP ${response.status}` }, status: response.status, success: false }; // don't run a failed route again over admin-ajax
         }
         throw new FallbackError(`unexpected response: HTTP ${response.status}`);
     }
     const json = await response.json();
     if (isInvalidNonce(json) && !isRetry) {
         await _refreshNonce()
-        return _rest(request, true); // once more, with the fresh nonce
+        return _rest(request, true); // once more with the fresh nonce
     }
     if (!response.ok && !isFinal(json)) {
         if ('rest_no_route' === json.code) {
-            throw new FallbackError(json.code); // a removed route says nothing about the others
+            throw new FallbackError(json.code); // the other routes stay on REST
         }
         if ([401, 403].includes(response.status) || REST_UNAVAILABLE_CODES.includes(json.code)) {
             throw new RestUnavailableError(json.code || `HTTP ${response.status}`);
@@ -174,7 +174,7 @@ const _rest = async (request, isRetry = false) => {
     return { data: json, status: response.status, success: response.ok }; // a 4xx here is the final answer of a route
 }
 
-// a path that starts with / is read from the REST root, which the config's URL ends the namespace of
+// read a path that starts with / from the REST root
 const _restPath = (base, path) => {
     if (path.startsWith('/')) {
         base = base.replace(new RegExp(`${config.nameprefix || 'site-reviews'}/v1/?$`), '');
@@ -221,7 +221,7 @@ const _tunnel = async (request, isRetry = false) => {
         const json = JSON.parse(text);
         if (isInvalidNonce(json) && !isRetry) {
             await _refreshNonce()
-            return _tunnel(request, true); // once more, with the fresh nonce
+            return _tunnel(request, true); // once more with the fresh nonce
         }
         return { data: json, status, success: ok };
     } catch (e) {
@@ -229,7 +229,7 @@ const _tunnel = async (request, isRetry = false) => {
     }
 }
 
-// REST first, admin-ajax on any sign that the REST API itself is unavailable
+// try REST first then admin-ajax when REST is unavailable
 const send = async (options) => {
     if (!config.request?.ajax?.url) {
         return _unconfigured();

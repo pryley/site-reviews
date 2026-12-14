@@ -1,4 +1,4 @@
-// A module ('' is Site Reviews itself) => what its events are called after the module.
+// the event names of each module ('' is Site Reviews)
 export const CURRENT = {
     '': ['init', 'initialized'],
     form: ['initialized', 'submitted'],
@@ -7,7 +7,7 @@ export const CURRENT = {
     summary: ['updated'],
 };
 
-// A name before 9.0.0 => its replacement. The compat script fires these.
+// the names the compat script fires and their replacements
 export const OLD = {
     'site-reviews/excerpts/init': 'site-reviews/review/initialized',
     'site-reviews/form/handle': 'site-reviews/form/submitted',
@@ -19,7 +19,7 @@ export const OLD = {
     'site-reviews/pagination/init': 'site-reviews/review/initialized',
 };
 
-// A name that 9.0.0 removed => what to use.
+// the names 9.0.0 removed and what to use
 export const REMOVED = {
     'block:site-reviews/form': 'site-reviews/initialized',
     'block:site-reviews/review': 'site-reviews/initialized',

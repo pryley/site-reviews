@@ -44,7 +44,7 @@ export const fadeOut = async (el, durationInMs, config) => {
 };
 
 export const historyState = (state = {}) => {
-  // WordPress 7.1 reloads the page on popstate when the entry's state lacks the id.
+  // WordPress 7.1 reloads the page on popstate when the entry's state lacks the id
   const { wpInteractivityId } = window.history.state || {};
   return wpInteractivityId ? { ...state, wpInteractivityId } : state;
 };
@@ -65,11 +65,11 @@ export const selectText = (el) => {
   if (window.getSelection && el.firstChild && el.firstChild.nodeType === Node.TEXT_NODE) {
     const textNode = el.firstChild;
     const text = textNode.textContent;
-    const start = text.search(/\S/); // First non-whitespace character
-    if (start === -1) return; // All whitespace, no selection needed
+    const start = text.search(/\S/); // first non-whitespace character
+    if (start === -1) return; // all whitespace
     const range = document.createRange();
     const selection = window.getSelection();
-    const end = text.search(/\s*$/); // Start of trailing whitespace
+    const end = text.search(/\s*$/); // start of trailing whitespace
     range.setStart(textNode, start);
     range.setEnd(textNode, end);
     selection.removeAllRanges();

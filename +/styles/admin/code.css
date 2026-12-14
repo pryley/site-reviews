@@ -112,7 +112,7 @@ pre:has(> code.language-php)::after {
   content: 'PHP';
 }
 
-/* The highlights are named by category (comment, string, tag…) and styled on the code element that holds the text. */
+/* the highlights are named by category (comment, string, tag…) */
 code[class*="language-"]::highlight(comment),
 code[class*="language-"]::highlight(doctype) {
   color: var(--base03);

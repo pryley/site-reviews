@@ -1,6 +1,5 @@
 /**
- * A button's busy state: aria-busy, the is-busy class, the data-loading text in place of its own,
- * and the buttons beside it disabled while it works.
+ * The busy state of a button and of the buttons beside it.
  */
 export default (el, { disable = true } = {}) => {
     const siblings = () => [...(el.parentElement?.children || [])]

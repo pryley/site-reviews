@@ -1,6 +1,5 @@
 /**
- * The notices of a screen that loads no admin bundle (the dashboard, Plugins, Updates, the network admin):
- * the Notices module the bundle runs, built on its own, with the request config printed before it.
+ * The notices of a screen that doesn't load the admin bundle (the dashboard, Plugins, Updates, the network admin).
  */
 import { Notices } from '@/admin/shared/notice.js';
 

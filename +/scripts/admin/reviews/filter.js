@@ -4,8 +4,7 @@ import Typeahead from '@/admin/shared/typeahead.js';
 const aria = (el, name, value) => el.setAttribute(`aria-${name}`, String(value));
 
 /**
- * The list table's dropdown (views/partials/listtable/filter.php): a combobox of fixed choices
- * and, with a data-search route, of what a search finds.
+ * The list table's dropdown (views/partials/listtable/filter.php).
  */
 export default class Filter {
     static init (root = document) {
@@ -21,14 +20,14 @@ export default class Filter {
         if (!this.results || !this.selected || !this.value) return;
         this.choices = this.parseChoices();
         this.found = []; // what the search found
-        this.keys = this.search || this.results; // the element that takes the keys: the search box, or the list itself
+        this.keys = this.search || this.results; // the element that takes the keys
         if (!this.search) {
             this.results.tabIndex = -1;
         }
         this.typeahead = new Typeahead(this.search || this.results, this.results, {
             onResults: this.onResults.bind(this),
             onSearching: () => {
-                this.typeahead.show([]) // nothing to choose until the answer
+                this.typeahead.show([]) // empty the list until the answer arrives
                 this.results.replaceChildren(this.searching())
             },
             onSelect: this.onSelect.bind(this),
@@ -52,7 +51,7 @@ export default class Filter {
         aria(this.results, 'hidden', true)
     }
 
-    // the choices, what was found, and the current value when neither has it
+    // the choices, what was found and the current value
     items () {
         const items = [...this.choices, ...this.found].map(({ id, title }) => ({ id: String(id), title }));
         const id = String(this.value.value);
@@ -97,7 +96,7 @@ export default class Filter {
     onSelect (item, el) {
         if (!item) return; // the Searching... line
         this.selected.title = el.title;
-        this.selected.textContent = el.textContent; // the label as listed, so a shared name keeps what told it apart
+        this.selected.textContent = el.textContent; // the label as listed
         this.value.value = item.id;
         this.hide()
         window.setTimeout(() => this.selected.focus(), 10)

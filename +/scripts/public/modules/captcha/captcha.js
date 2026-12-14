@@ -85,7 +85,7 @@ class Captcha {
     }
 
     execute_turnstile (timeout) {
-        // The return value type of getResponse is undocumented
+        // the return value type of getResponse is undocumented
         // @see: https://github.com/cloudflare/cloudflare-docs/issues/6070
         let token = window[this.captcha].getResponse(this.widget);
         if (1 === +this.captchaEl.dataset.error || this.token || 'undefined' === typeof token) {
@@ -96,9 +96,9 @@ class Captcha {
     }
 
     fixCompatibility () {
-        // This checks to see if the hCaptcha plugin is being used on the page
+        // check if the hCaptcha plugin is on the page
         if ('hcaptcha' === config.captcha.type && 'undefined' !== typeof window.hCaptchaOnLoad) {
-            document.body.click() // @hack immediately load the hcaptcha script on the page
+            document.body.click() // load the hcaptcha script immediately
         }
     }
 
@@ -140,7 +140,7 @@ class Captcha {
     }
 
     render (timeout) {
-        this.Form.el.onsubmit = null; // remove any inline onsubmit handler that may interfere with captcha
+        this.Form.el.onsubmit = null; // remove an inline onsubmit handler
         if (!this.containerEl || this.isWidgetLoaded()) return;
         if ('undefined' === typeof window[this.captcha]) {
             if (!this.loaded) {
@@ -220,7 +220,7 @@ class Captcha {
             'expired-callback': () => this.reset(),
             // 'failed-callback': () => this.reset(),
             // 'open-callback': () => false,
-        }) || 1; // because procaptcha doesn't set a widget id.
+        }) || 1; // procaptcha doesn't set a widget id
     }
 
     render_recaptcha_v2_invisible () {

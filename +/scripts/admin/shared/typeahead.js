@@ -2,8 +2,7 @@ import { debounce } from '@/public/core/index.js';
 import Request from '@/public/modules/request/request.js';
 
 /**
- * A search box that lists what a route answers as the person types, with the arrow keys moving the
- * highlight and Enter choosing. The screen's module renders the items and acts on the choice.
+ * A search box that lists what a route answers as the person types.
  */
 export default class Typeahead {
     /**
@@ -112,7 +111,7 @@ export default class Typeahead {
             ev.preventDefault()
             if (this.highlighted) {
                 this.select(this.highlighted)
-            } else if ('Enter' === ev.key && this.input instanceof HTMLInputElement) { // a list-table filter has no search box
+            } else if ('Enter' === ev.key && this.input instanceof HTMLInputElement) { // check if there is a search box
                 this.search(this.input.value)
             }
         }
@@ -136,7 +135,7 @@ export default class Typeahead {
         }
     }
 
-    // only the latest search's answer is shown
+    // show only the latest search's answer
     async search (term) {
         this.abort()
         this.term = term;

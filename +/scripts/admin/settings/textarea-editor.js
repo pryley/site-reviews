@@ -1,6 +1,5 @@
 /**
- * The controls of a textarea setting: the tag select inserts the chosen {tag} at the cursor
- * and the reset button puts the default back.
+ * The tag select and the reset button of a textarea setting.
  */
 export default class TextareaEditor {
     static init (root = document) {

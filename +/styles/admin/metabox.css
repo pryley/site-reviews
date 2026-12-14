@@ -165,7 +165,7 @@
 }
 
 .glsr-metabox-field select:focus {
-  /* This fixes the focus color to match admin color theme because WP doesn't */
+  /* match the focus color to the admin color theme because WP doesn't */
   border-color: var(--wp-admin-theme-color, #2271b1);
   color: var(--wp-admin-theme-color-darker-20, #0a4b78);
   box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2271b1);

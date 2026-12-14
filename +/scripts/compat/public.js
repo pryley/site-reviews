@@ -3,7 +3,7 @@
 import events from '@/compat/events.js';
 import { removed, reportTo } from '@/compat/deprecated.js';
 
-// A key before 9.0.0 that 9.0.0 removed => what to use.
+// a key that 9.0.0 removed => what to use
 const REMOVED = {
     action: 'GLSR.config.request.ajax.action',
     addons: 'GLSR.config.{feature}',
@@ -33,7 +33,7 @@ const REMOVED = {
 };
 
 /**
- * Report the 8.x globals that 9.0.0 removed, and trigger the 8.x event names.
+ * Report the 8.x globals that 9.0.0 removed and trigger the 8.x event names.
  */
 export default ({ listen, report }) => {
     reportTo(report)

@@ -1,10 +1,6 @@
 /**
- * The modal's shadow-root stylesheet: chrome only (dialog frame, backdrop,
- * close button, open/close transitions). The header/body/footer regions are
- * light-DOM children of the host and are styled by public/minimal/modal.css.
- * Imported as a string by public/modal.js and adopted into the shadow root.
- * Theme-facing inputs are the --glsr-modal-* custom properties (inherited
- * through the shadow boundary) and the exported dialog/close parts.
+ * The styles of the modal's shadow root: the dialog frame, the backdrop, the close button and the transitions.
+ * A theme sets the --glsr-modal-* custom properties and styles the dialog and close parts.
  */
 
 :host {
@@ -43,9 +39,7 @@ dialog[open] {
     display: flex;
     opacity: 1;
     transform: scale(1);
-    /* One duration per property of the transition shorthand above, in the
-       same order: height alone stays fast, so a content glide is quicker
-       than the entrance. */
+    /* one duration per property of the transition above in the same order */
     transition-duration:
         var(--glsr-duration-slow, .3s),
         var(--glsr-duration-fast, .15s),
@@ -114,7 +108,7 @@ button.close {
     z-index: 10;
 }
 button.close[hidden] {
-    display: none; /* hideClose(): the display above would beat the attribute */
+    display: none; /* the display above would override the hidden attribute */
 }
 button.close:hover {
     transform: scale(1.1);
@@ -131,7 +125,7 @@ button.close::before {
     line-height: 1;
 }
 
-/* The dirty-form guard blocked a cancel; cue the refusal. */
+/* shake the dialog when unsaved input blocks a close */
 dialog.is-blocked {
     animation: glsr-modal-blocked .3s cubic-bezier(.25, .46, .45, .94);
 }

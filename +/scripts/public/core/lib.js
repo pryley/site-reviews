@@ -12,5 +12,5 @@ const create = () => {
     return lib;
 }
 
-// The public and the admin script share the entries when both are on a page.
+// shared with the other script when both are on a page
 export default window.GLSR?.lib || create()

@@ -3,7 +3,7 @@ import Notice from '@/admin/shared/notice.js';
 import Request from '@/public/modules/request/request.js';
 
 /**
- * The Send Verification Request button of the publish box, which names itself Resend once the email went.
+ * The Send Verification Request button of the publish box, renamed Resend once the email is sent.
  */
 export default class Verification {
     static init (root = document) {

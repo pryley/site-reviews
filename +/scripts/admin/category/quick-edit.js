@@ -1,7 +1,7 @@
 /** global: inlineEditTax */
 
 /**
- * Quick edit on the categories screen: the Priority field is filled from the row.
+ * The Priority field of quick edit on the categories screen.
  */
 export default class QuickEdit {
     static init (root = document) {

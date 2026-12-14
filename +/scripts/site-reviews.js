@@ -2,7 +2,7 @@ import { adopt, config, dom, Event, feature, isAttached, lib, listen, expect, de
 import load, { requestShim } from '@/public/bootstrap/load.js';
 import { pending, scan, watch } from '@/public/bootstrap/watcher.js';
 
-// The review that a submission or a verification link redirects to.
+// open the review that a submission or verification link redirects to
 const openReview = () => {
     const url = new URL(location.href);
     const params = Object.fromEntries(url.searchParams);
@@ -16,7 +16,7 @@ const openReview = () => {
 
 let hasEvents = false;
 
-// The listener is added late, so that those of other scripts run before the page is set up.
+// add the listener late so those of other scripts run first
 const initEvents = () => {
     if (hasEvents) return;
     hasEvents = true;
@@ -38,7 +38,7 @@ if (config.debug?.url && new URLSearchParams(location.search).has('glsr-debug'))
 }
 window.GLSR.Util = { debounce, dom, fadeIn, fadeOut, feature, historyState, isEmpty, parseJson, selectText, throttle };
 
-// Resolves when what it set up is ready; a builder calls it by name after inserting markup.
+// resolves when what it set up is ready
 window.GLSR_init = (first, ...args) => {
     initEvents()
     if (1 === first?.nodeType) {
@@ -48,11 +48,11 @@ window.GLSR_init = (first, ...args) => {
     return pending();
 };
 
-// Nothing imports a module before DOMContentLoaded: on a classic theme the import map prints in the footer.
+// a classic theme prints the import map in the footer
 const ready = () => {
     initEvents()
     watch()
-    // for some reason, querySelectorAll return double the results in Firefox without this timeout...
+    // querySelectorAll returns double the results in Firefox without this timeout
     setTimeout(() => Event.trigger('site-reviews/init'), 5)
     setTimeout(() => openReview(), 10)
 }

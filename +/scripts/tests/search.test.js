@@ -4,7 +4,7 @@ const path = require('path');
 const { test } = require('node:test');
 const { loadAdmin } = require('./harness.js');
 
-// The search box of views/pages/settings/strings.php and of views/partials/editor/metabox-assigned-posts.php.
+// the search box of views/pages/settings/strings.php and of views/partials/editor/metabox-assigned-posts.php
 const STRINGS = `
 <div class="glsr-strings-form">
     <div class="glsr-search-box" id="glsr-search-translations">
@@ -67,7 +67,7 @@ test('the Strings search keeps its term after a result is added', async () => {
     assert.equal(window.document.querySelector('.glsr-search-input').value, 'Sub')
 });
 
-// jsdom loads no stylesheet: the built one is read for the rule
+// read the built stylesheet for the rule because jsdom doesn't load one
 test('the stylesheet colours the result the arrow keys highlight in a search box', () => {
     const css = fs.readFileSync(path.resolve(__dirname, '../../../assets/styles/admin/admin.css'), 'utf8');
     const rule = css.split('}').find(block => block.includes('.glsr-search-box .glsr-search-results>span:focus')) || '';

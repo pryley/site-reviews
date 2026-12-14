@@ -8,8 +8,7 @@ const SUPPORTED = 'function' === typeof globalThis.HTMLElement?.prototype.showPo
 let count = 0;
 
 /**
- * The tooltips and popovers that Modules\Html\Tooltip prints: a tooltip shows on hover and focus of the
- * element that names it in data-tooltip, and a click on the button of a setting's help keeps it open.
+ * The tooltips and popovers that Modules\Html\Tooltip renders.
  */
 export default class Tooltip {
     static init (root = document) {
@@ -62,7 +61,7 @@ export default class Tooltip {
         this.initHover()
     }
 
-    // the pointer may move from the element into its tooltip
+    // let the pointer move from the element into its tooltip
     initHover () {
         [this.bubble, this.trigger].forEach(el => {
             el.addEventListener('mouseenter', () => this.open ? clearTimeout(this.timer) : this.show(DELAY))

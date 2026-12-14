@@ -36,7 +36,7 @@ export default class Depends {
         }
     }
 
-    // whether the control holds one of the values
+    // check if the control holds one of the values
     holds (name, values) {
         const wanted = [].concat(values).map(normalize);
         return [...this.form.querySelectorAll(`[name="${name}"]`)].some(control => {
