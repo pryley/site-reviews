@@ -83,7 +83,7 @@ class Gatekeeper
     {
         $minimumVersion = $this->dependencies[$plugin]['minimum_version'];
         $installedVersion = $this->dependencies[$plugin]['installed_version'];
-        $isVersionValid = version_compare($installedVersion, $minimumVersion, '>=');
+        $isVersionValid = Helper::isVersion($installedVersion, '>=', $minimumVersion);
         return $this->catchError($plugin, $isVersionValid, static::ERROR_NOT_SUPPORTED);
     }
 
@@ -91,7 +91,7 @@ class Gatekeeper
     {
         $untestedVersion = $this->dependencies[$plugin]['untested_version'];
         $installedVersion = $this->dependencies[$plugin]['installed_version'];
-        $isVersionValid = version_compare($installedVersion, $untestedVersion, '<');
+        $isVersionValid = Helper::isVersion($installedVersion, '<', $untestedVersion);
         return $this->catchError($plugin, $isVersionValid, static::ERROR_NOT_TESTED);
     }
 

@@ -2,6 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Integrations;
 
+use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Hooks\AbstractHooks as AbstractBaseHooks;
 use GeminiLabs\SiteReviews\Modules\Notice;
 
@@ -24,7 +25,7 @@ abstract class AbstractHooks extends AbstractBaseHooks
             return true;
         }
         $version = sanitize_text_field($this->version());
-        return version_compare($version, $supportedVersion, '>=');
+        return Helper::isVersion($version, '>=', $supportedVersion);
     }
 
     /**

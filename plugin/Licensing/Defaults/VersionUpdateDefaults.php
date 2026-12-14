@@ -66,7 +66,7 @@ class VersionUpdateDefaults extends AbstractDefaults
         }
         $tested = Helper::version($values['tested'], 'minor');
         $wp = Helper::version($wp_version, 'minor');
-        if (version_compare($tested, $wp, '=')) {
+        if (Helper::isVersion($tested, '=', $wp)) {
             $values['tested'] = $wp_version;
         }
         if (empty($values['package'])) {

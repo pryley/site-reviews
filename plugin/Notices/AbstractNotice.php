@@ -189,7 +189,7 @@ abstract class AbstractNotice
             return false;
         }
         if ($version = glsr(Sanitizer::class)->sanitizeVersion($dismissed[$this->key]['version'] ?? '')) {
-            if (Helper::isGreaterThan($this->deferVersion(), $version)) {
+            if (Helper::isVersion($this->deferVersion(), '>', $version)) {
                 return false;
             }
         }

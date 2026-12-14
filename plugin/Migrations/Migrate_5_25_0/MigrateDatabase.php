@@ -8,6 +8,7 @@ use GeminiLabs\SiteReviews\Database\CountManager;
 use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Database\Tables;
 use GeminiLabs\SiteReviews\Database\Tables\TableRatings;
+use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Install;
 
 class MigrateDatabase implements MigrateContract
@@ -30,7 +31,7 @@ class MigrateDatabase implements MigrateContract
     protected function isDatabaseVersionUpdated(): bool
     {
         if (glsr(Tables::class)->columnExists('ratings', 'terms')) {
-            if (version_compare(glsr(Database::class)->version(), '1.1', '<')) {
+            if (Helper::isVersion(glsr(Database::class)->version(), '<', '1.1')) {
                 update_option(glsr()->prefix.'db_version', '1.1');
             }
             return true;
