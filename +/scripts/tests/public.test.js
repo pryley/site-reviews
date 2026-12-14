@@ -10,7 +10,7 @@ const REMOVED = [
 
 const UTIL = ['debounce', 'dom', 'fadeIn', 'fadeOut', 'feature', 'historyState', 'isEmpty', 'parseJson', 'selectText', 'throttle'];
 
-// Values that cross the jsdom realm are compared as JSON.
+// compare values that cross the jsdom realm as JSON
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
 test('a listener added before the script runs is kept, in order, with its context', () => {
@@ -86,7 +86,7 @@ test('Util.feature builds a module with the four members of Review, Form and Sum
     assert.equal(Object.isFrozen(module.instances), true)
     assert.deepEqual([...module.init(document.getElementById('b'))].map(instance => instance.el.id), ['c'])
     assert.equal(module.instances.length, 2)
-    // with no root: the instances whose element has left the page
+    // without a root destroy the instances that left the page
     document.getElementById('a').remove()
     module.destroy()
     assert.deepEqual([...module.instances].map(instance => instance.el.id), ['c'])

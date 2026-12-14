@@ -5,8 +5,7 @@ import fill from '@/admin/shared/template.js';
 import Typeahead from '@/admin/shared/typeahead.js';
 
 /**
- * The Strings tab: a search of the translatable strings adds a row to the table from the matching
- * <template>, a row's delete link removes it, and the rows are sortable.
+ * The table of translatable strings on the Strings tab.
  */
 export default class Strings {
     static init (root = document) {
@@ -120,10 +119,10 @@ export default class Strings {
         if (item) {
             this.add(item)
         }
-        this.clear() // the term stays for the next string
+        this.clear() // keep the term for the next string
     }
 
-    // the rows are numbered in order and ids left out of the next search
+    // number the rows and exclude their ids from the next search
     reindex () {
         this.excluded = [];
         [...this.table.children].forEach((row, index) => {

@@ -2,8 +2,8 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { loadAdmin } = require('./harness.js');
 
-// A card of the Tools page with the two things that expand it: a link, and the submit button of
-// views/pages/tools/general/import-settings.php, whose form reloads the page.
+// a card of the Tools page with a link and the submit button of
+// views/pages/tools/general/import-settings.php
 const HTML = `
 <div class="glsr-nav-view" id="general">
     <a href="#" data-expand="#tools-import-plugin-settings">Import Settings</a>

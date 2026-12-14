@@ -1,7 +1,5 @@
 /**
  * The modules a page can name on a root (data-glsr-modules="form captcha") and the roots each has set up.
- * The bootstrap and every module share this state, so a module that attaches on evaluation and
- * the watcher that finds a root later never set the same root up twice.
  */
 
 // shared with the other copies of this file on a page
@@ -25,8 +23,7 @@ if (!window.GLSR[KEY]) {
 const { attached, done, handed, loading, ready } = state;
 
 /**
- * Register a module's init(root) and the internals the compat script reads, which are not
- * reachable from GLSR; a module calls this once, as it evaluates.
+ * Register a module's init(root) and the internals the compat script reads.
  */
 export const attach = (token, init, pieces = {}) => {
     if (attached[token]) return;
@@ -38,7 +35,7 @@ export const attach = (token, init, pieces = {}) => {
 export const isAttached = (token) => token in attached;
 
 /**
- * Resolve when the module of a token has attached; import it when nothing has.
+ * Import the module of a token and resolve when it has attached.
  */
 export const load = (token) => {
     if (attached[token]) {
@@ -62,7 +59,7 @@ export const setImporter = (fn) => {
 }
 
 /**
- * Resolve with what a module handed over once it has attached, without loading it.
+ * Resolve with what a module handed over once it has attached.
  */
 export const whenAttached = (token) => {
     if (attached[token]) {
@@ -72,7 +69,7 @@ export const whenAttached = (token) => {
 }
 
 /**
- * Set a root up with one module, once. `force` sets it up again (GLSR_init).
+ * Set a root up with one module once, or again with `force`.
  */
 export const setup = (token, root, force = false) => {
     const roots = done[token] || (done[token] = new WeakSet());

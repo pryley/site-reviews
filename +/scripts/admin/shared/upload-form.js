@@ -1,5 +1,5 @@
 /**
- * An upload form: its submit button waits for a file to be chosen.
+ * An upload form whose submit button waits for a file.
  */
 export default class UploadForm {
     static init (root = document) {

@@ -1,6 +1,5 @@
 /**
- * Resolves `@site-reviews/{name}` to the BUILT module, as the import map does on a page. The
- * `run` query of the importing file is carried over, so each page load gets fresh module instances.
+ * Resolve `@site-reviews/{name}` to the built module as the import map does on a page.
  */
 const PREFIX = '@site-reviews/';
 

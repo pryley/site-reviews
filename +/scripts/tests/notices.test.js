@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { loadAdmin, loadNotices } = require('./harness.js');
 
-// What a screen without the admin bundle prints: a dismissible notice of ours, with WordPress's X.
+// a dismissible notice on a screen without the admin bundle
 const HTML = `
 <hr class="wp-header-end">
 <div class="notice notice-error is-dismissible glsr-notice bulk-action-notice" data-notice="gatekeeper">
@@ -62,7 +62,7 @@ test('the banner moves into the page header and shows after a second', async () 
     assert.equal(window.getComputedStyle(banner).display, 'block')
 });
 
-// A screen that prints no #glsr-notices, with WordPress's own message and a popup of ours.
+// a screen without #glsr-notices that has a WordPress message and our popup
 const MESSAGE = `
 <hr class="wp-header-end">
 <div id="message" class="notice updated"><p>Category updated.</p></div>
@@ -120,7 +120,7 @@ test('a link that is not http or https is shown as its text', () => {
     assert.equal(window.document.querySelector('#glsr-notices a').getAttribute('href'), 'https://example.org/x')
 });
 
-// views/partials/notices/license-premium.php on the review list, where the notice shows.
+// views/partials/notices/license-premium.php on the review list
 test('the install link of the premium notice asks the store to connect, on a screen that is not Settings', async () => {
     const { window } = loadAdmin({
         before: `document.body.className = 'edit-php post-type-site-review'; window.sent = []; window.fetch = (url) => { window.sent.push(String(url)); return new Promise(() => {}); };`,

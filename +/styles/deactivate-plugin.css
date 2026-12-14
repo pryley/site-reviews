@@ -210,7 +210,7 @@ label.is-selected .glsr-dp-icon {
 .glsr-dp-help {
     margin: 1em 0;
 }
-/* The dialog is not inside .wrap, so core gives the notices a side margin. */
+/* core gives the notices a side margin outside .wrap */
 .glsr-dp-help .notice {
     margin: 0;
 }

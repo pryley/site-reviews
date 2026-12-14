@@ -1,5 +1,5 @@
 /**
- * The Console tab: the Reload and Clear buttons' answers fill the log textarea.
+ * The log textarea of the Console tab and its Reload and Clear buttons.
  */
 export default class Console {
     static init (root = document) {

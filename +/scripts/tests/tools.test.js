@@ -2,10 +2,10 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { loadAdmin } = require('./harness.js');
 
-// Values that cross the jsdom realm are compared as JSON.
+// compare values that cross the jsdom realm as JSON
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
-// The buttons of views/pages/tools/general/import-reviews.php and views/integrations/woocommerce/tools/import-product-reviews.php.
+// the buttons of views/pages/tools/general/import-reviews.php and views/integrations/woocommerce/tools/import-product-reviews.php
 const HTML = `
 <div id="wpwrap">
     <hr class="wp-header-end">
@@ -23,7 +23,7 @@ const HTML = `
     </form>
 </div>`;
 
-// the Tools page's body class, and a fetch that keeps each request and answers an import of one review
+// the Tools page's body class and a fetch that keeps each request and answers an import of one review
 const BEFORE = `
 document.body.className = 'site-review_page_glsr-tools';
 window.sent = [];
@@ -43,7 +43,7 @@ window.fetch = async (url, options = {}) => {
     return { headers: { get: () => 'application/json' }, json: async () => json, ok: status < 400, status, statusText: '' };
 };`;
 
-// click the form's button and wait for `count` requests; `answers` is what each stage answers
+// click the form's button and wait for `count` requests
 const click = async (selector, count, answers) => {
     const { window } = loadAdmin({ before: BEFORE, html: HTML });
     window.answers = answers;
@@ -82,7 +82,7 @@ test('an import sends the warnings of stage 1 to stage 4 under their keys', asyn
     assert.deepEqual(sent[2].errors, { 'errors[date]': errors.date, 'errors[rating]': errors.rating })
 });
 
-// jsdom has no object URLs and follows no link: keep the file and the name of a download
+// keep the file and the name of a download
 const DOWNLOAD = `
 window.scrollTo = () => {};
 window.URL.createObjectURL = (blob) => { window.blob = blob; return 'blob:rows' };
@@ -129,7 +129,7 @@ test('an import whose stages return no rows as text sends no rows to fix', async
     assert.equal(window.sent.at(-1).options.body.get('fixable'), '0')
 });
 
-// run the CSV import up to stage 4, which never answers, and return what the progress bar says
+// run the CSV import up to stage 4 and return what the progress bar says
 const progressText = async (answers) => {
     const { window } = loadAdmin({ before: BEFORE, html: HTML });
     window.answers = answers;
@@ -196,7 +196,7 @@ test('the progress bar takes the width of its button when WordPress says the win
 
 test('a file the import refuses shows no upload size message', async () => {
     const { window } = loadAdmin({ before: BEFORE, html: HTML });
-    window.answers = { 1: { errors: [], notices: '', skipped: 0, total: 0 } }; // a failed command with no notice of its own
+    window.answers = { 1: { errors: [], notices: '', skipped: 0, total: 0 } }; // a failed command without a notice
     window.statuses = { 1: 400 };
     window.scrollTo = () => {};
     window.document.querySelector('#csv-import button').click()
@@ -204,7 +204,7 @@ test('a file the import refuses shows no upload size message', async () => {
     assert.equal(window.document.querySelector('#glsr-notices .notice-error'), null)
 });
 
-// views/pages/tools/index.php with the System Info tab first, which makes it the tab of the address.
+// views/pages/tools/index.php with the System Info tab first
 const TABS = `
 <div class="wrap">
     <hr class="wp-header-end">
@@ -219,7 +219,7 @@ const TABS = `
     <input type="hidden" name="_active_tab">
 </div>`;
 
-// jsdom has no ResizeObserver, which the tabs need; the fetch answers the System Info route
+// the tabs need a ResizeObserver which jsdom doesn't have
 const TABS_BEFORE = `
 document.body.className = 'site-review_page_glsr-tools';
 window.ResizeObserver = class { observe () {} };

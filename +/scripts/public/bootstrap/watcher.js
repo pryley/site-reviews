@@ -1,6 +1,5 @@
 /**
- * Find the roots that name a module (data-glsr-modules="form captcha") and set each up with its modules,
- * on the first scan and whenever one arrives later.
+ * Find the roots that name a module (data-glsr-modules="form captcha") and set each up with its modules.
  */
 
 import { Event, declaredStyles, direction, load, setup as setupModule, STYLES_SELECTOR } from '@/public/core/index.js';
@@ -17,7 +16,7 @@ const roots = (root) => {
     return found;
 }
 
-// every wrapper gets the class, including those of features that do not set it themselves
+// add the direction class to every wrapper
 const directions = (root) => {
     const wrappers = [...root.querySelectorAll('.glsr')];
     if (root.matches?.('.glsr')) {
@@ -27,7 +26,7 @@ const directions = (root) => {
 }
 
 /**
- * Set a root up with each module it names, in the order it names them.
+ * Set a root up with each module it names.
  */
 export const setup = (root, force = false) => tokens(root).reduce(
     (previous, token) => previous.then(() => load(token)).then(() => setupModule(token, root, force)).catch(error => {
@@ -38,11 +37,11 @@ export const setup = (root, force = false) => tokens(root).reduce(
 
 let latest = Promise.resolve();
 
-// The scan that is running, or the last one: GLSR_init() returns it.
+// the running scan or the last one
 export const pending = () => latest
 
 /**
- * Set up every root inside an element, or the page.
+ * Set up every root inside an element or the page.
  */
 export const scan = (root = document, force = false) => {
     declaredStyles(root)

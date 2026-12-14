@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { POPOVER, loadAdmin } = require('./harness.js');
 
-// views/partials/settings/premium-license.php with the key field of Secret.php.
+// views/partials/settings/premium-license.php with the key field of Secret.php
 const ROW = `
 <div id="glsr-premium-license" class="glsr-premium-license" data-state="1">
     <table><tbody><tr class="glsr-setting-field">
@@ -18,7 +18,7 @@ const ROW = `
     </tr></tbody></table>
 </div>`;
 
-// the Settings page's body class, and a fetch that answers Verify with the row drawn again
+// the Settings page's body class and a fetch that answers Verify with the row drawn again
 const BEFORE = `
 document.body.className = 'site-review_page_glsr-settings';
 window.fetch = async () => ({ headers: { get: () => 'application/json' }, json: async () => ({ html: window.row }), ok: true, status: 200, statusText: 'OK' });`;

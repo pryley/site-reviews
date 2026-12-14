@@ -2,7 +2,7 @@
 
 import { removed, reportTo } from '@/compat/deprecated.js';
 
-// A key before 9.0.0 that 9.0.0 removed => what to use.
+// a key that 9.0.0 removed => what to use
 const REMOVED = {
     action: null,
     addons: 'GLSR.config.{feature}',

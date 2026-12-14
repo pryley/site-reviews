@@ -156,7 +156,7 @@
   color: #dba617;
 }
 
-/* The error messages listed on the support page are headings, not notices. */
+/* the error messages listed on the support page are headings */
 .glsr-error-message {
   background-color: #fcf0f0;
   border-left: 4px solid #cc1818;

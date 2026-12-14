@@ -1,13 +1,6 @@
 /*
- * The modal regions (header, body, footer) are light-DOM children of the
- * .glsr-modal host, so page and theme CSS reaches everything injected into
- * them. The chrome (dialog frame, backdrop, close button) lives in the
- * host's shadow root and is styled by public/modal-shadow.css; its
- * theme-facing inputs are the --glsr-modal-* custom properties and the
- * dialog/close parts.
- *
- * The :root prefix drops these rules to global scope (see rollup.config.mjs):
- * the modal host is appended to <body>, outside the namespaced .glsr wrapper.
+ * The styles of the modal's header, body and footer inside the .glsr-modal host.
+ * The :root prefix makes these rules global (see rollup.config.mjs).
  */
 :root html.glsr-modal-open {
   overflow: hidden;
@@ -44,7 +37,7 @@
   padding: .75em 0;
 }
 :root .glsr-modal__body {
-  -webkit-overflow-scrolling: touch; /* legacy iOS momentum; harmless elsewhere */
+  -webkit-overflow-scrolling: touch; /* momentum scrolling on legacy iOS */
   display: grid;
   grid-template-rows: 1fr;
   overflow-y: auto;

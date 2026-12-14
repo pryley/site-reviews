@@ -1,8 +1,7 @@
 /** global: jQuery, screenMeta */
 
 /**
- * The Screen Options toggle of our page header, and the Close Panel button in the panel, which
- * open and close WordPress's panel through its screenMeta API.
+ * The Screen Options toggle of our page header and the panel's Close Panel button.
  */
 export default class ScreenMeta {
     static init (root = document) {

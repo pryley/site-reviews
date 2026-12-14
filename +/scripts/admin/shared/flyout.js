@@ -3,7 +3,7 @@ import Request from '@/public/modules/request/request.js';
 const DELAY = 30; // ms between the items' transitions
 
 /**
- * The flyout menu of the plugin screens, and its Write a Review item, which dismisses the notice.
+ * The flyout menu of the plugin screens and its Write a Review item.
  */
 export default class Flyout {
     static init (root = document) {

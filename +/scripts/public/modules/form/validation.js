@@ -55,7 +55,7 @@ const validators = {
     pattern: {
         fn: function fn(val, pattern) {
             let m = pattern.match(new RegExp('^/(.*?)/([gimy]*)$'));
-            // an unparseable pattern is an author error; never block the visitor on it
+            // skip a pattern that can't be parsed
             return !val || !m || (new RegExp(m[1], m[2])).test(val);
         },
     },

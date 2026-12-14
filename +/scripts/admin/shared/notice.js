@@ -4,8 +4,7 @@ import { fadeOut } from '@/public/core/index.js';
 import Request from '@/public/modules/request/request.js';
 
 /**
- * Handles the notices on a plugin screen: dismissing them, the banner, the popup
- * and the #glsr-notices container.
+ * The notices, the banner and the popup of a plugin screen.
  */
 class Notices {
     static init (root = document) {
@@ -15,13 +14,13 @@ class Notices {
         Notices.showPopup(root)
     }
 
-    // the request's notices are rendered here
+    // the container of the request's notices
     static container () {
         let container = document.getElementById('glsr-notices');
         if (!container) {
             container = document.createElement('div');
             container.id = 'glsr-notices';
-            container.dataset.added = ''; // the screen printed none
+            container.dataset.added = ''; // mark the container as added here
             document.querySelector('hr.wp-header-end')?.after(container)
         }
         return container;
@@ -40,7 +39,7 @@ class Notices {
         })
     }
 
-    // WordPress's bulk action notice has a details toggle
+    // toggle the details of WordPress's bulk action notice
     static onToggleDetails (ev) {
         const button = ev.target.closest('.bulk-action-notice button.button-link');
         if (!button) return;
@@ -158,7 +157,7 @@ const render = (notices) => {
 const show = (fill) => {
     const container = Notices.container();
     if ('added' in container.dataset) {
-        document.querySelector('#message.notice')?.remove() // WordPress's message is from before the request
+        document.querySelector('#message.notice')?.remove() // remove WordPress's message from before the request
     }
     fill(container)
     if ('function' === typeof jQuery) {

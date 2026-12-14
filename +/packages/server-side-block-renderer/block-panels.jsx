@@ -30,11 +30,7 @@ const allowedInspectorGroups = [
 
 /**
  * A block's inspector and toolbar controls from two keyed maps: `controls`
- * holds the elements by key, `panels` lists which keys each panel shows,
- * under which inspector group. Both maps pass through the
- * `site-reviews.blocks.controls` and `site-reviews.blocks.panels` filters
- * with the block's props, so another plugin can place, replace or remove
- * a control by its key.
+ * holds the elements by key and `panels` lists the keys each panel shows.
  */
 const BlockPanels = ({
     controls = {},
@@ -86,7 +82,7 @@ const BlockPanels = ({
                 return (
                     <InspectorControls group={group} key={group}>
                         {Object.entries(panels).map(([panelKey, panel]) => {
-                            const { controls, ...panelProps } = panel; // Exclude controls
+                            const { controls, ...panelProps } = panel;
                             if (group === panelKey) {
                                 return renderControls(controls);
                             }

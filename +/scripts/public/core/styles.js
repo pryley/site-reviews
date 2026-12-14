@@ -1,13 +1,11 @@
 /**
- * The stylesheets a root or partial names in data-glsr-styles. The server prints them beside the
- * first root of a page render; a fragment rendered in its own request (a page of reviews, a builder's
- * canvas re-rendering an element) carries only the names, and the bootstrap adds the links the page lacks.
+ * The stylesheets a root or partial names in data-glsr-styles.
  */
 import config from './config.js';
 
 export const SELECTOR = '[data-glsr-styles]';
 
-// the once-per-page set that every component's rules depend on, as links when the page lacks them
+// the stylesheets every component depends on
 const SHARED = ['variables', 'keyframes', 'base', 'loaders'];
 
 const id = (component) => `glsr-css-${component}`;
@@ -23,7 +21,7 @@ const link = (component, href) => {
 }
 
 /**
- * Add a link for each component the page does not have, from the files the config names.
+ * Add a link for each component the page does not have.
  */
 export const ensure = (components) => {
     const urls = config.styles || {};

@@ -3,7 +3,7 @@ import Notice from '@/admin/shared/notice.js';
 import Request from '@/public/modules/request/request.js';
 
 /**
- * The System Info tab loads its report when it is first shown, and enables its download button.
+ * The System Info tab loads its report when it is first shown and enables its download button.
  */
 export default class SystemInfo {
     static init (root = document) {
@@ -35,7 +35,7 @@ export default class SystemInfo {
                 load()
             }
         })
-        // Tabs shows the tab of the address before this module listens
+        // load now when Tabs has already shown the tab
         if (!view.classList.contains('ui-tabs-hide')) {
             load()
         }

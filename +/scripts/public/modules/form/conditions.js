@@ -37,8 +37,7 @@ const fieldtype = (el) => String(el.getAttribute('type') || el.nodeName).toLower
 
 const intval = (value) => isNaN(value) ? value.length : +value;
 
-// Strict: only a whole ISO date, so a bare year ("2026") stays a number
-// and a numeric comparison is never hijacked into a date one.
+// a whole ISO date (a year such as "2026" stays a number)
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?)?$/;
 
 const dateValue = (value) => {
@@ -46,10 +45,7 @@ const dateValue = (value) => {
     return ISO_DATE.test(text) ? Date.parse(text) : null;
 };
 
-// parseInt read the leading digits, so "2026-01-01" and "3px" were
-// taken for numbers and then compared against +value, which is NaN:
-// equals never matched, not even a date against itself, and not always
-// did. This agrees with the comparison that follows it.
+// check if the whole value is a number
 const isNumber = (value) => '' !== String(value).trim() && !isNaN(Number(value));
 
 class Conditions {

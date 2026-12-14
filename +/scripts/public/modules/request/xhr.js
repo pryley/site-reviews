@@ -2,7 +2,7 @@
 
 const aborted = () => new DOMException('The request was aborted.', 'AbortError');
 
-// The fallback admin-ajax requests do not use window.fetch
+// the fallback admin-ajax requests do not use window.fetch
 export default (url, { body, headers = {}, method = 'POST', signal } = {}) => new Promise((resolve, reject) => {
     if (signal?.aborted) {
         reject(aborted())

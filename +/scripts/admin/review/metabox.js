@@ -1,8 +1,7 @@
 /** global: GLSR, Image */
 
 /**
- * The Details metabox of the review editor: the Edit Details toggle enables the fields, the avatar
- * field previews its image, and the type field shows the URL field for a remote review.
+ * The Details metabox of the review editor.
  */
 export default class Metabox {
     static init (root = document) {
@@ -22,7 +21,7 @@ export default class Metabox {
         })
     }
 
-    // unticking puts the values back as they were
+    // put the values back when Edit Details is unticked
     static onToggle (ev) {
         const editing = ev.currentTarget.checked;
         document.querySelectorAll('.glsr-input-value').forEach(field => {

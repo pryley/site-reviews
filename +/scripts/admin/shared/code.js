@@ -14,7 +14,7 @@ const GRAMMARS = { bash, css, html, javascript, php, shortcode };
 export default class Code {
     static init (root = document) {
         if (!globalThis.CSS?.highlights) {
-            return // the samples stay plain monospace
+            return // leave the samples as plain monospace
         }
         highlightAll({
             importLanguage: language => Promise.resolve(GRAMMARS[language] || null),

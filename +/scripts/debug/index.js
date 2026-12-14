@@ -1,7 +1,7 @@
 /** global: GLSR */
 
 /**
- * Changes nothing on the page, sends no request and stores nothing: any visitor may load it.
+ * Debug mode doesn't change the page, send a request or store anything.
  */
 
 const PREFIX = '[site-reviews]';
@@ -17,10 +17,10 @@ export default ({ attach, listeners }, events = null) => {
         console.warn(`${PREFIX} ${message}`)
     }
 
-    // Before 9.0.0 a submission that replaced a list or a summary ended with site-reviews/init.
+    // warn a listener of an event that a submission doesn't fire
     const warnAfterSubmission = () => {
         const counts = listeners();
-        // site-reviews.js has one listener of site-reviews/init, and none of site-reviews/loaded
+        // the number of listeners that site-reviews.js adds
         Object.entries({ 'site-reviews/init': 1, 'site-reviews/loaded': 0 }).forEach(([name, own]) => {
             if ((counts[name] || 0) > own) {
                 warn(`submission:${name}`, `A script listens to ${name}. Since Site Reviews 9.0.0 this event does not fire after a review is submitted; use site-reviews/review/initialized for a refreshed list and site-reviews/summary/updated for a refreshed summary.`)

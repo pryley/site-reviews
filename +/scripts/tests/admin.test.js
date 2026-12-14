@@ -6,7 +6,7 @@ const REMOVED = ['action', 'addons', 'addonsurl', 'ajax', 'autosize', 'keys', 'm
 
 const UTIL = ['debounce', 'dom', 'fadeIn', 'fadeOut', 'feature', 'historyState', 'isEmpty', 'parseJson', 'selectText', 'throttle'];
 
-// Values that cross the jsdom realm are compared as JSON.
+// compare values that cross the jsdom realm as JSON
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
 test('a listener added before the admin script runs is kept', () => {

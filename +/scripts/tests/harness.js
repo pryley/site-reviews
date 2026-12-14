@@ -1,5 +1,5 @@
 /**
- * Loads the BUILT scripts (assets/scripts): run `make build:assets` first.
+ * Load the built scripts of assets/scripts (run `make build:assets` first).
  */
 
 const fs = require('fs');
@@ -8,7 +8,7 @@ const { JSDOM } = require('jsdom');
 
 const ASSETS = path.resolve(__dirname, '../../../assets/scripts');
 
-// EnqueueAdminAssets::config(), with the keys that InlineScript::build() adds.
+// EnqueueAdminAssets::config() with the keys that InlineScript::build() adds
 const adminConfig = () => ({
     compat: true,
     debug: { enabled: false },
@@ -40,7 +40,7 @@ const adminConfig = () => ({
     urls: { addons: 'https://example.org/wp-admin/edit.php?post_type=site-review&page=glsr-addons' },
 });
 
-// EnqueuePublicAssets::config(), with the keys that InlineScript::build() adds.
+// EnqueuePublicAssets::config() with the keys that InlineScript::build() adds
 const publicConfig = () => ({
     captcha: [],
     compat: true,
@@ -75,7 +75,7 @@ const publicConfig = () => ({
     },
 });
 
-// InlineScript::build(); `added` is the keys that an 8.x localize filter added
+// InlineScript::build() with the keys that an 8.x localize filter added
 const inlineScript = (config, added = {}) => {
     const values = { GLSR_CONFIG: config, GLSR_DEPRECATED: added, GLSR_VERSION: '9.0.0' };
     return read('inline-script.js').replace(/GLSR_(CONFIG|DEPRECATED|VERSION)/g, name => JSON.stringify(values[name]));
@@ -83,7 +83,7 @@ const inlineScript = (config, added = {}) => {
 
 const read = (file) => fs.readFileSync(path.join(ASSETS, file), 'utf8');
 
-// `before` runs between the inline script and the built script, as a snippet or an optimisation plugin would
+// `before` runs between the inline script and the built script
 const load = (file, inline, { after = [], before = '', html = '', url = 'https://example.org/' } = {}) => {
     const infos = [];
     const warnings = [];
@@ -97,16 +97,16 @@ const load = (file, inline, { after = [], before = '', html = '', url = 'https:/
     window.eval(before)
     window.eval(fs.readFileSync(path.join(ASSETS, file), 'utf8'))
     after.forEach(name => window.eval(read(name)))
-    window.document.dispatchEvent(new window.Event('DOMContentLoaded')) // the admin script starts here, before the test looks
+    window.document.dispatchEvent(new window.Event('DOMContentLoaded')) // the admin script starts here
     return { infos, read, warnings, window };
 };
 
 const DEPENDENCIES = () => JQUERY;
 
-// jsdom has no dialog.showModal(), which the modal needs to count as supported.
+// the modal needs dialog.showModal() which jsdom doesn't have
 const DIALOG = 'HTMLDialogElement.prototype.showModal = function () {};';
 
-// jsdom has no Popover API: a popover is open while it has data-open, and its toggle event says which way it went.
+// jsdom doesn't have the Popover API so a popover is open while it has data-open
 const POPOVER = `
 HTMLElement.prototype.showPopover = function () { this.dataset.open = ''; this.dispatchEvent(Object.assign(new Event('toggle'), { newState: 'open' })) };
 HTMLElement.prototype.hidePopover = function () { delete this.dataset.open; this.dispatchEvent(Object.assign(new Event('toggle'), { newState: 'closed' })) };`;
@@ -128,10 +128,10 @@ const loadAdmin = ({ added, before = '', compat = true, config = {}, debug = fal
     { after: scripts('admin/admin', { compat, debug }), before: DEPENDENCIES() + before, html }
 );
 
-// the notices bundle a screen without the admin bundle loads, after the request config it prints
+// the notices bundle of a screen without the admin bundle
 const loadNotices = ({ html } = {}) => load('admin/notices.js', `window.GLSR = window.GLSR || {}; window.GLSR.config = window.GLSR.config || ${JSON.stringify({ nameprefix: 'site-reviews', request: adminConfig().request })};`, { before: ANIMATE, html });
 
-// jsdom has no Web Animations: a fade finishes at once
+// a fade finishes at once because jsdom doesn't have Web Animations
 const ANIMATE = 'Element.prototype.animate = function () { var animation = { finished: Promise.resolve(), onfinish: null }; setTimeout(function () { animation.onfinish && animation.onfinish(); }, 0); return animation; };';
 
 const loadPublic = ({ added, before = '', inline, compat = !inline, config = {}, debug = false, html, url } = {}) => load(
@@ -142,13 +142,13 @@ const loadPublic = ({ added, before = '', inline, compat = !inline, config = {},
 
 const JQUERY = fs.readFileSync(require.resolve('jquery/dist/jquery.js'), 'utf8');
 
-// The rollback script runs inside jQuery(fn); fn runs at once here, with the real jQuery as its argument.
+// run the fn of jQuery(fn) at once with the real jQuery
 const JQUERY_READY = JQUERY + ';window.jQuery = (fn) => fn(window.$);';
 
-// wp.ajax.send() keeps each request in window.sent and sends nothing.
+// wp.ajax.send() keeps each request in window.sent
 const WP = 'window.sent = []; window.wp = { ajax: { send: (request) => { window.sent.push(request); return { always: () => {} }; } }, i18n: { __: (text) => text } };';
 
-// jsdom does not give a form its fields as properties (form.version), which browsers do.
+// jsdom does not give a form its fields as properties (form.version)
 const FORM_FIELDS = 'document.querySelectorAll("form").forEach(form => [...form.elements].filter(el => el.name).forEach(el => Object.defineProperty(form, el.name, { get: () => form.elements.namedItem(el.name) })));';
 
 const loadRollback = ({ before = '', html } = {}) => load(
@@ -157,7 +157,7 @@ const loadRollback = ({ before = '', html } = {}) => load(
     { before: JQUERY_READY + WP + FORM_FIELDS + before, html }
 );
 
-// the block editor: both scripts on one page; `order` names which runs first
+// the block editor has both scripts on one page
 const loadBoth = ({ debug = false, html = '', order = ['public', 'admin'] } = {}) => {
     const infos = [];
     const warnings = [];

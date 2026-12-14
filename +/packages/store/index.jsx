@@ -2,7 +2,7 @@ import { createReduxStore, register, select } from '@wordpress/data';
 
 // create and register a data store
 export const createStore = (storeName) => {
-    // Check if the store is not already registered before creating and registering it
+    // check if the store isn't registered
     if (!select(storeName)) {
         const store = createReduxStore(storeName, {
             actions: {
@@ -37,7 +37,6 @@ export const createStore = (storeName) => {
     return storeName;
 };
 
-// Define and export the default store name
 export const DEFAULT_STORE_NAME = 'site-reviews/store/v2';
 
 export default createStore;

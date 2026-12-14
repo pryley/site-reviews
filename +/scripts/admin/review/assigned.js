@@ -8,8 +8,7 @@ const BOXES = {
 };
 
 /**
- * The Assigned Posts and Assigned Users boxes of the review editor and of quick edit: a search
- * adds an entry from the box's template, and an entry's remove button takes it away.
+ * The Assigned Posts and Assigned Users boxes of the review editor and of quick edit.
  */
 export default class Assigned {
     static init (root = document) {

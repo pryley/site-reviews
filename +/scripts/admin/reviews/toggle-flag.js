@@ -34,7 +34,7 @@ export default class ToggleFlag {
         if (data?.notices) {
             Notice.render(data.notices)
         } else if (!success && data?.message) {
-            Notice.error(data.message) // a refusal answers with a WP_Error body
+            Notice.error(data.message) // the message of a WP_Error
         }
     }
 }

@@ -29,7 +29,7 @@ const off = function (name, fn) {
     }
 }
 
-// adds a listener without reporting it to debug mode
+// add a listener without reporting it to debug mode
 export const listen = function (name, fn, context) {
     (events[name] || (events[name] = [])).push({ fn, context })
 }
@@ -56,7 +56,7 @@ const trigger = function (name) {
 
 const Event = { off, on, once, trigger }
 
-// The inline script's stub is extended in place: other scripts may hold a reference to it.
+// extend the inline script's stub in place
 export const adopt = (stub) => {
     if (stub?.[KEY]) {
         return stub; // the other script got here first

@@ -8,10 +8,10 @@ const { loadAdmin } = harness;
 const AJAX_URL = 'https://example.org/wp-admin/admin-ajax.php';
 const REST_URL = 'https://example.org/wp-json/site-reviews/v1/';
 
-// Values that cross the jsdom realm are compared as JSON.
+// compare values that cross the jsdom realm as JSON
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
-// a response is { status, json, text, type }, or { error } to reject with
+// a response is { status, json, text, type } or { error } to reject with
 const fakeFetch = (window, responses) => {
     const calls = [];
     window.fetch = async (url, options = {}) => {
@@ -34,7 +34,7 @@ const fakeFetch = (window, responses) => {
     return calls;
 };
 
-// jsdom's XMLHttpRequest would send the request; a response is { status, json, text } or { error }
+// replace jsdom's XMLHttpRequest because it would send the request
 const fakeXhr = (window, responses) => {
     const calls = [];
     window.XMLHttpRequest = class {
@@ -197,7 +197,7 @@ for (const [reason, blocked] of [
     ['a network error', { error: 'Failed to fetch' }],
 ]) {
     test(`after ${reason}, only that request goes over admin-ajax and the next one tries the REST API again`, async () => {
-        // a route can be missing or broken on its own; the REST API is still there for the others
+        // the REST API is still there for the other routes
         const { window } = loadPage();
         const calls = fakeFetch(window, [blocked, { json: { reviews: '<div>REST</div>' } }]);
         const sent = fakeXhr(window, [{ json: { reviews: '<div>admin-ajax</div>' } }]);
@@ -235,7 +235,7 @@ test('over admin-ajax too, an aborted request is given up', async () => {
 });
 
 test('a config without a REST URL goes straight to admin-ajax', async () => {
-    // the guard for an inline config that has no REST URL, such as one a filter changed
+    // an inline config without a REST URL such as one a filter changed
     const { url, ...withoutUrl } = request();
     const { infos, window } = loadPage({ config: { request: withoutUrl } });
     const calls = fakeFetch(window, []);
@@ -364,7 +364,7 @@ test('when the login has ended, the request is sent again without a nonce', asyn
         { status: 403, json: { code: 'rest_cookie_invalid_nonce' } },
         { json: { reviews: '' } },
     ]);
-    fakeXhr(window, [{ status: 400, text: '0' }]); // admin-ajax: the rest-nonce action has no nopriv handler
+    fakeXhr(window, [{ status: 400, text: '0' }]); // admin-ajax doesn't have a nopriv handler for the rest-nonce action
     await window.GLSR.Request.send({ path: 'render/reviews' })
     assert.equal(calls.length, 2)
     assert.equal('X-WP-Nonce' in calls[1].options.headers, false)

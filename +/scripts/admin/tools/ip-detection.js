@@ -1,6 +1,5 @@
 /**
- * The IP address detection tool: the custom header field shows for the Custom header, and the
- * trusted proxies for any header.
+ * The custom header and trusted proxies fields of the IP address detection tool.
  */
 export default class IpDetection {
     static init (root = document) {

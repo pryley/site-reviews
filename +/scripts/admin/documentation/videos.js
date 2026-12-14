@@ -1,5 +1,5 @@
 /**
- * The videos of the Getting Started page: a playlist item or the play button loads its video frame.
+ * The playlist and the video frame of the Getting Started page.
  */
 export default class Videos {
     static init (root = document) {
@@ -27,7 +27,8 @@ export default class Videos {
         const playlist = link.closest('.glsr-videos__playlist');
         const { transform } = window.getComputedStyle(playlist);
         ev.preventDefault()
-        if (!['none', 'matrix(1, 0, 0, 1, 0, 0)'].includes(transform)) return; // a collapsed playlist expands on touch without playing
+        // check if the playlist is collapsed
+        if (!['none', 'matrix(1, 0, 0, 1, 0, 0)'].includes(transform)) return;
         playlist.querySelectorAll('a').forEach(el => el.classList.remove('is-active'))
         link.classList.add('is-active')
         Videos.load(link)

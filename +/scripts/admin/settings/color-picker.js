@@ -1,7 +1,7 @@
 /** global: jQuery */
 
 /**
- * A colour setting, on WordPress's wpColorPicker, which changes the field as the colour is picked.
+ * A colour setting that uses WordPress's wpColorPicker.
  */
 export default class ColorPicker {
     static init (root = document) {

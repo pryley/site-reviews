@@ -2,8 +2,7 @@ import Notice from '@/admin/shared/notice.js';
 import Request from '@/public/modules/request/request.js';
 
 /**
- * The Approve and Unapprove row actions of the review list: the row, the title, the status links
- * above the table and the menu's pending count are redrawn from the answer.
+ * The Approve and Unapprove row actions of the review list.
  */
 export default class Status {
     static init (root = document) {
@@ -26,7 +25,7 @@ export default class Status {
         });
         indicator?.classList.remove('spinner', 'is-active')
         if (!success && data?.message) {
-            Notice.error(data.message) // a refusal answers with a WP_Error body
+            Notice.error(data.message) // the message of a WP_Error
         }
         if (!success || !data.class) return;
         row.classList.remove('status-pending', 'status-publish')

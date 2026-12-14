@@ -6,8 +6,7 @@ import Request from '@/public/modules/request/request.js';
 import Tooltip from '@/admin/shared/tooltip.js';
 
 /**
- * The License Key row of Settings > General, with the key field's show/hide toggle, and the install
- * link of the premium notice.
+ * The License Key row of Settings > General and the install link of the premium notice.
  */
 export default class PremiumLicense {
     static init () {
@@ -15,7 +14,7 @@ export default class PremiumLicense {
         document.addEventListener('keydown', PremiumLicense.onKeydown)
     }
 
-    // mirrors the overlay EDD shows between verifying a key and its connect page
+    // the overlay shown before the connect page
     static connecting (connect) {
         const overlay = document.createElement('div');
         overlay.className = 'glsr-premium-license__connecting';
@@ -50,7 +49,7 @@ export default class PremiumLicense {
                 PremiumLicense.handOver(response.data)
                 return true; // the page is leaving
             }
-            if (row && response.data.html) { // the key is no longer valid
+            if (row && response.data.html) { // the key isn't valid
                 PremiumLicense.redraw(row, response.data.html)
             } else if (row) {
                 PremiumLicense.show(row, response.data)
@@ -67,7 +66,7 @@ export default class PremiumLicense {
         return false;
     }
 
-    // delegated: the row is redrawn by its routes
+    // delegated because the routes redraw the row
     static async onClick (ev) {
         const link = ev.target.closest('a[data-glsr-premium-install]');
         if (link) {
@@ -135,7 +134,7 @@ export default class PremiumLicense {
                 }
                 return;
             }
-            if (response.data.html) { // a refusal changes the row's state
+            if (response.data.html) { // a refusal that changes the row's state
                 PremiumLicense.redraw(row, response.data.html)
                 return;
             }

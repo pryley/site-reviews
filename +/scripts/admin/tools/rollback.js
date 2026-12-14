@@ -6,8 +6,7 @@ import Notice from '@/admin/shared/notice.js';
 import Request from '@/public/modules/request/request.js';
 
 /**
- * The Rollback Plugin tool: a dialog confirms the version, the route stores it and answers with
- * WordPress's update request, which is posted to admin-ajax as WordPress's updater would.
+ * The Rollback Plugin tool and its confirm dialog.
  */
 export default class Rollback {
     static init (root = document) {
@@ -32,7 +31,7 @@ export default class Rollback {
             if (ev.target.closest('[data-cancel], .notification-dialog-background')) {
                 this.close(this.button)
             } else if (ev.target.closest('[data-confirm]')) {
-                this.close(this.version) // the busy button cannot hold the focus
+                this.close(this.version) // focus the version field instead of the busy button
                 this.rollback()
             }
         })
@@ -72,7 +71,7 @@ export default class Rollback {
         warning.querySelector('[data-premium]').classList.toggle('hidden', !option.dataset.premium)
         document.getElementById('wpwrap')?.setAttribute('aria-hidden', 'true')
         document.body.classList.add('modal-open')
-        document.body.append(this.dialog) // outside #wpwrap, which is hidden from screen readers while the dialog is open
+        document.body.append(this.dialog) // move the dialog outside the aria-hidden #wpwrap
         this.dialog.classList.remove('hidden')
         this.dialog.querySelector('[data-cancel]').focus()
         document.addEventListener('keydown', this.onKeydown)
@@ -81,7 +80,7 @@ export default class Rollback {
     async rollback () {
         const version = this.version.value;
         const state = BusyButton(this.button);
-        this.loading ??= this.button.dataset.loading || ''; // the %s template, kept for the next attempt
+        this.loading ??= this.button.dataset.loading || ''; // keep the %s template for the next attempt
         this.button.dataset.loading = this.loading.replace('%s', `v${version}`);
         state.loading()
         const { data, success } = await Request.send({ body: { version }, route: 'rollback' });

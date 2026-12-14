@@ -41,7 +41,7 @@ test('the two scripts share one list of listeners', async () => {
 test('the compat script of each script runs, whichever loads first', () => {
     for (const order of ORDERS) {
         const { window } = loadBoth({ debug: true, order });
-        // a key of the public script, a key of the admin script, and one that both define
+        // a key of the public script, a key of the admin script and one that both define
         for (const key of ['ajax_url', 'addonsurl', 'nameprefix']) {
             assert.equal(typeof Object.getOwnPropertyDescriptor(window.GLSR, key)?.get, 'function', key)
         }

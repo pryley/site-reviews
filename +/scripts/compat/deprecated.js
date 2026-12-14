@@ -11,8 +11,7 @@ const deprecated = (name, replacement) => {
 }
 
 /**
- * A key that 9.0.0 removed: reading it reports the removal and gives undefined, unless the page
- * set the key itself (an 8.x localize filter still prints what it added).
+ * Report the removal when a key that 9.0.0 removed is read, unless the page has set the key.
  */
 export const removed = (target, key, name, replacement) => {
     if (key in target) return;

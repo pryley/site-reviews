@@ -45,7 +45,7 @@ const { module } = feature(root => wrappers(root, '.glsr-reviews-wrap, .glsr-rev
 
 const init = module.init;
 
-// The modal loads only for a page that holds a trigger: core prints none, a theme or a snippet may.
+// load the modal only for a page that has a trigger
 const initModal = () => {
     if (!document.querySelector('[data-glsr-trigger="glsr-modal-review"]')) return;
     load('modal').then(() => window.GLSR.Modal.init('glsr-modal-review', {
@@ -53,14 +53,14 @@ const initModal = () => {
             const triggerRoot = modal.trigger.closest('.glsr');
             const baseEl   = triggerRoot.cloneNode(true);
             const reviewEl = modal.trigger.closest('.glsr-review').cloneNode(true);
-            // Ensure the entire review is visible
+            // ensure the entire review is visible
             reviewEl.querySelectorAll('[data-expanded="false"]').forEach(el => el.dataset.expanded = 'true');
-            // Clean up cloned elements
+            // clean up cloned elements
             reviewEl.removeAttribute('id');
             baseEl.innerHTML = '';
             baseEl.removeAttribute('id');
             baseEl.appendChild(reviewEl);
-            // Append directly or with parent-class wrapper
+            // append directly or with parent-class wrapper
             const needsWrapper = config.modal.wrappedBy.includes(baseEl.dataset.from);
             const appendEl = needsWrapper
                 ? dom('div', {
