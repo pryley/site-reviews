@@ -238,6 +238,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed plugins in a renamed folder not being found by the plugin requirement notice
 - Fixed relative `src` addresses getting an `http://` prefix
 - Fixed reviews being able to change the formatting, links or mentions in Discord and Slack notifications
+- Fixed reviews not being fully approved or unapproved when updated with the REST API or the `glsr_update_review` function
 - Fixed rgb, rgba and hsl colors being removed from shortcode styles
 - Fixed shortcodes and smilies typed in a review not showing as typed
 - Fixed shortcodes running in widget titles
