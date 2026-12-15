@@ -130,6 +130,8 @@ site-reviews/flatsome/register                              (array $options, Con
 site-reviews/flyoutmenu/enabled                             (bool $bool): bool
 site-reviews/flyoutmenu/items                               (array $items): array
 site-reviews/gamipress/posts/post_types                     (array $postTypes): array
+site-reviews/google-feed/product                            (array $product, int $postId): array
+site-reviews/google-feed/review                             (array $review, Review $review): array
 site-reviews/hook/rethrow                                   (bool $rethrow, Throwable $error, string $method): bool
 site-reviews/import/review/attachments                      (int $attachmentUrls, Request $request, Review $review, bool $isNewReview): int
 site-reviews/import/reviews/attachments                     (array $result, int $limit, int $offset): array
