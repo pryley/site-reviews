@@ -36,9 +36,12 @@ class WriteReviewNotice extends AbstractNotice
         ];
     }
 
+    /**
+     * The seconds until the popup returns after "Not Now".
+     */
     protected function deferInterval(): int
     {
-        return \MONTH_IN_SECONDS;
+        return empty($this->dismissal()['version']) ? \MONTH_IN_SECONDS : 0; // clicked "Not Now"
     }
 
     protected function deferVersion(): string

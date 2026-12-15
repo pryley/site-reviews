@@ -253,6 +253,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed the Hide option and sliders of the Site Reviews elements in Avada Builder
 - Fixed the next page of reviews and the submission response using the default language on Polylang pages
 - Fixed the permission checks for the reviewer email, IP address and the `debug` shortcode option
+- Fixed the request to review the plugin returning a month after it was answered
 - Fixed the search fields in blocks ignoring some searches and opening their results when focused
 - Fixed the settings of blocks saved before version 8.0 being ignored
 - Improved review excerpts, they now work better with Chinese, Japanese and Thai text

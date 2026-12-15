@@ -238,6 +238,20 @@ test('the week starts on the first visit without another popup', function () {
     expect(dismissedNotices())->toHaveKey('write-review');
 });
 
+test('"Not Now" brings the write-review popup back in a month, "Write a Review" in the next major version', function () {
+    $aMonthAgo = current_time('timestamp') - (MONTH_IN_SECONDS + 1);
+    $major = (int) glsr()->version('major');
+
+    (new WriteReviewNotice())->dismiss(['timestamp' => $aMonthAgo, 'version' => '']);
+    expect(noticeLoaded(new WriteReviewNotice()))->toBeTrue();
+
+    (new WriteReviewNotice())->dismiss(['timestamp' => $aMonthAgo]);
+    expect(noticeLoaded(new WriteReviewNotice()))->toBeFalse();
+
+    (new WriteReviewNotice())->dismiss(['timestamp' => $aMonthAgo, 'version' => (string) ($major - 1)]);
+    expect(noticeLoaded(new WriteReviewNotice()))->toBeTrue();
+});
+
 /*
  * What it looks like.
  */
