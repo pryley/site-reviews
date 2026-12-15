@@ -28,7 +28,7 @@ class ReviewsDefaults extends AbstractDefaults
             'random',
             'rating',
         ],
-        'status' => ['all', 'approved', 'hold', 'pending', 'publish', 'unapproved'],
+        'status' => ['all', 'approved', 'hold', 'pending', 'publish', 'spam', 'trash', 'unapproved'],
         'terms' => ['0', 'false', '1', 'true'],
         'verified' => ['0', 'false', '1', 'true'],
     ];
@@ -156,15 +156,22 @@ class ReviewsDefaults extends AbstractDefaults
         return $value;
     }
 
-    protected function finalizeStatus(string $value): int
+    /**
+     * 1 for approved reviews, -1 for approved and pending reviews, or a post status.
+     *
+     * @return int|string
+     */
+    protected function finalizeStatus(string $value)
     {
         $statuses = [
             'all' => -1,
             'approved' => 1,
-            'hold' => 0,
-            'pending' => 0,
+            'hold' => 'pending',
+            'pending' => 'pending',
             'publish' => 1,
-            'unapproved' => 0,
+            'spam' => 'spam',
+            'trash' => 'trash',
+            'unapproved' => 'pending',
         ];
         return $statuses[$value] ?? 1;
     }

@@ -92,6 +92,13 @@ test('sql where', function () {
     expect($query->sqlWhere())->toBe("WHERE 1=1 AND r.is_approved = 1");
     $query->setArgs(['status' => 'all']);
     expect($query->sqlWhere())->toBe("WHERE 1=1 AND p.post_status IN ('pending','publish')");
+    foreach (['hold', 'pending', 'unapproved'] as $status) {
+        $query->setArgs(['status' => $status]);
+        expect($query->sqlWhere())->toBe("WHERE 1=1 AND p.post_status = 'pending'");
+    }
+    $query->setArgs(['status' => 'trash']);
+    expect($query->sqlWhere())->toBe("WHERE 1=1 AND p.post_status = 'trash'")
+        ->and($query->sqlJoin())->toContain('AS p ON (p.ID = r.review_id)');
 });
 
 test('a date given as a single day matches that calendar day', function () {
