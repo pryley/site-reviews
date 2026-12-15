@@ -184,6 +184,7 @@ site-reviews/rest-api/render/reviews                             (array $respons
 site-reviews/rest-api/reviews/args                               (array $args, \WP_REST_Request $request): array
 site-reviews/rest-api/reviews/endpoint_args_for_schema           (array $args, string $method): array
 site-reviews/rest-api/reviews/parameters                         (array $parameters): array
+site-reviews/rest-api/reviews/prepare                            (\WP_REST_Response $response, Review $review, \WP_REST_Request $request): \WP_REST_Response
 site-reviews/rest-api/reviews/prepare/<key>                      (mixed $value, Controllers\Api\Version1\Response\Prepare $prepare): array
 site-reviews/rest-api/reviews/schema/properties                  (array $properties): array
 site-reviews/rest-api/routes                                     (array $routes): array
