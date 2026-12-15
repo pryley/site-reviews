@@ -2,7 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Controllers;
 
-use GeminiLabs\SiteReviews\Notices\AbstractNotice;
+use GeminiLabs\SiteReviews\Modules\AdminNotices;
 
 class NoticeController extends AbstractController
 {
@@ -24,17 +24,6 @@ class NoticeController extends AbstractController
         }
         wp_safe_redirect(wp_get_referer());
         glsr_exit();
-    }
-
-    /**
-     * @admin admin_head
-     */
-    public function adminNotices(): void
-    {
-        foreach ($this->noticeClasses() as $notice) {
-            glsr()->singleton($notice);
-            glsr($notice);
-        }
     }
 
     /**
@@ -64,28 +53,11 @@ class NoticeController extends AbstractController
     }
 
     /**
-     * The notice classes of the plugin and addons.
-     *
-     * @return class-string<AbstractNotice>[]
+     * @action admin_notices
+     * @action network_admin_notices
      */
-    public function noticeClasses(): array
+    public function renderNotices(): void
     {
-        $notices = [];
-        try {
-            $iterator = new \DirectoryIterator(glsr()->path('plugin/Notices'));
-            foreach ($iterator as $fileinfo) {
-                if (!$fileinfo->isFile()) {
-                    continue;
-                }
-                $notice = 'GeminiLabs\SiteReviews\Notices\\'.$fileinfo->getBasename('.php');
-                $reflection = new \ReflectionClass($notice);
-                if ($reflection->isInstantiable()) {
-                    $notices[] = $reflection->getName();
-                }
-            }
-        } catch (\Throwable $e) {
-            glsr_log()->error($e->getMessage());
-        }
-        return glsr()->filterArray('notices', $notices);
+        glsr(AdminNotices::class)->render();
     }
 }

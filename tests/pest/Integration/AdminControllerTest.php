@@ -233,13 +233,22 @@ function seedPendingMigration(): void
     delete_option(glsr()->prefix.'last_migration_run');
 }
 
-test('a migration is scheduled on a site that needs one', function () {
-    set_current_screen('edit-'.glsr()->post_type);
+test('a migration is scheduled once WordPress sets the screen on a site that needs one', function () {
     seedPendingMigration();
 
-    glsr(AdminController::class)->scheduleMigration();
+    set_current_screen('edit-'.glsr()->post_type); // runs the current_screen hook
 
     expect(NullQueue::calls('once', 'queue/migration'))->toHaveCount(1);
+});
+
+test('a migration is not scheduled by someone who cannot see the migration notice', function () {
+    wp_set_current_user(createUser(['role' => 'author']));
+    seedPendingMigration();
+
+    set_current_screen('edit-'.glsr()->post_type);
+
+    expect(glsr()->hasPermission('notices', 'migration'))->toBeFalse()
+        ->and(NullQueue::calls('once', 'queue/migration'))->toBe([]);
 });
 
 test('a migration is not scheduled twice', function () {

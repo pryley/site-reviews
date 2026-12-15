@@ -28,7 +28,7 @@ test('with no migrations at all there is nothing to need', function () {
 });
 
 test('the pending versions read as versions, not class names', function () {
-    // What MigrationNotice prints: Migrate_0_0_1 the class is 0.0.1 the version.
+    // What Tools > Scheduled Actions shows: Migrate_0_0_1 the class is 0.0.1 the version.
     // (0.0.x deliberately: a REAL migration name would be found in the stored
     // bookkeeping, already marked as run, and so never pending.)
     $migrate = new Migrate();

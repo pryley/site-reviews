@@ -11,29 +11,27 @@ use GeminiLabs\SiteReviews\Modules\Html\Builder;
 
 class GatekeeperNotice extends AbstractNotice
 {
-    protected array $errors = [];
-    protected string $type = 'notice-error';
+    protected ?array $errors = null;
 
     /**
      * If there are dependency errors to show.
      */
-    protected function canLoad(): bool
+    public function isRelevant(): bool
     {
-        if (!parent::canLoad()) {
-            return false;
-        }
-        $transient = glsr()->prefix.'gatekeeper';
-        $errors = get_transient($transient);
-        if (!is_array($errors)) {
-            $this->errors = [];
-            return false;
-        }
-        $this->errors = $errors;
-        delete_transient($transient);
-        if (empty($this->errors(Gatekeeper::BLOCKING_ERRORS))) {
-            $this->type = 'notice-warning'; // a warning for untested versions
-        }
-        return true;
+        return !empty($this->savedErrors());
+    }
+
+    public function render(): void
+    {
+        parent::render();
+        delete_transient(glsr()->prefix.'gatekeeper'); // only show the errors once
+    }
+
+    public function type(): string
+    {
+        return empty($this->errors(Gatekeeper::BLOCKING_ERRORS))
+            ? 'notice-warning' // a warning for untested versions
+            : 'notice-error';
     }
 
     protected function data(): array
@@ -73,7 +71,7 @@ class GatekeeperNotice extends AbstractNotice
     {
         $errors = array_map(
             fn ($data) => glsr(GatekeeperNoticeDefaults::class)->restrict(Arr::consolidate($data)),
-            $this->errors
+            $this->savedErrors()
         );
         return array_filter($errors,
             fn ($data) => in_array($data['error'], $errorKeys)
@@ -100,6 +98,25 @@ class GatekeeperNotice extends AbstractNotice
             return true;
         }
         return parent::isNoticeScreen();
+    }
+
+    protected function pluginAction(array $data): string
+    {
+        $args = [
+            'action' => $data['action'],
+            'plugin' => $data['plugin'],
+            'plugin_status' => filter_input(\INPUT_GET, 'plugin_status'),
+            'paged' => filter_input(\INPUT_GET, 'paged'),
+            's' => filter_input(\INPUT_GET, 's'),
+            'trigger' => 'notice',
+        ];
+        $url = add_query_arg($args, self_admin_url($data['admin_page']));
+        $url = wp_nonce_url($url, $data['nonce_prefix'].$data['plugin']);
+        return glsr(Builder::class)->a([
+            'class' => 'button button-primary',
+            'href' => $url,
+            'text' => sprintf($data['text'], $data['name']),
+        ]);
     }
 
     protected function pluginActionNotActivated(array $data): string
@@ -153,25 +170,6 @@ class GatekeeperNotice extends AbstractNotice
         ]);
     }
 
-    protected function pluginAction(array $data): string
-    {
-        $args = [
-            'action' => $data['action'],
-            'plugin' => $data['plugin'],
-            'plugin_status' => filter_input(\INPUT_GET, 'plugin_status'),
-            'paged' => filter_input(\INPUT_GET, 'paged'),
-            's' => filter_input(\INPUT_GET, 's'),
-            'trigger' => 'notice',
-        ];
-        $url = add_query_arg($args, self_admin_url($data['admin_page']));
-        $url = wp_nonce_url($url, $data['nonce_prefix'].$data['plugin']);
-        return glsr(Builder::class)->a([
-            'class' => 'button button-primary',
-            'href' => $url,
-            'text' => sprintf($data['text'], $data['name']),
-        ]);
-    }
-
     protected function pluginActions(array $errors): string
     {
         $actions = [];
@@ -196,5 +194,10 @@ class GatekeeperNotice extends AbstractNotice
             );
         }
         return Str::naturalJoin($links);
+    }
+
+    protected function savedErrors(): array
+    {
+        return $this->errors ??= Arr::consolidate(get_transient(glsr()->prefix.'gatekeeper'));
     }
 }

@@ -224,19 +224,26 @@ class AdminController extends AbstractController
     }
 
     /**
-     * @action admin_init
+     * @action current_screen
      */
     public function scheduleMigration(): void
     {
         if (!$this->isAdminScreen()) {
             return;
         }
+        if (!glsr()->hasPermission('notices', 'migration')) {
+            return;
+        }
         if (!glsr(Migrate::class)->canQueue()) {
             return;
         }
-        if (!glsr(Migrate::class)->isMigrationNeeded() && !glsr(Database::class)->isMigrationNeeded()) {
+        $args = array_filter([ // displayed in Tools > Scheduled Actions
+            'database' => glsr(Database::class)->isMigrationNeeded(),
+            'migrations' => glsr(Migrate::class)->isMigrationNeeded() ? glsr(Migrate::class)->pendingVersions() : '',
+        ]);
+        if (empty($args)) {
             return;
         }
-        glsr(Queue::class)->once(time() + \MINUTE_IN_SECONDS, 'queue/migration');
+        glsr(Queue::class)->once(time() + \MINUTE_IN_SECONDS, 'queue/migration', $args);
     }
 }

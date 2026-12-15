@@ -4,6 +4,7 @@ use GeminiLabs\SiteReviews\Addons\Registry;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Licensing\Controllers\Controller;
 use GeminiLabs\SiteReviews\Licensing\License;
+use GeminiLabs\SiteReviews\Modules\AdminNotices;
 use GeminiLabs\SiteReviews\Modules\Notice;
 use GeminiLabs\SiteReviews\Notices\LicenseExpiredNotice;
 use GeminiLabs\SiteReviews\Notices\LicenseMissingNotice;
@@ -28,8 +29,8 @@ use function GeminiLabs\SiteReviews\Tests\resetPluginState;
  *   invalid   key wrong or another site's.            → an error on save
  *   disabled  key revoked in the store.                → its own error on save
  *
- * Both banners are type `banner`, and AbstractNotice::canRender() lets only ONE banner render per
- * page — so an addon both missing a key and holding an expired one does not stack two.
+ * Both banners are type `banner`, and AdminNotices renders only one banner per
+ * page, so an addon both missing a key and holding an expired one does not stack two.
  *
  * Everything the licence server says is a lie until proven: responses are restricted through
  * CheckLicenseDefaults before anything reads them, and the HTTP is intercepted so no test reaches
@@ -70,12 +71,16 @@ function licensedAddon(string $license = '', ?string $addonId = null): void
 // captured update-server fixtures through it too.
 
 /**
- * What a notice printed.
+ * What a notice prints if it is relevant.
  */
 function renderedLicenseNotice(string $class): string
 {
+    $notice = new $class();
+    if (!$notice->isRelevant()) {
+        return '';
+    }
     ob_start();
-    (new $class())->render();
+    $notice->render();
 
     return (string) ob_get_clean();
 }
@@ -146,8 +151,7 @@ test('only one banner is shown at a time, however many are true', function () {
     // conditions hold, so both banners would render — and two full-width banners stacked above the
     // reviews table push the table off the screen.
     //
-    // AbstractNotice::canRender() records that a banner has rendered and refuses every banner
-    // after it, for the rest of the page load. Whichever runs first wins; the second is silent.
+    // The expired banner comes first in the order.
     licensedAddon('', 'site-reviews-images');            // missing
     licensedAddon('an-expired-key', 'site-reviews-woocommerce'); // expired
     licenseServer(['check_license' => [
@@ -156,8 +160,18 @@ test('only one banner is shown at a time, however many are true', function () {
         'expires' => '2020-01-01 23:59:59',
     ]]);
 
-    expect(renderedLicenseNotice(LicenseMissingNotice::class))->not->toBe('');
-    expect(renderedLicenseNotice(LicenseExpiredNotice::class))->toBe(''); // true, and still not shown
+    expect(renderedLicenseNotice(LicenseMissingNotice::class))->not->toBe('')
+        ->and(renderedLicenseNotice(LicenseExpiredNotice::class))->not->toBe('');
+
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    set_current_screen('edit-'.glsr()->post_type);
+    ob_start();
+    glsr(AdminNotices::class)->render();
+    $notices = (string) ob_get_clean();
+    set_current_screen('front');
+
+    expect($notices)->toContain('data-notice="license-expired"')
+        ->not->toContain('data-notice="license-missing"');
 });
 
 /*
