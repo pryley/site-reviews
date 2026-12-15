@@ -16,6 +16,7 @@ services:
       decodeFiles: # none prints the text in a page without an escape
         - plugin/Commands/Review/CreateReview.php
         - plugin/Commands/SendNotification.php
+        - plugin/Commands/WriteGoogleFeed.php
         - plugin/Controllers/Api/Version1/RestRenderController.php
         - plugin/Controllers/Api/Version1/RestSearchController.php
         - plugin/Controllers/Api/Version1/RestShortcodeController.php

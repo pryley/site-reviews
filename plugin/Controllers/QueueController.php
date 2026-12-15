@@ -5,6 +5,7 @@ namespace GeminiLabs\SiteReviews\Controllers;
 use GeminiLabs\SiteReviews\Commands\Geolocation\GeolocateReview;
 use GeminiLabs\SiteReviews\Commands\Geolocation\GeolocateReviews;
 use GeminiLabs\SiteReviews\Commands\SendNotification;
+use GeminiLabs\SiteReviews\Commands\WriteGoogleFeed;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\CountManager;
 use GeminiLabs\SiteReviews\Modules\Migrate;
@@ -60,5 +61,13 @@ class QueueController extends AbstractController
     {
         $review = glsr_get_review($reviewId);
         $this->execute(new SendNotification($review));
+    }
+
+    /**
+     * @action site-reviews/queue/google-feed
+     */
+    public function writeGoogleFeed(int $page = 1, int $run = 0): void
+    {
+        $this->execute(new WriteGoogleFeed($page, $run));
     }
 }

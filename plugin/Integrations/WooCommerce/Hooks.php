@@ -5,6 +5,7 @@ namespace GeminiLabs\SiteReviews\Integrations\WooCommerce;
 use GeminiLabs\SiteReviews\Integrations\AbstractHooks;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\Controller;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\ExperimentsController;
+use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\FeedController;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\ImportController;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\IntegrationController;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\MainController;
@@ -32,6 +33,10 @@ class Hooks extends AbstractHooks
             ['renderNotice', 'admin_init'],
             ['renderSettings', 'site-reviews/settings/woocommerce'],
         ]);
+        $this->hook(FeedController::class, [
+            ['filterSettingForm', 'site-reviews/setting-form/config'],
+            ['toggleFeed', 'site-reviews/settings/updated'],
+        ]);
         $this->hook(ImportController::class, [
             ['filterImportStages', 'site-reviews/import/stages', 10, 2],
             ['filterTools', 'site-reviews/tools/general'],
@@ -52,6 +57,10 @@ class Hooks extends AbstractHooks
                 ['filterProductCommentsQuery', 'comments_pre_query', 20, 2],
             ]);
         }
+        $this->hook(FeedController::class, [
+            ['filterProduct', 'site-reviews/google-feed/product', 10, 2],
+            ['filterReview', 'site-reviews/google-feed/review', 10, 2],
+        ]);
         $this->hook(IntegrationController::class, [
             ['filterDiviDynamicAssetsList', 'divi_frontend_assets_dynamic_assets_global_assets_list', 10, 2],
         ]);
