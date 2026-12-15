@@ -15,6 +15,7 @@ class QueueHooks extends AbstractHooks
             ['recalculateAssignmentMeta', 'site-reviews/queue/recalculate-meta'],
             ['runMigration', 'site-reviews/queue/migration'],
             ['sendNotification', 'site-reviews/queue/notification'],
+            ['writeGoogleFeed', 'site-reviews/queue/google-feed', 10, 2],
         ]);
     }
 }

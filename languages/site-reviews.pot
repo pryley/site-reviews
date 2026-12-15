@@ -795,15 +795,25 @@ msgstr ""
 
 #: config/integrations/woocommerce.php:100
 msgctxt "admin-text"
+msgid "Enable Google Reviews Feed?"
+msgstr ""
+
+#: config/integrations/woocommerce.php:102
+msgctxt "admin-text"
+msgid "This writes a file of your product reviews once a day. Google Merchant Center reads it to show your star ratings in Shopping ads and free listings. Google needs at least 50 before it shows ratings."
+msgstr ""
+
+#: config/integrations/woocommerce.php:110
+msgctxt "admin-text"
 msgid "This may fix issues with other plugins which query WooCommerce product reviews. Keep in mind that enabling this option may also cause conflicts with incompatible plugins."
 msgstr ""
 
-#: config/integrations/woocommerce.php:101
+#: config/integrations/woocommerce.php:111
 msgctxt "admin-text"
 msgid "Filter Comment Queries"
 msgstr ""
 
-#: config/integrations/woocommerce.php:102
+#: config/integrations/woocommerce.php:112
 msgctxt "admin-text"
 msgid "This will filter the output of the wp_comments() function when used to query WooCommerce product reviews."
 msgstr ""
@@ -3384,6 +3394,12 @@ msgstr ""
 
 #: plugin/Commands/Verification/SendVerificationEmail.php:83
 msgid "Please verify your review"
+msgstr ""
+
+#: plugin/Commands/WriteGoogleFeed.php:76
+#: plugin/Modules/Avatar.php:80
+#: plugin/Review.php:89
+msgid "Anonymous"
 msgstr ""
 
 #: plugin/Compat/Controllers/V9Controller.php:75
@@ -6625,11 +6641,6 @@ msgctxt "admin-text"
 msgid "Respond Publicly"
 msgstr ""
 
-#: plugin/Modules/Avatar.php:80
-#: plugin/Review.php:89
-msgid "Anonymous"
-msgstr ""
-
 #. translators: %s: the review author's name
 #: plugin/Modules/Avatar.php:94
 #, php-format
@@ -6863,6 +6874,30 @@ msgstr ""
 #: plugin/Modules/Slack.php:173
 msgid "Edit Review"
 msgstr ""
+
+#: plugin/Modules/GoogleFeed.php:108
+msgctxt "admin-text"
+msgid "The feed file could not be written. Check that your uploads folder is writable."
+msgstr ""
+
+#: plugin/Modules/GoogleFeed.php:112
+msgctxt "admin-text"
+msgid "Add this address to Google Merchant Center as a product reviews source."
+msgstr ""
+
+#: plugin/Modules/GoogleFeed.php:115
+msgctxt "admin-text"
+msgid "The file is being written."
+msgstr ""
+
+#. translators: 1: date, 2: time, 3: number of reviews
+#: plugin/Modules/GoogleFeed.php:120
+#, php-format
+msgctxt "admin-text"
+msgid "Written %1$s at %2$s with %3$s review."
+msgid_plural "Written %1$s at %2$s with %3$s reviews."
+msgstr[0] ""
+msgstr[1] ""
 
 #: plugin/Modules/Html/Excerpt.php:200
 msgid "Show less"

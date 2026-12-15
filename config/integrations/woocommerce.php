@@ -92,6 +92,16 @@ return [ // order is intentional
         'tooltip' => _x('This will display the rating stars even if the product has no reviews.', 'admin-text', 'site-reviews'),
         'type' => 'yes_no',
     ],
+    'settings.integrations.woocommerce.google_feed' => [
+        'default' => 'no',
+        'depends_on' => [
+            'settings.integrations.woocommerce.enabled' => ['yes'],
+        ],
+        'label' => _x('Enable Google Reviews Feed?', 'admin-text', 'site-reviews'),
+        'sanitizer' => 'text',
+        'tooltip' => _x('This writes a file of your product reviews once a day. Google Merchant Center reads it to show your star ratings in Shopping ads and free listings. Google needs at least 50 before it shows ratings.', 'admin-text', 'site-reviews'),
+        'type' => 'yes_no',
+    ],
     'settings.integrations.woocommerce.wp_comments' => [
         'default' => 'no',
         'depends_on' => [
