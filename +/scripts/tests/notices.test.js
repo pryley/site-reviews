@@ -85,7 +85,7 @@ test('the notices of a request replace the message of WordPress on a screen that
 test('a notice the script adds shows the text and the links of its message', () => {
     const { window } = loadAdmin({ html: MESSAGE });
     window.scrollTo = () => {};
-    window.GLSR.Notice.add('warning', '<p>Tom &amp; <b>Jerry</b> <img src=x onerror="window.ran = 1"><script>window.ran = 1</script></p><p>See the <a href="/wp-admin/site-health.php?tab=debug" class="x" data-expand="#card" onclick="window.ran = 1" style="color:red" target="_blank">Site <i>Health</i> Info</a>.</p>')
+    window.GLSR.Notice.add('warning', '<p>Tom &amp; <b>Jerry</b> <img src=x onerror="window.ran = 1"><script>window.ran = 1</script></p><p>See the <a href="/wp-admin/site-health.php?tab=debug" class="x" data-expand="#card" data-other onclick="window.ran = 1" style="color:red" target="_blank">Site <i>Health</i> Info</a>.</p>')
     const notice = window.document.querySelector('#glsr-notices .notice.notice-warning.inline.is-dismissible');
     assert.ok(notice)
     assert.equal(window.ran, undefined)
@@ -93,14 +93,14 @@ test('a notice the script adds shows the text and the links of its message', () 
     assert.equal(notice.textContent.trim(), 'Tom & Jerry  See the Site Health Info.')
     const link = notice.querySelector('a');
     assert.deepEqual([...link.attributes].map(({ name, value }) => `${name}=${value}`).sort(), [
-        'class=x', 'data-expand=#card', 'href=/wp-admin/site-health.php?tab=debug', 'rel=noopener noreferrer', 'target=_blank',
+        'class=x', 'data-expand=#card', 'data-other=', 'href=/wp-admin/site-health.php?tab=debug', 'rel=noopener noreferrer', 'target=_blank',
     ])
 });
 
 test('a notice the script adds keeps the tags a notice of PHP keeps', () => {
     const { window } = loadAdmin({ html: MESSAGE });
     window.scrollTo = () => {};
-    window.GLSR.Notice.error('<strong onclick="window.ran = 1">a</strong><br><code id="x">b</code> <em>c</em> <mark style="color:red">d</mark> <span class="s" title="t">e</span> <a href="/x"><strong>f</strong><img src=x onerror="window.ran = 1"></a> <u>g</u><constructor>h</constructor>')
+    window.GLSR.Notice.error('<strong onclick="window.ran = 1">a</strong><br><code id="x">b</code> <em data-x="1">c</em> <mark style="color:red">d</mark> <span class="s" title="t">e</span> <a href="/x"><strong>f</strong><img src=x onerror="window.ran = 1"></a> <u>g</u><constructor>h</constructor>')
     const p = window.document.querySelector('#glsr-notices .notice-error p');
     assert.equal(p.innerHTML, '<strong>a</strong><br><code>b</code> <em>c</em> <mark>d</mark> <span class="s">e</span> <a href="/x"><strong>f</strong></a> gh')
     assert.equal(window.ran, undefined)
