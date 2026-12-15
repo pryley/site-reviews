@@ -2,8 +2,6 @@
 
 namespace GeminiLabs\SiteReviews\Notices;
 
-use GeminiLabs\SiteReviews\Database\UserMeta;
-use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Svg;
 
 class WriteReviewNotice extends AbstractNotice
@@ -11,18 +9,21 @@ class WriteReviewNotice extends AbstractNotice
     protected int $priority = 50;
     protected string $type = 'popup';
 
-    protected function canRender(): bool
+    public function isRelevant(): bool
     {
-        $dismissed = Arr::consolidate(glsr(UserMeta::class)->get(get_current_user_id(), static::USER_META_KEY));
-        if (empty($dismissed[$this->key])) {
-            // delay the popup for a week
-            $this->dismiss([
+        return true;
+    }
+
+    public function render(): void
+    {
+        if (empty($this->dismissal())) {
+            $this->dismiss([ // delay the popup for a week
                 'timestamp' => current_time('timestamp') - (\MONTH_IN_SECONDS - \WEEK_IN_SECONDS),
                 'version' => '',
             ]);
-            return false;
+            return;
         }
-        return parent::canRender();
+        parent::render();
     }
 
     protected function data(): array

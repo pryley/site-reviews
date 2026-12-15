@@ -12,23 +12,10 @@ class LicensePremiumNotice extends AbstractNotice
 {
     protected string $type = 'banner';
 
-    public function render(): void
+    public function isRelevant(): bool
     {
-        if ('' === glsr(License::class)->premiumKey()) { // cached daily
-            return;
-        }
-        if (glsr(LicenseRow::class)->isOnDisk()) {
-            return;
-        }
-        parent::render();
-    }
-
-    protected function canLoad(): bool
-    {
-        if (str_ends_with(glsr_current_screen()->base, '-settings')) {
-            return false; // the page it links to
-        }
-        return parent::canLoad();
+        return '' !== glsr(License::class)->premiumKey() // cached daily
+            && !glsr(LicenseRow::class)->isOnDisk();
     }
 
     protected function deferVersion(): string
@@ -44,5 +31,13 @@ class LicensePremiumNotice extends AbstractNotice
     protected function isMonitored(): bool
     {
         return true;
+    }
+
+    protected function isNoticeScreen(): bool
+    {
+        if (str_ends_with(glsr_current_screen()->base, '-settings')) {
+            return false; // the page it links to
+        }
+        return parent::isNoticeScreen();
     }
 }

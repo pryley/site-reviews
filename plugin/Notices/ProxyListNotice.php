@@ -8,11 +8,8 @@ class ProxyListNotice extends AbstractNotice
 {
     protected string $type = 'notice-warning';
 
-    protected function canLoad(): bool
+    public function isRelevant(): bool
     {
-        if (!parent::canLoad()) {
-            return false;
-        }
         $clientIp = glsr(ClientIp::class);
         if (empty($clientIp->proxyHeader())) {
             return false;

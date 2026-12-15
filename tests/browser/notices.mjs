@@ -20,7 +20,7 @@ let dismissed = null;
 try {
     // nothing is dismissed, so every notice that is due shows
     dismissed = wpCli(['eval', `echo json_encode(get_user_meta(1, '${META}', true));`]);
-    wpCli(['user', 'meta', 'delete', '1', META]);
+    wpCli(['eval', `delete_user_meta(1, '${META}');`]); // wp user meta delete fails when nothing is saved
 
     // the banner
     await page.goto(adminUrl('edit.php?post_type=site-review'));
@@ -56,7 +56,9 @@ try {
     }
     equal(errors, [], 'the page logged no script error');
 } finally {
-    if (null !== dismissed) {
+    if ('""' === dismissed) {
+        wpCli(['eval', `delete_user_meta(1, '${META}');`]);
+    } else if (null !== dismissed) {
         wpCli(['eval', `update_user_meta(1, '${META}', json_decode(base64_decode('${Buffer.from(dismissed).toString('base64')}'), true));`]);
     }
     await browser.close();

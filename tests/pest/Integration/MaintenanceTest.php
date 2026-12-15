@@ -3,6 +3,7 @@
 use GeminiLabs\SiteReviews\Commands\Import\ImportSettings;
 use GeminiLabs\SiteReviews\Commands\Tools\ConvertTableEngine;
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Modules\AdminNotices;
 use GeminiLabs\SiteReviews\Modules\Migrate;
 use GeminiLabs\SiteReviews\Modules\Notice;
 use GeminiLabs\SiteReviews\Notices\MigrationNotice;
@@ -25,8 +26,7 @@ use function GeminiLabs\SiteReviews\Tests\swapInstance;
  *   ConvertTableEngine  a MyISAM site cannot have foreign keys, so the plugin's tables cannot
  *                       cascade and drift out of step. This converts them to InnoDB.
  *   ImportSettings      restore a settings backup, or copy a configured site onto a new one.
- *   MigrationNotice     the banner that says a migration is pending, and the thing that SCHEDULES
- *                       it — the only notice in the plugin that does work.
+ *   MigrationNotice     the notice that says a migration is queued or needed.
  */
 
 beforeEach(function () {
@@ -359,22 +359,20 @@ test('an addon can import its own data alongside the settings', function () {
 });
 
 /*
- * The migration banner, which is the only notice that does any work.
+ * The migration notice.
  */
 
 test('a pending migration is announced, and cannot be dismissed', function () {
     // It cannot be dismissed because it is not an opinion: until the migration runs, the plugin is
     // reading a database it does not fully understand. Hiding that would be hiding the reason the
     // site is misbehaving.
-    // The screen is a precondition, not scenery: MigrationNotice::canLoad() calls parent::canLoad()
-    // FIRST, and that refuses on any screen the plugin does not own. Without it this test would be
-    // asserting that a notice does not load on the front end — which is true, and not the point.
+    // isEligible() is false on any screen that isn't the plugin's, so set one first.
     set_current_screen('edit-'.glsr()->post_type);
     NullQueue::$isPending = true;
 
     $notice = new MigrationNotice();
 
-    expect(false !== has_action('admin_notices', [$notice, 'render']))->toBeTrue();
+    expect($notice->isEligible() && $notice->isRelevant())->toBeTrue();
 
     ob_start();
     $notice->render();
@@ -384,11 +382,9 @@ test('a pending migration is announced, and cannot be dismissed', function () {
     set_current_screen('front');
 });
 
-test('a migration that is needed but not yet queued gets queued by the notice itself', function () {
-    // The notice is the thing that SCHEDULES the work: nothing is pending in the
-    // queue, but the database disagrees with the posts (a restored backup) and one
-    // migration's bookkeeping says it never ran.
-    set_current_screen('edit-'.glsr()->post_type);
+test('a needed migration is queued with its reasons and the notice shows on the same page', function () {
+    // Nothing is in the queue, but the database disagrees with the posts (a restored
+    // backup) and one migration's bookkeeping says it never ran.
     NullQueue::$isPending = false;
     $review = createReview();
     glsr(GeminiLabs\SiteReviews\Database::class)->update('ratings', ['is_approved' => 0], ['review_id' => $review->ID]);
@@ -398,9 +394,11 @@ test('a migration that is needed but not yet queued gets queued by the notice it
     glsr(OptionManager::class)->set('version_upgraded_from', '8.0.0'); // not a fresh install
     delete_option(glsr()->prefix.'last_migration_run'); // bootstrap just ran the migrations; the cooldown must not block
 
-    $notice = new MigrationNotice();
+    set_current_screen('edit-'.glsr()->post_type); // scheduleMigration() runs on current_screen
+    ob_start();
+    glsr(AdminNotices::class)->render();
 
-    expect(false !== has_action('admin_notices', [$notice, 'render']))->toBeTrue();
+    expect((string) ob_get_clean())->toContain('data-notice="migration"');
     $queued = NullQueue::calls('once', 'queue/migration');
     expect($queued)->toHaveCount(1)
         ->and($queued[0]['args']['database'] ?? null)->toBeTrue()
@@ -413,7 +411,6 @@ test('during the cooldown the notice still shows, it just does not schedule', fu
     // The cooldown trades retry speed for site stability; the trade is only
     // safe while the failure stays visible. A needed migration must announce
     // itself even when scheduling has to wait.
-    set_current_screen('edit-'.glsr()->post_type);
     NullQueue::$isPending = false;
     $migrations = GeminiLabs\SiteReviews\Helpers\Arr::consolidate(get_option(glsr()->prefix.'migrations'));
     $migrations[array_key_last($migrations)] = false;
@@ -421,10 +418,11 @@ test('during the cooldown the notice still shows, it just does not schedule', fu
     glsr(OptionManager::class)->set('version_upgraded_from', '8.0.0');
     update_option(glsr()->prefix.'last_migration_run', current_time('timestamp')); // a run just failed
 
-    $notice = new MigrationNotice();
-
-    expect(false !== has_action('admin_notices', [$notice, 'render']))->toBeTrue()
-        ->and(NullQueue::calls('once', 'queue/migration'))->toBe([]);
+    set_current_screen('edit-'.glsr()->post_type); // scheduleMigration() runs on current_screen
+    ob_start();
+    glsr(AdminNotices::class)->render();
+    expect((string) ob_get_clean())->toContain('data-notice="migration"');
+    expect(NullQueue::calls('once', 'queue/migration'))->toBe([]);
 
     set_current_screen('front');
 });
@@ -435,7 +433,7 @@ test('off the plugin screens the migration notice does not even look', function 
 
     $notice = new MigrationNotice();
 
-    expect(has_action('admin_notices', [$notice, 'render']))->toBeFalse();
+    expect($notice->isEligible() && $notice->isRelevant())->toBeFalse();
 });
 
 test('and a site with nothing to migrate is not told about migrations', function () {
@@ -445,7 +443,7 @@ test('and a site with nothing to migrate is not told about migrations', function
 
     $notice = new MigrationNotice();
 
-    expect(has_action('admin_notices', [$notice, 'render']))->toBeFalse();
+    expect($notice->isEligible() && $notice->isRelevant())->toBeFalse();
 
     set_current_screen('front');
 });
