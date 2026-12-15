@@ -3,38 +3,17 @@
 namespace GeminiLabs\SiteReviews\Notices;
 
 use GeminiLabs\SiteReviews\Licensing\License;
-use GeminiLabs\SiteReviews\Modules\Html\Builder;
 
 class LicensePromotedNotice extends AbstractNotice
 {
+    protected int $priority = 20; // after the other license banners
     protected string $type = 'banner';
 
-    public function render(): void
+    public function isRelevant(): bool
     {
-        if (glsr(License::class)->isLicensed()) {
-            return;
-        }
-        if (!$this->canRender()) {
-            return;
-        }
-        echo glsr(Builder::class)->div([
-            'class' => $this->classAttr(),
-            'data-notice' => $this->key,
-            'text' => glsr()->build($this->path()),
-        ]);
-    }
-
-    protected function canLoad(): bool
-    {
-        if (str_ends_with(glsr_current_screen()->base, '-premium')) {
-            return false;
-        }
-        return parent::canLoad();
-    }
-
-    protected function isMonitored(): bool
-    {
-        return true;
+        $license = glsr(License::class);
+        return !$license->isLicensed()
+            && '' === $license->premiumKey(); // check if a saved key includes premium
     }
 
     protected function deferInterval(): int
@@ -45,5 +24,18 @@ class LicensePromotedNotice extends AbstractNotice
     protected function deferVersion(): string
     {
         return glsr()->version('minor');
+    }
+
+    protected function isMonitored(): bool
+    {
+        return true;
+    }
+
+    protected function isNoticeScreen(): bool
+    {
+        if (str_ends_with(glsr_current_screen()->base, '-premium')) {
+            return false;
+        }
+        return parent::isNoticeScreen();
     }
 }

@@ -4,19 +4,15 @@ namespace GeminiLabs\SiteReviews\Notices;
 
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Helpers\Svg;
-use GeminiLabs\SiteReviews\Modules\Html\Builder;
 
 class UpgradedNotice extends AbstractNotice
 {
     protected int $priority = 10;
     protected string $type = 'popup';
 
-    protected function canLoad(): bool
+    public function isRelevant(): bool
     {
-        if ('0.0.0' === glsr(OptionManager::class)->get('version_upgraded_from')) {
-            return false;
-        }
-        return parent::canLoad();
+        return '0.0.0' !== glsr(OptionManager::class)->get('version_upgraded_from');
     }
 
     protected function data(): array
@@ -29,6 +25,11 @@ class UpgradedNotice extends AbstractNotice
         ];
     }
 
+    protected function deferVersion(): string
+    {
+        return glsr()->version('major');
+    }
+
     protected function isDismissible(): bool
     {
         return false;
@@ -37,10 +38,5 @@ class UpgradedNotice extends AbstractNotice
     protected function isMonitored(): bool
     {
         return true;
-    }
-
-    protected function deferVersion(): string
-    {
-        return glsr()->version('major');
     }
 }

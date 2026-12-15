@@ -8,6 +8,7 @@ use GeminiLabs\SiteReviews\Integrations\SureCart\Controllers\Controller as SureC
 use GeminiLabs\SiteReviews\Integrations\UltimateMember\Controllers\Controller as UltimateMemberController;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\Controller as WooCommerceController;
 use GeminiLabs\SiteReviews\Integrations\WPML\Controllers\Controller as WPMLController;
+use GeminiLabs\SiteReviews\Modules\AdminNotices;
 use GeminiLabs\SiteReviews\Notices\GatekeeperNotice;
 
 use function GeminiLabs\SiteReviews\Tests\createUser;
@@ -30,21 +31,18 @@ beforeEach(function () {
     resetPluginState();
     wp_set_current_user(createUser(['role' => 'administrator']));
     delete_transient(glsr()->prefix.'gatekeeper');
-    glsr()->store('notices', []); // the plugin's in-memory store is not rolled back
 });
 
 afterEach(fn () => set_current_screen('front'));
 
 /**
- * The notice, IF it loaded.
+ * The notice if it should show.
  *
- * A notice decides in its constructor whether it has anything to say, and only then
- * hooks itself onto admin_notices. render() does not ask again — so calling it directly
- * on a notice that did not load would draw a notice that WordPress never would.
+ * render() doesn't check if the notice should show. Check first as AdminNotices does.
  */
 function renderNotice(GatekeeperNotice $notice): string
 {
-    if (false === has_action('admin_notices', [$notice, 'render'])) {
+    if (!$notice->isEligible() || !$notice->isRelevant()) {
         return '';
     }
     ob_start();
@@ -416,15 +414,16 @@ test('the notice is not shown to somebody who cannot do anything about it', func
 });
 
 test('the notice is shown once and then forgotten', function () {
-    // The transient is DELETED as the notice loads. It is set again on the next boot if
-    // the addon is still blocked, so a problem that has been fixed stops being
-    // announced without anybody having to dismiss anything.
+    // The transient is deleted after the notice is rendered. It is set again on the next boot
+    // if the addon is still blocked, so the notice stops once the problem is fixed.
     set_current_screen('plugins');
     (new Gatekeeper(dependencyOnSiteReviews('99.0.0', '100.0.0')))->allows();
     expect(get_transient(glsr()->prefix.'gatekeeper'))->not->toBeFalse();
 
-    new GatekeeperNotice();
+    ob_start();
+    glsr(AdminNotices::class)->render();
 
+    expect((string) ob_get_clean())->toContain('data-notice="gatekeeper"');
     expect(get_transient(glsr()->prefix.'gatekeeper'))->toBeFalse();
 });
 
@@ -445,12 +444,10 @@ test('an untested version draws a warning, a blocked plugin draws an error', fun
 });
 
 test('there is no notice when nothing is wrong', function () {
-    // Nothing set the transient, so the notice never hooks itself onto admin_notices and
-    // WordPress never asks it to draw anything.
     set_current_screen('plugins');
 
     $notice = new GatekeeperNotice();
 
-    expect(has_action('admin_notices', [$notice, 'render']))->toBeFalse();
+    expect($notice->isRelevant())->toBeFalse();
     expect(renderNotice($notice))->toBe('');
 });

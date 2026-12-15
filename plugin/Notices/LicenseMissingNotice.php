@@ -3,35 +3,23 @@
 namespace GeminiLabs\SiteReviews\Notices;
 
 use GeminiLabs\SiteReviews\Licensing\License;
-use GeminiLabs\SiteReviews\Modules\Html\Builder;
 
 class LicenseMissingNotice extends AbstractNotice
 {
     protected string $type = 'banner';
 
-    public function render(): void
+    public function isRelevant(): bool
     {
-        $license = glsr(License::class);
-        if (!$license->isLicensed() || !$license->isMissing()) {
-            return;
-        }
-        if (!$this->canRender()) {
-            return;
-        }
-        echo glsr(Builder::class)->div([
-            'class' => $this->classAttr(),
-            'data-notice' => $this->key,
-            'text' => glsr()->build($this->path()),
-        ]);
-    }
-
-    protected function isMonitored(): bool
-    {
-        return true;
+        return glsr(License::class)->isMissing();
     }
 
     protected function deferVersion(): string
     {
         return glsr()->version('minor');
+    }
+
+    protected function isMonitored(): bool
+    {
+        return true;
     }
 }

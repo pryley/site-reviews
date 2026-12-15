@@ -10,14 +10,13 @@ use GeminiLabs\SiteReviews\Commands\Tools\DeactivatePlugin;
 use GeminiLabs\SiteReviews\Commands\Tools\DetectIpAddress;
 use GeminiLabs\SiteReviews\Commands\Tools\MigratePlugin;
 use GeminiLabs\SiteReviews\Commands\Tools\RepairPermissions;
-use GeminiLabs\SiteReviews\Controllers\NoticeController;
 use GeminiLabs\SiteReviews\Limits;
+use GeminiLabs\SiteReviews\Modules\AdminNotices;
 use GeminiLabs\SiteReviews\Modules\Console;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Notice;
 use GeminiLabs\SiteReviews\Modules\SystemInfo;
 use GeminiLabs\SiteReviews\Modules\UpdateLock;
-use GeminiLabs\SiteReviews\Notices\AbstractNotice;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Rollback;
 
@@ -27,9 +26,6 @@ use GeminiLabs\SiteReviews\Rollback;
  */
 class RestPluginController extends AbstractRestController
 {
-    /** @var array<string, AbstractNotice|null> the notices looked up this request */
-    protected array $notices = [];
-
     public function changeConsoleLevel(\WP_REST_Request $request): \WP_REST_Response
     {
         return $this->handle(new ChangeLogLevel(new Request(['level' => $request['level']])));
@@ -59,7 +55,7 @@ class RestPluginController extends AbstractRestController
         if (!is_user_logged_in()) {
             return $this->refuse('not_logged_in', _x('Sorry, you are not allowed to do that.', 'admin-text', 'site-reviews'), 401);
         }
-        if (!$this->notice($request['key'])) {
+        if (!glsr(AdminNotices::class)->find($request['key'])) {
             return $this->refuse('invalid_notice', _x('Invalid notice.', 'admin-text', 'site-reviews'), 404);
         }
         return true;
@@ -130,7 +126,7 @@ class RestPluginController extends AbstractRestController
      */
     public function dismissNotice(\WP_REST_Request $request): \WP_REST_Response
     {
-        $this->notice($request['key'])->dismiss();
+        glsr(AdminNotices::class)->find($request['key'])->dismiss();
         return $this->respond(['key' => $request['key']]);
     }
 
@@ -373,22 +369,7 @@ class RestPluginController extends AbstractRestController
      */
     public function snoozeNotice(\WP_REST_Request $request): \WP_REST_Response
     {
-        $this->notice($request['key'])->dismiss(['version' => '']);
+        glsr(AdminNotices::class)->find($request['key'])->dismiss(['version' => '']);
         return $this->respond(['key' => $request['key']]);
-    }
-
-    protected function notice(string $key): ?AbstractNotice
-    {
-        if (!array_key_exists($key, $this->notices)) {
-            $this->notices[$key] = null;
-            foreach (glsr(NoticeController::class)->noticeClasses() as $class) {
-                $notice = glsr($class);
-                if ($notice->key() === $key) {
-                    $this->notices[$key] = $notice;
-                    break;
-                }
-            }
-        }
-        return $this->notices[$key];
     }
 }

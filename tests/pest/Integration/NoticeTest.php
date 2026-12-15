@@ -6,10 +6,12 @@ use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Gatekeeper;
 use GeminiLabs\SiteReviews\Licensing\License;
 use GeminiLabs\SiteReviews\Licensing\Status;
+use GeminiLabs\SiteReviews\Modules\AdminNotices;
 use GeminiLabs\SiteReviews\Notices\AbstractNotice;
 use GeminiLabs\SiteReviews\Notices\GatekeeperNotice;
 use GeminiLabs\SiteReviews\Notices\LicenseExpiredNotice;
 use GeminiLabs\SiteReviews\Notices\LicenseMissingNotice;
+use GeminiLabs\SiteReviews\Notices\LicensePremiumNotice;
 use GeminiLabs\SiteReviews\Notices\LicensePromotedNotice;
 use GeminiLabs\SiteReviews\Notices\MigrationNotice;
 use GeminiLabs\SiteReviews\Notices\ProxyListNotice;
@@ -35,11 +37,9 @@ uses(\GeminiLabs\SiteReviews\Tests\InteractsWithExits::class);
 /*
  * The admin notices.
  *
- * A notice decides everything in its CONSTRUCTOR: whether the person may see it, whether this is a
- * screen it belongs on, and whether they have dismissed it — only then does it hook onto
- * admin_notices. So "does it load" and "what does it look like" are separate questions, and a notice
- * that did not load will still draw itself if you call render() by hand — which is why these tests
- * ask has_action() rather than just rendering.
+ * isEligible() checks the user's permission, the screen and if they dismissed the notice.
+ * isRelevant() checks if the notice applies to the site. AdminNotices calls both before it renders
+ * a notice. render() calls neither, so these tests call them first.
  *
  * Dismissal is per USER, in their meta, not an option: two admins dismiss their own, and one
  * clearing theirs does not clear the other's. It is not always forever — it can expire after an
@@ -49,7 +49,6 @@ uses(\GeminiLabs\SiteReviews\Tests\InteractsWithExits::class);
 beforeEach(function () {
     resetPluginState();
     wp_set_current_user(createUser(['role' => 'administrator']));
-    glsr()->store('notices', []); // the plugin's in-memory store is not rolled back
     onAReviewScreen();
 });
 
@@ -60,17 +59,27 @@ function onAReviewScreen(): void
     set_current_screen('edit-'.glsr()->post_type);
 }
 
-/**
- * Whether the notice hooked itself onto admin_notices, which is the only thing that
- * decides whether WordPress will ever draw it.
- */
 function noticeLoaded(AbstractNotice $notice): bool
 {
-    return false !== has_action('admin_notices', [$notice, 'render']);
+    return $notice->isEligible() && $notice->isRelevant();
+}
+
+/**
+ * The HTML of the notices that AdminNotices renders.
+ */
+function adminNotices(): string
+{
+    ob_start();
+    glsr(AdminNotices::class)->render();
+
+    return (string) ob_get_clean();
 }
 
 function renderedNotice(AbstractNotice $notice): string
 {
+    if (!noticeLoaded($notice)) {
+        return '';
+    }
     ob_start();
     $notice->render();
 
@@ -217,6 +226,18 @@ test('the write-review notice waits a week before it asks for anything', functio
         ->toBeLessThanOrEqual(current_time('timestamp') - (MONTH_IN_SECONDS - WEEK_IN_SECONDS));
 });
 
+test('the week starts on the first visit without another popup', function () {
+    glsr(OptionManager::class)->set('version_upgraded_from', '0.0.0');
+
+    expect(adminNotices())->toContain('data-notice="welcome"');
+    expect(dismissedNotices())->not->toHaveKey('write-review');
+
+    (new WelcomeNotice())->dismiss();
+
+    expect(adminNotices())->not->toContain('glsr-notice-popup');
+    expect(dismissedNotices())->toHaveKey('write-review');
+});
+
 /*
  * What it looks like.
  */
@@ -243,43 +264,67 @@ test('the class on a notice says what kind it is, and whether it can be dismisse
         ->toContain('glsr-notice-popup')
         ->not->toContain('is-dismissible');
 
+    set_transient(glsr()->prefix.'gatekeeper', gatekeeperError(Gatekeeper::ERROR_NOT_ACTIVATED, 'Plugin A', 'a/a.php', 'a'));
     expect($classAttr(new GatekeeperNotice()))    // an ordinary error notice, dismissible
         ->toContain('notice notice-error')
         ->toContain('is-dismissible');
 });
 
 test('only one popup is drawn at a time', function () {
-    // Two popups on one screen is two modal dialogs on top of each other. The first one
-    // to render marks itself, and the rest stand down.
+    // Two popups on one screen are two modal dialogs on top of each other. The one with
+    // the lowest priority number is rendered.
     glsr(OptionManager::class)->set('version_upgraded_from', '0.0.0');
-    $welcome = new WelcomeNotice();  // popup, priority 0
     (new WriteReviewNotice())->dismiss([
         'timestamp' => current_time('timestamp') - (MONTH_IN_SECONDS + 1),
         'version' => '',
     ]);
-    $writeReview = new WriteReviewNotice(); // popup, priority 50
+    expect(noticeLoaded(new WelcomeNotice()))->toBeTrue() // priority 0
+        ->and(noticeLoaded(new WriteReviewNotice()))->toBeTrue(); // priority 50
 
-    expect(renderedNotice($welcome))->not->toBeEmpty();
-    expect(renderedNotice($writeReview))->toBe('');
+    expect(adminNotices())->toContain('data-notice="welcome"')
+        ->not->toContain('data-notice="write-review"');
 });
 
 /*
  * The controller behind them.
  */
 
-test('every notice the plugin ships is given the chance to load', function () {
+test('every notice the plugin ships is given the chance to show', function () {
     // The notices are found by reading the directory, so a new one is picked up by
     // existing. Nothing registers them by name, and nothing has to be remembered.
-    glsr()->store('notices', []);
     glsr(OptionManager::class)->set('version_upgraded_from', '0.0.0');
 
-    glsr(NoticeController::class)->adminNotices();
+    ob_start();
+    do_action('admin_notices');
+    $notices = (string) ob_get_clean();
 
-    $loaded = glsr()->retrieveAs('array', 'notices');
+    expect($notices)->toContain('data-notice="welcome"')
+        ->toContain('data-notice="license-promoted"') // a banner and a popup can show together
+        ->not->toContain('data-notice="upgraded"'); // the site is a new install
+});
 
-    expect($loaded)->toHaveKey('welcome')
-        ->and($loaded)->not->toHaveKey('upgraded'); // it looked, and decided not to
-    expect($loaded['welcome']['type'])->toBe('popup');
+test('asking a notice anything changes nothing', function () {
+    set_transient(glsr()->prefix.'gatekeeper', gatekeeperError(Gatekeeper::ERROR_NOT_ACTIVATED, 'Plugin A', 'a/a.php', 'a'));
+    $migrations = (array) get_option(glsr()->prefix.'migrations');
+    $migrations[array_key_last($migrations)] = false; // a migration is needed
+    update_option(glsr()->prefix.'migrations', $migrations);
+    delete_option(glsr()->prefix.'last_migration_run'); // and can be queued
+    glsr(OptionManager::class)->set('version_upgraded_from', '8.0.0');
+    $classes = (fn () => $this->noticeClasses())->call(glsr(AdminNotices::class));
+    $answers = fn () => array_map(function ($class) {
+        $notice = new $class();
+
+        return [$notice->key(), $notice->priority(), $notice->type(), $notice->isEligible(), $notice->isRelevant()];
+    }, $classes);
+
+    $first = $answers();
+
+    expect($answers())->toBe($first)
+        ->and(count($first))->toBeGreaterThan(10)
+        ->and(noticeLoaded(new MigrationNotice()))->toBeTrue()
+        ->and(dismissedNotices())->toBe([])
+        ->and(get_transient(glsr()->prefix.'gatekeeper'))->not->toBeFalse()
+        ->and(NullQueue::calls('once', 'queue/migration'))->toBe([]);
 });
 
 test('the write-review popup carries its icon and cannot be closed by the X', function () {
@@ -357,8 +402,7 @@ test('a site that has already paid is not sold to', function () {
 });
 
 test('the premium page does not advertise premium', function () {
-    // canLoad() refuses on any screen whose base ends in `-premium`. An upsell banner across the
-    // top of the page that already sells the thing is the plugin talking over itself.
+    // the screen base of the premium page ends in -premium
     set_current_screen('site-review_page_glsr-premium');
 
     expect(noticeLoaded(new LicensePromotedNotice()))->toBeFalse();
@@ -411,7 +455,7 @@ test('the gatekeeper notice offers to activate, install and update the plugins a
         gatekeeperError(Gatekeeper::ERROR_NOT_SUPPORTED, 'Plugin C', 'c/c.php', 'c'),
     ));
 
-    $notice = new GatekeeperNotice(); // canLoad() reads the transient into $this->errors
+    $notice = new GatekeeperNotice();
     $data = (fn () => $this->data())->call($notice);
 
     expect($data['message'])->toContain('requires the latest version')
@@ -510,7 +554,7 @@ test('the migration notice stays down when nothing needs migrating', function ()
     // A freshly-migrated database with no queued migration has nothing to announce.
     onAReviewScreen();
 
-    expect((fn () => $this->canLoad())->call(new MigrationNotice()))->toBeFalse();
+    expect(noticeLoaded(new MigrationNotice()))->toBeFalse();
 });
 
 test('the migration notice loads while a migration is already queued', function () {
@@ -518,7 +562,7 @@ test('the migration notice loads while a migration is already queued', function 
     NullQueue::$isPending = true;
 
     try {
-        expect((fn () => $this->canLoad())->call(new MigrationNotice()))->toBeTrue();
+        expect(noticeLoaded(new MigrationNotice()))->toBeTrue();
     } finally {
         NullQueue::$isPending = false;
     }
@@ -575,11 +619,11 @@ test('a link that is not the activation link is nobody\'s business', function ()
     expect(is_plugin_active('hello.php'))->toBeFalse(); // untouched
 });
 
-test('a broken notices directory is logged, not a broken admin_head', function () {
+test('a broken notices directory is logged, not a broken admin page', function () {
     add_filter('site-reviews/path',
         fn ($path, $file) => 'plugin/Notices' === $file ? '/nowhere/at/all' : $path, 10, 2);
 
-    glsr(NoticeController::class)->adminNotices();
+    adminNotices();
 
     expect(glsr(GeminiLabs\SiteReviews\Modules\Console::class)->get())->toContain('nowhere');
 });
@@ -587,7 +631,7 @@ test('a broken notices directory is logged, not a broken admin_head', function (
 test('the gatekeeper notice stays quiet off the admin, without caps, and for an empty error', function () {
     // off the plugin screens it does not even look
     set_current_screen('front');
-    expect(has_action('admin_notices', [new GatekeeperNotice(), 'render']))->toBeFalse();
+    expect((new GatekeeperNotice())->isEligible())->toBeFalse();
 
     // a person who cannot fix a problem is not offered the buttons for it
     set_current_screen('plugins');
@@ -607,72 +651,38 @@ test('the gatekeeper notice stays quiet off the admin, without caps, and for an 
     set_current_screen('front');
 });
 
-test('one banner per page load, and a standalone notice needs the page to itself', function () {
-    $banner = new class extends AbstractNotice {
-        protected string $type = 'banner';
+test('one banner is drawn, in an order that does not depend on the files', function () {
+    withLicenseStatus(['expired' => true, 'licensed' => true, 'missing' => true, 'premiumKey' => 'a-key'], function () {
+        expect(adminNotices())->toContain('data-notice="license-expired"')
+            ->not->toContain('data-notice="license-missing"')
+            ->not->toContain('data-notice="license-premium"');
 
-        public function canRenderPublic(): bool
-        {
-            return $this->canRender();
-        }
+        (new LicenseExpiredNotice())->dismiss();
+        expect(adminNotices())->toContain('data-notice="license-missing"');
 
-        protected function canLoad(): bool
-        {
-            return false; // never hook; canRender is driven directly
-        }
-    };
-    try {
-        // another banner already rendered on this page load: stand down
-        glsr()->store('notices', ['other' => ['type' => 'banner', 'rendered' => true]]);
-        expect($banner->canRenderPublic())->toBeFalse();
+        (new LicenseMissingNotice())->dismiss();
+        expect(adminNotices())->toContain('data-notice="license-premium"');
+    });
+});
 
-        // a banner rendered but of another TYPE does not block a popup
-        glsr()->store('notices', ['other' => ['type' => 'banner', 'rendered' => true]]);
-        $popup = new class extends AbstractNotice {
-            protected string $type = 'popup';
+test('a customer whose key includes premium is not asked to purchase it', function () {
+    // no licensed plugin is active
+    withLicenseStatus(['licensed' => false, 'premiumKey' => 'a-key'], function () {
+        (new LicensePremiumNotice())->dismiss();
 
-            public function canRenderPublic(): bool
-            {
-                return $this->canRender();
-            }
-
-            protected function canLoad(): bool
-            {
-                return false;
-            }
-        };
-        expect($popup->canRenderPublic())->toBeTrue();
-
-        // standalone (an addon's takeover page): exactly one plain notice allowed
-        $standalone = new class extends AbstractNotice {
-            public function canRenderPublic(): bool
-            {
-                return $this->canRender();
-            }
-
-            protected function canLoad(): bool
-            {
-                return false;
-            }
-
-            protected function isStandalone(): bool
-            {
-                return true;
-            }
-        };
-        glsr()->store('notices', ['a' => ['type' => 'notice']]);
-        expect($standalone->canRenderPublic())->toBeTrue();
-        glsr()->store('notices', ['a' => ['type' => 'notice'], 'b' => ['type' => 'notice']]);
-        expect($standalone->canRenderPublic())->toBeFalse();
-    } finally {
-        glsr()->store('notices', []);
-    }
+        expect(adminNotices())->not->toContain('glsr-notice-banner');
+    });
 });
 
 test('a popup notice keeps off the editor, premium screens, and sites that disabled the flyout', function () {
     wp_set_current_user(createUser(['role' => 'administrator']));
     $popup = fn () => new class extends AbstractNotice {
         protected string $type = 'popup';
+
+        public function isRelevant(): bool
+        {
+            return true;
+        }
 
         public function screenAllowed(): bool
         {
@@ -702,9 +712,9 @@ test('a popup notice keeps off the editor, premium screens, and sites that disab
 test('a monitored notice with no deferral version defers to none', function () {
     wp_set_current_user(createUser(['role' => 'administrator']));
     $notice = new class extends AbstractNotice {
-        protected function canLoad(): bool
+        public function isRelevant(): bool
         {
-            return false;
+            return true;
         }
 
         protected function isMonitored(): bool
@@ -718,23 +728,6 @@ test('a monitored notice with no deferral version defers to none', function () {
     $dismissed = get_user_meta(get_current_user_id(), AbstractNotice::USER_META_KEY, true);
     $key = array_key_first($dismissed);
     expect($dismissed[$key]['version'])->toBe(''); // the base deferVersion
-});
-
-test('a licence banner stands down when another banner already rendered', function () {
-    set_current_screen('edit-'.glsr()->post_type);
-    wp_set_current_user(createUser(['role' => 'administrator']));
-    try {
-        glsr()->store('notices', ['other' => ['type' => 'banner', 'rendered' => true]]);
-        withLicenseStatus(['licensed' => true, 'missing' => true], function () {
-            expect(renderedNotice(new LicenseMissingNotice()))->toBe('');
-        });
-        withLicenseStatus(['licensed' => false], function () {
-            expect(renderedNotice(new LicensePromotedNotice()))->toBe('');
-        });
-    } finally {
-        glsr()->store('notices', []);
-        set_current_screen('front');
-    }
 });
 
 test('the plugin-health notices show in the network admin too', function () {
@@ -751,7 +744,7 @@ test('the plugin-health notices show in the network admin too', function () {
     }
 });
 
-test('and a notice that loads in the network admin is drawn there', function () {
+test('and a notice is drawn in the network admin', function () {
     // admin-header.php fires network_admin_notices in the network admin, not admin_notices.
     wp_set_current_user(createUser(['role' => 'administrator']));
     set_current_screen('plugins-network');
@@ -759,12 +752,10 @@ test('and a notice that loads in the network admin is drawn there', function () 
         gatekeeperError(Gatekeeper::ERROR_NOT_ACTIVATED, 'Plugin A', 'a/a.php', 'a')
     );
     try {
-        $notice = new GatekeeperNotice();
         ob_start();
         do_action('network_admin_notices');
         $networkAdmin = (string) ob_get_clean();
 
-        expect(noticeLoaded($notice))->toBeTrue();
         expect($networkAdmin)->toContain('Plugin A');
     } finally {
         set_current_screen('front');
@@ -938,7 +929,6 @@ test('a dismissible notice brings the notices script to a screen without the adm
     set_current_screen('dashboard');
     wp_set_current_user(createUser(['role' => 'administrator']));
     set_transient(glsr()->prefix.'gatekeeper', gatekeeperError(Gatekeeper::ERROR_NOT_TESTED, 'Plugin D', 'd/d.php', 'd'));
-    glsr()->store('notices', []);
     wp_dequeue_script(glsr()->id.'/admin'); // another test may have enqueued it in this process
 
     wp_dequeue_script(glsr()->id.'/notices');

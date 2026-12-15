@@ -21,7 +21,7 @@ class AdminHooks extends AbstractHooks
             ['onImportEnd', 'import_end'],
             ['printInlineStyle', 'admin_head'],
             ['renderPageHeader', 'in_admin_header'],
-            ['scheduleMigration', 'admin_init'],
+            ['scheduleMigration', 'current_screen'],
         ]);
     }
 }

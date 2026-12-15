@@ -330,7 +330,6 @@ test('the submenu reads "Install Premium" for a flagged key with no premium on d
 
 test('a flagged key with no premium on disk gets the install notice, linking to the row', function () {
     set_current_screen('edit-'.glsr()->post_type);
-    glsr()->store('notices', []);
     savedValidPremiumKey();
     try {
         ob_start();
@@ -345,7 +344,7 @@ test('a flagged key with no premium on disk gets the install notice, linking to 
         // an editor cannot act on it
         wp_set_current_user(createUser(['role' => 'editor']));
         $notice = new LicensePremiumNotice();
-        expect(has_action('admin_notices', [$notice, 'render']))->toBeFalse();
+        expect($notice->isEligible())->toBeFalse();
     } finally {
         set_current_screen('front');
     }
@@ -353,22 +352,16 @@ test('a flagged key with no premium on disk gets the install notice, linking to 
 
 test('the install notice is silent with no flagged key, on the Settings page, and once premium is on disk', function () {
     set_current_screen('edit-'.glsr()->post_type);
-    glsr()->store('notices', []);
     try {
-        ob_start();
-        (new LicensePremiumNotice())->render();
-        expect((string) ob_get_clean())->toBe('');
+        expect((new LicensePremiumNotice())->isRelevant())->toBeFalse();
 
         savedValidPremiumKey();
-        withPremiumOnDisk(function () {
-            ob_start();
-            (new LicensePremiumNotice())->render();
-            expect((string) ob_get_clean())->toBe('');
-        });
+        expect((new LicensePremiumNotice())->isRelevant())->toBeTrue();
+        withPremiumOnDisk(fn () => expect((new LicensePremiumNotice())->isRelevant())->toBeFalse());
 
         set_current_screen(glsr()->post_type.'_page_glsr-settings');
         $notice = new LicensePremiumNotice();
-        expect(has_action('admin_notices', [$notice, 'render']))->toBeFalse();
+        expect($notice->isEligible())->toBeFalse();
     } finally {
         set_current_screen('front');
     }

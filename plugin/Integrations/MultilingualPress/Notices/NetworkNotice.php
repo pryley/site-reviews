@@ -6,17 +6,14 @@ use GeminiLabs\SiteReviews\Notices\AbstractNotice;
 
 class NetworkNotice extends AbstractNotice
 {
-    public function path(): string
+    public function isRelevant(): bool
     {
-        return "integrations/multilingualpress/notices/{$this->key}";
+        return is_plugin_active_for_network(glsr()->basename);
     }
 
-    protected function canLoad(): bool
+    public function path(): string
     {
-        if (!is_plugin_active_for_network(glsr()->basename)) {
-            return false;
-        }
-        return parent::canLoad();
+        return "integrations/multilingualpress/notices/{$this->key()}";
     }
 
     protected function isDismissible(): bool
