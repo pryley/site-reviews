@@ -575,6 +575,7 @@ test('a contributor cannot approve their own pending review', function () {
     actAsAdmin();
     $approve = restRequest('PUT', '/'.REST_NS.'/reviews/'.$review->ID, ['is_approved' => true]);
     expect($approve->get_status())->toBe(200);
+    expect(get_post_status($review->ID))->toBe('publish');
     expect(glsr_get_review($review->ID)->is_approved)->toBeTrue();
 });
 

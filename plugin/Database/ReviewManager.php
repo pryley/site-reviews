@@ -385,15 +385,13 @@ class ReviewManager
         }
         glsr(Cache::class)->delete($reviewId, 'reviews');
         $sanitized = glsr(UpdateReviewDefaults::class)->restrict($values);
-        if ($data = array_intersect_key($sanitized, $values)) {
-            $data = array_filter([
-                'post_content' => Arr::get($data, 'content'),
-                'post_date' => Arr::get($data, 'date'),
-                'post_date_gmt' => Arr::get($data, 'date_gmt'),
-                'post_status' => Arr::get($data, 'status'),
-                'post_title' => Arr::get($data, 'title'),
-            ]);
-        }
+        $data = array_filter([
+            'post_content' => $sanitized['content'],
+            'post_date' => $sanitized['date'],
+            'post_date_gmt' => $sanitized['date_gmt'],
+            'post_status' => $sanitized['status'],
+            'post_title' => $sanitized['title'],
+        ]);
         if (empty($data)) {
             return 0;
         }
