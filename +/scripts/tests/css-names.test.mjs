@@ -19,10 +19,41 @@ const FOREIGN = [
     'unapprove', 'update-message', 'visible', 'widget-title', 'wrap',
 ];
 
+// the partials that hold a component of another name
+const PARTIALS = {
+    'addon': 'addons',
+    'addons': 'addons',
+    'columns': 'welcome',
+    'dashboard': 'dashboard-widget',
+    'error-message': 'notices',
+    'heading': 'card',
+    'help': 'tooltip',
+    'hidden': 'base',
+    'icon-svg': 'flyout',
+    'impact': 'card',
+    'inline-edit': 'list-table',
+    'input': 'metabox',
+    'label': 'metabox',
+    'no-margins': 'base',
+    'notice': 'notices',
+    'premium': 'addons',
+    'progress': 'progress-bar',
+    'publish-action': 'editor',
+    'response': 'editor',
+    'responsive-table': 'list-table',
+    'screenshot': 'welcome',
+    'spinner': 'base',
+    'star-rating': 'metabox',
+    'subsubsub': 'tabs',
+    'table': 'list-table',
+    'tag': 'base',
+    'youtube': 'videos',
+};
+
 const check = (css, print = '') => checkNames({ foreign: ['button'], sources: [print], stylesheets: [{ css, file: 'a.css' }] });
 
 test('the admin stylesheets follow the naming rules', () => {
-    const errors = checkRepository({
+    const options = {
         built: [
             'glsr-field-choice', // MetaboxField
             'glsr-star-rating--stars', // star-rating.js
@@ -31,9 +62,9 @@ test('the admin stylesheets follow the naming rules', () => {
         foreign: FOREIGN,
         root,
         sources: [{ paths: ['+/packages', '+/scripts', 'config', 'plugin', 'views'], root }],
-        stylesheets: ['+/packages/components', '+/styles/admin', '+/styles/deactivate-plugin.css'],
-    });
-    assert.deepEqual(errors, []);
+    };
+    assert.deepEqual(checkRepository({ ...options, partials: PARTIALS, stylesheets: ['+/styles/admin'] }), []);
+    assert.deepEqual(checkRepository({ ...options, stylesheets: ['+/packages/components', '+/styles/deactivate-plugin.css'] }), []);
 });
 
 test('a component, a part, a kind and a state pass', () => {
@@ -62,4 +93,11 @@ test('a state without its component fails', () => {
 
 test('a comment, a string and an at-rule are skipped', () => {
     assert.deepEqual(check('/* .a {} */ @media (min-width: 1px) { .button { content: ".b {"; } } // .c {}'), []);
+});
+
+test('a component in the partial of another fails', () => {
+    const partials = { table: 'list-table' };
+    const move = (file, css) => checkNames({ foreign: ['notice'], partials, sources: ['glsr-card glsr-table'], stylesheets: [{ css, file }] });
+    assert.deepEqual(move('styles/card.css', '.glsr-card .glsr-table, .glsr-card > .notice {}'), []);
+    assert.deepEqual(move('styles/card.css', '.glsr-card {} .glsr-table td {} .notice .glsr-table {}'), ['styles/card.css:1 move ".notice .glsr-table" to list-table.css']);
 });

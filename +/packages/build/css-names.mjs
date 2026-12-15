@@ -4,6 +4,7 @@
  * - glsr-{component}, glsr-{component}__{part} and glsr-{component}--{kind}
  * - is-{state} and has-{thing} are written with their component
  * - & is followed by a pseudo-class, a pseudo-element or an attribute
+ * - the rules of a component are in one partial
  */
 import { execFileSync } from 'child_process';
 import { existsSync, readFileSync } from 'fs';
@@ -61,16 +62,26 @@ export const listSelectors = (css) => {
 };
 
 /**
+ * The components of a selector when its last part is one of ours, such as ['strings', 'search'].
+ */
+const listComponents = (selector) => {
+    const parts = selector.replace(/:(?:has|is|not|where)\((?:[^()]|\([^()]*\))*\)/g, '').split(/[\s>+~]+/);
+    const components = (part) => [...part.matchAll(/\.glsr-([a-z0-9]+(?:-[a-z0-9]+)*)/g)].map((match) => match[1]);
+    return components(parts.at(-1)).length ? parts.flatMap(components) : [];
+};
+
+/**
  * The names that break a rule, one line per name and file.
  *
  * @param {Object} options
  * @param {(string|RegExp)[]} options.built   the classes of ours that are built at run time
  * @param {(string|RegExp)[]} options.foreign the classes of WordPress and other plugins
+ * @param {Object<string, string>} options.partials the partial of a component that doesn't have its name
  * @param {string[]} options.sources          the text of the files that print the classes
  * @param {{ css: string, file: string }[]} options.stylesheets
  * @return {string[]}
  */
-export const checkNames = ({ built = [], foreign = [], sources, stylesheets }) => {
+export const checkNames = ({ built = [], foreign = [], partials, sources, stylesheets }) => {
     const errors = new Set();
     const printed = new Set(sources.flatMap((source) => source.match(/[\w-]+/g) ?? []));
     const matches = (list, name) => list.some((item) => item === name || (item instanceof RegExp && item.test(name)));
@@ -93,6 +104,17 @@ export const checkNames = ({ built = [], foreign = [], sources, stylesheets }) =
             }
             if (!depth && names.length && names.every((name) => STATE.test(name)) && !selector.includes('#')) {
                 add(`write the component of "${selector}"`);
+            }
+            if (!partials || depth) {
+                continue;
+            }
+            for (const part of selector.split(/,(?![^(]*\))/)) {
+                const components = listComponents(part);
+                const partial = path.basename(file, path.extname(file));
+                if (components.length && !components.some((name) => partial === (partials[name] ?? name))) {
+                    const name = components.at(-1);
+                    add(`move "${part.trim()}" to ${partials[name] ?? name}${path.extname(file)}`);
+                }
             }
         }
     }

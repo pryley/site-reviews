@@ -38,3 +38,9 @@
     background-position: 200px 0;
   }
 }
+
+button.glsr-button[data-ajax-import] {
+  flex-grow: 0;
+  justify-content: center;
+  transition: background-color .2s, border-radius .2s, flex-grow .2s, min-height .2s;
+}
