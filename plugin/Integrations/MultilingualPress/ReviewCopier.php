@@ -117,7 +117,7 @@ class ReviewCopier
     public function syncData(Review $review): array
     {
         $data = wp_parse_args($review->toArray(), $review->custom()->toArray());
-        // filtered by site-reviews/defaults/sync-review on the source site
+        // filtered by site-reviews/multilingualpress/defaults/sync-review on the source site
         $data = glsr(SyncReviewDefaults::class)->merge($data);
         $data['assigned_posts'] = $review->assigned_posts; // syncUpdate() maps the ids on each site
         $data['assigned_users'] = $review->assigned_users;

@@ -122,11 +122,11 @@ abstract class AbstractDefaults implements DefaultsContract
             glsr_log()->error("Invalid method [$this->method].");
             return $values;
         }
-        $this->defaults = $this->app()->filterArray("defaults/{$this->hook}/defaults", $this->defaults(), $this->hook);
+        $this->defaults = $this->app()->filterArray("{$this->hookPath()}/defaults", $this->defaults(), $this->hook);
         $mapped = $this->mapKeys($values);
         $normalized = $this->normalize($mapped);
         $values = $this->callMethod($normalized);
-        return $this->app()->filterArray("defaults/{$this->hook}", $values, $this->method, $normalized, $this->hook);
+        return $this->app()->filterArray($this->hookPath(), $values, $this->method, $normalized, $this->hook);
     }
 
     /**
@@ -140,7 +140,7 @@ abstract class AbstractDefaults implements DefaultsContract
             $value = $property->getValue($this);
             if ($property->isPublic()) { // treat a public property as an array
                 $this->hook = $this->hook ?: $this->currentHook();
-                return $this->app()->filterArray("defaults/{$this->hook}/{$key}", $value, $this->method, $this->hook);
+                return $this->app()->filterArray("{$this->hookPath()}/{$key}", $value, $this->method, $this->hook);
             }
         } catch (\ReflectionException $e) {
             glsr_log()->error("Invalid or protected property [$key].");
@@ -253,6 +253,18 @@ abstract class AbstractDefaults implements DefaultsContract
             return array_diff_key($values, array_flip($this->property('guarded')));
         }
         return $values;
+    }
+
+    /**
+     * The path of the filter hooks, "defaults/{name}" or "{integration}/defaults/{name}".
+     */
+    protected function hookPath(): string
+    {
+        $path = "defaults/{$this->hook}";
+        if (preg_match('/\\\\Integrations\\\\(\w+)\\\\/', static::class, $matches)) { // the integration's directory
+            return strtolower($matches[1])."/{$path}";
+        }
+        return $path;
     }
 
     /**

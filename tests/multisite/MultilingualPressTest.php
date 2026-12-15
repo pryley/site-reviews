@@ -35,7 +35,7 @@ beforeEach(function () {
 });
 
 afterEach(function () {
-    remove_all_filters('site-reviews/defaults/sync-review');
+    remove_all_filters('site-reviews/multilingualpress/defaults/sync-review');
     wp_set_current_user(0);
     foreach ([1, mlpSecondSiteId()] as $siteId) {
         switch_to_blog($siteId);
@@ -242,7 +242,7 @@ test('a front-end edit moves the rating and leaves the translation\'s title, con
 
 test('a listener on the sync-review filter lets a custom field value follow the review', function () {
     $review = mlpSubmitReview(['note' => 'their words', 'pick' => 'yes']);
-    add_filter('site-reviews/defaults/sync-review', function (array $values, string $method, array $args): array {
+    add_filter('site-reviews/multilingualpress/defaults/sync-review', function (array $values, string $method, array $args): array {
         if (array_key_exists('pick', $args)) {
             $values['pick'] = $args['pick'];
         }

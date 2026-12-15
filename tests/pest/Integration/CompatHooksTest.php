@@ -7,6 +7,10 @@ use GeminiLabs\SiteReviews\Compat\Controllers\V9Controller;
 use GeminiLabs\SiteReviews\Compat\Hooks;
 use GeminiLabs\SiteReviews\Controllers\PublicController;
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Defaults\RatingDefaults;
+use GeminiLabs\SiteReviews\Helpers\Str;
+use GeminiLabs\SiteReviews\Integrations\Avada\Defaults\ControlDefaults as AvadaControlDefaults;
+use GeminiLabs\SiteReviews\Integrations\Elementor\Defaults\ControlDefaults as ElementorControlDefaults;
 use GeminiLabs\SiteReviews\Modules\Console;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\Vectorface\Whip\Whip;
@@ -48,6 +52,48 @@ test('a listener of an old filter name receives the value, and its answer is use
 
     $notices = implode(' ', glsr()->retrieveAs('array', 'deprecated'));
     expect($notices)->toContain('site-reviews/review-form/order');
+});
+
+test('the filters of an integration\'s defaults name the integration', function () {
+    $hooks = [];
+    add_action('site-reviews/filter', function ($hook) use (&$hooks) { $hooks[] = $hook; });
+
+    glsr(ElementorControlDefaults::class)->defaults();
+    glsr(AvadaControlDefaults::class)->defaults();
+    glsr(RatingDefaults::class)->defaults();
+
+    expect($hooks)->toContain('elementor/defaults/control')
+        ->toContain('elementor/defaults/control/defaults')
+        ->toContain('elementor/defaults/control/casts')
+        ->toContain('avada/defaults/control')
+        ->toContain('defaults/rating');
+    expect($hooks)->not->toContain('defaults/control');
+});
+
+test('a listener of the old filter name of an integration\'s defaults is still used', function () {
+    registerOldHooks([9]);
+    $names = [];
+    add_filter('site-reviews/defaults/control/defaults', fn ($defaults) => $defaults + ['old' => 'yes']);
+    add_filter('site-reviews/defaults/control', function ($values, $method, $args, $name) use (&$names) {
+        $names[] = "{$method} {$name}";
+        return $values;
+    }, 10, 4);
+
+    expect(glsr(ElementorControlDefaults::class)->defaults())->toHaveKey('old')
+        ->and(glsr(AvadaControlDefaults::class)->defaults())->toHaveKey('old')
+        ->and($names)->toBe(['defaults control', 'defaults control']);
+
+    $notices = implode(' ', glsr()->retrieveAs('array', 'deprecated'));
+    expect($notices)->toContain('site-reviews/elementor/defaults/control');
+});
+
+test('every defaults class of an integration keeps its old filter name', function () {
+    registerOldHooks([9]);
+    foreach (glob(glsr()->path('plugin/Integrations/*/Defaults/*Defaults.php')) as $file) {
+        $name = Str::dashCase(basename($file, 'Defaults.php'));
+        $integration = strtolower(basename(dirname($file, 2)));
+        expect(has_filter("site-reviews/{$integration}/defaults/{$name}"))->toBeTrue("{$integration}/defaults/{$name}");
+    }
 });
 
 test('a listener of an old action name receives every argument', function () {

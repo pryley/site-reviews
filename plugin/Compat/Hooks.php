@@ -13,6 +13,33 @@ use GeminiLabs\SiteReviews\Hooks\AbstractHooks;
 
 class Hooks extends AbstractHooks
 {
+    /**
+     * The filter hooks of the integrations that were defaults/{name} before 9.0.0.
+     */
+    protected const DEFAULTS_HOOKS = [
+        'avada/defaults/control',
+        'breakdance/defaults/control',
+        'breakdance/defaults/section',
+        'divi/defaults/module-classnames',
+        'divi/defaults/module-script-data',
+        'divi/defaults/module-styles',
+        'elementor/defaults/control',
+        'elementor/defaults/query-ajax',
+        'flatsome/defaults/control',
+        'multilingualpress/defaults/sync-review',
+        'mycred/defaults/assigned-author',
+        'mycred/defaults/assigned-user',
+        'mycred/defaults/reviewer',
+        'wpbakery/defaults/control',
+    ];
+
+    /**
+     * The properties of a Defaults class that have a filter hook.
+     */
+    protected const DEFAULTS_PROPERTIES = [
+        'casts', 'concatenated', 'defaults', 'enums', 'guarded', 'mapped', 'sanitize',
+    ];
+
     public function levelPluginsLoaded(): ?int
     {
         return 10;
@@ -35,6 +62,7 @@ class Hooks extends AbstractHooks
                 ['verifiedReviewAjax', 'site-reviews/route/ajax/verified-review'],
                 ['wrapReviewUpdatedCallbacks', 'site-reviews/review/updated', -10],
             ]);
+            $this->hook(V9Controller::class, $this->integrationDefaultsHooks());
         }
         if (glsr()->filterBool('support/deprecated/v8', true)) {
             $this->hook(V8Controller::class, [
@@ -75,5 +103,20 @@ class Hooks extends AbstractHooks
                 ['requireCompatScript', 'wp_print_scripts', 0],
             ]);
         }
+    }
+
+    /**
+     * @return array<int, array{0: string, 1: string, 2: int, 3: int}>
+     */
+    protected function integrationDefaultsHooks(): array
+    {
+        $hooks = [];
+        foreach (static::DEFAULTS_HOOKS as $hook) {
+            $hooks[] = ['filterIntegrationDefaults', "site-reviews/{$hook}", 10, 4];
+            foreach (static::DEFAULTS_PROPERTIES as $property) {
+                $hooks[] = ['filterIntegrationDefaults', "site-reviews/{$hook}/{$property}", 10, 4];
+            }
+        }
+        return $hooks;
     }
 }
