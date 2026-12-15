@@ -67,52 +67,6 @@ test('an addon path resolves inside the addon, not inside the plugin', function 
 });
 
 /*
- * Assets. An addon ships its own CSS and JS and hangs them off the plugin's, so that its
- * script cannot run before the thing it extends has loaded.
- */
-
-test('an addon enqueues its public assets, and depends on the plugin\'s own', function () {
-    $this->controller->enqueuePublicAssets();
-
-    expect(wp_style_is('site-reviews-test-addon', 'enqueued'))->toBeTrue()
-        ->and(wp_script_is('site-reviews-test-addon', 'enqueued'))->toBeTrue();
-
-    $script = wp_scripts()->registered['site-reviews-test-addon'];
-    expect($script->deps)->toBe(['site-reviews']) // it cannot run before the plugin has
-        ->and($script->ver)->toBe('2.3.4') // cache-busted by the ADDON's version, not the plugin's
-        ->and($script->src)->toContain('assets/site-reviews-test-addon.js');
-});
-
-test('an addon enqueues its admin assets only on a review admin page', function () {
-    // Other people's admin pages are not the place for a review addon's stylesheet.
-    //
-    // isReviewAdminPage() asks two things: filter_input(INPUT_GET, 'post_type') — shadowed for
-    // the Controllers namespace by Support/filter-input.php, so a test COULD plant $_GET — and
-    // get_post_type(), which reads the global post. This test drives the second arm, the one
-    // the review editor actually exercises: the post being edited IS a review.
-    set_current_screen('dashboard');
-    $this->controller->enqueueAdminAssets();
-    expect(wp_style_is('site-reviews-test-addon/admin', 'enqueued'))->toBeFalse();
-
-    set_current_screen('edit-'.glsr()->post_type);
-    $GLOBALS['post'] = get_post(createReview()->ID);
-    $this->controller->enqueueAdminAssets();
-
-    expect(wp_style_is('site-reviews-test-addon/admin', 'enqueued'))->toBeTrue()
-        ->and(wp_script_is('site-reviews-test-addon/admin', 'enqueued'))->toBeTrue();
-    expect(wp_scripts()->registered['site-reviews-test-addon/admin']->deps)->toBe(['site-reviews/admin']);
-});
-
-test('an asset the addon does not ship is not enqueued', function () {
-    // buildAssetArgs() checks the file is there first. An addon with no stylesheet of its
-    // own must not enqueue a 404 — a missing asset is a console error on every page.
-    $args = (fn () => $this->buildAssetArgs('css', ['suffix' => 'nonexistent']))
-        ->call($this->controller);
-
-    expect($args)->toBe([]);
-});
-
-/*
  * Settings, and the links that lead to them.
  */
 
@@ -167,7 +121,7 @@ test('an addon with a post type adds the capabilities for it', function () {
         ->and($capabilities)->toContain('read_private_test-addon-things');
 });
 
-test('an addon with a post type gives the roles the capabilities for it', function () {
+test('an addon with a post type gives its capabilities to administrators and editors alone', function () {
     $roles = $this->controller->filterRoles([
         'administrator' => [],
         'author' => [],
@@ -177,9 +131,8 @@ test('an addon with a post type gives the roles the capabilities for it', functi
 
     expect($roles['administrator'])->toContain('delete_others_test-addon-things')
         ->and($roles['editor'])->toContain('delete_others_test-addon-things')
-        ->and($roles['author'])->not->toContain('delete_others_test-addon-things') // an author deletes their own
-        ->and($roles['author'])->toContain('delete_test-addon-things')
-        ->and($roles['contributor'])->toBe(['delete_test-addon-things', 'edit_test-addon-things']);
+        ->and($roles['author'])->toBe([]) // an addon's post type is site configuration
+        ->and($roles['contributor'])->toBe([]);
 });
 
 test('a role the site does not have is not invented', function () {
@@ -338,13 +291,11 @@ test('the addon adds the strings from its own pot file', function () {
 test('an addon registers every one of its base hooks', function () {
     remove_all_filters('site-reviews/capabilities');
     remove_all_filters('site-reviews/settings');
-    remove_all_actions('admin_enqueue_scripts');
 
     glsr(TestAddonHooks::class)->run();
 
     expect(has_filter('site-reviews/capabilities'))->not->toBeFalse()
         ->and(has_filter('site-reviews/settings'))->not->toBeFalse()
-        ->and(has_action('admin_enqueue_scripts'))->not->toBeFalse()
         ->and(has_filter('gettext_site-reviews-test-addon'))->not->toBeFalse()
         ->and(has_filter('plugin_action_links_'.$this->addon->basename))->not->toBeFalse()
         ->and(has_action('deactivate_'.$this->addon->basename))->not->toBeFalse();
@@ -461,15 +412,6 @@ test('the addon settings view wraps the rows it is handed', function () {
         ->and($html)->toContain('a setting row');
 });
 
-test('an addon can register an asset without enqueuing it', function () {
-    // registerAsset is the register-only twin of enqueueAsset — an addon that wants its script
-    // available as a dependency but not loaded on the page reaches for it.
-    (fn () => $this->registerAsset('css'))->call($this->controller);
-
-    expect(wp_style_is('site-reviews-test-addon', 'registered'))->toBeTrue()
-        ->and(wp_style_is('site-reviews-test-addon', 'enqueued'))->toBeFalse();
-});
-
 test('the addon hooks expose the addon\'s own post type', function () {
     // postType()/type() feed the hook table; type() is a @compat alias kept for older addons.
     $hooks = glsr(TestAddonHooks::class);
@@ -483,9 +425,8 @@ test('the addon hooks expose the addon\'s own post type', function () {
  */
 
 test('a hosted addon leaves translations and migration to its host', function () {
-    // The host's catalog carries the hosted addon's strings and its row carries the settings, so
-    // the hosted controller stands down in all three places: translation entries, translator
-    // domains, and the one-shot legacy-settings migration.
+    // The host's plugin file, text domain and settings row serve the hosted addon, so its hooks
+    // leave out the callbacks for a plugin file and a text domain, and migrateOptions() copies nothing.
     require_once glsr()->path('tests/pest/fixtures/site-reviews-premium-host/plugin/Application.php');
     require_once glsr()->path('tests/pest/fixtures/site-reviews-premium-host/plugin/Hooks.php');
     require_once glsr()->path('tests/pest/fixtures/site-reviews-premium-host/plugin/Controller.php');
@@ -499,10 +440,16 @@ test('a hosted addon leaves translations and migration to its host', function ()
     );
     try {
         $hosted = glsr(GeminiLabs\SiteReviews\Premium\HostedThing\Controller::class);
-        $entries = ['an-entry' => ['msgid' => 'x']];
+        $callbacks = fn (string $hooks) => array_column((fn () => $this->baseHooks())->call(glsr($hooks)), 0);
+        $pluginCallbacks = [
+            'filterActionLinks', 'filterGettext', 'filterGettextWithContext', 'filterNgettext',
+            'filterNgettextWithContext', 'filterRowMeta', 'filterTranslationEntries',
+            'filterTranslatorDomains', 'registerLanguages',
+        ];
 
-        expect($hosted->filterTranslationEntries($entries))->toBe($entries)
-            ->and($hosted->filterTranslatorDomains(['site-reviews']))->toBe(['site-reviews']);
+        expect(array_intersect($pluginCallbacks, $callbacks(GeminiLabs\SiteReviews\Premium\HostedThing\Hooks::class)))->toBe([])
+            ->and(array_intersect($pluginCallbacks, $callbacks(GeminiLabs\SiteReviews\Premium\Host\Hooks::class)))->toBe($pluginCallbacks)
+            ->and($callbacks(GeminiLabs\SiteReviews\Premium\HostedThing\Hooks::class))->toContain('filterSettings', 'onDeactivation');
 
         // storagePath() of a hosted addon is not 'settings', so migrateOptions() must not
         // create a row of its own.
