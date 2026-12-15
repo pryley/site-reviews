@@ -183,7 +183,7 @@ class RestReviewController extends \WP_REST_Controller
         if ('edit' === $context) {
             $response->add_links($links->editLinks($review));
         }
-        return $response;
+        return glsr()->filter('rest-api/reviews/prepare', $response, $review, $request);
     }
 
     /**
