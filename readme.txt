@@ -256,6 +256,8 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed the request to review the plugin returning a month after it was answered
 - Fixed the search fields in blocks ignoring some searches and opening their results when focused
 - Fixed the settings of blocks saved before version 8.0 being ignored
+- Fixed the WooCommerce REST API listing approved reviews when asked for spam or trashed reviews
+- Fixed trashed reviews being listed as unapproved in the REST API and helper functions
 - Improved review excerpts, they now work better with Chinese, Japanese and Thai text
 - Improved the Import Reviews tool
 - Improved the notice shown for missing integration plugins
