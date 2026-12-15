@@ -1,9 +1,3 @@
-.wp-admin .glsr-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
 .wp-admin .glsr-button {
   position: relative;
   white-space: nowrap;

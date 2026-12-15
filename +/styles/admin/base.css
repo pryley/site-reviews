@@ -14,9 +14,6 @@
   .spinner {
     margin: 0;
   }
-  .loading-content & {
-    visibility: visible;
-  }
 }
 
 .glsr-tag {
