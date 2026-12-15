@@ -75,11 +75,10 @@ class RelationSaveHelper
         if (!$review->isValid()) {
             return;
         }
-        if ($remotePostIds = $this->remoteAssignedPosts($sourcePostIds)) {
-            $originalSiteId = $this->maybeSwitchSite($this->context->remoteSiteId());
-            glsr()->action('review/updated/post_ids', $review, $remotePostIds);
-            $this->maybeRestoreSite($originalSiteId);
-        }
+        $remotePostIds = $this->remoteAssignedPosts($sourcePostIds);
+        $originalSiteId = $this->maybeSwitchSite($this->context->remoteSiteId());
+        glsr()->action('review/updated/post_ids', $review, $remotePostIds);
+        $this->maybeRestoreSite($originalSiteId);
     }
 
     /**
@@ -108,11 +107,10 @@ class RelationSaveHelper
         if (!$review->isValid()) {
             return;
         }
-        if ($remoteUserIds = $this->remoteAssignedUsers($sourceUserIds)) {
-            $originalSiteId = $this->maybeSwitchSite($this->context->remoteSiteId());
-            glsr()->action('review/updated/user_ids', $review, $remoteUserIds);
-            $this->maybeRestoreSite($originalSiteId);
-        }
+        $remoteUserIds = $this->remoteAssignedUsers($sourceUserIds);
+        $originalSiteId = $this->maybeSwitchSite($this->context->remoteSiteId());
+        glsr()->action('review/updated/user_ids', $review, $remoteUserIds);
+        $this->maybeRestoreSite($originalSiteId);
     }
 
     public function syncAuthor(int $userId): void

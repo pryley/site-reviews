@@ -224,9 +224,9 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed an addon's default settings not applying until its settings were saved
 - Fixed accented letters being removed from imported reviews
 - Fixed an apostrophe being added to imported reviews
+- Fixed assignments, custom fields and images not copying properly to MultilingualPress translations
 - Fixed backslashes being removed from review values
 - Fixed cached API responses slowly filling up the database
-- Fixed categories, custom fields and images not copying properly to MultilingualPress translations
 - Fixed Console entries logged from a hook showing the wrong location
 - Fixed empty template tags showing in custom templates
 - Fixed HTML around a shortcode being removed from the WooCommerce, ProfilePress and Ultimate Member settings
