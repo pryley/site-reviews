@@ -22,28 +22,8 @@ class MigrateDatabase implements MigrateContract
         return true;
     }
 
-    protected function install(): void
+    protected function addTermsColumn(): void
     {
-        glsr(Tables::class)->createTables();
-        glsr(Tables::class)->addForeignConstraints();
-    }
-
-    protected function isDatabaseVersionUpdated(): bool
-    {
-        if (glsr(Tables::class)->columnExists('ratings', 'terms')) {
-            if (Helper::isVersion(glsr(Database::class)->version(), '<', '1.1')) {
-                update_option(glsr()->prefix.'db_version', '1.1');
-            }
-            return true;
-        }
-        return false;
-    }
-
-    protected function migrateDatabase(): bool
-    {
-        if ($this->isDatabaseVersionUpdated()) {
-            return true;
-        }
         if (glsr(Tables::class)->isSqlite()) {
             $sql = glsr(Query::class)->sql("
                 ALTER TABLE table|ratings
@@ -57,12 +37,32 @@ class MigrateDatabase implements MigrateContract
             ");
         }
         glsr(Database::class)->dbQuery($sql);
-        // check again after updating the database
-        if ($this->isDatabaseVersionUpdated()) { // @phpstan-ignore-line
-            return true;
+    }
+
+    protected function hasTermsColumn(): bool
+    {
+        return glsr(Tables::class)->columnExists('ratings', 'terms');
+    }
+
+    protected function install(): void
+    {
+        glsr(Tables::class)->createTables();
+        glsr(Tables::class)->addForeignConstraints();
+    }
+
+    protected function migrateDatabase(): bool
+    {
+        if (!$this->hasTermsColumn()) {
+            $this->addTermsColumn();
         }
-        glsr_log()->error("The ratings table could not be altered, the [terms] column was not added.");
-        return false;
+        if (!$this->hasTermsColumn()) {
+            glsr_log()->error("The ratings table could not be altered, the [terms] column was not added.");
+            return false;
+        }
+        if (Helper::isVersion(glsr(Database::class)->version(), '<', '1.1')) {
+            update_option(glsr()->prefix.'db_version', '1.1');
+        }
+        return true;
     }
 
     protected function repairDatabase(): void
