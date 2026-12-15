@@ -3,8 +3,8 @@ import Request from '@/public/modules/request/request.js';
 
 // the column's icon => its part of the review and the class the flag shows as
 const FLAGS = {
-    'td.column-is_pinned i.pin-review': { className: 'pinned', part: 'pinned' },
-    'td.column-is_verified i.verify-review': { className: 'verified', part: 'verified' },
+    'td.column-is_pinned i.glsr-list-table__pin': { className: 'is-pinned', part: 'pinned' },
+    'td.column-is_verified i.glsr-list-table__verify': { className: 'is-verified', part: 'verified' },
 };
 
 /**

@@ -9,7 +9,7 @@
 <?php } ?>
 
 <?php foreach ($settings as $key => $rows) { ?>
-    <div class="glsr-nav-view-section" id="<?php echo esc_attr($key); ?>">
+    <div class="glsr-tabs__section" id="<?php echo esc_attr($key); ?>">
         <?php glsr()->action("settings/{$key}", $rows); ?>
     </div>
 <?php } ?>

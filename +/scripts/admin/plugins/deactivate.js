@@ -45,19 +45,19 @@ class Deactivate {
         const title = dialog.querySelector('h3');
         title.textContent = title.dataset.title.replace('%s', plugin.name);
         dialog.querySelector('a.deactivate').href = href;
-        const reasons = dialog.querySelector('.glsr-dp-reasons');
+        const reasons = dialog.querySelector('.glsr-deactivate__reasons');
         const reason = reasons.querySelector('template');
         this.data.reasons.forEach(({ icon, id, placeholder, text }) => {
             const item = reason.content.firstElementChild.cloneNode(true);
             const label = item.querySelector('label');
             label.dataset.placeholder = placeholder;
             label.querySelector('input').value = id;
-            label.querySelector('.glsr-dp-icon').innerHTML = icon;
-            label.querySelector('.glsr-dp-reason').textContent = text;
+            label.querySelector('.glsr-deactivate__icon').innerHTML = icon;
+            label.querySelector('.glsr-deactivate__text').textContent = text;
             reasons.append(item)
         })
         reason.remove()
-        const rows = dialog.querySelector('.glsr-dp-info tbody');
+        const rows = dialog.querySelector('.glsr-deactivate__info tbody');
         Object.entries(this.data.insight).forEach(([label, value]) => {
             const row = document.createElement('tr');
             [label, value].forEach(text => {
@@ -83,8 +83,8 @@ class Deactivate {
             const info = this.dialog.querySelector('#glsr-dp-info');
             info.hidden = !info.hidden;
             target.closest('.expand-info').setAttribute('aria-expanded', String(!info.hidden))
-        } else if (target.closest('label.glsr-dp-reason')) {
-            this.select(target.closest('label.glsr-dp-reason'))
+        } else if (target.closest('label.glsr-deactivate__reason')) {
+            this.select(target.closest('label.glsr-deactivate__reason'))
         } else if (target.closest('button.submit')) {
             ev.preventDefault()
             this.submit(target.closest('button.submit'), plugin, href)
@@ -107,16 +107,16 @@ class Deactivate {
     select (label) {
         const { placeholder } = label.dataset;
         const value = label.querySelector('input').value;
-        const details = this.dialog.querySelector('.glsr-dp-details');
-        const help = this.dialog.querySelector('.glsr-dp-help');
-        this.dialog.querySelectorAll('label.glsr-dp-reason').forEach(el => el.classList.toggle('is-selected', el === label))
+        const details = this.dialog.querySelector('.glsr-deactivate__details');
+        const help = this.dialog.querySelector('.glsr-deactivate__help');
+        this.dialog.querySelectorAll('label.glsr-deactivate__reason').forEach(el => el.classList.toggle('is-selected', el === label))
         details.querySelector('textarea').placeholder = placeholder;
         details.hidden = '' === placeholder;
         const info = HELP.info.includes(value);
         const warning = HELP.warning.includes(value);
         help.hidden = !info && !warning;
-        help.querySelectorAll('.is-info').forEach(el => (el.hidden = !info))
-        help.querySelectorAll('.is-warning').forEach(el => (el.hidden = !warning))
+        help.querySelectorAll('[data-help="info"]').forEach(el => (el.hidden = !info))
+        help.querySelectorAll('[data-help="warning"]').forEach(el => (el.hidden = !warning))
     }
 
     async submit (button, plugin, href) {

@@ -10,7 +10,7 @@
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
 }
 
-.glsr-card fieldset > .full-width {
+.glsr-card fieldset > .glsr-card__wide {
   grid-column: 1 / -1;
 }
 
@@ -36,11 +36,11 @@
   box-sizing: border-box;
 }
 
-.glsr-card .impact-high {
+.glsr-card .glsr-impact--high {
   color: #b32d2e;
 }
 
-.glsr-card .impact-medium {
+.glsr-card .glsr-impact--medium {
   color: #c36922;
 }
 
@@ -78,7 +78,7 @@
   border-bottom: 1px solid #ccd0d4;
 }
 
-.glsr-card h3.glsr-card-heading {
+.glsr-card h3.glsr-card__heading {
   border-top: 1px solid #ccd0d4;
   color: inherit;
   font-size: inherit;
@@ -87,11 +87,11 @@
   margin: 0;
 }
 
-.glsr-card h3.glsr-card-heading:first-child {
+.glsr-card h3.glsr-card__heading:first-child {
   border-top: none;
 }
 
-.glsr-accordion-trigger {
+.glsr-card__trigger {
   background: #fff;
   border: 0;
   color: #32373c;
@@ -109,17 +109,17 @@
   user-select: auto;
 }
 
-.glsr-accordion-trigger .title.dashicons-before::before {
+.glsr-card__trigger .glsr-card__title.dashicons-before::before {
   margin-left: -.25em;
   padding-right: .5em;
 }
 
-.glsr-accordion-trigger:hover,
-.glsr-accordion-trigger:active {
+.glsr-card__trigger:hover,
+.glsr-card__trigger:active {
   background: #f8f9f9;
 }
 
-.glsr-accordion-trigger:focus {
+.glsr-card__trigger:focus {
   color: #191e23;
   border: none;
   box-shadow: none;
@@ -129,19 +129,20 @@
   z-index: 1;
 }
 
-.glsr-accordion-trigger .title {
+.glsr-card__trigger .glsr-card__title {
   pointer-events: none;
   font-weight: 600;
   font-size: 16px;
   flex-grow: 1;
-  &.has-logo {
-    align-items: center;
-    display: flex;
-    gap: 1ex;
-  }
 }
 
-.glsr-accordion-trigger .icon {
+.glsr-card__trigger .glsr-card__title.glsr-card__title--logo {
+  align-items: center;
+  display: flex;
+  gap: 1ex;
+}
+
+.glsr-card__trigger .glsr-card__icon {
   border: solid #555d66;
   border-width: 0 2px 2px 0;
   height: 0.5rem;
@@ -153,11 +154,11 @@
   width: 0.5rem;
 }
 
-.glsr-accordion-trigger[aria-expanded="true"] .icon {
+.glsr-card__trigger[aria-expanded="true"] .glsr-card__icon {
   transform: translateY(-30%) rotate(-135deg)
 }
 
-.glsr-accordion-trigger .badge {
+.glsr-card__trigger .glsr-card__badge {
   padding: 0.1rem 0.5rem 0.15rem;
   color: #32373c;
   font-weight: 500;
@@ -165,16 +166,16 @@
   border: 1px solid #72aee6; /*blue*/
 }
 
-.glsr-accordion-trigger .badge.important {
+.glsr-card__trigger .glsr-card__badge.glsr-card__badge--important {
   border: 1px solid #d63638; /*red*/
 }
 
 @media screen and (max-width: 782px) {
-  .glsr-accordion-trigger {
+  .glsr-card__trigger {
     align-items: flex-start;
     flex-direction: column;
   }
-  .glsr-accordion-trigger .badge {
+  .glsr-card__trigger .glsr-card__badge {
     margin: 1em 0 0
   }
 }

@@ -23,7 +23,7 @@ class TooltipButtonDefaults extends AbstractDefaults
     {
         $help = $values['hover'] ? 'glsr-help' : '';
         $values['class'] = glsr(Sanitizer::class)->sanitizeAttrClass(
-            "glsr-tooltip-button {$help} dashicons-before {$values['icon']} {$values['class']}"
+            "glsr-tooltip__button {$help} dashicons-before {$values['icon']} {$values['class']}"
         );
         return $values;
     }

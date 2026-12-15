@@ -97,7 +97,7 @@ test('build general request verification message', function () {
             '<td>'.
                 '<div class="glsr-textarea-editor">'.
                     '<textarea '.
-                        'class="autosized large-text" '.
+                        'class="glsr-setting-field__autosize large-text" '.
                         'id="site_reviews-settings-general-request_verification_message" '.
                         'style="min-height:3lh;" '.
                         'name="site_reviews[settings][general][request_verification_message]" '.
@@ -121,7 +121,7 @@ test('build general request verification message', function () {
                             '<option value="verify_url">verify_url</option>'.
                         '</select>'.
                         '<button '.
-                            'class="button is-reset-button dashicons dashicons-undo hide-if-no-js" '.
+                            'class="button glsr-textarea-editor__reset dashicons dashicons-undo hide-if-no-js" '.
                             'aria-label="Reset value to default" '.
                             'data-default="Howdy,You recently submitted a review on &lt;a href=&quot;{site_url}&quot;&gt;{site_title}&lt;/a&gt;.To verify your review, please click the link below. If you believe this is an error, ignore this message and nothing more will happen.&lt;a href=&quot;{verify_url}&quot;&gt;Verify Review&lt;/a&gt;" '.
                             'data-tooltip="site_reviews-settings-general-request_verification_message-reset-tooltip" '.
@@ -431,7 +431,7 @@ test('build general notification message', function () {
             '<td>'.
                 '<div class="glsr-textarea-editor">'.
                     '<textarea '.
-                        'class="autosized large-text" '.
+                        'class="glsr-setting-field__autosize large-text" '.
                         'id="site_reviews-settings-general-notification_message" '.
                         'style="min-height:3lh;" '.
                         'name="site_reviews[settings][general][notification_message]" '.
@@ -458,7 +458,7 @@ test('build general notification message', function () {
                             '<option value="site_url">site_url</option>'.
                         '</select>'.
                         '<button '.
-                            'class="button is-reset-button dashicons dashicons-undo hide-if-no-js" '.
+                            'class="button glsr-textarea-editor__reset dashicons dashicons-undo hide-if-no-js" '.
                             'aria-label="Reset value to default" '.
                             'data-default="&lt;strong&gt;A new {review_rating}-star review has been submitted:&lt;/strong&gt;{review_title}{review_content}{review_author} ({review_email}) - {review_ip}&lt;a href=&quot;{edit_url}&quot;&gt;Edit Review&lt;/a&gt;" '.
                             'data-tooltip="site_reviews-settings-general-notification_message-reset-tooltip" '.
@@ -1176,7 +1176,7 @@ test('build forms limit whitelist email', function () {
                 '</div>'.
             '</th>'.
             '<td>'.
-                '<textarea class="autosized code large-text" id="site_reviews-settings-forms-limit_whitelist-email" style="min-height:3lh;" name="site_reviews[settings][forms][limit_whitelist][email]" rows="3"></textarea>'.
+                '<textarea class="code glsr-setting-field__autosize large-text" id="site_reviews-settings-forms-limit_whitelist-email" style="min-height:3lh;" name="site_reviews[settings][forms][limit_whitelist][email]" rows="3"></textarea>'.
             '</td>'.
         '</tr>');
 });
@@ -1189,7 +1189,7 @@ test('build forms limit whitelist ip address', function () {
                 '</div>'.
             '</th>'.
             '<td>'.
-                '<textarea class="autosized code large-text" id="site_reviews-settings-forms-limit_whitelist-ip_address" style="min-height:3lh;" name="site_reviews[settings][forms][limit_whitelist][ip_address]" rows="3"></textarea>'.
+                '<textarea class="code glsr-setting-field__autosize large-text" id="site_reviews-settings-forms-limit_whitelist-ip_address" style="min-height:3lh;" name="site_reviews[settings][forms][limit_whitelist][ip_address]" rows="3"></textarea>'.
             '</td>'.
         '</tr>');
 });
@@ -1202,7 +1202,7 @@ test('build forms limit whitelist username', function () {
                 '</div>'.
             '</th>'.
             '<td>'.
-                '<textarea class="autosized code large-text" id="site_reviews-settings-forms-limit_whitelist-username" style="min-height:3lh;" name="site_reviews[settings][forms][limit_whitelist][username]" rows="3"></textarea>'.
+                '<textarea class="code glsr-setting-field__autosize large-text" id="site_reviews-settings-forms-limit_whitelist-username" style="min-height:3lh;" name="site_reviews[settings][forms][limit_whitelist][username]" rows="3"></textarea>'.
             '</td>'.
         '</tr>');
 });
@@ -1542,7 +1542,7 @@ test('build forms blacklist entries', function () {
                 '</div>'.
             '</th>'.
             '<td>'.
-                '<textarea class="autosized code large-text" id="site_reviews-settings-forms-blacklist-entries" style="min-height:3lh;" name="site_reviews[settings][forms][blacklist][entries]" rows="3"></textarea>'.
+                '<textarea class="code glsr-setting-field__autosize large-text" id="site_reviews-settings-forms-blacklist-entries" style="min-height:3lh;" name="site_reviews[settings][forms][blacklist][entries]" rows="3"></textarea>'.
             '</td>'.
         '</tr>');
 });

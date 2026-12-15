@@ -3,8 +3,8 @@ const { test } = require('node:test');
 const { POPOVER, loadAdmin } = require('./harness.js');
 
 // the markup of Modules\Html\Tooltip
-const CODE = '<button id="args" type="button" class="glsr-tooltip-button" aria-label="Args" popovertarget="c-args"></button><div id="c-args" class="glsr-tooltip is-code" popover="auto"><pre><code class="language-php">[]</code></pre></div>';
-const HELP = '<button id="dot" type="button" class="glsr-help glsr-tooltip-button" aria-label="More information about Style" popovertarget="h-style"></button><div id="h-style" class="glsr-tooltip" popover="auto">Read <a id="link" href="https://example.org/">the guide</a>.</div>';
+const CODE = '<button id="args" type="button" class="glsr-tooltip__button" aria-label="Args" popovertarget="c-args"></button><div id="c-args" class="glsr-tooltip glsr-tooltip--code" popover="auto"><pre><code class="language-php">[]</code></pre></div>';
+const HELP = '<button id="dot" type="button" class="glsr-help glsr-tooltip__button" aria-label="More information about Style" popovertarget="h-style"></button><div id="h-style" class="glsr-tooltip" popover="auto">Read <a id="link" href="https://example.org/">the guide</a>.</div>';
 const TOOLTIP = '<button id="reset" type="button" data-tooltip="t-reset"></button><span id="t-reset" class="glsr-tooltip" popover="manual" role="tooltip">Reset value to default</span>';
 
 const DELAY = 350; // longer than the 300ms a hover waits

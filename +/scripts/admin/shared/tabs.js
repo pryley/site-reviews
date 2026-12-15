@@ -3,17 +3,17 @@
  */
 const SELECTORS = {
     link: '.glsr-card a, #glsr-notices a', // the links to a tab of this page
-    section: '.glsr-nav-view-section',
+    section: '.glsr-tabs__section',
     subsubsub: '.glsr-subsubsub a',
-    tab: 'a.glsr-nav-tab',
-    view: '.glsr-nav-view',
+    tab: 'a.glsr-tabs__tab',
+    view: '.glsr-tabs__panel',
 };
 
 const param = (href, name) => new URL(href, location.href).searchParams.get(name);
 
 export default class Tabs {
     static init (root = document) {
-        root.querySelectorAll('.glsr-nav-tab-wrapper').forEach(Tabs.watchWrapping)
+        root.querySelectorAll('.glsr-tabs__nav').forEach(Tabs.watchWrapping)
         const active = root.querySelector('input[name=_active_tab]');
         const tabs = [...root.querySelectorAll(SELECTORS.tab)];
         const views = [...root.querySelectorAll(SELECTORS.view)];
@@ -29,7 +29,7 @@ export default class Tabs {
             if (width === nav.clientWidth) return;
             width = nav.clientWidth;
             nav.classList.remove('is-wrapped') // measure the row as tabs because the buttons have margins
-            const tabs = [...nav.querySelectorAll('.glsr-nav-tab')];
+            const tabs = [...nav.querySelectorAll('.glsr-tabs__tab')];
             nav.classList.toggle('is-wrapped', tabs.some(tab => tab.offsetTop !== tabs[0].offsetTop))
         };
         new ResizeObserver(update).observe(nav)

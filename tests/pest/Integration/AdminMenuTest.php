@@ -323,8 +323,8 @@ test('the help page puts hosted sections on the premium tab under one support no
     add_filter('site-reviews/addon/documentation', $sections, 99);
     try {
         $html = renderedPage('renderDocumentationMenuCallback');
-        $addonsTab = strpos($html, 'class="glsr-nav-view ui-tabs-hide" id="addons"');
-        $premiumTab = strpos($html, 'class="glsr-nav-view ui-tabs-hide" id="premium"');
+        $addonsTab = strpos($html, 'class="glsr-tabs__panel ui-tabs-hide" id="addons"');
+        $premiumTab = strpos($html, 'class="glsr-tabs__panel ui-tabs-hide" id="premium"');
 
         expect($addonsTab)->toBeInt()
             ->and($premiumTab)->toBeInt()

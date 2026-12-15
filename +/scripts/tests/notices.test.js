@@ -10,8 +10,8 @@ const HTML = `
     <ul class="bulk-action-errors hidden"><li>Detail</li></ul>
     <button type="button" class="notice-dismiss"><span class="screen-reader-text">Dismiss this notice.</span></button>
 </div>
-<div class="notice glsr-notice glsr-notice-popup" data-notice="write-review">
-    <div class="glsr-notice-buttons"><button type="button" data-dismiss="interval">Remind me later</button></div>
+<div class="notice glsr-notice glsr-notice--popup" data-notice="write-review">
+    <div class="glsr-notice__buttons"><button type="button" data-dismiss="interval">Remind me later</button></div>
 </div>`;
 
 const fakeFetch = (window) => {
@@ -55,8 +55,8 @@ test('the details toggle of a bulk-action notice opens and closes the list', () 
 });
 
 test('the banner moves into the page header and shows after a second', async () => {
-    const { window } = loadNotices({ html: `<div id="glsr-page-header"></div><div class="glsr-notice glsr-notice-banner" data-notice="license-promoted" style="display: none;"></div>` });
-    const banner = window.document.querySelector('#glsr-page-header > .glsr-notice-banner');
+    const { window } = loadNotices({ html: `<div id="glsr-page-header"></div><div class="glsr-notice glsr-notice--banner" data-notice="license-promoted" style="display: none;"></div>` });
+    const banner = window.document.querySelector('#glsr-page-header > .glsr-notice--banner');
     assert.ok(banner)
     await new Promise(resolve => setTimeout(resolve, 1100));
     assert.equal(window.getComputedStyle(banner).display, 'block')
@@ -66,11 +66,11 @@ test('the banner moves into the page header and shows after a second', async () 
 const MESSAGE = `
 <hr class="wp-header-end">
 <div id="message" class="notice updated"><p>Category updated.</p></div>
-<div class="glsr-notice glsr-notice-popup" data-notice="welcome"><div>Hello!</div></div>`;
+<div class="glsr-notice glsr-notice--popup" data-notice="welcome"><div>Hello!</div></div>`;
 
 test('a popup leaves the message of WordPress on the page', () => {
     const { document } = loadAdmin({ html: MESSAGE }).window;
-    assert.ok(document.querySelector('#glsr-notices > .glsr-notice-popup'))
+    assert.ok(document.querySelector('#glsr-notices > .glsr-notice--popup'))
     assert.equal(document.querySelector('#message')?.textContent, 'Category updated.')
 });
 
@@ -124,7 +124,7 @@ test('a link that is not http or https is shown as its text', () => {
 test('the install link of the premium notice asks the store to connect, on a screen that is not Settings', async () => {
     const { window } = loadAdmin({
         before: `document.body.className = 'edit-php post-type-site-review'; window.sent = []; window.fetch = (url) => { window.sent.push(String(url)); return new Promise(() => {}); };`,
-        html: '<div class="glsr-notice glsr-notice-banner" data-notice="license-premium"><a href="https://example.org/wp-admin/edit.php?post_type=site-review&page=glsr-settings" data-glsr-premium-install>Install Site Reviews Premium</a></div>',
+        html: '<div class="glsr-notice glsr-notice--banner" data-notice="license-premium"><a href="https://example.org/wp-admin/edit.php?post_type=site-review&page=glsr-settings" data-glsr-premium-install>Install Site Reviews Premium</a></div>',
     });
     window.document.querySelector('a[data-glsr-premium-install]').click()
     await new Promise(resolve => setTimeout(resolve, 20));

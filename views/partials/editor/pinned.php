@@ -2,14 +2,14 @@
 
 <div id="misc-pub-pinned" class="misc-pub-section" data-action="toggle-pinned">
     <?php echo esc_html_x('Pinned', 'admin-text', 'site-reviews'); ?>:
-    <span id="pinned-status-text" class="misc-pub-text">
+    <span id="pinned-status-text" class="glsr-publish-action__text">
         <?php echo $is_pinned ? esc_html_x('Yes', 'admin-text', 'site-reviews') : esc_html_x('No', 'admin-text', 'site-reviews'); ?>
     </span>
     <a href="#pinned-status" data-click="edit" class="hide-if-no-js edit-pinned-status" role="button">
         <span aria-hidden="true"><?php echo esc_html_x('Edit', 'admin-text', 'site-reviews'); ?></span>
         <span class="screen-reader-text"><?php echo esc_html_x('Edit pinned status', 'admin-text', 'site-reviews'); ?></span>
     </a>
-    <div id="pinned-status-select" class="misc-pub-select hide-if-js">
+    <div id="pinned-status-select" class="glsr-publish-action__select hide-if-js">
         <input type="hidden" name="<?php echo glsr()->id; ?>[is_pinned]" value="<?php echo intval($is_pinned); ?>" />
         <label for="pinned-status" class="screen-reader-text">
             <?php echo esc_attr_x('Set pinned status', 'admin-text', 'site-reviews'); ?>

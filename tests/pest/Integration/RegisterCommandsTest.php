@@ -72,8 +72,8 @@ test('the list table columns are worked out at registration', function () {
         ->and($registered)->toHaveKey('taxonomy-'.glsr()->taxonomy);
 
     // the two flag columns are icons, not words
-    expect($registered['is_pinned'])->toContain('pinned-icon')
-        ->and($registered['is_verified'])->toContain('verified-icon');
+    expect($registered['is_pinned'])->toContain('glsr-list-table__icon--pinned')
+        ->and($registered['is_verified'])->toContain('glsr-list-table__icon--verified');
 
     // and the hidden-by-default columns are the noisy ones
     expect(glsr()->retrieveAs('array', 'columns_hidden')[glsr()->post_type])

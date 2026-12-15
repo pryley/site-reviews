@@ -1,16 +1,16 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox is-fullwidth open">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="true" aria-controls="upgrade-v9_0_0">
-            <span class="title">Version 9.0</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="true" aria-controls="upgrade-v9_0_0">
+            <span class="glsr-card__title">Version 9.0</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="upgrade-v9_0_0" class="inside">
 
         <h2>Changes to how the scripts and stylesheets load</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-medium">Medium</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--medium">Medium</span></em></p>
         <ol>
             <li>
                 <p><strong>Site Reviews only loads its scripts and stylesheets on a page that shows reviews, a review form or a rating summary.</strong></p>
@@ -32,7 +32,7 @@ echo '&lt;/div&gt;';</code></pre>
         </ol>
 
         <h2>Changes to the admin</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>
             <li>
                 <p><strong>The Classic Editor no longer has a Site Reviews button.</strong></p>
@@ -49,7 +49,7 @@ echo '&lt;/div&gt;';</code></pre>
         </ol>
 
         <h2>Changes to shortcodes and blocks</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>
             <li>
                 <p><strong>The shortcode options that version 5.0 replaced no longer work.</strong></p>
@@ -63,7 +63,7 @@ echo '&lt;/div&gt;';</code></pre>
         </ol>
 
         <h2>Removed hooks</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>
             <li>
                 <p><strong>The hook names that version 5.0 replaced no longer work.</strong></p>
@@ -80,7 +80,7 @@ echo '&lt;/div&gt;';</code></pre>
         </ol>
 
         <h2>Changes to sanitizers</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>
             <li>
                 <p><strong>The <code>text-html</code> sanitizer keeps fewer tags and attributes.</strong></p>
@@ -101,7 +101,7 @@ echo '&lt;/div&gt;';</code></pre>
         </ol>
 
         <h2>Changes to validators</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>
             <li>
                 <p><strong>The code snippet that hides the review form from users who have already submitted a review needs to be updated.</strong></p>
@@ -115,7 +115,7 @@ return glsr('Modules\Validators\ReviewLimitsValidator', ['request' => $request])
         </ol>
 
         <h2>Changes to Javascript events</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>
             <li>
                 <p><strong>The Javascript events have new names and each pass an object.</strong></p>
@@ -172,7 +172,7 @@ GLSR.Event.on('site-reviews/summary/updated', ({ summary }) => {
         </ol>
 
         <h2>Changes to the Javascript API</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>
             <li>
                 <p><strong>The values that Site Reviews gives to its scripts have moved to <code>GLSR.config</code> and they are read-only.</strong></p>

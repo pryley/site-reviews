@@ -17,7 +17,7 @@ const page = await context.newPage();
 const errors = pageErrorsOf(page);
 await login(page);
 const TOOLS = adminUrl('edit.php?post_type=site-review&page=glsr-tools');
-const tab = id => page.locator(`a.glsr-nav-tab[data-id="${id}"]`);
+const tab = id => page.locator(`a.glsr-tabs__tab[data-id="${id}"]`);
 // a request to one of our routes: PUT and DELETE travel as a POST with the X-HTTP-Method-Override header
 const rest = (method, path) => page.waitForResponse(response => decodeURIComponent(response.url()).includes(`/site-reviews/v1/${path}`) && method === (response.request().headers()['x-http-method-override'] || response.request().method()).toUpperCase());
 const TITLE = 'Browser suite import probe';
@@ -53,24 +53,24 @@ try {
 
     // a tool button, a card accordion and an expand link
     await tab('general').click();
-    const card = page.locator('#tools-reset-assigned-meta').locator('xpath=ancestor::div[contains(@class,"glsr-card")][1]');
+    const card = page.locator('#tools-reset-assigned-meta').locator('xpath=ancestor::div[contains(@class,"glsr-card ")][1]');
     const wasClosed = await card.evaluate(el => el.classList.contains('closed'));
-    await card.locator('.glsr-card-heading').click();
+    await card.locator('.glsr-card__heading').click();
     assert(wasClosed !== await card.evaluate(el => el.classList.contains('closed')), 'clicking a card heading toggles it');
     if (await card.evaluate(el => el.classList.contains('closed'))) {
-        await card.locator('.glsr-card-heading').click();
+        await card.locator('.glsr-card__heading').click();
     }
     await Promise.all([rest('POST', 'reviews/counts'), card.locator('button[data-ajax-click]').click()]);
     await page.locator('#glsr-notices .notice').first().waitFor();
     assert(await page.locator('#glsr-notices .notice-success').count() > 0, 'running a tool shows its success notice');
     const expand = page.locator('a[data-expand]').first();
     if (await expand.count()) {
-        const holder = expand.locator('xpath=ancestor::div[contains(@class,"glsr-card")][1]');
+        const holder = expand.locator('xpath=ancestor::div[contains(@class,"glsr-card ")][1]');
         if (await holder.evaluate(el => el.classList.contains('closed'))) {
-            await holder.locator('.glsr-card-heading').click(); // the link sits inside a closed card
+            await holder.locator('.glsr-card__heading').click(); // the link sits inside a closed card
         }
         const targetId = await expand.getAttribute('data-expand');
-        const target = page.locator(targetId).locator('xpath=ancestor::div[contains(@class,"glsr-card")][1]');
+        const target = page.locator(targetId).locator('xpath=ancestor::div[contains(@class,"glsr-card ")][1]');
         await target.evaluate(el => el.classList.add('closed'));
         await expand.click();
         await page.waitForFunction(id => !document.querySelector(id)?.closest('.glsr-card')?.classList.contains('closed'), targetId);
@@ -88,9 +88,9 @@ try {
         `2026-01-03 10:00:00,4,${TITLE} two,The second imported probe review.,Probe Two,probe-two@example.org`,
         `the third of May,4,${TITLE} three,A row with a date the import cannot read.,Probe Three,probe-three@example.org`,
     ].join('\n'));
-    const importCard = page.locator('#csv_import_file').locator('xpath=ancestor::div[contains(@class,"glsr-card")][1]');
+    const importCard = page.locator('#csv_import_file').locator('xpath=ancestor::div[contains(@class,"glsr-card ")][1]');
     if (await importCard.evaluate(el => el.classList.contains('closed'))) {
-        await importCard.locator('.glsr-card-heading').click();
+        await importCard.locator('.glsr-card__heading').click();
     }
     await page.setInputFiles('#csv_import_file', csv);
     await page.selectOption('#csv_date_format', 'Y-m-d H:i:s');
@@ -125,7 +125,7 @@ try {
     equal(attachmentStatus, 'Imported 1 images', 'the progress bar fills in the count of an addon\'s attachment message');
     assert((await page.locator('#glsr-notices .bulk-action-errors').textContent()).includes('Incorrect date format'), 'the notice\'s details name the warning of the row it skipped');
     equal(wpCli(['post', 'list', '--post_type=site-review', '--post_status=any', `--s=${TITLE}`, '--format=count']), '2', 'the two rows are reviews now');
-    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#glsr-notices .glsr-import-rows').click()]);
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#glsr-notices [data-import-rows]').click()]);
     const file = readFileSync(await download.path());
     equal(download.suggestedFilename(), 'reviews-to-fix.csv', 'the notice\'s link downloads a file of the rows to fix');
     equal([...file.subarray(0, 3)].join(), '239,187,191', 'which starts with a UTF-8 BOM');
@@ -176,9 +176,9 @@ try {
     await page.unrouteAll({ behavior: 'ignoreErrors' });
 
     // Import Settings posts its form: a file that is not JSON changes no setting, and the page comes back
-    const settingsCard = page.locator('#tools-import-plugin-settings').locator('xpath=ancestor::div[contains(@class,"glsr-card")][1]');
+    const settingsCard = page.locator('#tools-import-plugin-settings').locator('xpath=ancestor::div[contains(@class,"glsr-card ")][1]');
     if (await settingsCard.evaluate(el => el.classList.contains('closed'))) {
-        await settingsCard.locator('.glsr-card-heading').click();
+        await settingsCard.locator('.glsr-card__heading').click();
     }
     const notJson = path.join(dir, 'settings.json');
     writeFileSync(notJson, 'not json');

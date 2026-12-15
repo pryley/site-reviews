@@ -10,7 +10,7 @@
         glsr()->name
     ); ?>
 </p>
-<p class="glsr-notice-buttons">
+<p class="glsr-notice__buttons">
     <a class="components-button is-primary is-small has-icon has-text dashicons-before dashicons-youtube" href="https://youtu.be/H5HdMCXvuq8" target="_blank">
         <?php echo _x("Watch the Tutorial", 'admin-text', 'site-reviews'); ?>
     </a>

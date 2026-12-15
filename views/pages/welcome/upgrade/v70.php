@@ -1,10 +1,10 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox is-fullwidth">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="upgrade-v7_0_0">
-            <span class="title">Version 7.0</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="upgrade-v7_0_0">
+            <span class="glsr-card__title">Version 7.0</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="upgrade-v7_0_0" class="inside">
@@ -15,7 +15,7 @@
         ); ?>
 
         <h2>Changes to IP Address detection</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-high">High</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--high">High</span></em></p>
         <ol>
             <li>
                 <p><strong>Site Reviews no longer looks for proxy HTTP headers when detecting the IP address.</strong></p>
@@ -27,7 +27,7 @@
         </ol>
 
         <h2>Changes to CSS Variables</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-medium">Medium</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--medium">Medium</span></em></p>
         <ol>
             <li>
                 <p><strong>All CSS variables have been moved from <code>:root {}</code> to <code>body {}</code>. </strong></p>
@@ -36,7 +36,7 @@
         </ol>
 
         <h2>Changes to Plugin Templates</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-medium">Medium</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--medium">Medium</span></em></p>
         <ol>
             <li>
                 <p><strong>The HTML markup of the <code>form/submit-button.php</code> template has changed.</strong></p>
@@ -49,7 +49,7 @@
         </ol>
 
         <h2>Action and Filter Hook changes</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>
             <li>
                 <p><strong>The <code>site-reviews/builder/&lt;field_type&gt;</code> filter hook has been removed.</strong></p>

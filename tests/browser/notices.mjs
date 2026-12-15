@@ -24,7 +24,7 @@ try {
 
     // the banner
     await page.goto(adminUrl('edit.php?post_type=site-review'));
-    const banner = page.locator('#glsr-page-header > .glsr-notice-banner');
+    const banner = page.locator('#glsr-page-header > .glsr-notice--banner');
     if (await banner.count()) {
         await banner.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
         assert(await banner.isVisible(), 'the banner shows at the top of the page header');
@@ -32,7 +32,7 @@ try {
         info('no banner is due on this site (a license is saved and valid)');
     }
     // the premium notice's install link, which only a site with a key that includes premium shows
-    const install = page.locator('.glsr-notice-banner a[data-glsr-premium-install]');
+    const install = page.locator('.glsr-notice--banner a[data-glsr-premium-install]');
     if (await install.count()) {
         let asked = false;
         await page.route(url => decodeURIComponent(url.href).includes('/site-reviews/v1/premium/connect'), route => {
@@ -49,7 +49,7 @@ try {
 
     // the popup, on a screen that prints WordPress's own message
     await page.goto(adminUrl('edit-tags.php?taxonomy=site-review-category&post_type=site-review&message=3'));
-    if (await page.locator('.glsr-notice-popup').count()) {
+    if (await page.locator('.glsr-notice--popup').count()) {
         equal((await page.locator('#message').innerText().catch(() => 'no message')).trim().split('\n')[0], 'Item updated.', 'a popup leaves the message of WordPress on the categories screen');
     } else {
         info('no popup is due on this site');

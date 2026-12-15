@@ -6,7 +6,7 @@ import Request from '@/public/modules/request/request.js';
  */
 export default class Status {
     static init (root = document) {
-        root.querySelectorAll('a.glsr-toggle-status').forEach(link => link.addEventListener('click', Status.onClick))
+        root.querySelectorAll('a[data-toggle-status]').forEach(link => link.addEventListener('click', Status.onClick))
     }
 
     static async onClick (ev) {

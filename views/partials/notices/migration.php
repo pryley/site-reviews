@@ -11,7 +11,7 @@
     <form method="post">
         <?php wp_nonce_field('migrate-plugin'); ?>
         <input type="hidden" name="<?php echo glsr()->id; ?>[_action]" value="migrate-plugin">
-        <p class="glsr-notice-buttons">
+        <p class="glsr-notice__buttons">
             <button type="submit" class="glsr-button button button-primary"
                 data-ajax-click
                 data-remove-notice="migration"

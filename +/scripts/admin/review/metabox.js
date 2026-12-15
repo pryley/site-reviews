@@ -5,9 +5,9 @@
  */
 export default class Metabox {
     static init (root = document) {
-        root.querySelectorAll('.glsr-metabox-field input[data-edit-review]').forEach(input => input.addEventListener('change', Metabox.onToggle))
-        root.querySelectorAll('.glsr-metabox-field[data-field="avatar"] input').forEach(input => input.addEventListener('change', Metabox.onChangeImage))
-        root.querySelectorAll('.glsr-metabox-field[data-field="type"] select').forEach(select => select.addEventListener('change', Metabox.onChangeType))
+        root.querySelectorAll('.glsr-metabox__field input[data-edit-review]').forEach(input => input.addEventListener('change', Metabox.onToggle))
+        root.querySelectorAll('.glsr-metabox__field[data-field="avatar"] input').forEach(input => input.addEventListener('change', Metabox.onChangeImage))
+        root.querySelectorAll('.glsr-metabox__field[data-field="type"] select').forEach(select => select.addEventListener('change', Metabox.onChangeType))
     }
 
     static onChangeImage (ev) {
@@ -16,7 +16,7 @@ export default class Metabox {
     }
 
     static onChangeType (ev) {
-        document.querySelectorAll('.glsr-metabox-field[data-field="url"]').forEach(field => {
+        document.querySelectorAll('.glsr-metabox__field[data-field="url"]').forEach(field => {
             field.style.display = 'local' === ev.target.value ? 'none' : '';
         })
     }
@@ -24,7 +24,7 @@ export default class Metabox {
     // put the values back when Edit Details is unticked
     static onToggle (ev) {
         const editing = ev.currentTarget.checked;
-        document.querySelectorAll('.glsr-input-value').forEach(field => {
+        document.querySelectorAll('.glsr-metabox__value').forEach(field => {
             if (editing) {
                 field.dataset.value = field.value;
             } else {

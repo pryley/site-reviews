@@ -16,7 +16,7 @@ const page = await context.newPage();
 const errors = pageErrorsOf(page);
 await login(page);
 const DOCS = adminUrl('edit.php?post_type=site-review&page=glsr-documentation');
-const tab = id => page.locator(`a.glsr-nav-tab[data-id="${id}"]`);
+const tab = id => page.locator(`a.glsr-tabs__tab[data-id="${id}"]`);
 
 try {
     await page.goto(`${DOCS}&tab=shortcodes`);
@@ -33,9 +33,9 @@ try {
     // copying a code sample gives plain text
     const example = page.locator('#shortcodes .shortcode-example').first();
     if (await example.count() && 'chromium' === ENGINE) {
-        const holder = example.locator('xpath=ancestor::div[contains(@class,"glsr-card")][1]');
+        const holder = example.locator('xpath=ancestor::div[contains(@class,"glsr-card ")][1]');
         if (await holder.count() && await holder.evaluate(el => el.classList.contains('closed'))) {
-            await holder.locator('.glsr-card-heading').click();
+            await holder.locator('.glsr-card__heading').click();
         }
         await example.scrollIntoViewIfNeeded();
         await example.evaluate(el => {

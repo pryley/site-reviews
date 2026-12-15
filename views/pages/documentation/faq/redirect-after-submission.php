@@ -1,10 +1,10 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="faq-redirect-after-submission">
-            <span class="title">How do I redirect to a custom URL after a form is submitted?</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="faq-redirect-after-submission">
+            <span class="glsr-card__title">How do I redirect to a custom URL after a form is submitted?</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="faq-redirect-after-submission" class="inside">

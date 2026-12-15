@@ -1,7 +1,7 @@
 <?php defined('ABSPATH') || exit; ?>
 
-<div class="glsr-metabox-fields">
-    <div class="glsr-field-toggle glsr-metabox-field" data-toggle="edit-details">
+<div class="glsr-metabox__fields">
+    <div class="glsr-field-toggle glsr-metabox__field" data-toggle="edit-details">
         <div class="glsr-label">
             <label><?php echo esc_html_x('Edit Details', 'admin-text', 'site-reviews'); ?></label>
         </div>

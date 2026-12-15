@@ -27,7 +27,7 @@ test('a tooltip keeps its inline formatting and loses a link and a list', functi
 
 test('a tooltip that sits below its element says so', function () {
     expect(glsr(Tooltip::class)->tooltip('probe-tooltip', 'Screen Options', ['placement' => 'bottom']))
-        ->toContain('class="glsr-tooltip is-below"');
+        ->toContain('class="glsr-tooltip glsr-tooltip--below"');
 });
 
 test('a tooltip does not show code', function () {
@@ -61,12 +61,12 @@ test('a popover inside a paragraph is a span that keeps a link and loses a list'
 
 test('a popover that shows code is never a span', function () {
     expect(glsr(Tooltip::class)->popover('probe-code', '[]', ['inline' => true, 'syntax' => 'php']))
-        ->toBe('<div class="glsr-tooltip is-code" id="probe-code" popover="auto"><pre><code class="language-php">[]</code></pre></div>');
+        ->toBe('<div class="glsr-tooltip glsr-tooltip--code" id="probe-code" popover="auto"><pre><code class="language-php">[]</code></pre></div>');
 });
 
 test('a popover takes a class and says where it sits', function () {
     expect(glsr(Tooltip::class)->popover('probe-popover', 'Some help.', ['class' => 'is-wide', 'placement' => 'top-start']))
-        ->toStartWith('<div class="glsr-tooltip is-start is-wide" id="probe-popover" popover="auto">');
+        ->toStartWith('<div class="glsr-tooltip glsr-tooltip--start is-wide" id="probe-popover" popover="auto">');
     expect(glsr(Tooltip::class)->popover('probe-popover', 'Some help.', ['placement' => 'left']))
         ->toStartWith('<div class="glsr-tooltip" id="probe-popover" popover="auto">'); // not a placement
 });
@@ -75,7 +75,7 @@ test('the help is a button named after its setting, followed by its popover', fu
     $html = glsr(Tooltip::class)->help('probe-help', '<strong>Style</strong>', 'Some help.', ['class' => 'is-wide']);
 
     expect($html)->toBe(
-        '<button class="dashicons-before dashicons-editor-help glsr-help glsr-tooltip-button" aria-label="More information about Style" popovertarget="probe-help" type="button"></button>'. // the class is the popover's
+        '<button class="dashicons-before dashicons-editor-help glsr-help glsr-tooltip__button" aria-label="More information about Style" popovertarget="probe-help" type="button"></button>'. // the class is the popover's
         '<div class="glsr-tooltip is-wide" id="probe-help" popover="auto">Some help.</div>'
     );
 });
@@ -83,7 +83,7 @@ test('the help is a button named after its setting, followed by its popover', fu
 test('code is shown as it was written', function () {
     $html = glsr(Tooltip::class)->popover('probe-code', "['a' => '<b>']", ['syntax' => 'php']);
 
-    expect($html)->toStartWith('<div class="glsr-tooltip is-code" id="probe-code" popover="auto"><pre><code class="language-php">')
+    expect($html)->toStartWith('<div class="glsr-tooltip glsr-tooltip--code" id="probe-code" popover="auto"><pre><code class="language-php">')
         ->toContain('=&gt;')
         ->toContain('&lt;b&gt;')
         ->and($html)->not->toContain('<b>');
@@ -96,13 +96,13 @@ test('a popover in a language the code styles do not know shows text', function 
 
 test('the icon button of a popover names it and points at it', function () {
     expect(glsr(Tooltip::class)->button('probe-popover', 'Log', ['icon' => 'dashicons-format-aside']))
-        ->toBe('<button class="dashicons-before dashicons-format-aside glsr-tooltip-button" aria-label="Log" popovertarget="probe-popover" type="button"></button>');
+        ->toBe('<button class="dashicons-before dashicons-format-aside glsr-tooltip__button" aria-label="Log" popovertarget="probe-popover" type="button"></button>');
 });
 
 test('a button opens its popover on hover and focus when it is told to', function () {
     // the script reads glsr-help
     expect(glsr(Tooltip::class)->button('probe-popover', 'Deleted by', ['hover' => true, 'icon' => 'dashicons-info']))
-        ->toBe('<button class="dashicons-before dashicons-info glsr-help glsr-tooltip-button" aria-label="Deleted by" popovertarget="probe-popover" type="button"></button>');
+        ->toBe('<button class="dashicons-before dashicons-info glsr-help glsr-tooltip__button" aria-label="Deleted by" popovertarget="probe-popover" type="button"></button>');
 });
 
 test('the help of a setting sits beside its label, not inside it', function () {
@@ -115,7 +115,7 @@ test('the help of a setting sits beside its label, not inside it', function () {
         'type' => 'text',
     ]))->build();
 
-    expect($html)->toMatch('/<button[^>]+aria-label="More information about Style" popovertarget="([^"]+)" type="button"><\/button><div class="glsr-tooltip is-start" id="\1" popover="auto">Read <a href="https:\/\/example.org\/">the guide<\/a>\.<\/div><label/s');
+    expect($html)->toMatch('/<button[^>]+aria-label="More information about Style" popovertarget="([^"]+)" type="button"><\/button><div class="glsr-tooltip glsr-tooltip--start" id="\1" popover="auto">Read <a href="https:\/\/example.org\/">the guide<\/a>\.<\/div><label/s');
     preg_match('/<label[^>]*>(.*?)<\/label>/s', $html, $label);
     expect($label[1])->toBe('Style');
 });

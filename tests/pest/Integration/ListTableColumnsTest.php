@@ -149,14 +149,14 @@ test('the pinned column is clickable only for someone who may pin', function () 
     $review = createReview(['is_pinned' => true]);
 
     expect(glsr(ColumnValueIsPinned::class)->handle($review))
-        ->toContain('pinned')
-        ->toContain('pin-review')                    // an administrator may
+        ->toContain('is-pinned')
+        ->toContain('glsr-list-table__pin')                    // an administrator may
         ->toContain('data-id="'.$review->ID.'"');
 
     wp_set_current_user(createUser(['role' => 'subscriber']));
     expect(glsr(ColumnValueIsPinned::class)->handle($review))
-        ->toContain('pinned')
-        ->not->toContain('pin-review');              // a subscriber may not
+        ->toContain('is-pinned')
+        ->not->toContain('glsr-list-table__pin');              // a subscriber may not
 });
 
 test('the verified column is clickable only when verification is on', function () {
@@ -164,10 +164,10 @@ test('the verified column is clickable only when verification is on', function (
     // switched off.
     $review = createReview();
 
-    expect(glsr(ColumnValueIsVerified::class)->handle($review))->not->toContain('verify-review');
+    expect(glsr(ColumnValueIsVerified::class)->handle($review))->not->toContain('glsr-list-table__verify');
 
     add_filter('site-reviews/verification/enabled', '__return_true');
-    expect(glsr(ColumnValueIsVerified::class)->handle($review))->toContain('verify-review');
+    expect(glsr(ColumnValueIsVerified::class)->handle($review))->toContain('glsr-list-table__verify');
 });
 
 test('a review from a platform with no logo shipped for it degrades to the word', function () {

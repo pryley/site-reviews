@@ -9,7 +9,7 @@ const isClosed = (card) => card.classList.contains('closed');
 
 const setOpen = (card, open) => {
     card.classList.toggle('closed', !open)
-    card.querySelectorAll('.glsr-accordion-trigger').forEach(trigger => trigger.setAttribute('aria-expanded', String(open)))
+    card.querySelectorAll('.glsr-card__trigger').forEach(trigger => trigger.setAttribute('aria-expanded', String(open)))
 }
 
 const updateView = (view) => {
@@ -28,14 +28,14 @@ export default class Cards {
 
     constructor (root) {
         this.root = root;
-        root.querySelectorAll('.glsr-card.postbox .glsr-card-heading').forEach(heading => heading.addEventListener('click', this.onHeading.bind(this)))
-        root.querySelectorAll('.glsr-nav-tab').forEach(tab => tab.addEventListener('click', this.onTab.bind(this)))
+        root.querySelectorAll('.glsr-card.postbox .glsr-card__heading').forEach(heading => heading.addEventListener('click', this.onHeading.bind(this)))
+        root.querySelectorAll('.glsr-tabs__tab').forEach(tab => tab.addEventListener('click', this.onTab.bind(this)))
     }
 
     collapseClosed () {
         this.root.querySelectorAll('.glsr-card.postbox:not(.open)').forEach(card => {
             setOpen(card, false)
-            card.closest('.glsr-nav-view')?.classList.add('collapsed')
+            card.closest('.glsr-tabs__panel')?.classList.add('collapsed')
         })
     }
 
@@ -51,7 +51,7 @@ export default class Cards {
     onHeading (ev) {
         const card = ev.currentTarget.parentElement;
         setOpen(card, isClosed(card))
-        updateView(card.closest('.glsr-nav-view'))
+        updateView(card.closest('.glsr-tabs__panel'))
     }
 
     onTab (ev) {
@@ -72,7 +72,7 @@ export default class Cards {
             // not a selector
         }
         if (!el) return;
-        const view = el.closest('.glsr-nav-view');
+        const view = el.closest('.glsr-tabs__panel');
         if (view) {
             cardsOf(view).forEach(card => setOpen(card, false))
             view.classList.add('collapsed')

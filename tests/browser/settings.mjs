@@ -15,7 +15,7 @@ const page = await context.newPage();
 const errors = pageErrorsOf(page);
 await login(page);
 const SETTINGS = adminUrl('edit.php?post_type=site-review&page=glsr-settings');
-const tab = id => page.locator(`a.glsr-nav-tab[data-id="${id}"]`);
+const tab = id => page.locator(`a.glsr-tabs__tab[data-id="${id}"]`);
 const radio = (field, value) => page.locator(`input[type="radio"][name$="[${field}]"][value="${value}"]`);
 const rowOf = field => page.locator('.glsr-setting-field').filter({ has: page.locator(`[name$="[${field}]"]`) }).first();
 
@@ -57,7 +57,7 @@ try {
     assert((await textarea.inputValue()).includes(`{${tag}}{${tag}}`), 'the same tag inserts a second time');
 
     // a reset button
-    const reset = page.locator('#general .glsr-setting-field:not(.hidden) button.is-reset-button').first();
+    const reset = page.locator('#general .glsr-setting-field:not(.hidden) button.glsr-textarea-editor__reset').first();
     if (await reset.count()) {
         const target = reset.locator('xpath=ancestor::div[contains(concat(" ", @class, " "), " glsr-textarea-editor ")]').locator('textarea');
         await target.fill('changed by the browser suite');
@@ -77,21 +77,21 @@ try {
     // the Strings tab
     await tab('strings').click();
     const strings = page.locator('#glsr-search-translations');
-    const rows = page.locator('.glsr-strings-table tbody tr');
+    const rows = page.locator('.glsr-strings__table tbody tr');
     const rowsBefore = await rows.count();
-    await strings.locator('.glsr-search-input').fill('Submit');
-    await strings.locator('.glsr-search-results span').first().waitFor();
-    await strings.locator('.glsr-search-results span').first().click();
+    await strings.locator('.glsr-search__input').fill('Submit');
+    await strings.locator('.glsr-search__results span').first().waitFor();
+    await strings.locator('.glsr-search__results span').first().click();
     equal(await rows.count(), rowsBefore + 1, 'choosing a search result adds a row to the strings table');
-    equal(await strings.locator('.glsr-search-input').inputValue(), 'Submit', 'and leaves the term in the search box');
+    equal(await strings.locator('.glsr-search__input').inputValue(), 'Submit', 'and leaves the term in the search box');
     await rows.last().locator('a.delete').dispatchEvent('click');
-    await page.waitForFunction(count => document.querySelectorAll('.glsr-strings-table tbody tr').length === count, rowsBefore);
+    await page.waitForFunction(count => document.querySelectorAll('.glsr-strings__table tbody tr').length === count, rowsBefore);
     equal(await rows.count(), rowsBefore, 'its delete link removes the row');
-    await strings.locator('.glsr-search-input').fill('Submit');
-    await strings.locator('.glsr-search-results span').first().waitFor();
-    await strings.locator('.glsr-search-input').fill('');
+    await strings.locator('.glsr-search__input').fill('Submit');
+    await strings.locator('.glsr-search__results span').first().waitFor();
+    await strings.locator('.glsr-search__input').fill('');
     await page.waitForTimeout(500); // the search waits 200ms after the last key
-    assert(await strings.locator('.glsr-search-results').isHidden(), 'emptying the search box closes its results');
+    assert(await strings.locator('.glsr-search__results').isHidden(), 'emptying the search box closes its results');
     assert(await page.evaluate(() => !document.body.classList.contains('glsr-focus')), 'and the strings table is not dimmed');
 
     // the License Key field's show/hide toggle

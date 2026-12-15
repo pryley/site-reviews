@@ -1,11 +1,11 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="fn-glsr_create_review">
-            <span class="title">Create a review</span>
-            <span class="badge code">glsr_create_review()</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="fn-glsr_create_review">
+            <span class="glsr-card__title">Create a review</span>
+            <span class="glsr-card__badge code">glsr_create_review()</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="fn-glsr_create_review" class="inside">

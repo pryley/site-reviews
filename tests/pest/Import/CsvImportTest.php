@@ -1162,7 +1162,7 @@ test('the cleanup notice links to the rows to fix when there are some', function
 
     expect($cleanup->response()['notices'])
         ->toContain('3 entries were skipped. 2 rows need fixing. <a')
-        ->toContain('class="glsr-import-rows"')
+        ->toContain('data-import-rows')
         ->toContain('href="#"')
         ->toContain('Download the rows to fix</a> then correct them and import that file.');
 
@@ -1178,7 +1178,7 @@ test('the cleanup notice links to the rows to fix when there are some', function
     $cleanup = new ImportReviewsCleanup(new Request(['duplicates' => 1, 'imported' => 1, 'skipped' => 1]));
     $cleanup->handle();
 
-    expect($cleanup->response()['notices'])->not->toContain('glsr-import-rows');
+    expect($cleanup->response()['notices'])->not->toContain('data-import-rows');
 });
 
 /*

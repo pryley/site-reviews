@@ -1,18 +1,18 @@
-.glsr-search-multibox {
+.glsr-search--multibox {
   display: flex;
   margin: 0;
   position: relative;
 }
 
-.glsr-search-multibox.is-active .spinner {
+.glsr-search--multibox.is-active .spinner {
   visibility: visible;
 }
 
-.glsr-search-multibox.is-active .glsr-search-input::-webkit-search-cancel-button {
+.glsr-search--multibox.is-active .glsr-search__input::-webkit-search-cancel-button {
   display: none !important;
 }
 
-.glsr-search-multibox .glsr-remove-button {
+.glsr-search--multibox .glsr-search__remove {
   background: 0 0;
   border: none;
   cursor: pointer;
@@ -45,7 +45,7 @@
   }
 }
 
-.glsr-search-multibox .glsr-search-input {
+.glsr-search--multibox .glsr-search__input {
   background: transparent;
   border: none;
   flex-grow: 1;
@@ -59,7 +59,7 @@
   }
 }
 
-.glsr-search-multibox .glsr-search-multibox-entries {
+.glsr-search--multibox .glsr-search__field {
   background-color: #fff;
   border-radius: 4px;
   border: 1px solid #7e8993;
@@ -73,33 +73,33 @@
   z-index: 2;
 }
 
-.glsr-search-multibox .glsr-search-multibox-entries:focus-within {
+.glsr-search--multibox .glsr-search__field:focus-within {
   border-color: var(--glsr-theme-color);
   box-shadow: 0 0 0 1px var(--glsr-theme-color);
   outline: 2px solid transparent;
   z-index: 20;
 }
 
-.glsr-search-multibox .glsr-search-multibox-entries:focus-within + .glsr-search-results {
+.glsr-search--multibox .glsr-search__field:focus-within + .glsr-search__results {
   border-color: var(--glsr-theme-color);
   box-shadow: 1px 1px 0 0 var(--glsr-theme-color),
              -1px 1px 0 0 var(--glsr-theme-color);
   z-index: 25;
 }
 
-.glsr-search-multibox .glsr-selected-entries {
+.glsr-search--multibox .glsr-search__entries {
   column-gap: 6px;
   display: flex;
   flex-wrap: wrap;
   padding: 0 6px;
 }
 
-.glsr-search-multibox .glsr-selected-entries a {
+.glsr-search--multibox .glsr-search__entries a {
   color: inherit;
   pointer-events: none;
 }
 
-.glsr-search-multibox .glsr-selected-entries > span {
+.glsr-search--multibox .glsr-search__entries > span {
   align-items: center;
   background: rgba(0,0,0,.07);
   border-radius: 3px;
@@ -114,7 +114,7 @@
   margin: 6px 0 0;
 }
 
-.glsr-search-multibox .glsr-search-results {
+.glsr-search--multibox .glsr-search__results {
   -webkit-overflow-scrolling: touch;
   background-color: #fff;
   border-radius: 0 0 4px 4px;
@@ -150,7 +150,7 @@
   }
 }
 
-.glsr-search-multibox .glsr-search-results > * {
+.glsr-search--multibox .glsr-search__results > * {
   align-items: center;
   box-sizing: border-box;
   display: flex;
@@ -168,53 +168,51 @@
   white-space: nowrap;
 }
 
-.glsr-search-multibox .glsr-search-results > span {
-  &:hover,
-  &:active,
-  &:focus,
-  &.is-highlighted {
-    background-color: var(--glsr-theme-color);
-    color: #fff;
-    cursor: pointer;
-    outline: none;
-  }
+.glsr-search--multibox .glsr-search__results > span:hover,
+.glsr-search--multibox .glsr-search__results > span:active,
+.glsr-search--multibox .glsr-search__results > span:focus,
+.glsr-search--multibox .glsr-search__results > span.is-highlighted {
+  background-color: var(--glsr-theme-color);
+  color: #fff;
+  cursor: pointer;
+  outline: none;
 }
 
-.glsr-search-multibox .glsr-multibox-entry {
+.glsr-search--multibox .glsr-search__entry {
   color: #444;
   display: block;
   margin-left: 20px;
 }
 
-.glsr-search-multibox .glsr-spinner {
+.glsr-search--multibox .glsr-spinner {
   top: auto;
   bottom: 5px;
   right: 7px;
 }
 
 @media screen and (max-width: 782px) {
-  .glsr-search-multibox .glsr-remove-button {
+  .glsr-search--multibox .glsr-search__remove {
     left: 6px;
   }
-  .glsr-search-multibox .glsr-selected-entries {
+  .glsr-search--multibox .glsr-search__entries {
     column-gap: 8px;
     padding: 0 8px;
   }
-  .glsr-search-multibox .glsr-selected-entries > span {
+  .glsr-search--multibox .glsr-search__entries > span {
     margin: 8px 0 0;
     font-size: 14px;
     height: 32px;
     padding: 8px 10px 8px 30px;
   }
-  .glsr-search-multibox .glsr-search-input,
-  .glsr-search-multibox .glsr-search-results > div,
-  .glsr-search-multibox .glsr-search-results > span {
+  .glsr-search--multibox .glsr-search__input,
+  .glsr-search--multibox .glsr-search__results > div,
+  .glsr-search--multibox .glsr-search__results > span {
     font-size: 16px;
     height: 40px;
     padding-right: 10px;
     padding-left: 10px;
   }
-  .glsr-search-multibox .glsr-spinner {
+  .glsr-search--multibox .glsr-spinner {
     bottom: 10px;
     right: 10px;
   }
