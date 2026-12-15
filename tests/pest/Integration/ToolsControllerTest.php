@@ -251,7 +251,7 @@ test('the ip detection tool hides the custom header and trusted proxies while no
         ->toContain('<option value="" selected=\'selected\'>None</option>')
         ->toContain('<option value="custom">Custom</option>')
         ->toMatch('/<div class="hidden">\s*<label for="custom_http_header">/')
-        ->toMatch('/<div class="full-width hidden">\s*<label for="trusted_proxies">/');
+        ->toMatch('/<div class="glsr-card__wide hidden">\s*<label for="trusted_proxies">/');
 });
 
 test('the ip detection tool shows trusted proxies, and not the custom header, for a listed header', function () {
@@ -267,7 +267,7 @@ test('the ip detection tool shows trusted proxies, and not the custom header, fo
         ->toContain('<option value="custom">Custom</option>')
         ->toContain('name="{{ id }}[custom_http_header]" value=""')
         ->toMatch('/<div class="hidden">\s*<label for="custom_http_header">/')
-        ->toMatch('/<div class="full-width">\s*<label for="trusted_proxies">/');
+        ->toMatch('/<div class="glsr-card__wide">\s*<label for="trusted_proxies">/');
 });
 
 test('the ip detection tool selects custom and shows the name for a saved header it does not list', function () {
@@ -282,7 +282,7 @@ test('the ip detection tool selects custom and shows the name for a saved header
         ->toContain('<option value="custom" selected=\'selected\'>Custom</option>')
         ->toContain('name="{{ id }}[custom_http_header]" value="x-sucuri-clientip"')
         ->toMatch('/<div class="">\s*<label for="custom_http_header">/')
-        ->toMatch('/<div class="full-width">\s*<label for="trusted_proxies">/');
+        ->toMatch('/<div class="glsr-card__wide">\s*<label for="trusted_proxies">/');
 });
 
 test('the alt flag detects the ip address instead of configuring the proxy', function () {

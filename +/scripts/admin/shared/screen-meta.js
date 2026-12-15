@@ -5,7 +5,7 @@
  */
 export default class ScreenMeta {
     static init (root = document) {
-        root.querySelectorAll('.glsr-screen-meta-toggle').forEach(toggle => toggle.addEventListener('click', ScreenMeta.onToggle))
+        root.querySelectorAll('.glsr-screen-meta__toggle').forEach(toggle => toggle.addEventListener('click', ScreenMeta.onToggle))
     }
 
     static onToggle (ev) {
@@ -15,7 +15,7 @@ export default class ScreenMeta {
         if (!panel) return;
         if (panel.offsetParent) { // visible
             screenMeta.close(jQuery(panel), jQuery(toggle))
-            document.querySelectorAll('.glsr-screen-meta-toggle').forEach(el => {
+            document.querySelectorAll('.glsr-screen-meta__toggle').forEach(el => {
                 el.classList.remove('screen-meta-active')
                 el.setAttribute('aria-expanded', 'false')
             })

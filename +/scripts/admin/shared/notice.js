@@ -27,7 +27,7 @@ class Notices {
     }
 
     static onDismiss (ev) {
-        const el = ev.target.closest('.notice-dismiss, .glsr-notice-buttons > *');
+        const el = ev.target.closest('.notice-dismiss, .glsr-notice__buttons > *');
         if (!el) return;
         const notice = ev.currentTarget;
         Notices.remove(notice)
@@ -49,7 +49,7 @@ class Notices {
     }
 
     static async remove (notice) {
-        if (notice.classList.contains('glsr-notice-popup')) {
+        if (notice.classList.contains('glsr-notice--popup')) {
             notice.addEventListener('transitionend', () => notice.remove(), { once: true })
             window.setTimeout(() => notice.classList.add('is-closing'), 50)
             return;
@@ -59,7 +59,7 @@ class Notices {
     }
 
     static showBanner (root) {
-        const banner = root.querySelector('.glsr-notice-banner');
+        const banner = root.querySelector('.glsr-notice--banner');
         const header = document.getElementById('glsr-page-header');
         if (banner && header) {
             header.prepend(banner)
@@ -68,7 +68,7 @@ class Notices {
     }
 
     static showPopup (root) {
-        const popup = root.querySelector('.glsr-notice-popup');
+        const popup = root.querySelector('.glsr-notice--popup');
         if (popup) {
             popup.classList.add('is-closing')
             Notices.container().prepend(popup)

@@ -4,7 +4,7 @@
     }
 ?>
 <div class="glsr-youtube" style="background-image: url(<?php echo esc_url($youtube_bg); ?>);">
-    <button class='glsr-youtube-button' data-id="<?php echo $youtube_id; ?>" aria-label="Play">
+    <button class='glsr-youtube__button' data-id="<?php echo $youtube_id; ?>" aria-label="Play">
         <svg viewBox="0 0 1024 721" height="48" width="68">
             <path fill="#FFF" d="M407 493l276-143-276-144v287z"/>
             <path opacity=".12" fill="#420000" d="M407 206l242 161.6 34-17.6-276-144z"/>

@@ -1,15 +1,15 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox is-fullwidth">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="upgrade-v5_0_0">
-            <span class="title">Version 5.0</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="upgrade-v5_0_0">
+            <span class="glsr-card__title">Version 5.0</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="upgrade-v5_0_0" class="inside">
         <h2>Shortcode option changes</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-high">High</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--high">High</span></em></p>
         <p>The changes to the shortcode options introduced in v5.0.0 are backwards compatible with version 4, meaning the old shortcode options will continue to work; however, if you are using these options then you should still update them as they may be removed in a future version.</p>
         <p>Affected shortcode options:</p>
         <ul>
@@ -28,7 +28,7 @@
         <pre><code class="language-shortcode">[site_reviews_form assigned_posts="post_id" assigned_terms="13"]</code></pre>
 
         <h2>Action and Filter Hook changes</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-medium">Medium</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--medium">Medium</span></em></p>
         <ol>
             <li>
                 <p><strong>The <code>site-reviews/config/forms/submission-form</code> filter hook has been deprecated.</strong></p>
@@ -53,7 +53,7 @@
         </ol>
 
         <h2>Helper function changes</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-medium">Medium</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--medium">Medium</span></em></p>
         <ol>
             <li>
                 <p><strong>The <code>glsr_calculate_ratings</code> function has been removed.</strong></p>
@@ -97,7 +97,7 @@ glsr_debug($review->custom->custom_field_key);
         </ol>
 
         <h2>Review meta data</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <p>Site Reviews now saves review values in a custom database table and they are no longer stored as meta data; however, this does not apply to custom form field data which is still stored as meta data.</p>
         <p>To access your review data with PHP (including custom field data), use the provided <?php echo glsr_admin_link('documentation.functions', 'glsr_get_review', '#fn-glsr_get_review'); ?> helper function instead of the <code>get_post_meta</code> function. </p>
     </div>

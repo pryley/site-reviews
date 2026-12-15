@@ -21,7 +21,7 @@ const HTML = `
     <div id="rollback-dialog" class="notification-dialog-wrap hidden">
         <div class="notification-dialog-background"></div>
         <div class="notification-dialog" role="dialog" aria-modal="true" aria-labelledby="rollback-dialog-title">
-            <div class="glsr-rollback-dialog">
+            <div class="glsr-rollback__dialog">
                 <h1 id="rollback-dialog-title">Roll back Site Reviews to version <span data-version></span>?</h1>
                 <p>You are rolling back from version 8.4.0. The plugin files will be replaced with version <span data-version></span> from wordpress.org.</p>
                 <div class="notice notice-warning inline hidden" data-warning>

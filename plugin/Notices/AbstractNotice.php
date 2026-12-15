@@ -121,7 +121,7 @@ abstract class AbstractNotice
             $classAttr[] = 'is-dismissible';
         }
         if (in_array($this->type(), ['banner', 'popup'])) {
-            $classAttr[] = "glsr-notice-{$this->type()}";
+            $classAttr[] = "glsr-notice--{$this->type()}";
         } else {
             $classAttr[] = "notice {$this->type()}";
         }

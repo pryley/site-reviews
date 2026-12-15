@@ -84,7 +84,7 @@ return [ // order is intentional
         'type' => 'select',
     ],
     'settings.integrations.profilepress.account_tab_roles' => [
-        'class' => 'regular-grid',
+        'class' => 'glsr-setting-field__grid',
         'default' => ['administrator'],
         'depends_on' => [
             'settings.integrations.profilepress.enabled' => ['yes'],
@@ -167,7 +167,7 @@ return [ // order is intentional
         'type' => 'select',
     ],
     'settings.integrations.profilepress.profile_tab_roles' => [
-        'class' => 'regular-grid',
+        'class' => 'glsr-setting-field__grid',
         'default' => ['administrator'],
         'depends_on' => [
             'settings.integrations.profilepress.enabled' => ['yes'],

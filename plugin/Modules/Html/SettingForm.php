@@ -67,7 +67,7 @@ class SettingForm extends Form
                 : $this->templateData($group);
             $text = glsr(Template::class)->build("pages/settings/{$group}", $data);
             $fields[] = glsr(Builder::class)->div([
-                'class' => 'glsr-nav-view ui-tabs-hide',
+                'class' => 'glsr-tabs__panel ui-tabs-hide',
                 'id' => $group,
                 'text' => $text,
             ]);

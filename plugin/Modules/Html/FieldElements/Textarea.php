@@ -27,7 +27,7 @@ class Textarea extends AbstractFieldElement
         $field = $this->field;
         $autosize = $field instanceof SettingField && $field->autosize;
         $locations = [
-            'setting' => $autosize ? 'autosized' : '',
+            'setting' => $autosize ? 'glsr-setting-field__autosize' : '',
         ];
         $styles = [
             'setting' => $autosize ? $this->autosizeStyle() : '',
@@ -70,7 +70,7 @@ class Textarea extends AbstractFieldElement
         $tooltipId = "{$this->field->id}-reset-tooltip";
         $button = $this->field->builder()->button([
             'aria-label' => esc_attr_x('Reset value to default', 'admin-text', 'site-reviews'),
-            'class' => 'button is-reset-button dashicons dashicons-undo hide-if-no-js',
+            'class' => 'button glsr-textarea-editor__reset dashicons dashicons-undo hide-if-no-js',
             'data-default' => esc_attr($args->default),
             'data-tooltip' => $tooltipId,
             'type' => 'button',

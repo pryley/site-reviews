@@ -36,20 +36,20 @@ try {
     assert(await row(pending.id).evaluate(el => el.classList.contains('status-pending')), 'the pending review\'s row carries status-pending');
     const countsBefore = await page.locator('ul.subsubsub').innerHTML();
     await row(pending.id).hover();
-    await row(pending.id).locator('a.glsr-toggle-status', { hasText: 'Approve' }).first().click({ force: true });
+    await row(pending.id).locator('a[data-toggle-status]', { hasText: 'Approve' }).first().click({ force: true });
     await page.waitForFunction(id => document.getElementById(`post-${id}`)?.classList.contains('status-publish'), pending.id);
     assert(true, 'approving from the row actions turns the row into status-publish');
     assert(await page.locator('ul.subsubsub').innerHTML() !== countsBefore, 'the status counts above the table are redrawn');
 
     // the pin and verify toggles
-    const pin = row(approved.id).locator('td.column-is_pinned i.pin-review');
-    const wasPinned = await pin.evaluate(el => el.classList.contains('pinned'));
+    const pin = row(approved.id).locator('td.column-is_pinned i.glsr-list-table__pin');
+    const wasPinned = await pin.evaluate(el => el.classList.contains('is-pinned'));
     await pin.click();
     await page.waitForFunction(([id, before]) => {
-        const el = document.querySelector(`#post-${id} td.column-is_pinned i.pin-review`);
-        return el && !el.classList.contains('spinner') && el.classList.contains('pinned') !== before;
+        const el = document.querySelector(`#post-${id} td.column-is_pinned i.glsr-list-table__pin`);
+        return el && !el.classList.contains('spinner') && el.classList.contains('is-pinned') !== before;
     }, [approved.id, wasPinned]);
-    assert(true, 'clicking the pin icon toggles the pinned class');
+    assert(true, 'clicking the pin icon toggles the is-pinned class');
     const pinNotice = await page.locator('#glsr-notices .notice').first().innerText({ timeout: 3000 }).catch(() => '');
     assert(pinNotice.includes(wasPinned ? 'unpinned' : 'pinned'), 'and shows its notice');
 
@@ -60,20 +60,20 @@ try {
         status: 500,
     }));
     await row(approved.id).hover();
-    await row(approved.id).locator('a.glsr-toggle-status', { hasText: 'Unapprove' }).first().click({ force: true });
+    await row(approved.id).locator('a[data-toggle-status]', { hasText: 'Unapprove' }).first().click({ force: true });
     const statusNotice = await page.locator('#glsr-notices .notice-error').first().innerText({ timeout: 3000 }).catch(() => '');
     assert(statusNotice.includes('The status could not be changed.'), 'a status change that fails shows the error');
     assert(await row(approved.id).evaluate(el => el.classList.contains('status-publish')), 'and leaves the row as it was');
     await page.unrouteAll();
-    const verify = row(approved.id).locator('td.column-is_verified i.verify-review');
+    const verify = row(approved.id).locator('td.column-is_verified i.glsr-list-table__verify');
     if (await verify.count()) {
-        const wasVerified = await verify.evaluate(el => el.classList.contains('verified'));
+        const wasVerified = await verify.evaluate(el => el.classList.contains('is-verified'));
         await verify.click();
         await page.waitForFunction(([id, before]) => {
-            const el = document.querySelector(`#post-${id} td.column-is_verified i.verify-review`);
-            return el && !el.classList.contains('spinner') && el.classList.contains('verified') !== before;
+            const el = document.querySelector(`#post-${id} td.column-is_verified i.glsr-list-table__verify`);
+            return el && !el.classList.contains('spinner') && el.classList.contains('is-verified') !== before;
         }, [approved.id, wasVerified]);
-        assert(true, 'clicking the verify icon toggles the verified class');
+        assert(true, 'clicking the verify icon toggles the is-verified class');
     } else {
         // the site-reviews/verification/enabled filter is off until a snippet or addon turns it on
         info('the verify icon is not clickable on this site');
@@ -113,14 +113,14 @@ try {
     await search.press('Escape');
 
     // the Screen Options filter checkboxes
-    await page.click('.glsr-screen-meta-toggle[aria-controls="screen-options-wrap"]'); // our header holds the Screen Options toggle
+    await page.click('.glsr-screen-meta__toggle[aria-controls="screen-options-wrap"]'); // our header holds the Screen Options toggle
     const checkbox = page.locator(`.enable-filter-tog[value="${filterName}"]`);
     assert(await checkbox.isChecked(), `the ${filterName} filter is enabled in Screen Options`);
     await Promise.all([toggleFilters(), checkbox.uncheck()]);
     assert(await filter.evaluate(el => el.classList.contains('hidden')), 'unticking it hides the dropdown');
     await page.reload();
     assert(0 === await page.locator(`#glsr-filter-by-${filterName}:visible`).count(), 'the dropdown stays hidden after a reload');
-    await page.click('.glsr-screen-meta-toggle[aria-controls="screen-options-wrap"]');
+    await page.click('.glsr-screen-meta__toggle[aria-controls="screen-options-wrap"]');
     await Promise.all([toggleFilters(), page.locator(`.enable-filter-tog[value="${filterName}"]`).check()]);
     await page.reload();
     assert(1 === await page.locator(`#glsr-filter-by-${filterName}:visible`).count(), 'ticking it again brings the dropdown back');

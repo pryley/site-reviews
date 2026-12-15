@@ -26,10 +26,10 @@ try {
     assert(await row.evaluate(el => el.classList.contains('active')), 'Site Reviews is active');
     await row.locator('a[data-deactivate="site-reviews"]').click();
     const overlay = page.locator('#glsr-dp-overlay');
-    await overlay.locator('.glsr-dp-reasons').waitFor({ state: 'visible' });
+    await overlay.locator('.glsr-deactivate__reasons').waitFor({ state: 'visible' });
     assert(true, 'Deactivate opens the dialog, with a reason removed by a snippet');
-    equal(await overlay.locator('label.glsr-dp-reason input').evaluateAll(els => els.map(el => el.value)), ['confused', 'not-working', 'temporary', 'feature-missing', 'other-reason'], 'and lists the reasons that are left');
-    const reason = overlay.locator('label.glsr-dp-reason').first();
+    equal(await overlay.locator('label.glsr-deactivate__reason input').evaluateAll(els => els.map(el => el.value)), ['confused', 'not-working', 'temporary', 'feature-missing', 'other-reason'], 'and lists the reasons that are left');
+    const reason = overlay.locator('label.glsr-deactivate__reason').first();
     await reason.click();
     assert(await reason.evaluate(el => el.classList.contains('is-selected')), 'choosing a reason marks it');
     await overlay.locator('button.close').click();

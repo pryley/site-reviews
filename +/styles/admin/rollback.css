@@ -1,17 +1,17 @@
-.glsr-rollback-dialog {
+.glsr-rollback__dialog {
   margin: 25px;
 }
 
-.glsr-rollback-dialog h1 {
+.glsr-rollback__dialog h1 {
   font-size: 1.3em;
   margin: 1em 0;
 }
 
-.glsr-rollback-dialog .notice {
+.glsr-rollback__dialog .notice {
   margin: 15px 0;
 }
 
-.glsr-rollback-dialog > p:last-child {
+.glsr-rollback__dialog > p:last-child {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;

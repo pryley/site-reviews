@@ -92,7 +92,7 @@ HTMLAnchorElement.prototype.click = function () { window.downloaded = this.downl
 const encode = (text) => Buffer.from(text).toString('base64');
 
 // the notice of stage 4 with its link to the rows to fix
-const LINK = '<div class="notice"><p><a class="glsr-import-rows" href="#">Download the rows to fix</a></p></div>';
+const LINK = '<div class="notice"><p><a data-import-rows href="#">Download the rows to fix</a></p></div>';
 
 // run an import to the end and return its window
 const finish = async (selector, answers) => {
@@ -111,7 +111,7 @@ test('the link of the import result downloads the rows of stages 1 and 2 after a
         2: { failed: 1, fixable: 1, rows: encode('15/01/2024,5\n'), skipped: 1 },
         4: { notices: LINK },
     });
-    const link = window.document.querySelector('#glsr-notices .glsr-import-rows');
+    const link = window.document.querySelector('#glsr-notices [data-import-rows]');
     link.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }))
     const file = Buffer.from(await new Promise(resolve => { // jsdom's Blob has no arrayBuffer()
         const reader = new window.FileReader();
@@ -208,14 +208,14 @@ test('a file the import refuses shows no upload size message', async () => {
 const TABS = `
 <div class="wrap">
     <hr class="wp-header-end">
-    <nav class="glsr-nav-tab-wrapper nav-tab-wrapper">
-        <a class="glsr-nav-tab nav-tab" data-id="system-info" href="?page=glsr-tools&tab=system-info">System Info</a>
-        <a class="glsr-nav-tab nav-tab" data-id="general" href="?page=glsr-tools&tab=general">General</a>
+    <nav class="glsr-tabs__nav nav-tab-wrapper">
+        <a class="glsr-tabs__tab nav-tab" data-id="system-info" href="?page=glsr-tools&tab=system-info">System Info</a>
+        <a class="glsr-tabs__tab nav-tab" data-id="general" href="?page=glsr-tools&tab=general">General</a>
     </nav>
-    <div class="glsr-nav-view ui-tabs-hide" id="system-info">
+    <div class="glsr-tabs__panel ui-tabs-hide" id="system-info">
         <form><textarea>Loading, please wait...</textarea><button disabled type="submit">Download System Info</button></form>
     </div>
-    <div class="glsr-nav-view ui-tabs-hide" id="general"></div>
+    <div class="glsr-tabs__panel ui-tabs-hide" id="general"></div>
     <input type="hidden" name="_active_tab">
 </div>`;
 

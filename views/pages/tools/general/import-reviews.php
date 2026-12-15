@@ -1,10 +1,10 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="tools-import-reviews">
-            <span class="title dashicons-before dashicons-admin-tools"><?php echo esc_html_x('Import Reviews', 'admin-text', 'site-reviews'); ?></span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="tools-import-reviews">
+            <span class="glsr-card__title dashicons-before dashicons-admin-tools"><?php echo esc_html_x('Import Reviews', 'admin-text', 'site-reviews'); ?></span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="tools-import-reviews" class="inside">
@@ -71,7 +71,7 @@
             <?php wp_nonce_field('import-reviews', '{{ id }}[_nonce]'); ?>
             <input type="hidden" name="{{ id }}[_action]" value="import-reviews">
             <fieldset>
-                <div class="full-width">
+                <div class="glsr-card__wide">
                     <label for="csv_import_file">
                         <?php echo esc_html_x('Import File', 'admin-text', 'site-reviews'); ?>
                     </label>

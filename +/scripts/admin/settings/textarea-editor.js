@@ -4,7 +4,7 @@
 export default class TextareaEditor {
     static init (root = document) {
         root.querySelectorAll('.glsr-textarea-editor select').forEach(select => select.addEventListener('change', TextareaEditor.onChange))
-        root.querySelectorAll('.glsr-textarea-editor button.is-reset-button').forEach(button => button.addEventListener('click', TextareaEditor.onClick))
+        root.querySelectorAll('.glsr-textarea-editor button.glsr-textarea-editor__reset').forEach(button => button.addEventListener('click', TextareaEditor.onClick))
     }
 
     static onChange (ev) {

@@ -3,7 +3,7 @@
 }
 
 /* Metabox footer */
-.glsr-metabox-footer {
+.glsr-metabox__footer {
   background-color: #f7f7f7;
   border-top: 1px solid #ccd0d4;
   box-shadow: 0 1px 1px rgba(0,0,0,.04);
@@ -15,11 +15,11 @@
   width: calc(100% + 24px);
 }
 
-.glsr-metabox-footer p {
+.glsr-metabox__footer p {
   margin: 6px 0;
 }
 
-.glsr-metabox-footer code {
+.glsr-metabox__footer code {
   border-radius: 3px;
   font-size: 12px;
   margin: 0;
@@ -32,14 +32,14 @@
   margin: 0;
 }
 
-.glsr-metabox-fields {
+.glsr-metabox__fields {
   container-name: fields-grid;
   container-type: inline-size;
   display: grid;
   grid-template-columns: auto 1fr;
 }
 
-.glsr-metabox-field {
+.glsr-metabox__field {
   border-top: 1px solid rgba(0,0,0,.1);
   display: grid;
   gap: 6px;
@@ -49,12 +49,12 @@
   }
 }
 
-.glsr-metabox-field .glsr-label {
+.glsr-metabox__field .glsr-label {
   box-sizing: border-box;
   padding: 12px 12px 0;
 }
 
-.glsr-metabox-field .glsr-input {
+.glsr-metabox__field .glsr-input {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -62,101 +62,101 @@
   padding: 0 12px 12px;
 }
 
-.glsr-metabox-field .glsr-input input,
-.glsr-metabox-field .glsr-input input > * {
+.glsr-metabox__field .glsr-input input,
+.glsr-metabox__field .glsr-input input > * {
   margin: 0;
 }
 
-.glsr-metabox-field .glsr-label label {
+.glsr-metabox__field .glsr-label label {
   font-weight: 600;
   margin: 0;
   padding: 0;
 }
 
-.glsr-metabox-field .glsr-input img {
+.glsr-metabox__field .glsr-input img {
   border-radius: 3px;
 }
 
 @container fields-grid (min-width:480px) {
-  .glsr-metabox-field {
+  .glsr-metabox__field {
     gap: 0;
     grid-template-columns: subgrid;
   }
-  .glsr-metabox-field .glsr-label {
+  .glsr-metabox__field .glsr-label {
     background: #f9f9f9;
     border-right: 1px solid rgba(0,0,0,.1);
     max-width: 150px;
     min-width: 150px;
     padding: 6px 12px;
   }
-  .glsr-metabox-field .glsr-label label {
+  .glsr-metabox__field .glsr-label label {
     box-sizing: border-box;
     display: flex;
     line-height: 1.2;
     min-height: 30px;
     padding: 7px 0;
   }
-  .glsr-metabox-field .glsr-input {
+  .glsr-metabox__field .glsr-input {
     padding: 6px 12px;
   }
-  .glsr-metabox-field .glsr-input:has(> #site-reviews-form) {
+  .glsr-metabox__field .glsr-input:has(> #site-reviews-form) {
     padding-bottom: 12px;
   }
-  .glsr-metabox-field .glsr-toggle,
-  .glsr-metabox-field .glsr-star-rating,
-  .glsr-metabox-field .glsr-input:has(> :only-child) label {
+  .glsr-metabox__field .glsr-toggle,
+  .glsr-metabox__field .glsr-star-rating,
+  .glsr-metabox__field .glsr-input:has(> :only-child) label {
     margin: auto 0;
   }
 }
 
 @container fields-grid (min-width:600px) {
-  .glsr-metabox-field .glsr-label {
+  .glsr-metabox__field .glsr-label {
     max-width: 200px;
   }
 }
 
 @container fields-grid (min-width:720px) {
-  .glsr-metabox-field .glsr-label {
+  .glsr-metabox__field .glsr-label {
     max-width: 250px;
   }
 }
 
 @container fields-grid (min-width:960px) {
-  .glsr-metabox-field .glsr-label {
+  .glsr-metabox__field .glsr-label {
     max-width: none;
   }
 }
 
 @media screen and (max-width: 782px) {
   @container fields-grid (min-width:480px) {
-    .glsr-metabox-field .glsr-label label {
+    .glsr-metabox__field .glsr-label label {
       min-height: 40px;
     }
   }
 }
 
 /* Form Control */
-.glsr-metabox-field > input,
-.glsr-metabox-field textarea,
-.glsr-metabox-field select {
+.glsr-metabox__field > input,
+.glsr-metabox__field textarea,
+.glsr-metabox__field select {
   line-height: 1.5;
   margin: 0;
   max-width: none;
   width: 100%;
 }
 
-.glsr-metabox-field textarea {
+.glsr-metabox__field textarea {
   field-sizing: content;
   min-height: 2lh;
 }
 
-.glsr-metabox-field select {
+.glsr-metabox__field select {
   padding-right: 20px;
 }
 
-.glsr-metabox-field:not(.glsr-field-choice) input:disabled,
-.glsr-metabox-field select:disabled,
-.glsr-metabox-field textarea:disabled {
+.glsr-metabox__field:not(.glsr-field-choice) input:disabled,
+.glsr-metabox__field select:disabled,
+.glsr-metabox__field textarea:disabled {
   background-color: #f0f0f1 !important;
   border-color: #8c8f94 !important;
   color: #2c3338 !important;
@@ -164,36 +164,36 @@
   opacity: 1;
 }
 
-.glsr-metabox-field select:focus {
+.glsr-metabox__field select:focus {
   /* match the focus color to the admin color theme because WP doesn't */
   border-color: var(--wp-admin-theme-color, #2271b1);
   color: var(--wp-admin-theme-color-darker-20, #0a4b78);
   box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
 }
 
-.glsr-metabox-field input[type="number"] {
+.glsr-metabox__field input[type="number"] {
   appearance: textfield;
 }
 
 @media screen and (max-width: 782px) {
-  .glsr-metabox-field .glsr-input {
+  .glsr-metabox__field .glsr-input {
     gap: 12px;
   }
-  .glsr-metabox-field.glsr-field-choice .glsr-input label {
+  .glsr-metabox__field.glsr-field-choice .glsr-input label {
     font-size: 14px;
   }
-  .glsr-metabox-field input:not([type="checkbox"], [type="radio"]) {
+  .glsr-metabox__field input:not([type="checkbox"], [type="radio"]) {
     font-size: 16px;
     line-height: 1;
     min-height: 40px;
     padding: 3px 10px;
   }
-  .glsr-metabox-field textarea {
+  .glsr-metabox__field textarea {
     font-size: 16px;
     min-height: 40px;
     padding: 6px 10px;
   }
-  .glsr-metabox-field select {
+  .glsr-metabox__field select {
     font-size: 16px;
     line-height: 1.625;
     min-height: 40px;
@@ -203,12 +203,12 @@
 
 /* Other stuff */
 
-.glsr-metabox-field input[type="number"].small-text {
+.glsr-metabox__field input[type="number"].small-text {
   padding: 0 6px;
   max-width: 100px;
 }
 
-.glsr-metabox-field [data-star-rating] > select {
+.glsr-metabox__field [data-star-rating] > select {
   clip-path: circle(1px at 0 0) !important;
   height: 1px !important;
   margin: 0 !important;
@@ -221,16 +221,16 @@
   width: 1px !important;
 }
 
-.glsr-metabox-field [data-star-rating] > select::before,
-.glsr-metabox-field [data-star-rating] > select::after {
+.glsr-metabox__field [data-star-rating] > select::before,
+.glsr-metabox__field [data-star-rating] > select::after {
   display: none !important;
 }
 
-.glsr-metabox-field .glsr-star-rating:not([data-star-rating]) .glsr-star-rating--stars {
+.glsr-metabox__field .glsr-star-rating:not([data-star-rating]) .glsr-star-rating--stars {
   display: none !important;
 }
 
-.glsr-metabox-field .glsr-star-rating--stars {
+.glsr-metabox__field .glsr-star-rating--stars {
   align-items: center;
   color: #555d66;
   cursor: pointer;
@@ -240,12 +240,12 @@
   white-space: nowrap;
 }
 
-.glsr-metabox-field [data-star-rating] > select[disabled] + .glsr-star-rating--stars {
+.glsr-metabox__field [data-star-rating] > select[disabled] + .glsr-star-rating--stars {
   color: #72777c;
   cursor: default;
 }
 
-.glsr-metabox-field .glsr-star-rating--stars > span {
+.glsr-metabox__field .glsr-star-rating--stars > span {
   -webkit-font-smoothing: antialiased;
   font-family: dashicons;
   font-size: 30px;
@@ -256,21 +256,21 @@
 }
 
 @media screen and (min-width: 783px) {
-  .glsr-metabox-field .glsr-star-rating--stars > span {
+  .glsr-metabox__field .glsr-star-rating--stars > span {
     font-size: 24px;
   }
 }
 
-.glsr-metabox-field .glsr-star-rating--stars[class*=" s"] > span::before {
+.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > span::before {
   content: "\f154";
 }
 
-.glsr-metabox-field .glsr-star-rating--stars[class*=" s"] > span.gl-active::before,
-.glsr-metabox-field .glsr-star-rating--stars[class*=" s"] > span.gl-active.gl-selected::before {
+.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > span.gl-active::before,
+.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > span.gl-active.gl-selected::before {
   content: "\f155";
 }
 
-.glsr-metabox-field [data-star-rating] > select:focus + .glsr-star-rating--stars::before {
+.glsr-metabox__field [data-star-rating] > select:focus + .glsr-star-rating--stars::before {
   border-radius: 3px;
   border: 1px solid var(--wp-admin-theme-color, #2271b1);
   box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
@@ -284,38 +284,38 @@
 }
 
 @media screen and (min-width: 783px) {
-  .glsr-metabox-field [data-star-rating] > select:focus + .glsr-star-rating--stars::before {
+  .glsr-metabox__field [data-star-rating] > select:focus + .glsr-star-rating--stars::before {
     height: 30px;
   }
 }
 
 /* Panel */
-.glsr-metabox-fields[data-panel] .glsr-metabox-field {
+.glsr-metabox__fields[data-panel] .glsr-metabox__field {
   border-top: none;
 }
 
-.glsr-metabox-fields[data-panel] .glsr-metabox-field > div {
+.glsr-metabox__fields[data-panel] .glsr-metabox__field > div {
   padding-bottom: 0;
 }
 
 @container fields-grid (min-width:480px) {
-  .glsr-metabox-fields[data-panel] .glsr-metabox-field > div {
+  .glsr-metabox__fields[data-panel] .glsr-metabox__field > div {
     padding-top: 12px;
   }
-  .glsr-metabox-fields[data-panel] + .glsr-metabox-fields:not([data-panel]) .glsr-metabox-field > div {
+  .glsr-metabox__fields[data-panel] + .glsr-metabox__fields:not([data-panel]) .glsr-metabox__field > div {
     padding: 12px;
   }
 }
 
 @media screen and (max-width: 782px) {
   @container fields-grid (min-width:480px) {
-    .glsr-metabox-fields[data-panel] .glsr-metabox-field .glsr-label label {
+    .glsr-metabox__fields[data-panel] .glsr-metabox__field .glsr-label label {
       align-items: center;
       display: flex;
       line-height: 1;
       min-height: 40px;
     }
-    .glsr-metabox-fields[data-panel] .glsr-metabox-field .glsr-input {
+    .glsr-metabox__fields[data-panel] .glsr-metabox__field .glsr-input {
       justify-content: center;
     }
   }
@@ -323,13 +323,13 @@
 
 @media screen and (min-width: 783px) {
   @container fields-grid (min-width:480px) {
-    .glsr-metabox-fields[data-panel] .glsr-metabox-field .glsr-label label {
+    .glsr-metabox__fields[data-panel] .glsr-metabox__field .glsr-label label {
       align-items: center;
       display: flex;
       line-height: 1;
       min-height: 30px;
     }
-    .glsr-metabox-fields[data-panel] .glsr-metabox-field .glsr-input {
+    .glsr-metabox__fields[data-panel] .glsr-metabox__field .glsr-input {
       justify-content: center;
     }
   }

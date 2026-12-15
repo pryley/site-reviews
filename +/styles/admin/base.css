@@ -29,7 +29,7 @@
   text-transform: uppercase;
 }
 
-.glsr-tag.glsr-tag-required {
+.glsr-tag.glsr-tag--required {
   background-color: #d63638;
   color: #fff;
 }

@@ -12,7 +12,7 @@ const context = await browser.newContext({ viewport: { height: 900, width: 1280 
 const page = await context.newPage();
 const errors = pageErrorsOf(page);
 await login(page);
-const tab = id => page.locator(`a.glsr-nav-tab[data-id="${id}"]`);
+const tab = id => page.locator(`a.glsr-tabs__tab[data-id="${id}"]`);
 
 try {
     await page.goto(adminUrl('index.php?page=site-reviews-welcome'));
@@ -30,7 +30,7 @@ try {
     await frame.waitFor();
     assert((await frame.getAttribute('src')).includes(id), 'choosing a playlist item loads its video frame');
     assert(await second.evaluate(el => el.classList.contains('is-active')), 'and marks it active');
-    assert(await page.locator('.glsr-youtube-button').count() >= 0, 'the play button area is on the page');
+    assert(await page.locator('.glsr-youtube__button').count() >= 0, 'the play button area is on the page');
 
     equal(errors, [], 'the page logged no script error');
 } finally {

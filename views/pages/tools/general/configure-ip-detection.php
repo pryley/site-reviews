@@ -13,10 +13,10 @@ $trustedProxies = implode("\n", $trustedProxies);
 ?>
 
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="tools-ip-detection">
-            <span class="title dashicons-before dashicons-admin-tools"><?php echo _x('Configure IP Address Detection', 'admin-text', 'site-reviews'); ?></span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="tools-ip-detection">
+            <span class="glsr-card__title dashicons-before dashicons-admin-tools"><?php echo _x('Configure IP Address Detection', 'admin-text', 'site-reviews'); ?></span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="tools-ip-detection" class="inside">
@@ -53,7 +53,7 @@ $trustedProxies = implode("\n", $trustedProxies);
                     </label>
                     <input type="text" id="custom_http_header" name="{{ id }}[custom_http_header]" value="<?php echo esc_attr($isCustomHeader ? $proxyHeader : ''); ?>" placeholder="X-Client-IP">
                 </div>
-                <div class="full-width<?php echo empty($proxyHeader) ? ' hidden' : ''; ?>">
+                <div class="glsr-card__wide<?php echo empty($proxyHeader) ? ' hidden' : ''; ?>">
                     <label for="trusted_proxies">
                         <?php echo _x('Trusted Proxies', 'admin-text', 'site-reviews'); ?>
                     </label>

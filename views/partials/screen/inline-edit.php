@@ -6,7 +6,7 @@
             <tr id="inline-edit" style="display:none" class="inline-edit-row inline-edit-row-post quick-edit-row quick-edit-row-post inline-edit-<?php echo glsr()->post_type; ?>">
                 <td colspan="<?php echo esc_attr($columns); ?>" class="colspanchange">
                     <div class="inline-edit-wrapper" role="region" aria-labelledby="quick-edit-legend">
-                        <fieldset class="glsr-inline-edit-col-left">
+                        <fieldset class="glsr-inline-edit__left">
                             <legend id="quick-edit-legend"  class="inline-edit-legend">
                                 <?php echo _x('Respond to the review', 'admin-text', 'site-reviews'); ?>
                             </legend>
@@ -17,7 +17,7 @@
                                 </label>
                             </div>
                         </fieldset>
-                        <fieldset class="glsr-inline-edit-col-right">
+                        <fieldset class="glsr-inline-edit__right">
                             <div class="inline-edit-col">
                                 <label>
                                     <span class=""><?php echo _x('Your Response', 'admin-text', 'site-reviews'); ?></span>
@@ -105,25 +105,25 @@
                                 <?php endif; ?>
                                 <div class="inline-edit-group wp-clearfix">
                                     <span class="title"><?php echo _x('Assigned Posts', 'admin-text', 'site-reviews'); ?></span>
-                                    <div class="glsr-search-multibox" id="glsr-search-posts">
+                                    <div class="glsr-search glsr-search--multibox" id="glsr-search-posts">
                                         <div class="glsr-spinner"><span class="spinner"></span></div>
-                                        <div class="glsr-search-multibox-entries">
-                                            <div class="glsr-selected-entries"></div>
-                                            <input class="glsr-search-input" type="search" autocomplete="off" placeholder="<?php echo esc_attr_x('Search by ID or title...', 'admin-text', 'site-reviews'); ?>">
+                                        <div class="glsr-search__field">
+                                            <div class="glsr-search__entries"></div>
+                                            <input class="glsr-search__input" type="search" autocomplete="off" placeholder="<?php echo esc_attr_x('Search by ID or title...', 'admin-text', 'site-reviews'); ?>">
                                         </div>
-                                        <div class="glsr-search-results"></div>
+                                        <div class="glsr-search__results"></div>
                                         <template><?php include glsr()->path('views/partials/editor/assigned-entry.php'); ?></template>
                                     </div>
                                 </div>
                                 <div class="inline-edit-group wp-clearfix">
                                     <span class="title"><?php echo _x('Assigned Users', 'admin-text', 'site-reviews'); ?></span>
-                                    <div class="glsr-search-multibox" id="glsr-search-users">
+                                    <div class="glsr-search glsr-search--multibox" id="glsr-search-users">
                                         <div class="glsr-spinner"><span class="spinner"></span></div>
-                                        <div class="glsr-search-multibox-entries">
-                                            <div class="glsr-selected-entries"></div>
-                                            <input class="glsr-search-input" type="search" autocomplete="off" placeholder="<?php echo esc_attr_x('Search by ID or name...', 'admin-text', 'site-reviews'); ?>">
+                                        <div class="glsr-search__field">
+                                            <div class="glsr-search__entries"></div>
+                                            <input class="glsr-search__input" type="search" autocomplete="off" placeholder="<?php echo esc_attr_x('Search by ID or name...', 'admin-text', 'site-reviews'); ?>">
                                         </div>
-                                        <div class="glsr-search-results"></div>
+                                        <div class="glsr-search__results"></div>
                                         <template><?php include glsr()->path('views/partials/editor/assigned-entry.php'); ?></template>
                                     </div>
                                 </div>

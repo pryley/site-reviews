@@ -10,9 +10,9 @@ class ColumnValueIsPinned implements ColumnValueContract
 {
     public function handle(Review $review): string
     {
-        $pinned = $review->is_pinned ? 'pinned ' : '';
+        $pinned = $review->is_pinned ? 'is-pinned ' : '';
         if (glsr()->can('edit_others_posts')) {
-            $pinned .= 'pin-review ';
+            $pinned .= 'glsr-list-table__pin ';
         }
         return glsr(Builder::class)->i([
             'class' => $pinned.'dashicons dashicons-sticky',

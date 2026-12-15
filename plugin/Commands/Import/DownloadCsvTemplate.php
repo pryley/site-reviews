@@ -114,7 +114,7 @@ class DownloadCsvTemplate extends AbstractCommand
         foreach ($this->tableColumns() as $group => $columns) {
             foreach ($columns as $name => $description) {
                 $required = in_array($name, $this->required())
-                    ? sprintf('<span class="glsr-tag glsr-tag-required">%s</span>', _x('Yes', 'admin-text', 'site-reviews'))
+                    ? sprintf('<span class="glsr-tag glsr-tag--required">%s</span>', _x('Yes', 'admin-text', 'site-reviews'))
                     : sprintf('<span class="glsr-tag">%s</span>', _x('No', 'admin-text', 'site-reviews'));
                 $notice = '';
                 if ('default' !== $group && glsr_addon_required($group)) {

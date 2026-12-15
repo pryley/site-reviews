@@ -1,10 +1,10 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox is-fullwidth">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="upgrade-v6_0_0">
-            <span class="title">Version 6.0</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="upgrade-v6_0_0">
+            <span class="glsr-card__title">Version 6.0</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="upgrade-v6_0_0" class="inside">
@@ -15,7 +15,7 @@
         ); ?>
 
         <h2>Changes to Review HTML</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-high">High</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--high">High</span></em></p>
         <ol>
             <li>
                 <p><strong>The dash has been removed from the author name when the avatar is hidden.</strong></p>
@@ -35,7 +35,7 @@
         </ol>
 
         <h2>Changes to Plugin Strings</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-medium">Medium</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--medium">Medium</span></em></p>
         <ol>
             <li>
                 <p><strong>The "← Previous" and "Next →" strings were changed to "Previous" and "Next" (the arrows were removed).</strong></p>
@@ -44,7 +44,7 @@
         </ol>
 
         <h2>Changes to Plugin Templates</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-medium">Medium</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--medium">Medium</span></em></p>
         <ol>
             <li>
                 <p><strong>The HTML markup of the <code>form/submit-button.php</code> template has changed.</strong></p>
@@ -65,7 +65,7 @@
         </ol>
 
         <h2>Changes to Javascript events</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>
             <li>
                 <p><strong>The <code>site-reviews/after/submission</code> event has been removed.</strong></p>
@@ -77,7 +77,7 @@
         </ol>
 
         <h2>Changes to Internal Plugin Classes</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>
             <li>
                 <p><strong>The parameter order of the <code>Str::contains</code> method has changed.</strong></p>

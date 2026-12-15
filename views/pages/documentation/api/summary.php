@@ -4,11 +4,11 @@ $schema = (new \GeminiLabs\SiteReviews\Controllers\Api\Version1\Schema\SummarySc
 
 ?>
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="api-summary">
-            <span class="title">Rating Summary</span>
-            <span class="badge code">/site-reviews/v1/summary</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="api-summary">
+            <span class="glsr-card__title">Rating Summary</span>
+            <span class="glsr-card__badge code">/site-reviews/v1/summary</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="api-summary" class="inside">
