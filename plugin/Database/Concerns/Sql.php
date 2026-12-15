@@ -229,6 +229,9 @@ trait Sql
         if (-1 === $this->args['status']) {
             return "AND p.post_status IN ('pending','publish')";
         }
+        if (is_string($this->args['status'])) {
+            return $this->clauseIfValueNotEmpty('AND p.post_status = %s', $this->args['status']);
+        }
         return $this->clauseIfValueNotEmpty('AND r.is_approved = %d', $this->args['status']);
     }
 
@@ -374,7 +377,7 @@ trait Sql
     protected function clauseJoinStatus(): string
     {
         return (string) Helper::ifTrue(
-            $this->args['status'] === -1,
+            -1 === $this->args['status'] || is_string($this->args['status']),
             $this->join('posts', 'INNER JOIN')
         );
     }

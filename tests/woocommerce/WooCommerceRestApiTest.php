@@ -67,6 +67,26 @@ test('the wc/v3 product reviews route lists the plugin\'s reviews', function () 
         ->and($review['verified'])->toBeFalse();
 });
 
+test('the wc/v3 product reviews route lists the reviews of a status', function () {
+    wooActAsAdmin();
+    $product = wooProduct();
+    $ids = [];
+    foreach (['publish', 'pending', 'spam', 'trash'] as $status) {
+        $ids[$status] = createReview(['assigned_posts' => $product->get_id()])->ID;
+        wp_update_post(['ID' => $ids[$status], 'post_status' => $status]);
+    }
+    $listed = function (string $status) {
+        $reviews = restRequest('GET', '/wc/v3/products/reviews', ['status' => $status])->get_data();
+        return array_column($reviews, 'id');
+    };
+
+    expect($listed('approved'))->toBe([$ids['publish']])
+        ->and($listed('spam'))->toBe([$ids['spam']])
+        ->and($listed('trash'))->toBe([$ids['trash']])
+        ->and($listed('all'))->toEqualCanonicalizing([$ids['publish'], $ids['pending']])
+        ->and($listed('hold'))->toBe([$ids['pending']]);
+});
+
 test('the wc/v3 product reviews route refuses a visitor', function () {
     wooReviewedProduct();
 
