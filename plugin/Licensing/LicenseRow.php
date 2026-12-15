@@ -159,7 +159,7 @@ class LicenseRow
             $names
         );
         $sentence = fn (string $first, string $second = '') => trim($first.' '.$second);
-        $link = sprintf('<a href="%s">%s</a>', esc_url(glsr_admin_url('premium')), _x('Site Reviews Premium', 'admin-text', 'site-reviews'));
+        $link = fn (string $text) => sprintf('<a href="%s">%s</a>', esc_url(glsr_admin_url('premium')), $text);
         $notices = [
             'installed' => fn () => $this->text(''),
             'on-disk' => fn () => $this->text($sentence(_x('Site Reviews Premium is installed but not active. Activate it to unlock all features.', 'admin-text', 'site-reviews'), $replaces), 'info'),
@@ -186,12 +186,12 @@ class LicenseRow
                 /* translators: %1$s: the names of the active addons, %2$s: link with the text "Site Reviews Premium" */
                 _nx('You are using %1$s. Site Reviews Premium replaces it and adds more features: consider upgrading to %2$s.', 'You are using %1$s. Site Reviews Premium replaces them with one plugin and adds more features: consider upgrading to %2$s.', count($addons), 'admin-text', 'site-reviews'),
                 $names,
-                $link
+                $link(_x('Site Reviews Premium', 'admin-text', 'site-reviews'))
             ), 'info'),
             'upsell' => fn () => $this->text(sprintf(
-                /* translators: %s: link with the text "Site Reviews Premium" */
-                _x('You are using the free Site Reviews plugin. To unlock more features, consider upgrading to %s.', 'admin-text', 'site-reviews'),
-                $link
+                /* translators: %s: link with the text "Upgrade to Site Reviews Premium" */
+                _x('You are using the free Site Reviews plugin. It doesn\'t need a license key. Want custom forms, customer photos, carousels and more? %s', 'admin-text', 'site-reviews'),
+                $link(_x('Upgrade to Site Reviews Premium', 'admin-text', 'site-reviews'))
             ), 'info'),
         ];
         return $notices[$this->noticeCase($addons)]();

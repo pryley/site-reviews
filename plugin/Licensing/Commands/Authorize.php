@@ -118,7 +118,7 @@ class Authorize extends AbstractCommand
             $other = strtolower((string) wp_parse_url($url, \PHP_URL_HOST));
             if ('' === $host || !$this->isSameHost($host, $other)) {
                 return $this->refuse('site_addresses',
-                    _x('This site\'s addresses are on different hosts, so the store cannot send you back to it.', 'admin-text', 'site-reviews'),
+                    _x('Site Reviews Premium cannot be installed automatically because your WordPress Address and Site Address use different domains.', 'admin-text', 'site-reviews'),
                     $this->manualInstallLink()
                 );
             }

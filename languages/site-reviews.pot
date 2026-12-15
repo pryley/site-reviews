@@ -2487,7 +2487,7 @@ msgid "Review Notifications"
 msgstr ""
 
 #: helpers.php:278
-#: plugin/Licensing/LicenseRow.php:162
+#: plugin/Licensing/LicenseRow.php:189
 #: views/partials/settings/premium-license.php:4
 msgctxt "admin-text"
 msgid "Site Reviews Premium"
@@ -6237,7 +6237,7 @@ msgstr ""
 
 #: plugin/Licensing/Commands/Authorize.php:121
 msgctxt "admin-text"
-msgid "This site's addresses are on different hosts, so the store cannot send you back to it."
+msgid "Site Reviews Premium cannot be installed automatically because your WordPress Address and Site Address use different domains."
 msgstr ""
 
 #: plugin/Licensing/Commands/Authorize.php:136
@@ -6510,11 +6510,16 @@ msgid_plural "You are using %1$s. Site Reviews Premium replaces them with one pl
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %s: link with the text "Site Reviews Premium"
+#. translators: %s: link with the text "Upgrade to Site Reviews Premium"
 #: plugin/Licensing/LicenseRow.php:193
 #, php-format
 msgctxt "admin-text"
-msgid "You are using the free Site Reviews plugin. To unlock more features, consider upgrading to %s."
+msgid "You are using the free Site Reviews plugin. It doesn't need a license key. Want custom forms, customer photos, carousels and more? %s"
+msgstr ""
+
+#: plugin/Licensing/LicenseRow.php:194
+msgctxt "admin-text"
+msgid "Upgrade to Site Reviews Premium"
 msgstr ""
 
 #: plugin/Licensing/LicenseRow.php:243
