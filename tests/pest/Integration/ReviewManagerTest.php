@@ -470,6 +470,35 @@ test('an update can change the review and its assignments in one call', function
         ->and($updated->rating)->toBe(2);
 });
 
+test('an update approves and unapproves a review', function () {
+    $review = GeminiLabs\SiteReviews\Tests\createReview(['is_approved' => false]);
+    $hooks = [];
+    foreach (['approved', 'unapproved'] as $hook) {
+        add_action("site-reviews/review/{$hook}", function () use (&$hooks, $hook) {
+            $hooks[] = $hook;
+        });
+    }
+
+    updateTestReview($review->ID, ['title' => 'Still pending']);
+    updateTestReview($review->ID, ['status' => 'publish']); // only is_approved sets the status
+    expect(get_post_status($review->ID))->toBe('pending');
+
+    $approved = updateTestReview($review->ID, ['is_approved' => true]);
+    expect(get_post_status($review->ID))->toBe('publish')
+        ->and($approved->is_approved)->toBeTrue()
+        ->and($approved->status)->toBe('publish');
+
+    updateTestReview($review->ID, ['title' => 'Still approved']);
+    expect(get_post_status($review->ID))->toBe('publish');
+
+    $unapproved = updateTestReview($review->ID, ['is_approved' => false, 'status' => 'publish']);
+    expect(get_post_status($review->ID))->toBe('pending')
+        ->and($unapproved->is_approved)->toBeFalse()
+        ->and($unapproved->status)->toBe('pending');
+
+    expect($hooks)->toBe(['approved', 'unapproved']);
+});
+
 test('an update is refused when the rating row cannot be written', function () {
     $review = createTestReview();
     $fake = new class() extends GeminiLabs\SiteReviews\Database {
