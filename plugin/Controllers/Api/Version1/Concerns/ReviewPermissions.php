@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Controllers\Api\Version1\Concerns;
 
 use GeminiLabs\SiteReviews\Defaults\UpdateReviewDefaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Review;
 
 trait ReviewPermissions
@@ -151,6 +152,15 @@ trait ReviewPermissions
         return true;
     }
 
+    /**
+     * The ID of the user the request gives the review to.
+     */
+    protected function author_id(\WP_REST_Request $request): int
+    {
+        $author = $request['author'] ?: $request['author_id']; // author_id is not in the schema
+        return glsr(Sanitizer::class)->sanitizeUserId($author);
+    }
+
     protected function has_assign_terms_permission(\WP_REST_Request $request): bool
     {
         $terms = Arr::consolidate($request['assigned_terms']);
@@ -167,10 +177,8 @@ trait ReviewPermissions
 
     protected function has_edit_others_permission(\WP_REST_Request $request): bool
     {
-        if (empty($request['author'])) {
-            return true;
-        }
-        if (get_current_user_id() === $request['author']) {
+        $authorId = $this->author_id($request);
+        if (in_array($authorId, [0, get_current_user_id()])) {
             return true;
         }
         if (glsr()->can('edit_others_posts')) {

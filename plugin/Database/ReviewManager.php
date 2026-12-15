@@ -386,6 +386,7 @@ class ReviewManager
         glsr(Cache::class)->delete($reviewId, 'reviews');
         $sanitized = glsr(UpdateReviewDefaults::class)->restrict($values);
         $data = array_filter([
+            'post_author' => $sanitized['author_id'],
             'post_content' => $sanitized['content'],
             'post_date' => $sanitized['date'],
             'post_date_gmt' => $sanitized['date_gmt'],

@@ -137,6 +137,10 @@ test('a front-end edit sends no custom field value to a translation', function (
         ->and(glsr(CustomFieldsDefaults::class)->merge($data))->toBe([]); // nothing for updateCustom() to write on the copy
 });
 
+test('a front-end edit does not send the user of the review to a translation', function () {
+    expect(syncDataOf())->not->toHaveKey('author_id');
+});
+
 test('the sync data keeps the source assigned ids for the remote mapping', function () {
     $postId = createPost();
     $data = syncDataOf(['assigned_posts' => [$postId]]);
