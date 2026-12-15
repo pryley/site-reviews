@@ -905,7 +905,7 @@ msgid "Review Notifications"
 msgstr "Review Notifications"
 
 #: helpers.php:278
-#: plugin/Licensing/LicenseRow.php:162
+#: plugin/Licensing/LicenseRow.php:189
 #: views/partials/settings/premium-license.php:4
 msgctxt "admin-text"
 msgid "Site Reviews Premium"
@@ -8889,11 +8889,6 @@ msgctxt "admin-text"
 msgid "Please verify your license key first."
 msgstr ""
 
-#: plugin/Licensing/Commands/Authorize.php:121
-msgctxt "admin-text"
-msgid "This site's addresses are on different hosts, so the store cannot send you back to it."
-msgstr ""
-
 #: plugin/Licensing/Commands/Authorize.php:136
 msgctxt "admin-text"
 msgid "The license server did not name a page to install from. Please install Site Reviews Premium manually."
@@ -9112,13 +9107,6 @@ msgid "You are using %1$s. Site Reviews Premium replaces it and adds more featur
 msgid_plural "You are using %1$s. Site Reviews Premium replaces them with one plugin and adds more features: consider upgrading to %2$s."
 msgstr[0] ""
 msgstr[1] ""
-
-#. translators: %s: link with the text "Site Reviews Premium"
-#: plugin/Licensing/LicenseRow.php:193
-#, php-format
-msgctxt "admin-text"
-msgid "You are using the free Site Reviews plugin. To unlock more features, consider upgrading to %s."
-msgstr ""
 
 #: plugin/Licensing/LicenseRow.php:243
 msgctxt "admin-text"
@@ -9695,4 +9683,21 @@ msgstr[1] ""
 #: config/integrations/woocommerce.php:102
 msgctxt "admin-text"
 msgid "This writes a file of your product reviews once a day. Google Merchant Center reads it to show your star ratings in Shopping ads and free listings. Google needs at least 50 before it shows ratings."
+msgstr ""
+
+#: plugin/Licensing/Commands/Authorize.php:121
+msgctxt "admin-text"
+msgid "Site Reviews Premium cannot be installed automatically because your WordPress Address and Site Address use different domains."
+msgstr ""
+
+#: plugin/Licensing/LicenseRow.php:194
+msgctxt "admin-text"
+msgid "Upgrade to Site Reviews Premium"
+msgstr ""
+
+#. translators: %s: link with the text "Upgrade to Site Reviews Premium"
+#: plugin/Licensing/LicenseRow.php:193
+#, php-format
+msgctxt "admin-text"
+msgid "You are using the free Site Reviews plugin. It doesn't need a license key. Want custom forms, customer photos, carousels and more? %s"
 msgstr ""
