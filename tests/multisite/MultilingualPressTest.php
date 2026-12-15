@@ -308,3 +308,44 @@ test('a translation created from the box starts with the custom field values and
         ->and($copy->custom()->toArray())->toBe(['note' => 'their words', 'pick' => 'yes'])
         ->and((int) mlpOnSecondSite(fn () => get_post_field('post_author', $remoteId)))->toBe($translatorId);
 });
+
+test('a source with no assigned pages or users clears them on its translation', function () {
+    $relations = Inpsyde\MultilingualPress\resolve(ContentRelations::class);
+    $remoteSiteId = mlpSecondSiteId();
+    $userId = mlpUser('mlp_author');
+    add_user_to_blog($remoteSiteId, $userId, 'author');
+    $page = ['post_status' => 'publish', 'post_title' => 'Page', 'post_type' => 'page'];
+    $pageId = wp_insert_post($page);
+    $remotePageId = mlpOnSecondSite(fn () => wp_insert_post($page));
+    $ids = [1 => $pageId, $remoteSiteId => $remotePageId];
+    $relationshipId = $relations->relationshipId($ids, ContentRelations::CONTENT_TYPE_POST, true);
+    foreach ($ids as $siteId => $id) {
+        $relations->saveRelation($relationshipId, $siteId, $id);
+    }
+    try {
+        $review = mlpSubmitReview(['assigned_posts' => [$pageId], 'assigned_users' => [$userId]]);
+        expect(mlpCopy($review)->assigned_posts)->toBe([$remotePageId])
+            ->and(mlpCopy($review)->assigned_users)->toBe([$userId]);
+        $context = new RelationshipContext([
+            RelationshipContext::REMOTE_POST_ID => mlpCopyId($review),
+            RelationshipContext::REMOTE_SITE_ID => $remoteSiteId,
+            RelationshipContext::SOURCE_POST_ID => $review->ID,
+            RelationshipContext::SOURCE_SITE_ID => 1,
+        ]);
+        // the tick boxes of the translation box are not ticked
+        mlpOnSecondSite(fn () => glsr(RelationController::class)->onSyncReview($context, mlpBoxRequest()));
+        expect(mlpCopy($review)->assigned_posts)->toBe([$remotePageId])
+            ->and(mlpCopy($review)->assigned_users)->toBe([$userId]);
+
+        mlpOnSecondSite(function () use ($context) {
+            $helper = new RelationSaveHelper($context);
+            $helper->syncAssignedPosts([], true); // as if the box is ticked
+            $helper->syncAssignedUsers([], true);
+        });
+        expect(mlpCopy($review)->assigned_posts)->toBe([])
+            ->and(mlpCopy($review)->assigned_users)->toBe([]);
+    } finally {
+        wp_delete_post($pageId, true);
+        mlpOnSecondSite(fn () => wp_delete_post($remotePageId, true));
+    }
+});
