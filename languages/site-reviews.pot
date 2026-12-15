@@ -2404,7 +2404,7 @@ msgid "Schema"
 msgstr ""
 
 #: helpers.php:126
-#: plugin/Addons/Controller.php:45
+#: plugin/Addons/Controller.php:25
 #: plugin/Controllers/AdminController.php:67
 #: plugin/Controllers/MenuController.php:65
 #: assets/blocks/site_review/index.js:2
@@ -2422,7 +2422,7 @@ msgid "Shortcodes"
 msgstr ""
 
 #: helpers.php:129
-#: plugin/Addons/Controller.php:274
+#: plugin/Addons/Controller.php:195
 #: plugin/Controllers/MenuController.php:114
 #: plugin/Controllers/WelcomeController.php:65
 msgctxt "admin-text"
@@ -2498,14 +2498,14 @@ msgctxt "admin-text"
 msgid "Review Themes"
 msgstr ""
 
-#: plugin/Addons/Controller.php:269
+#: plugin/Addons/Controller.php:190
 #: plugin/Controllers/AdminController.php:93
 #: views/partials/notices/welcome.php:19
 msgctxt "admin-text"
 msgid "Documentation"
 msgstr ""
 
-#: plugin/Addons/Controller.php:273
+#: plugin/Addons/Controller.php:194
 msgctxt "admin-text"
 msgid "Visit premium customer support"
 msgstr ""

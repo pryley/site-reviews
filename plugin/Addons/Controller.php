@@ -16,26 +16,6 @@ use GeminiLabs\SiteReviews\Role;
 abstract class Controller extends AbstractController
 {
     /**
-     * @action admin_enqueue_scripts
-     */
-    public function enqueueAdminAssets(): void
-    {
-        if ($this->isReviewAdminPage()) {
-            $this->enqueueAsset('css', ['suffix' => 'admin']);
-            $this->enqueueAsset('js', ['suffix' => 'admin']);
-        }
-    }
-
-    /**
-     * @action wp_enqueue_scripts
-     */
-    public function enqueuePublicAssets(): void
-    {
-        $this->enqueueAsset('css');
-        $this->enqueueAsset('js', ['in_footer' => true]);
-    }
-
-    /**
      * @filter plugin_action_links_{$this->app()->id}/{$this->app()->id}.php
      */
     public function filterActionLinks(array $links): array
@@ -55,23 +35,7 @@ abstract class Controller extends AbstractController
         if (!$this->app()->hasPostType()) {
             return $capabilities;
         }
-        $defaults = [
-            'create_posts',
-            'delete_others_posts',
-            'delete_posts',
-            'delete_private_posts',
-            'delete_published_posts',
-            'edit_others_posts',
-            'edit_posts',
-            'edit_private_posts',
-            'edit_published_posts',
-            'publish_posts',
-            'read_private_posts',
-        ];
-        foreach ($defaults as $capability) {
-            $capabilities[] = str_replace('post', $this->app()->post_type, $capability);
-        }
-        return $capabilities;
+        return array_merge($capabilities, $this->postTypeCapabilities());
     }
 
     /**
@@ -202,52 +166,9 @@ abstract class Controller extends AbstractController
         if (!$this->app()->hasPostType()) {
             return $roles;
         }
-        $defaults = [
-            'administrator' => [
-                'create_posts',
-                'delete_others_posts',
-                'delete_posts',
-                'delete_private_posts',
-                'delete_published_posts',
-                'edit_others_posts',
-                'edit_posts',
-                'edit_private_posts',
-                'edit_published_posts',
-                'publish_posts',
-                'read_private_posts',
-            ],
-            'editor' => [
-                'create_posts',
-                'delete_others_posts',
-                'delete_posts',
-                'delete_private_posts',
-                'delete_published_posts',
-                'edit_others_posts',
-                'edit_posts',
-                'edit_private_posts',
-                'edit_published_posts',
-                'publish_posts',
-                'read_private_posts',
-            ],
-            'author' => [
-                'create_posts',
-                'delete_posts',
-                'delete_published_posts',
-                'edit_posts',
-                'edit_published_posts',
-                'publish_posts',
-            ],
-            'contributor' => [
-                'delete_posts',
-                'edit_posts',
-            ],
-        ];
-        foreach ($defaults as $role => $capabilities) {
-            if (!array_key_exists($role, $roles)) {
-                continue;
-            }
-            foreach ($capabilities as $capability) {
-                $roles[$role][] = str_replace('post', $this->app()->post_type, $capability);
+        foreach (['administrator', 'editor'] as $role) {
+            if (array_key_exists($role, $roles)) {
+                $roles[$role] = array_merge($roles[$role], $this->postTypeCapabilities());
             }
         }
         return $roles;
@@ -312,9 +233,6 @@ abstract class Controller extends AbstractController
     public function filterTranslationEntries(array $entries): array
     {
         $addon = $this->app();
-        if ($addon instanceof Addon && $addon->hostedBy()) {
-            return $entries; // strings are in the host's POT file
-        }
         $potFile = $addon->path("{$addon->languages}/{$addon->id}.pot");
         return glsr(Translation::class)->extractEntriesFromPotFile($potFile, $addon->id, $entries);
     }
@@ -324,11 +242,7 @@ abstract class Controller extends AbstractController
      */
     public function filterTranslatorDomains(array $domains): array
     {
-        $addon = $this->app();
-        if ($addon instanceof Addon && $addon->hostedBy()) {
-            return $domains; // hosted addons translate under the host's domain
-        }
-        return [...$domains, $addon->id];
+        return [...$domains, $this->app()->id];
     }
 
     /**
@@ -470,62 +384,26 @@ abstract class Controller extends AbstractController
         ]);
     }
 
-    protected function buildAssetArgs(string $ext, array $args = []): array
+    /**
+     * The capabilities of the addon's post type.
+     *
+     * @return string[]
+     */
+    protected function postTypeCapabilities(): array
     {
-        $args = wp_parse_args($args, [
-            'defer' => true,
-            'in_footer' => false,
-            'suffix' => '',
+        return array_map(fn (string $capability) => str_replace('post', $this->app()->post_type, $capability), [
+            'create_posts',
+            'delete_others_posts',
+            'delete_posts',
+            'delete_private_posts',
+            'delete_published_posts',
+            'edit_others_posts',
+            'edit_posts',
+            'edit_private_posts',
+            'edit_published_posts',
+            'publish_posts',
+            'read_private_posts',
         ]);
-        $suffix = Str::prefix($args['suffix'], '-');
-        $path = "assets/{$this->app()->id}{$suffix}.{$ext}";
-        if (!file_exists($this->app()->path($path)) || !in_array($ext, ['css', 'js'])) {
-            return [];
-        }
-        $suffix = Str::prefix($args['suffix'], '/');
-        $dependencies = Arr::get($args, 'dependencies', [glsr()->id.$suffix]);
-        $handle = $this->app()->id.$suffix;
-        $funcArgs = [
-            $handle,
-            $this->app()->url($path),
-            Arr::consolidate($dependencies),
-            $this->app()->version,
-        ];
-        if ('js' === $ext && wp_validate_boolean($args['in_footer'])) {
-            $funcArgs[] = true; // load script in the footer
-        }
-        return $funcArgs;
-    }
-
-    protected function enqueueAsset(string $extension, array $args = []): void
-    {
-        $defer = Arr::get($args, 'defer', false);
-        if ($args = $this->buildAssetArgs($extension, $args)) {
-            if ('js' === $extension) {
-                call_user_func_array('wp_register_script', $args);
-                call_user_func('wp_enqueue_script', $args[0]);
-            } else {
-                call_user_func_array('wp_register_style', $args);
-                call_user_func('wp_enqueue_style', $args[0]);
-            }
-            if (wp_validate_boolean($defer)) {
-                wp_script_add_data($args[0], 'strategy', 'defer');
-            }
-        }
-    }
-
-    protected function registerAsset(string $extension, array $args = []): void
-    {
-        $defer = Arr::get($args, 'defer', false);
-        if ($args = $this->buildAssetArgs($extension, $args)) {
-            $function = 'js' === $extension
-                ? 'wp_register_script'
-                : 'wp_register_style';
-            call_user_func_array($function, $args);
-            if (wp_validate_boolean($defer)) {
-                wp_script_add_data($args[0], 'strategy', 'defer');
-            }
-        }
     }
 
     protected function versionOption(): string
