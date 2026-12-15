@@ -16,7 +16,6 @@ import Depends from '@/admin/settings/depends.js';
 import Filter from '@/admin/reviews/filter.js';
 import Filters from '@/admin/reviews/filters.js';
 import Flyout from '@/admin/shared/flyout.js';
-import FooterNotice from '@/admin/shared/footer-notice.js';
 import Import from '@/admin/tools/import.js';
 import IpDetection from '@/admin/tools/ip-detection.js';
 import Metabox from '@/admin/review/metabox.js';
@@ -51,7 +50,7 @@ GLSR.Util = { debounce, dom, fadeIn, fadeOut, feature, historyState, isEmpty, pa
 share()
 
 // PremiumLicense and ToolButton serve the notices of every screen
-const SHARED = [Cards, Code, Flyout, FooterNotice, Notices, PremiumLicense, ScreenMeta, Tabs, ToolButton, Tooltip, UploadForm];
+const SHARED = [Cards, Code, Flyout, Notices, PremiumLicense, ScreenMeta, Tabs, ToolButton, Tooltip, UploadForm];
 
 // the modules of each screen determined by the classes of its body
 const SCREENS = [

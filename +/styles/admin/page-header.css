@@ -65,10 +65,6 @@
   position: relative;
 }
 
-.glsr-page-header .glsr-page-icon path.icon-bg {
-  fill: #fff;
-}
-
 .glsr-page-header h1 {
   padding: 0;
   font-weight: 500;

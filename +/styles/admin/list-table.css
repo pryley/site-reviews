@@ -9,12 +9,6 @@
   width: 74px;
 }
 
-@media screen and (min-width: 783px) {
-  #wpbody-content.has-footer-notice {
-    padding-bottom: 105px;
-  }
-}
-
 [class*=post-type-site-review] .row-actions .id > span {
   color: #999;
 }
@@ -91,7 +85,6 @@
   white-space: nowrap;
 }
 
-.glsr-metabox-table .star-rating .star,
 .post-type-site-review .star-rating .star {
   width: 16px;
   font-size: 16px;
