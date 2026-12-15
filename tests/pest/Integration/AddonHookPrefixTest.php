@@ -226,6 +226,5 @@ test('the base addon hooks bind to the prefix, not to the addon id', function ()
         ->and($names)->toContain('site-reviews-premium-host/hosted-thing/activated')
         ->and($names)->not->toContain('site-reviews-hosted-addon/render/view')
         ->and($names)->not->toContain('site-reviews-hosted-addon/activated')
-        // the id still names what is not a hook: text domain, plugin file
-        ->and($names)->toContain('gettext_site-reviews-hosted-addon');
+        ->and($names)->not->toContain('gettext_site-reviews-hosted-addon'); // its strings use the host's text domain
 });
