@@ -88,7 +88,7 @@ class Notices {
 
 // the HTML tags allowed in a notice
 const ALLOWED_HTML = {
-    a: ['class', 'data-expand', 'href', 'rel', 'target'],
+    a: ['class', 'data-*', 'href', 'rel', 'target'],
     br: [],
     code: [],
     em: [],
@@ -115,7 +115,9 @@ const elementOf = (el) => {
     const tag = el.localName;
     if (!Object.hasOwn(ALLOWED_HTML, tag) || ('a' === tag && !isLink(el))) return null;
     const allowed = document.createElement(tag);
-    ALLOWED_HTML[tag].filter(name => el.hasAttribute(name)).forEach(name => allowed.setAttribute(name, el.getAttribute(name)))
+    el.getAttributeNames()
+        .filter(name => ALLOWED_HTML[tag].includes(name.replace(/^data-[a-z0-9_-]+$/, 'data-*')))
+        .forEach(name => allowed.setAttribute(name, el.getAttribute(name)))
     if ('_blank' === allowed.getAttribute('target')) {
         allowed.setAttribute('rel', 'noopener noreferrer')
     }
