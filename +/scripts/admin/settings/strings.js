@@ -17,9 +17,9 @@ export default class Strings {
 
     constructor (box) {
         this.box = box;
-        this.input = box.querySelector('.glsr-search-input');
-        this.results = box.querySelector('.glsr-search-results');
-        this.table = box.parentElement.querySelector('.glsr-strings-table tbody');
+        this.input = box.querySelector('.glsr-search__input');
+        this.results = box.querySelector('.glsr-search__results');
+        this.table = box.parentElement.querySelector('.glsr-strings__table tbody');
         if (!this.input || !this.results || !this.table) return;
         this.excluded = []; // the ids of the rows
         this.input.setAttribute('aria-describedby', 'live-search-desc')
@@ -126,7 +126,7 @@ export default class Strings {
     reindex () {
         this.excluded = [];
         [...this.table.children].forEach((row, index) => {
-            row.querySelectorAll('.glsr-string-td2 input, .glsr-string-td2 textarea').forEach(input => {
+            row.querySelectorAll('.glsr-strings__custom input, .glsr-strings__custom textarea').forEach(input => {
                 input.name = input.name.replace(/\[\d+\]/, `[${index}]`);
                 if (input.hasAttribute('data-id')) {
                     this.excluded.push(input.value)

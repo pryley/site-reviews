@@ -1,11 +1,11 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="hooks-filter-schema">
-            <span class="title">Modify the schema</span>
-            <span class="badge code">site-reviews/schema/&lt;schema_type&gt;</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="hooks-filter-schema">
+            <span class="glsr-card__title">Modify the schema</span>
+            <span class="glsr-card__badge code">site-reviews/schema/&lt;schema_type&gt;</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="hooks-filter-schema" class="inside">

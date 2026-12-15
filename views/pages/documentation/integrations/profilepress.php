@@ -1,9 +1,9 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="integrations-profilepress">
-            <span class="title has-logo">
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="integrations-profilepress">
+            <span class="glsr-card__title glsr-card__title--logo">
                 <?php 
                     echo \GeminiLabs\SiteReviews\Helpers\Svg::get('assets/images/icons/integrations/profilepress.svg', [
                         'fill' => 'currentColor',
@@ -13,7 +13,7 @@
                 ?>
                 ProfilePress
             </span>
-            <span class="icon"></span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="integrations-profilepress" class="inside">

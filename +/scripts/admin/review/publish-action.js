@@ -10,7 +10,7 @@ export default class PublishAction {
     constructor (root) {
         this.root = root;
         this.edit = root.querySelector('a[data-click="edit"]');
-        this.section = root.querySelector('.misc-pub-select');
+        this.section = root.querySelector('.glsr-publish-action__select');
         this.select = this.section?.querySelector('select');
         this.value = this.section?.querySelector('input[type="hidden"]');
         if (!this.edit || !this.section || !this.select || !this.value) return;
@@ -43,7 +43,7 @@ export default class PublishAction {
     onSave () {
         const option = this.select.selectedOptions[0];
         this.value.value = option.value;
-        const text = this.root.querySelector('.misc-pub-text');
+        const text = this.root.querySelector('.glsr-publish-action__text');
         if (text) {
             text.textContent = option.dataset.alt || option.textContent.trim();
         }

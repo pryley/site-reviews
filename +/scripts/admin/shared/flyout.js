@@ -15,15 +15,15 @@ export default class Flyout {
 
     constructor (menu) {
         this.menu = menu;
-        this.items = [...menu.querySelectorAll('.glsr-flyout-item')];
-        menu.querySelector('.glsr-flyout-mascot')?.addEventListener('click', this.toggle.bind(this))
+        this.items = [...menu.querySelectorAll('.glsr-flyout__item')];
+        menu.querySelector('.glsr-flyout__mascot')?.addEventListener('click', this.toggle.bind(this))
         menu.addEventListener('focusout', this.onFocusout.bind(this))
-        menu.querySelectorAll('.glsr-flyout-write-review').forEach(item => item.addEventListener('click', Flyout.dismissWriteReviewNotice))
+        menu.querySelectorAll('.glsr-flyout__write-review').forEach(item => item.addEventListener('click', Flyout.dismissWriteReviewNotice))
     }
 
     static dismissWriteReviewNotice () {
         Request.send({ method: 'DELETE', path: 'plugin/notices/write-review' })
-        document.querySelectorAll('.glsr-notice-popup[data-notice="write-review"]').forEach(el => el.remove())
+        document.querySelectorAll('.glsr-notice--popup[data-notice="write-review"]').forEach(el => el.remove())
     }
 
     onFocusout () {

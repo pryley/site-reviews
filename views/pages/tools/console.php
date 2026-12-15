@@ -1,6 +1,6 @@
 <?php defined('ABSPATH') || exit; ?>
 
-<textarea id="glsr-log-file" class="large-text code glsr-code glsr-code-large" rows="20" readonly>{{ console }}</textarea>
+<textarea id="glsr-log-file" class="large-text code glsr-code glsr-code--large" rows="20" readonly>{{ console }}</textarea>
 
 <div style="display: flex; flex-wrap: wrap;justify-content: space-between;">
     <div style="display: flex; flex-wrap: wrap; margin-top: 4px;">

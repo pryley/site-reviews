@@ -10,9 +10,9 @@ class ColumnValueIsVerified implements ColumnValueContract
 {
     public function handle(Review $review): string
     {
-        $classes = $review->is_verified ? 'verified ' : '';
+        $classes = $review->is_verified ? 'is-verified ' : '';
         if (glsr()->can('edit_others_posts') && glsr()->filterBool('verification/enabled', false)) {
-            $classes .= 'verify-review ';
+            $classes .= 'glsr-list-table__verify ';
         }
         return glsr(Builder::class)->i([
             'class' => $classes.'dashicons dashicons-yes-alt',

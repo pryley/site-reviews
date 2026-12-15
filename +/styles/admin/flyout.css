@@ -28,7 +28,7 @@
   }
 }
 
-#glsr-flyout .glsr-flyout-mascot {
+#glsr-flyout .glsr-flyout__mascot {
   align-items: center;
   background-color: var(--glsr-primary);
   border-radius: 2px;
@@ -38,7 +38,7 @@
   transition: box-shadow 0.2s ease-in-out;
 }
 
-#glsr-flyout .glsr-flyout-mascot svg {
+#glsr-flyout .glsr-flyout__mascot svg {
   color: var(--glsr-primary-950);
   display: block;
 }
@@ -58,7 +58,7 @@
   transition: transform 0.2s ease-in-out;
 }
 
-#glsr-flyout .glsr-flyout-label {
+#glsr-flyout .glsr-flyout__label {
   align-items: center;
   display: flex;
   height: auto !important;
@@ -69,7 +69,7 @@
   white-space: nowrap;
 }
 
-#glsr-flyout .glsr-flyout-label > div {
+#glsr-flyout .glsr-flyout__label > div {
   background-color: rgba(44 51 56/.9);
   border-radius: 3px;
   color: #fff;
@@ -80,29 +80,29 @@
   transition: background-color 0.2s ease-out;
 }
 
-#glsr-flyout .glsr-flyout-button:is(:hover,:focus) .glsr-flyout-label > div,
-#glsr-flyout .glsr-flyout-item:is(:hover,:focus) .glsr-flyout-label > div {
+#glsr-flyout .glsr-flyout__button:is(:hover,:focus) .glsr-flyout__label > div,
+#glsr-flyout .glsr-flyout__item:is(:hover,:focus) .glsr-flyout__label > div {
   background-color: rgba(44 51 56/1);
 }
 
-#glsr-flyout .glsr-flyout-mascot .glsr-flyout-label {
+#glsr-flyout .glsr-flyout__mascot .glsr-flyout__label {
   opacity: 1;
   transform: scale(1);
   transform-origin: right;
 }
 
-#glsr-flyout.is-open .glsr-flyout-mascot .glsr-flyout-label {
+#glsr-flyout.is-open .glsr-flyout__mascot .glsr-flyout__label {
   opacity: 0;
   transform: scale(0);
 }
 
-#glsr-flyout .glsr-flyout-items {
+#glsr-flyout .glsr-flyout__items {
   display: flex;
   flex-direction: column;
   row-gap: 10px;
 }
 
-#glsr-flyout .glsr-flyout-item {
+#glsr-flyout .glsr-flyout__item {
   align-items: center;
   background-color: rgba(44 51 56/.9);
   border-radius: 50%;
@@ -128,7 +128,7 @@
   }
 }
 
-#glsr-flyout .glsr-flyout-item.glsr-flyout-premium i {
+#glsr-flyout .glsr-flyout__item.glsr-flyout__premium i {
   align-items: center;
   color: var(--glsr-primary);
   display: flex;
@@ -136,19 +136,19 @@
   position: relative;
 }
 
-#glsr-flyout.is-open .glsr-flyout-item {
+#glsr-flyout.is-open .glsr-flyout__item {
   opacity: 1;
   /*visibility: visible;*/
   transform: scale(1);
 }
 
-#glsr-flyout .glsr-flyout-item i {
+#glsr-flyout .glsr-flyout__item i {
   color: #fff;
   font-size: 26px;
   height: 26px;
   width: 26px;
 }
 
-#glsr-flyout .glsr-flyout-item i.dashicons-editor-help {
+#glsr-flyout .glsr-flyout__item i.dashicons-editor-help {
   transform: scale(1.3);
 }

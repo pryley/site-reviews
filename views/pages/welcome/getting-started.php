@@ -4,7 +4,7 @@
 
     <?php if (!empty($videos)) { ?>
     <div class="about__section is-fullwidth">
-        <div class="glsr-videos is-responsive">
+        <div class="glsr-videos glsr-videos--responsive">
             <div class="glsr-videos__video">
                 <?php
                     glsr()->render('views/partials/youtube', [

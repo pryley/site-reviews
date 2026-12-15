@@ -1,39 +1,39 @@
 @media screen and (max-width: 720px) {
-  nav a.glsr-nav-tab,
-  nav a.glsr-nav-tab.nav-tab-active:hover {
+  nav a.glsr-tabs__tab,
+  nav a.glsr-tabs__tab.nav-tab-active:hover {
     transition-property: background, color;
     border-bottom: 1px solid #ccc !important; /* fixes tabs on welcome page */
     margin: 10px 10px 0 0;
   }
-  .wrap nav.glsr-nav-tab-wrapper {
+  .wrap nav.glsr-tabs__nav {
     border-bottom: 0;
   }
 }
 
-.wrap nav.glsr-nav-tab-wrapper {
+.wrap nav.glsr-tabs__nav {
   margin-top: 12px;
   padding-top: 0;
 }
 
-nav.glsr-nav-tab-wrapper a.glsr-nav-tab:focus {
+nav.glsr-tabs__nav a.glsr-tabs__tab:focus {
   box-shadow: none;
   outline-offset: -1px;
   outline: 2px solid #0071a1;
 }
 
 /* the buttons of a narrow screen (settings.css) for a row that tabs-wrap.js wraps */
-.wrap nav.glsr-nav-tab-wrapper.is-wrapped {
+.wrap nav.glsr-tabs__nav.is-wrapped {
   border-bottom: 0;
 }
 
-nav.glsr-nav-tab-wrapper.is-wrapped a.glsr-nav-tab,
-nav.glsr-nav-tab-wrapper.is-wrapped a.glsr-nav-tab.nav-tab-active:hover {
+nav.glsr-tabs__nav.is-wrapped a.glsr-tabs__tab,
+nav.glsr-tabs__nav.is-wrapped a.glsr-tabs__tab.nav-tab-active:hover {
   transition-property: background, color;
   border-bottom: 1px solid #ccc !important;
   margin: 10px 10px 0 0;
 }
 
-.wrap > .glsr-nav-view {
+.wrap > .glsr-tabs__panel {
   margin-top: 20px;
 }
 

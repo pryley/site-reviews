@@ -2,10 +2,10 @@
 <?php require ABSPATH.WPINC.'/version.php'; ?>
 
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="faq-order-query_loop">
-            <span class="title">How do I order a Query Loop block by rating or ranking?</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="faq-order-query_loop">
+            <span class="glsr-card__title">How do I order a Query Loop block by rating or ranking?</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="faq-order-query_loop" class="inside">

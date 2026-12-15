@@ -1,15 +1,15 @@
-.glsr-setting-field textarea.autosized {
+.glsr-setting-field textarea.glsr-setting-field__autosize {
   field-sizing: content;
   width: 100%;
 }
 
 @media screen and (max-width: 782px) {
-  .glsr-setting-field textarea.autosized {
+  .glsr-setting-field textarea.glsr-setting-field__autosize {
     line-height: 1.5;
   }
 }
 
-.glsr-setting-field .regular-grid {
+.glsr-setting-field .glsr-setting-field__grid {
   --grid-gap: 1em;
   --grid-min-width: 170px;
   display: grid;
@@ -20,12 +20,12 @@
 }
 
 @media only screen and (min-width: 1200px) {
-  .glsr-setting-field .regular-grid {
+  .glsr-setting-field .glsr-setting-field__grid {
     grid-template-columns: repeat(4, minmax(max-content, var(--grid-min-width)));
   }
 }
 
-.glsr-setting-field .regular-grid br {
+.glsr-setting-field .glsr-setting-field__grid br {
   display: none;
 }
 
@@ -41,7 +41,7 @@ tr.glsr-setting-field th[scope="row"] > div {
   gap: 4px;
 }
 
-tr.glsr-setting-field .glsr-tooltip-button {
+tr.glsr-setting-field .glsr-tooltip__button {
   transform: translateY(-1px);
 }
 

@@ -22,10 +22,10 @@ export default class Assigned {
 
     constructor (box, { name, route }) {
         this.box = box;
-        this.entries = box.querySelector('.glsr-selected-entries');
-        this.input = box.querySelector('.glsr-search-input');
+        this.entries = box.querySelector('.glsr-search__entries');
+        this.input = box.querySelector('.glsr-search__input');
         this.name = name;
-        this.results = box.querySelector('.glsr-search-results');
+        this.results = box.querySelector('.glsr-search__results');
         this.template = box.querySelector('template');
         if (!this.entries || !this.input || !this.results || !this.template) return;
         this.input.setAttribute('aria-describedby', 'live-search-desc')
@@ -74,10 +74,10 @@ export default class Assigned {
     }
 
     async onRemove (ev) {
-        const button = ev.target.closest('.glsr-remove-button');
+        const button = ev.target.closest('.glsr-search__remove');
         if (!button) return;
         ev.preventDefault()
-        const entry = button.closest('.glsr-multibox-entry');
+        const entry = button.closest('.glsr-search__entry');
         await fadeOut(entry, 150)
         entry.remove()
     }

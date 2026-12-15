@@ -169,13 +169,13 @@ class ListTableController extends AbstractController
         if (glsr()->can('publish_post', $post->ID)) {
             $newActions['approve'] = glsr(Builder::class)->a([
                 'aria-label' => esc_attr(_x('Approve this review', 'admin-text', 'site-reviews')),
-                'class' => 'glsr-toggle-status',
+                'data-toggle-status' => true,
                 'href' => wp_nonce_url(add_query_arg('action', 'approve', $baseurl), "approve-review_{$post->ID}"),
                 'text' => _x('Approve', 'admin-text', 'site-reviews'),
             ]);
             $newActions['unapprove'] = glsr(Builder::class)->a([
                 'aria-label' => esc_attr(_x('Unapprove this review', 'admin-text', 'site-reviews')),
-                'class' => 'glsr-toggle-status',
+                'data-toggle-status' => true,
                 'href' => wp_nonce_url(add_query_arg('action', 'unapprove', $baseurl), "unapprove-review_{$post->ID}"),
                 'text' => _x('Unapprove', 'admin-text', 'site-reviews'),
             ]);

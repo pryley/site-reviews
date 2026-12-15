@@ -2,10 +2,10 @@
 
 <?php if (glsr()->hasPermission('settings')): ?>
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="tools-import-plugin-settings">
-            <span class="title dashicons-before dashicons-admin-tools"><?php echo _x('Import Settings', 'admin-text', 'site-reviews'); ?></span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="tools-import-plugin-settings">
+            <span class="glsr-card__title dashicons-before dashicons-admin-tools"><?php echo _x('Import Settings', 'admin-text', 'site-reviews'); ?></span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="tools-import-plugin-settings" class="inside">

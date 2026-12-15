@@ -247,7 +247,7 @@ test('Quick Edit is handed the title as typed, and the title column prints it as
 
     expect($output)->toContain('<div class="post_title">'.esc_textarea('Tom & Jerry <3 "quotes"').'</div>') // get_inline_data() encodes the decoded title once
         ->not->toContain('&amp;amp;')
-        ->toContain('<div class="review-title"><strong>');
+        ->toContain('<div class="glsr-list-table__title"><strong>');
 });
 
 test('a column with nothing in it prints a dash rather than a blank', function () {

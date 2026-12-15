@@ -5,10 +5,10 @@ const { loadAdmin } = require('./harness.js');
 // a card of the Tools page with a link and the submit button of
 // views/pages/tools/general/import-settings.php
 const HTML = `
-<div class="glsr-nav-view" id="general">
+<div class="glsr-tabs__panel" id="general">
     <a href="#" data-expand="#tools-import-plugin-settings">Import Settings</a>
     <div class="glsr-card postbox closed">
-        <div class="glsr-card-heading"><button type="button" class="glsr-accordion-trigger" aria-expanded="false"></button></div>
+        <div class="glsr-card__heading"><button type="button" class="glsr-card__trigger" aria-expanded="false"></button></div>
         <div id="tools-import-plugin-settings">
             <form onsubmit="return false"><button type="submit" data-expand="#tools-import-plugin-settings">Import Settings</button></form>
         </div>

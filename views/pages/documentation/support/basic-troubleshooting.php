@@ -1,11 +1,11 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="support-basic-troubleshooting">
-            <span class="title">Basic Troubleshooting Steps</span>
-            <span class="badge code important">Do this before asking for support!</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="support-basic-troubleshooting">
+            <span class="glsr-card__title">Basic Troubleshooting Steps</span>
+            <span class="glsr-card__badge code glsr-card__badge--important">Do this before asking for support!</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="support-basic-troubleshooting" class="inside">

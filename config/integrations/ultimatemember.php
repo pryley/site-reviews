@@ -96,7 +96,7 @@ return [ // order is intentional
         'type' => 'select',
     ],
     'settings.integrations.ultimatemember.account_tab_roles' => [
-        'class' => 'regular-grid',
+        'class' => 'glsr-setting-field__grid',
         'default' => ['administrator'],
         'depends_on' => [
             'settings.integrations.ultimatemember.enabled' => ['yes'],
@@ -179,7 +179,7 @@ return [ // order is intentional
         'type' => 'select',
     ],
     'settings.integrations.ultimatemember.reviews_tab_roles' => [
-        'class' => 'regular-grid',
+        'class' => 'glsr-setting-field__grid',
         'default' => ['administrator'],
         'depends_on' => [
             'settings.integrations.ultimatemember.enabled' => ['yes'],

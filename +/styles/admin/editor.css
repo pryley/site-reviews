@@ -42,15 +42,15 @@ body.admin-color-fresh.post-type-site-review .misc-pub-section[data-action]::bef
   content: "\f12a";
 }
 
-.post-type-site-review .misc-pub-text {
+.post-type-site-review .glsr-publish-action__text {
   font-weight: 600;
 }
 
-.post-type-site-review .misc-pub-select {
+.post-type-site-review .glsr-publish-action__select {
   margin-top: 3px;
 }
 
-.post-type-site-review #side-sortables .misc-pub-select select {
+.post-type-site-review #side-sortables .glsr-publish-action__select select {
   max-width: 150px;
 }
 

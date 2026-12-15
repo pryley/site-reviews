@@ -1,10 +1,10 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="faq-order-elementor-posts">
-            <span class="title">How do I order the Elementor Posts widget by rating or ranking?</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="faq-order-elementor-posts">
+            <span class="glsr-card__title">How do I order the Elementor Posts widget by rating or ranking?</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="faq-order-elementor-posts" class="inside">

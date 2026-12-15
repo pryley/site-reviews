@@ -29,11 +29,11 @@ class TooltipPopoverDefaults extends AbstractDefaults
 
     protected function finalize(array $values = []): array
     {
-        $syntax = !empty($values['syntax']) ? 'is-code' : '';
+        $syntax = !empty($values['syntax']) ? 'glsr-tooltip--code' : '';
         $values['inline'] = $values['inline'] && empty($values['syntax']); // code is a block
         $placement = match ($values['placement']) {
-            'bottom' => 'is-below',
-            'top-start' => 'is-start',
+            'bottom' => 'glsr-tooltip--below',
+            'top-start' => 'glsr-tooltip--start',
             default => '',
         };
         $values['class'] = glsr(Sanitizer::class)->sanitizeAttrClass(

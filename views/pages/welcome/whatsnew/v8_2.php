@@ -1,10 +1,10 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox is-fullwidth">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="welcome-v8_2_0">
-            <span class="title">Version 8.2</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="welcome-v8_2_0">
+            <span class="glsr-card__title">Version 8.2</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="welcome-v8_2_0" class="inside">

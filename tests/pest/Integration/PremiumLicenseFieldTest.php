@@ -336,7 +336,7 @@ test('a flagged key with no premium on disk gets the install notice, linking to 
         (new LicensePremiumNotice())->render();
         $notice = (string) ob_get_clean();
 
-        expect($notice)->toContain('glsr-notice-banner')
+        expect($notice)->toContain('glsr-notice--banner')
             ->toContain('Your license includes Site Reviews Premium')
             ->toContain('page=glsr-settings')
             ->toContain('data-glsr-premium-install');

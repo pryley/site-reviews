@@ -245,7 +245,7 @@ test('counting placeholders understands the printf specifiers the plugin uses', 
 test('a healthy custom string renders as a plain row', function () {
     $html = glsr(Translation::class)->render('single', customString('Anonymous', 'A guest'));
 
-    expect($html)->toContain('glsr-string-tr')
+    expect($html)->toContain('glsr-strings__row')
         ->toContain('A guest')
         ->not->toContain('is-invalid');
 });

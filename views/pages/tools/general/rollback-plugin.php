@@ -2,10 +2,10 @@
 
 <?php if (glsr()->can('update_plugins')): ?>
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="tools-rollback-plugin">
-            <span class="title dashicons-before dashicons-admin-tools"><?php echo _x('Rollback Plugin', 'admin-text', 'site-reviews'); ?></span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="tools-rollback-plugin">
+            <span class="glsr-card__title dashicons-before dashicons-admin-tools"><?php echo _x('Rollback Plugin', 'admin-text', 'site-reviews'); ?></span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="tools-rollback-plugin" class="inside">
@@ -37,7 +37,7 @@
             <div id="rollback-dialog" class="notification-dialog-wrap hidden">
                 <div class="notification-dialog-background"></div>
                 <div class="notification-dialog" role="dialog" aria-modal="true" aria-labelledby="rollback-dialog-title">
-                    <div class="glsr-rollback-dialog">
+                    <div class="glsr-rollback__dialog">
                         <h1 id="rollback-dialog-title">
                             <?php /* translators: %s: the selected plugin version */ echo sprintf(_x('Roll back Site Reviews to version %s?', 'admin-text', 'site-reviews'),
                                 '<span data-version></span>'

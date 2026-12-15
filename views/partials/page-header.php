@@ -1,8 +1,8 @@
 <?php defined('ABSPATH') || exit; ?>
 
-<div id="glsr-page-header" class="glsr-page-header-wrap">
-    <div class="glsr-page-header">
-        <div class="glsr-page-icon"><?php echo $logo; ?></div>
+<div id="glsr-page-header" class="glsr-page-header">
+    <div class="glsr-page-header__content">
+        <div class="glsr-page-header__icon"><?php echo $logo; ?></div>
         <h1 class="wp-heading-inline"><?php echo $title; ?></h1>
         <div>
             <?php
@@ -13,7 +13,7 @@
             <div>
                 <?php if ($hasScreenOptions) { ?>
                     <button type="button"
-                        class="glsr-screen-meta-toggle components-button has-icon" 
+                        class="glsr-screen-meta__toggle components-button has-icon" 
                         aria-controls="screen-options-wrap" 
                         aria-label="<?php echo _x('Open the Screen Options', 'admin-text', 'site-reviews'); ?>" 
                         data-tooltip="glsr-screen-options-tooltip">

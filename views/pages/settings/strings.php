@@ -14,16 +14,16 @@
     <?php echo _x('If you are using the Polylang plugin, any custom text you enter here will be translatable on the Polylang "Strings translations" page.', 'admin-text', 'site-reviews'); ?>
 </p>
 
-<div class="glsr-strings-form">
-    <div class="glsr-search-box" id="glsr-search-translations">
+<div class="glsr-strings">
+    <div class="glsr-search glsr-search--box" id="glsr-search-translations">
         <span class="screen-reader-text"><?php echo _x('Search here for translatable text', 'admin-text', 'site-reviews'); ?></span>
-        <div class="glsr-search-box-wrap">
+        <div class="glsr-search__wrap">
             <span class="glsr-spinner"><span class="spinner"></span></span>
-            <input type="search" class="glsr-search-input" autocomplete="off" placeholder="<?php echo _x('Search here for text to change...', 'admin-text', 'site-reviews'); ?>">
-            <div class="glsr-search-results" data-prefix="{{ database_key }}"></div>
+            <input type="search" class="glsr-search__input" autocomplete="off" placeholder="<?php echo _x('Search here for text to change...', 'admin-text', 'site-reviews'); ?>">
+            <div class="glsr-search__results" data-prefix="{{ database_key }}"></div>
         </div>
     </div>
-    <table class="glsr-strings-table wp-list-table widefat striped {{ class }}">
+    <table class="glsr-strings__table wp-list-table widefat striped {{ class }}">
         <thead>
             <tr>
                 <th scope="col" class="manage-column column-primary"><?php echo _x('Original Text', 'admin-text', 'site-reviews'); ?></th>

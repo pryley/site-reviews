@@ -133,7 +133,7 @@
   color: #00D48B;
 }
 
-.glsr-premium__table td .glsr-tooltip-button {
+.glsr-premium__table td .glsr-tooltip__button {
   color: #000;
 }
 
@@ -164,7 +164,7 @@
   position: relative;
 }
 
-.glsr-addon-link {
+.glsr-addon__link {
   align-items: center;
   display: inline-flex;
   margin: 3px !important;

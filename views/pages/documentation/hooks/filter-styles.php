@@ -1,11 +1,11 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="hooks-filter-styles">
-            <span class="title">Disable the plugin stylesheet</span>
-            <span class="badge code">site-reviews/assets/css</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="hooks-filter-styles">
+            <span class="glsr-card__title">Disable the plugin stylesheet</span>
+            <span class="glsr-card__badge code">site-reviews/assets/css</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="hooks-filter-styles" class="inside">

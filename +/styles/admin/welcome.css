@@ -31,7 +31,7 @@
   box-sizing: border-box;
 }
 
-.glsr-welcome .badge {
+.glsr-welcome .glsr-welcome__version {
   position: absolute;
   top: 1em;
   right: 0;
@@ -45,7 +45,7 @@
 }
 
 @media only screen and (max-width: 500px) {
-  .glsr-welcome .badge {
+  .glsr-welcome .glsr-welcome__version {
     display: inline-block;
     position: relative;
     top: auto;
@@ -62,7 +62,7 @@
   font-size: 16px;
 }
 
-.glsr-welcome.about-wrap .glsr-about-text {
+.glsr-welcome.about-wrap .glsr-welcome__text {
   margin: 1em 0;
 }
 
@@ -78,7 +78,7 @@
   -moz-osx-font-smoothing: grayscale
 }
 
-.glsr-welcome .glsr-nav-view {
+.glsr-welcome .glsr-tabs__panel {
   margin-top: 0;
 }
 
@@ -87,7 +87,7 @@
   padding-left: 20px;
 }
 
-.glsr-flex-row {
+.glsr-columns {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
@@ -95,7 +95,7 @@
   margin-right: -20px;
 }
 
-.glsr-column {
+.glsr-columns__column {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -104,7 +104,7 @@
 }
 
 @media (min-width: 601px) {
-  .glsr-has-2-columns .glsr-column {
+  .glsr-columns--2 .glsr-columns__column {
     max-width: 50%;
   }
 }

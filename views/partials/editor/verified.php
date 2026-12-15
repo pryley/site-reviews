@@ -3,14 +3,14 @@
 <?php if (glsr()->filterBool('verification/enabled', false)) { ?>
     <div id="misc-pub-verified" class="misc-pub-section" data-action="toggle-verified">
         <?php echo esc_html_x('Verified', 'admin-text', 'site-reviews'); ?>:
-        <span id="verified-status-text" class="misc-pub-text">
+        <span id="verified-status-text" class="glsr-publish-action__text">
             <?php echo $is_verified ? esc_html_x('Yes', 'admin-text', 'site-reviews') : esc_html_x('No', 'admin-text', 'site-reviews'); ?>
         </span>
         <a href="#verified-status" data-click="edit" class="hide-if-no-js edit-verified-status" role="button">
             <span aria-hidden="true"><?php echo esc_html_x('Edit', 'admin-text', 'site-reviews'); ?></span>
             <span class="screen-reader-text"><?php echo esc_html_x('Edit verified status', 'admin-text', 'site-reviews'); ?></span>
         </a>
-        <div id="verified-status-select" class="misc-pub-select hide-if-js">
+        <div id="verified-status-select" class="glsr-publish-action__select hide-if-js">
             <input type="hidden" name="<?php echo glsr()->id; ?>[is_verified]" value="<?php echo intval($is_verified); ?>" />
             <label for="verified-status" class="screen-reader-text">
                 <?php echo esc_attr_x('Set verified status', 'admin-text', 'site-reviews'); ?>

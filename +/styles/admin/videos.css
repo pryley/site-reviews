@@ -8,14 +8,14 @@
 }
 
 @media screen and (min-width: 783px) {
-  .glsr-videos.is-responsive {
+  .glsr-videos.glsr-videos--responsive {
     flex-direction: row;
     padding-right: 48px;
   }
 }
 
 @media screen and (min-width: 1121px) {
-  .glsr-videos.is-responsive {
+  .glsr-videos.glsr-videos--responsive {
     padding-right: 0;
   }
 }
@@ -34,7 +34,7 @@
 }
 
 @media screen and (min-width: 783px) {
-  .is-responsive .glsr-videos__playlist {
+  .glsr-videos--responsive .glsr-videos__playlist {
     background-color: #2E2E2E;
     height: 100%;
     position: absolute;
@@ -51,7 +51,7 @@
 }
 
 @media screen and (min-width: 1121px) {
-  .is-responsive .glsr-videos__playlist {
+  .glsr-videos--responsive .glsr-videos__playlist {
     height: auto;
     max-width: 320px;
     position: relative;
@@ -134,7 +134,7 @@
   z-index: 10;
 }
 
-.glsr-youtube-button {
+.glsr-youtube__button {
   width: 100%;
   height: 100%;
   position: absolute;
@@ -154,6 +154,6 @@
   }
 }
 
-.glsr-youtube-button svg {
+.glsr-youtube__button svg {
   pointer-events: none;
 }

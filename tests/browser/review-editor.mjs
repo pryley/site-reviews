@@ -24,33 +24,33 @@ try {
 
     // the assigned posts search
     const posts = page.locator('#glsr-search-posts');
-    await posts.locator('.glsr-search-input').fill('Assignable probe');
-    await posts.locator('.glsr-search-results span').first().waitFor();
-    await posts.locator('.glsr-search-results span', { hasText: 'Assignable probe page' }).first().click();
-    const assigned = posts.locator('.glsr-selected-entries input[name="post_ids[]"]');
+    await posts.locator('.glsr-search__input').fill('Assignable probe');
+    await posts.locator('.glsr-search__results span').first().waitFor();
+    await posts.locator('.glsr-search__results span', { hasText: 'Assignable probe page' }).first().click();
+    const assigned = posts.locator('.glsr-search__entries input[name="post_ids[]"]');
     equal(await assigned.evaluateAll(els => els.map(el => el.value)), [String(probePage.id)], 'choosing a search result assigns the page');
-    const assignedTitle = await posts.locator('.glsr-selected-entries a').first().innerText();
+    const assignedTitle = await posts.locator('.glsr-search__entries a').first().innerText();
     assert(assignedTitle.includes('& Bob') && !assignedTitle.includes('&#'), 'the assigned page shows its title as text, with no HTML entity');
-    await posts.locator('.glsr-selected-entries .glsr-remove-button').first().click();
-    await page.waitForFunction(() => 0 === document.querySelectorAll('#glsr-search-posts .glsr-selected-entries input[name="post_ids[]"]').length);
+    await posts.locator('.glsr-search__entries .glsr-search__remove').first().click();
+    await page.waitForFunction(() => 0 === document.querySelectorAll('#glsr-search-posts .glsr-search__entries input[name="post_ids[]"]').length);
     assert(true, 'the remove button unassigns it');
-    await posts.locator('.glsr-search-input').fill('Assignable probe');
-    await posts.locator('.glsr-search-results span').first().waitFor();
-    const firstResult = posts.locator('.glsr-search-results span[data-id]').first();
+    await posts.locator('.glsr-search__input').fill('Assignable probe');
+    await posts.locator('.glsr-search__results span').first().waitFor();
+    const firstResult = posts.locator('.glsr-search__results span[data-id]').first();
     const background = () => firstResult.evaluate(el => getComputedStyle(el).backgroundColor);
     const plainBackground = await background();
-    await posts.locator('.glsr-search-input').press('ArrowDown');
+    await posts.locator('.glsr-search__input').press('ArrowDown');
     assert(plainBackground !== await background(), 'the arrow keys colour the result they highlight');
-    await posts.locator('.glsr-search-input').fill('');
+    await posts.locator('.glsr-search__input').fill('');
     await page.waitForTimeout(500); // the search waits 200ms after the last key
-    assert(await posts.locator('.glsr-search-results').isHidden(), 'emptying the search box closes its results');
+    assert(await posts.locator('.glsr-search__results').isHidden(), 'emptying the search box closes its results');
 
     // the assigned users search
     const users = page.locator('#glsr-search-users');
-    await users.locator('.glsr-search-input').fill('admin');
-    await users.locator('.glsr-search-results span').first().waitFor();
-    await users.locator('.glsr-search-results span').first().click();
-    assert(1 === await users.locator('.glsr-selected-entries input[name="user_ids[]"]').count(), 'choosing a user result assigns the user');
+    await users.locator('.glsr-search__input').fill('admin');
+    await users.locator('.glsr-search__results span').first().waitFor();
+    await users.locator('.glsr-search__results span').first().click();
+    assert(1 === await users.locator('.glsr-search__entries input[name="user_ids[]"]').count(), 'choosing a user result assigns the user');
 
     // the Author box is the list table's dropdown with a users search
     const author = page.locator('#post_author_override');
@@ -80,7 +80,7 @@ try {
 
     // the Edit Details toggle
     const toggle = page.locator('input[data-edit-review]');
-    const field = page.locator('.glsr-input-value').first();
+    const field = page.locator('.glsr-metabox__value').first();
     assert(await field.isDisabled(), 'the detail fields start disabled');
     await toggle.check();
     assert(await field.isEnabled(), 'ticking Edit Details enables them');

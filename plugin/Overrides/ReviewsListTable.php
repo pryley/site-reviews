@@ -28,7 +28,7 @@ class ReviewsListTable extends \WP_Posts_List_Table
         $value = ob_get_clean();
         $value = str_replace(
             ['<strong>', '</strong>'],
-            ['<div class="review-title"><strong>', '</strong></div>'],
+            ['<div class="glsr-list-table__title"><strong>', '</strong></div>'],
             $value
         );
         echo $value;

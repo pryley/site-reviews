@@ -76,7 +76,7 @@ export default class Import {
         window.setTimeout(() => {
             if (data?.notices) {
                 Notice.render(data.notices)
-                document.querySelector('#glsr-notices .glsr-import-rows')?.addEventListener('click', this.download.bind(this))
+                document.querySelector('#glsr-notices [data-import-rows]')?.addEventListener('click', this.download.bind(this))
             } else if (data?.message) {
                 Notice.error(data.message) // the message of a WP_Error
             }

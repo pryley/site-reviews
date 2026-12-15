@@ -1,15 +1,15 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox is-fullwidth">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="upgrade-v400">
-            <span class="title">Version 4.0</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="upgrade-v400">
+            <span class="glsr-card__title">Version 4.0</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="upgrade-v400" class="inside">
         <h2>Meta Keys</h2>
-        <p><em>Likelihood Of Impact: <span class="impact-low">Low</span></em></p>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <?php echo wp_get_admin_notice(
             'This only applies to you if you used hooks, helper functions, or otherwise to make custom modifications to your reviews.',
             ['type' => 'info', 'additional_classes' => ['inline']]

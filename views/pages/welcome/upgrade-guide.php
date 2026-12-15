@@ -10,8 +10,8 @@
 ?>
 <p class="about-description">Please take some time to read this upgrade guide.</p>
 <div class="is-fullwidth">
-    <div class="glsr-flex-row">
-        <div class="glsr-column">
+    <div class="glsr-columns">
+        <div class="glsr-columns__column">
             <?php
                 foreach ($files as $file) {
                     include $file;

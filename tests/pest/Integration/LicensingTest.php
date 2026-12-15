@@ -108,7 +108,7 @@ test('an installed addon with no licence key is told so', function () {
     licenseServer([]);
 
     expect(renderedLicenseNotice(LicenseMissingNotice::class))
-        ->toContain('glsr-notice-banner')
+        ->toContain('glsr-notice--banner')
         ->toContain('data-notice="license-missing"');
 });
 
@@ -130,7 +130,7 @@ test('an addon whose licence has run out is told to renew it', function () {
     ]]);
 
     expect(renderedLicenseNotice(LicenseExpiredNotice::class))
-        ->toContain('glsr-notice-banner')
+        ->toContain('glsr-notice--banner')
         ->toContain('data-notice="license-expired"');
     // The key was really read back and the server was really asked — every other test in this
     // file would be satisfied by an empty licence key, so this is the one that proves the path.

@@ -123,8 +123,8 @@ export default class Tooltip {
         const { bubble, trigger } = this;
         const box = trigger.getBoundingClientRect();
         const { offsetHeight: height, offsetWidth: width } = bubble;
-        const below = bubble.classList.contains('is-below') || box.top < height + OFFSET;
-        const left = bubble.classList.contains('is-start') ? box.left - OFFSET : box.left + (box.width - width) / 2;
+        const below = bubble.classList.contains('glsr-tooltip--below') || box.top < height + OFFSET;
+        const left = bubble.classList.contains('glsr-tooltip--start') ? box.left - OFFSET : box.left + (box.width - width) / 2;
         bubble.style.left = `${Math.max(EDGE, Math.min(left, document.documentElement.clientWidth - width - EDGE))}px`;
         bubble.style.top = `${below ? box.bottom + OFFSET : box.top - height - OFFSET}px`;
     }

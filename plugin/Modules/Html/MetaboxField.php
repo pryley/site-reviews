@@ -42,7 +42,7 @@ class MetaboxField extends Field
     public function buildFieldElement(): string
     {
         return $this->fieldElement()->build([
-            'class' => 'glsr-input-value',
+            'class' => 'glsr-metabox__value',
             'label' => '', // don't build the field label here
         ]);
     }
@@ -56,7 +56,7 @@ class MetaboxField extends Field
     {
         $type = $this->isChoiceField() ? 'choice' : $this->original_type;
         return glsr(Sanitizer::class)->sanitizeAttrClass(
-            "glsr-metabox-field glsr-field-{$type}"
+            "glsr-metabox__field glsr-field-{$type}"
         );
     }
 }

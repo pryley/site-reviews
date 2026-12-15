@@ -4,7 +4,7 @@
 export default class Videos {
     static init (root = document) {
         root.querySelectorAll('.glsr-videos__playlist a').forEach(link => link.addEventListener('click', Videos.onPlaylistClick))
-        root.querySelectorAll('.glsr-youtube-button').forEach(button => button.addEventListener('click', ev => Videos.load(ev.currentTarget)))
+        root.querySelectorAll('.glsr-youtube__button').forEach(button => button.addEventListener('click', ev => Videos.load(ev.currentTarget)))
     }
 
     static load (link) {

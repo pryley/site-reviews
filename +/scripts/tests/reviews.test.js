@@ -9,9 +9,9 @@ const HTML = `
     <table><tbody id="the-list">
         <tr id="post-7" class="status-pending">
             <td class="column-title"><strong>Probe</strong>
-                <a class="glsr-toggle-status" href="post.php?post=7&action=approve">Approve</a>
+                <a data-toggle-status href="post.php?post=7&action=approve">Approve</a>
             </td>
-            <td class="column-is_pinned"><i class="dashicons dashicons-sticky pin-review" data-id="7"></i></td>
+            <td class="column-is_pinned"><i class="dashicons dashicons-sticky glsr-list-table__pin" data-id="7"></i></td>
         </tr>
     </tbody></table>
 </div>`;
@@ -31,25 +31,25 @@ const click = async (selector, answer) => {
 };
 
 test('the pin icon shows the notices of its answer', async () => {
-    const document = await click('i.pin-review', {
+    const document = await click('i.glsr-list-table__pin', {
         json: { notices: '<div class="notice notice-success"><p>Review pinned.</p></div>', value: 1 },
         status: 200,
     });
-    assert.equal(document.querySelector('i.pin-review').classList.contains('pinned'), true)
+    assert.equal(document.querySelector('i.glsr-list-table__pin').classList.contains('is-pinned'), true)
     assert.equal(document.querySelector('#glsr-notices .notice-success').textContent, 'Review pinned.')
 });
 
 test('the pin icon shows the message of a refusal', async () => {
-    const document = await click('i.pin-review', {
+    const document = await click('i.glsr-list-table__pin', {
         json: { code: 'glsr_invalid_review', message: 'Invalid review ID.' },
         status: 404,
     });
-    assert.equal(document.querySelector('i.pin-review').classList.contains('pinned'), false)
+    assert.equal(document.querySelector('i.glsr-list-table__pin').classList.contains('is-pinned'), false)
     assert.equal(document.querySelector('#glsr-notices .notice-error').textContent, 'Invalid review ID.')
 });
 
 test('the Approve action shows the message of a failure', async () => {
-    const document = await click('a.glsr-toggle-status', {
+    const document = await click('a[data-toggle-status]', {
         json: { code: 'glsr_status_failed', message: 'The status could not be changed.' },
         status: 500,
     });

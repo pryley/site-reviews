@@ -234,7 +234,7 @@ test('the week starts on the first visit without another popup', function () {
 
     (new WelcomeNotice())->dismiss();
 
-    expect(adminNotices())->not->toContain('glsr-notice-popup');
+    expect(adminNotices())->not->toContain('glsr-notice--popup');
     expect(dismissedNotices())->toHaveKey('write-review');
 });
 
@@ -275,7 +275,7 @@ test('the class on a notice says what kind it is, and whether it can be dismisse
         ->invoke($notice);
 
     expect($classAttr(new WelcomeNotice()))       // a popup, and not dismissible
-        ->toContain('glsr-notice-popup')
+        ->toContain('glsr-notice--popup')
         ->not->toContain('is-dismissible');
 
     set_transient(glsr()->prefix.'gatekeeper', gatekeeperError(Gatekeeper::ERROR_NOT_ACTIVATED, 'Plugin A', 'a/a.php', 'a'));
@@ -403,7 +403,7 @@ test('the notices on a review screen are caught before wordpress moves them', fu
 test('a free site is shown the premium banner', function () {
     // `licensed` is empty, which is what a site with no paid addons looks like — most of them.
     expect(renderedNotice(new LicensePromotedNotice()))
-        ->toContain('glsr-notice-banner')
+        ->toContain('glsr-notice--banner')
         ->toContain('data-notice="license-promoted"');
 });
 
@@ -684,7 +684,7 @@ test('a customer whose key includes premium is not asked to purchase it', functi
     withLicenseStatus(['licensed' => false, 'premiumKey' => 'a-key'], function () {
         (new LicensePremiumNotice())->dismiss();
 
-        expect(adminNotices())->not->toContain('glsr-notice-banner');
+        expect(adminNotices())->not->toContain('glsr-notice--banner');
     });
 });
 

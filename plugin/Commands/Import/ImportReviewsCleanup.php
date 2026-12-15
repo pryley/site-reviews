@@ -92,7 +92,7 @@ class ImportReviewsCleanup extends AbstractCommand
     protected function fixableDetail(): string
     {
         $link = glsr(Builder::class)->a([
-            'class' => 'glsr-import-rows',
+            'data-import-rows' => true,
             'href' => '#',
             'text' => _nx('Download the row to fix', 'Download the rows to fix', $this->fixable, 'admin-text', 'site-reviews'),
         ]);

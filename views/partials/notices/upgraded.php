@@ -16,7 +16,7 @@
 <p>
     <?php echo _x('If you are using any code snippets to customise Site Reviews, please read the upgrade guide to ensure that everything continues to work as expected.', 'admin-text', 'site-reviews'); ?>
 </p>
-<p class="glsr-notice-buttons">
+<p class="glsr-notice__buttons">
     <?php if (glsr()->hasPermission('welcome', 'whatsnew')) { ?>
         <a class="components-button is-primary is-small" href="<?php echo esc_url(glsr_admin_url('welcome', 'whatsnew')); ?>">
             <?php echo _x("What's New", 'admin-text', 'site-reviews'); ?>

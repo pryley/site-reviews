@@ -1,10 +1,10 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="false" aria-controls="faq-notify-author-when-responding">
-            <span class="title">How do I send a notification to the author when responding to a review?</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="false" aria-controls="faq-notify-author-when-responding">
+            <span class="glsr-card__title">How do I send a notification to the author when responding to a review?</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="faq-notify-author-when-responding" class="inside">

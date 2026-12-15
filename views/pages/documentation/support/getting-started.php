@@ -1,10 +1,10 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-card postbox open">
-    <h3 class="glsr-card-heading">
-        <button type="button" class="glsr-accordion-trigger" aria-expanded="true" aria-controls="support-get-started">
-            <span class="title">Getting Started</span>
-            <span class="icon"></span>
+    <h3 class="glsr-card__heading">
+        <button type="button" class="glsr-card__trigger" aria-expanded="true" aria-controls="support-get-started">
+            <span class="glsr-card__title">Getting Started</span>
+            <span class="glsr-card__icon"></span>
         </button>
     </h3>
     <div id="support-get-started" class="inside">
