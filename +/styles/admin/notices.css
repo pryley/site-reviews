@@ -104,13 +104,6 @@
   }
 }
 
-.glsr-table td .notice,
-.glsr-responsive-table td .notice {
-  display: block;
-  margin: 0.5em 0 0 !important;
-  padding-block: 2px;
-}
-
 .postbox .notice {
   margin: 12px 0;
 }
@@ -136,10 +129,6 @@
   .glsr-notice--popup {
     display: none !important;
   }
-}
-
-body:has(.glsr-notice--popup) .glsr-flyout__mascot .glsr-flyout__label {
-  display: none !important;
 }
 
 body:has(#glsr-flyout) .glsr-notice--popup {

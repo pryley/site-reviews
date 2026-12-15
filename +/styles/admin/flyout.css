@@ -152,3 +152,7 @@
 #glsr-flyout .glsr-flyout__item i.dashicons-editor-help {
   transform: scale(1.3);
 }
+
+body:has(.glsr-notice--popup) .glsr-flyout__mascot .glsr-flyout__label {
+  display: none !important;
+}
