@@ -9,7 +9,7 @@ class Notice
 {
     /** @var array<string, array<string, bool>> the HTML tags allowed in a notice */
     protected const ALLOWED_HTML = [
-        'a' => ['class' => true, 'data-expand' => true, 'href' => true, 'rel' => true, 'target' => true],
+        'a' => ['class' => true, 'data-*' => true, 'href' => true, 'rel' => true, 'target' => true],
         'br' => [],
         'code' => [],
         'em' => [],

@@ -92,9 +92,18 @@ test('the plugin\'s own markup keeps its tags and attributes, and a detail or me
     glsr(Notice::class)->addError($hostile, $hostile);
     $read = noticeMarkup(glsr(Notice::class)->get());
     expect(array_diff($read['tags'], ['a', 'br', 'button', 'code', 'div', 'em', 'li', 'mark', 'p', 'span', 'strong', 'ul']))->toBe([]) // the notice's own div, p, button, ul and li
-        ->and(array_filter($read['attributes'], fn ($name) => str_starts_with($name, 'on') || in_array($name, ['srcdoc', 'style', 'tabindex', 'data-other'], true)))->toBe([])
+        ->and(array_filter($read['attributes'], fn ($name) => str_starts_with($name, 'on') || in_array($name, ['srcdoc', 'style', 'tabindex'], true)))->toBe([])
         ->and(array_diff($read['schemes'], wp_allowed_protocols()))->toBe([])
         ->and(glsr(Notice::class)->get())->not->toContain('<script');
+});
+
+test('a link keeps its data attributes and another tag does not', function () {
+    glsr(Notice::class)->addError('<a href="https://x.test/" data-expand="#x" data-other>a</a> <em data-x="1">b</em>');
+
+    expect(glsr(Notice::class)->get())
+        ->toContain('data-expand="#x"')
+        ->toContain('data-other')
+        ->toContain('<em>b</em>');
 });
 
 test('a WP_Error can be handed over directly as the message', function () {
