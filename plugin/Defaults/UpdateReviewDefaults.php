@@ -16,6 +16,7 @@ class UpdateReviewDefaults extends AbstractDefaults
     ];
 
     public array $sanitize = [
+        'author_id' => 'user-id',
         'content' => 'text-plain:multiline',
         'date' => 'date',
         'date_gmt' => 'date',
@@ -25,6 +26,7 @@ class UpdateReviewDefaults extends AbstractDefaults
     protected function defaults(): array
     {
         return [
+            'author_id' => 0,
             'content' => '',
             'date' => '',
             'date_gmt' => '',

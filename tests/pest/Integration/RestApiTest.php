@@ -485,7 +485,54 @@ test('an editor of others\' posts may reattribute a review', function () {
         'title' => 'Reattributed by an admin',
     ]);
 
-    expect($response->get_status())->toBe(200);
+    expect($response->get_status())->toBe(200)
+        ->and($response->get_data()['author'])->toBe($other)
+        ->and((int) get_post_field('post_author', $review->ID))->toBe($other);
+    expect(glsr_get_review($review->ID)->name)->toBe($review->name);
+});
+
+test('an update without an author keeps the user of the review', function () {
+    $other = createUser();
+    $review = createReview(['author_id' => $other]);
+    actAsAdmin();
+
+    restRequest('PUT', '/'.REST_NS.'/reviews/'.$review->ID, ['title' => 'Retitled']);
+    restRequest('PUT', '/'.REST_NS.'/reviews/'.$review->ID, ['author' => 0, 'title' => 'Retitled again']);
+
+    expect((int) get_post_field('post_author', $review->ID))->toBe($other);
+});
+
+test('an author that does not exist is refused, on create and on update', function () {
+    $review = createReview();
+    actAsAdmin();
+
+    foreach ([['POST', ''], ['PUT', '/'.$review->ID]] as [$method, $path]) {
+        $response = restRequest($method, '/'.REST_NS.'/reviews'.$path, [
+            'author' => 999999001,
+            'content' => 'Nobody wrote this',
+            'rating' => 5,
+            'title' => 'Nobody',
+        ]);
+        expect($response->get_status())->toBe(400)
+            ->and($response->get_data()['code'])->toBe('rest_invalid_author');
+    }
+});
+
+test('author_id needs the same capability as author', function () {
+    $victim = createUser(['role' => 'administrator']);
+    actAs('author');
+    $own = createReview();
+
+    foreach ([['POST', ''], ['PUT', '/'.$own->ID]] as [$method, $path]) {
+        $response = restRequest($method, '/'.REST_NS.'/reviews'.$path, [
+            'author_id' => $victim,
+            'content' => 'Words put in their mouth',
+            'rating' => 5,
+            'title' => 'Not mine',
+        ]);
+        expect($response->get_status())->toBe(403)
+            ->and($response->get_data()['code'])->toBe('rest_cannot_edit_others');
+    }
 });
 
 test('a subscriber cannot read the personal data on a review', function () {
@@ -621,6 +668,25 @@ test('a review can be created under your own name', function () {
     ]);
 
     expect($response->get_status())->toBe(201);
+});
+
+test('an editor of others\' posts may create a review for another user', function () {
+    $other = createUser();
+    actAsAdmin();
+
+    $response = restRequest('POST', '/'.REST_NS.'/reviews', [
+        'author' => $other,
+        'content' => 'Written for somebody else',
+        'name' => 'Jane',
+        'rating' => 5,
+        'title' => 'Theirs',
+    ]);
+
+    $review = glsr_get_review($response->get_data()['id']);
+    expect($response->get_status())->toBe(201)
+        ->and($response->get_data()['author'])->toBe($other)
+        ->and($review->author_id)->toBe($other)
+        ->and($review->name)->toBe('Jane');
 });
 
 test('a review that already exists cannot be created again', function () {
