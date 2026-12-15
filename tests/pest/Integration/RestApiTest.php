@@ -85,6 +85,23 @@ test('gets a single review', function () {
         ->and($data['content'])->toContain('A review fetched over REST.');
 });
 
+test('a filter can change the response of a review', function () {
+    actAsAdmin();
+    $review = createReview();
+    $callback = function ($response, $filtered, $request) use ($review) {
+        $response->data['extra'] = [$filtered->ID === $review->ID, $request->get_method()];
+        return $response;
+    };
+    add_filter('site-reviews/rest-api/reviews/prepare', $callback, 10, 3);
+
+    $single = restRequest('GET', '/'.REST_NS.'/reviews/'.$review->ID)->get_data();
+    $listed = restRequest('GET', '/'.REST_NS.'/reviews')->get_data();
+    remove_filter('site-reviews/rest-api/reviews/prepare', $callback);
+
+    expect($single['extra'])->toBe([true, 'GET'])
+        ->and($listed[0]['extra'])->toBe([true, 'GET']);
+});
+
 test('a review with no usable gmt date is answered with a derived date, not false', function () {
     // Both stored dates broken: SanitizeDate blanks them in Review::__construct, and the
     // response derives a gmt date rather than emitting mysql_to_rfc3339('') — which is
