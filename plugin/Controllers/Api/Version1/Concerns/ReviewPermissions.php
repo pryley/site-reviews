@@ -152,6 +152,15 @@ trait ReviewPermissions
         return true;
     }
 
+    /**
+     * The ID of the user the request gives the review to.
+     */
+    protected function author_id(\WP_REST_Request $request): int
+    {
+        $author = $request['author'] ?: $request['author_id']; // author_id is not in the schema
+        return glsr(Sanitizer::class)->sanitizeUserId($author);
+    }
+
     protected function has_assign_terms_permission(\WP_REST_Request $request): bool
     {
         $terms = Arr::consolidate($request['assigned_terms']);
@@ -168,14 +177,14 @@ trait ReviewPermissions
 
     protected function has_edit_others_permission(\WP_REST_Request $request): bool
     {
-        $authorIds = array_filter([
-            glsr(Sanitizer::class)->sanitizeUserId($request['author']),
-            glsr(Sanitizer::class)->sanitizeUserId($request['author_id']), // not in the schema
-        ]);
-        if (empty(array_diff($authorIds, [get_current_user_id()]))) {
+        $authorId = $this->author_id($request);
+        if (in_array($authorId, [0, get_current_user_id()])) {
             return true;
         }
-        return glsr()->can('edit_others_posts');
+        if (glsr()->can('edit_others_posts')) {
+            return true;
+        }
+        return false;
     }
 
     protected function has_read_permission(Review $review): bool

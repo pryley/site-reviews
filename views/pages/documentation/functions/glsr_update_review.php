@@ -18,6 +18,7 @@
  * - 'assigned_posts' => '',
  * - 'assigned_terms' => '',
  * - 'assigned_users' => '',
+ * - 'author_id' => '',
  * - 'avatar' => '',
  * - 'content' => '',
  * - 'date' => '',

@@ -244,6 +244,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed shortcodes running in widget titles
 - Fixed special characters in reviews not showing as typed
 - Fixed template tags in email links not working with Avada Builder
+- Fixed the author of a review not being saved by the REST API
 - Fixed the Blacklist and whitelists not matching some entries
 - Fixed the block styles of the submit and load more buttons
 - Fixed the "Enable Session Storage" setting being used in the block editor

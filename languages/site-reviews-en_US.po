@@ -115,12 +115,12 @@ msgstr "Close Modal"
 msgid "Please verify your review"
 msgstr "Please verify your review"
 
-#: plugin/Compat/Controllers/V9Controller.php:75
+#: plugin/Compat/Controllers/V9Controller.php:131
 #: plugin/Controllers/Api/Version1/RestRenderController.php:109
 msgid "Thank you, your review has been verified."
 msgstr "Thank you, your review has been verified."
 
-#: plugin/Compat/Controllers/V9Controller.php:76
+#: plugin/Compat/Controllers/V9Controller.php:132
 #: plugin/Controllers/Api/Version1/RestRenderController.php:110
 msgid "Thank you, your review has been verified and is awaiting approval."
 msgstr "Thank you, your review has been verified and is awaiting approval."
@@ -5904,45 +5904,45 @@ msgctxt "admin-text"
 msgid "Max Width"
 msgstr "Max Width"
 
-#: plugin/Controllers/Api/Version1/RestReviewController.php:39
+#: plugin/Controllers/Api/Version1/RestReviewController.php:42
 msgctxt "admin-text"
 msgid "Review creation failed, please check the Site Reviews console log for more details."
 msgstr "Review creation failed, please check the Site Reviews console log for more details."
 
-#: plugin/Controllers/Api/Version1/RestReviewController.php:65
-#: plugin/Controllers/Api/Version1/RestReviewController.php:83
+#: plugin/Controllers/Api/Version1/RestReviewController.php:68
+#: plugin/Controllers/Api/Version1/RestReviewController.php:86
 msgctxt "admin-text"
 msgid "The review cannot be deleted."
 msgstr "The review cannot be deleted."
 
 #. translators: %s: force=true
-#: plugin/Controllers/Api/Version1/RestReviewController.php:75
+#: plugin/Controllers/Api/Version1/RestReviewController.php:78
 #, php-format
 msgctxt "admin-text"
 msgid "The review does not support trashing. Set \"%s\" to delete."
 msgstr "The review does not support trashing. Set \"%s\" to delete."
 
-#: plugin/Controllers/Api/Version1/RestReviewController.php:79
+#: plugin/Controllers/Api/Version1/RestReviewController.php:82
 msgctxt "admin-text"
 msgid "The review has already been deleted."
 msgstr "The review has already been deleted."
 
-#: plugin/Controllers/Api/Version1/RestReviewController.php:153
+#: plugin/Controllers/Api/Version1/RestReviewController.php:156
 msgctxt "admin-text"
 msgid "The page number requested is larger than the number of pages available."
 msgstr "The page number requested is larger than the number of pages available."
 
-#: plugin/Controllers/Api/Version1/RestReviewController.php:209
+#: plugin/Controllers/Api/Version1/RestReviewController.php:212
 msgctxt "admin-text"
 msgid "Unique identifier for the object."
 msgstr "Unique identifier for the object."
 
-#: plugin/Controllers/Api/Version1/RestReviewController.php:232
+#: plugin/Controllers/Api/Version1/RestReviewController.php:235
 msgctxt "admin-text"
 msgid "Whether to bypass Trash and force deletion."
 msgstr "Whether to bypass Trash and force deletion."
 
-#: plugin/Controllers/Api/Version1/RestReviewController.php:252
+#: plugin/Controllers/Api/Version1/RestReviewController.php:258
 msgctxt "admin-text"
 msgid "Review update failed, please check the Site Reviews console log for more details."
 msgstr "Review update failed, please check the Site Reviews console log for more details."
@@ -6777,63 +6777,63 @@ msgctxt "admin-text"
 msgid "Limit result set to verified status."
 msgstr "Limit result set to verified status."
 
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:19
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:20
 msgctxt "admin-text"
 msgid "Cannot create existing review."
 msgstr "Cannot create existing review."
 
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:23
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:24
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to create reviews as this user."
 msgstr "Sorry, you are not allowed to create reviews as this user."
 
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:27
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:28
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to create reviews as this review author."
 msgstr "Sorry, you are not allowed to create reviews as this review author."
 
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:31
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:146
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:32
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:147
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to assign the provided terms."
 msgstr "Sorry, you are not allowed to assign the provided terms."
 
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:46
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:69
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:122
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:47
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:70
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:123
 #: plugin/Controllers/Api/Version1/RestReviewPartsController.php:36
 #: plugin/Controllers/Api/Version1/RestReviewPartsController.php:48
 msgctxt "admin-text"
 msgid "Invalid review ID."
 msgstr "Invalid review ID."
 
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:52
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:53
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to delete this review."
 msgstr "Sorry, you are not allowed to delete this review."
 
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:75
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:76
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to view this review."
 msgstr "Sorry, you are not allowed to view this review."
 
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:82
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:128
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:83
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:129
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to edit this review."
 msgstr "Sorry, you are not allowed to edit this review."
 
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:98
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:99
 msgctxt "admin-text"
 msgid "Sorry, you do not have permission to access reviews."
 msgstr "Sorry, you do not have permission to access reviews."
 
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:105
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:106
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to edit reviews."
 msgstr "Sorry, you are not allowed to edit reviews."
 
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:140
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:141
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to update the review as this user."
 msgstr "Sorry, you are not allowed to update the review as this user."
@@ -9328,7 +9328,7 @@ msgctxt "admin-text"
 msgid "The filters shown above the reviews table."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:134
+#: plugin/Controllers/Api/Version1/Concerns/ReviewPermissions.php:135
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to approve this review."
 msgstr ""
@@ -9700,4 +9700,9 @@ msgstr ""
 #, php-format
 msgctxt "admin-text"
 msgid "You are using the free Site Reviews plugin. It doesn't need a license key. Want custom forms, customer photos, carousels and more? %s"
+msgstr ""
+
+#: plugin/Controllers/Api/Version1/RestReviewController.php:275
+msgctxt "admin-text"
+msgid "Invalid author ID."
 msgstr ""

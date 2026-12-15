@@ -34,7 +34,10 @@ class RestReviewController extends \WP_REST_Controller
      */
     public function create_item($request)
     {
-        $review = glsr_create_review($request->get_params());
+        if ($error = $this->authorError($request)) {
+            return $error;
+        }
+        $review = glsr_create_review($this->reviewValues($request));
         if (false === $review || !$review->isValid()) {
             $error = _x('Review creation failed, please check the Site Reviews console log for more details.', 'admin-text', 'site-reviews');
             return new \WP_Error('rest_review_create_item', $error, ['status' => 500]);
@@ -247,7 +250,10 @@ class RestReviewController extends \WP_REST_Controller
      */
     public function update_item($request)
     {
-        $review = glsr_update_review($request['id'], $request->get_params());
+        if ($error = $this->authorError($request)) {
+            return $error;
+        }
+        $review = glsr_update_review($request['id'], $this->reviewValues($request));
         if (!$review) {
             $error = _x('Review update failed, please check the Site Reviews console log for more details.', 'admin-text', 'site-reviews');
             return new \WP_Error('rest_update_review', $error, ['status' => 500]);
@@ -259,6 +265,15 @@ class RestReviewController extends \WP_REST_Controller
         $data = $this->prepare_item_for_response($review, $request);
         $response = rest_ensure_response($data);
         return $response;
+    }
+
+    protected function authorError(\WP_REST_Request $request): ?\WP_Error
+    {
+        if (empty($request['author']) || get_user_by('id', $request['author'])) {
+            return null;
+        }
+        $error = _x('Invalid author ID.', 'admin-text', 'site-reviews');
+        return new \WP_Error('rest_invalid_author', $error, ['status' => 400]);
     }
 
     protected function normalizedArgs(\WP_REST_Request $request): array
@@ -294,5 +309,16 @@ class RestReviewController extends \WP_REST_Controller
             'rendered' => $html->getReviews(),
         ]);
         return $this->prepareResponse($response, $request, $html->reviews);
+    }
+
+    /**
+     * The values of the request with the review's user as author_id.
+     */
+    protected function reviewValues(\WP_REST_Request $request): array
+    {
+        $values = $request->get_params();
+        unset($values['author']); // glsr_create_review() uses author as the name
+        $values['author_id'] = $this->author_id($request);
+        return $values;
     }
 }
