@@ -30,19 +30,7 @@
   color: #00a32a;
 }
 
-.glsr-notice.is-error .dashicons-before::before {
-  color: #cc1818;
-}
-
-.glsr-notice.is-warning .dashicons-before::before {
-  color: #f0b849;
-}
-
-.glsr-notice.is-success .dashicons-before::before {
-  color: #4ab866;
-}
-
-.glsr-notice:not(.is-info, .is-success, .is-warning, .is-error, .notice-info, .notice-success, .notice-warning, .notice-error) {
+.glsr-notice:not(.notice-info, .notice-success, .notice-warning, .notice-error) {
   border-color: var(--wp-admin-theme-color-darker-10);
   border-left-color: var(--wp-admin-theme-color);
 }
@@ -65,27 +53,6 @@
 .glsr-notice-buttons .button-link:focus,
 .glsr-notice-buttons .button-link:hover {
   background-color: transparent;
-}
-
-.glsr-notice-footer {
-  background: #fff;
-  border-style: solid;
-  border-radius: 3px;
-  border-width: 1px;
-  border-left-width: 4px;
-  box-shadow: 0 1px 1px rgba(0,0,0,.04);
-  padding: 1px 12px;
-  margin: 10px 0;
-}
-
-.glsr-notice-footer .button-link {
-  line-height: inherit;
-  min-height: auto;
-}
-
-#wpfooter .glsr-notice-footer p {
-  margin: .5em 0;
-  padding: 2px;
 }
 
 .glsr-notice-banner {

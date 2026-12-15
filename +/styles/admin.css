@@ -3,7 +3,6 @@
 @import "admin/button";
 @import "admin/cards";
 @import "admin/code";
-@import "admin/criteria";
 @import "admin/editor";
 @import "admin/filter";
 @import "admin/flyout";
@@ -12,7 +11,6 @@
 @import "admin/multibox";
 @import "admin/notices";
 @import "admin/page-header";
-@import "admin/panels";
 @import "admin/premium-license";
 @import "admin/progress-bar";
 @import "admin/rollback";
