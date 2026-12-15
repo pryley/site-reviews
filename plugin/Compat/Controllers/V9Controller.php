@@ -37,6 +37,20 @@ class V9Controller extends AbstractController
     }
 
     /**
+     * Run the filter hook that an integration's defaults had before 9.0.0.
+     *
+     * @param mixed ...$args
+     *
+     * @return mixed
+     */
+    public function filterIntegrationDefaults(...$args)
+    {
+        $hookName = current_filter();
+        $oldHookName = preg_replace('|^site-reviews/\w+/|', 'site-reviews/', $hookName);
+        return apply_filters_deprecated($oldHookName, $args, '9.0.0', $hookName);
+    }
+
+    /**
      * @action wp_enqueue_scripts
      */
     public function filterOptimizeAsset(): void

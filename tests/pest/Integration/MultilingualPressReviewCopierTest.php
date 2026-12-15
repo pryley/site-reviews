@@ -25,7 +25,7 @@ beforeEach(fn () => resetPluginState());
  * "custom" entry alone never met them: every value reached glsr_update_review() on the copy,
  * and ReviewManager::updateCustom() wrote them over the translation's own. The data is
  * guarded on the source site, before the copier switches, so that a listener on
- * site-reviews/defaults/sync-review can read the review's form there and release a value.
+ * site-reviews/multilingualpress/defaults/sync-review can read the review's form there and release a value.
  *
  * copy() and sync() themselves are not run here: translationIds() is a stub with no body.
  */
@@ -149,9 +149,9 @@ test('a listener on the sync-review filter can release a custom field value from
         $values['pick'] = $args['pick'];
         return $values;
     };
-    add_filter('site-reviews/defaults/sync-review', $listener, 10, 3);
+    add_filter('site-reviews/multilingualpress/defaults/sync-review', $listener, 10, 3);
     $data = syncDataOf(['note' => 'their words', 'pick' => 'yes']);
-    remove_filter('site-reviews/defaults/sync-review', $listener, 10);
+    remove_filter('site-reviews/multilingualpress/defaults/sync-review', $listener, 10);
     expect($data['pick'])->toBe('yes')
         ->and($data)->not->toHaveKey('note');
 });
