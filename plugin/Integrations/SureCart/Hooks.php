@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Integrations\SureCart;
 
 use GeminiLabs\SiteReviews\Integrations\AbstractHooks;
 use GeminiLabs\SiteReviews\Integrations\SureCart\Controllers\Controller;
+use GeminiLabs\SiteReviews\Integrations\SureCart\Controllers\FeedController;
 use GeminiLabs\SiteReviews\Integrations\SureCart\Controllers\ProductController;
 use GeminiLabs\SiteReviews\Integrations\SureCart\Controllers\RestController;
 
@@ -18,7 +19,16 @@ class Hooks extends AbstractHooks
             ['renderNotice', 'admin_init'],
             ['renderSettings', 'site-reviews/settings/surecart'],
         ]);
+        $this->hook(FeedController::class, [
+            ['filterSettingForm', 'site-reviews/setting-form/config'],
+            ['toggleFeed', 'site-reviews/settings/updated'],
+        ]);
         if ($this->isEnabled()) {
+            $this->hook(FeedController::class, [
+                ['filterPostTypes', 'site-reviews/google-feed/post_types'],
+                ['filterProduct', 'site-reviews/google-feed/product', 10, 2],
+                ['filterReview', 'site-reviews/google-feed/review', 10, 2],
+            ]);
             $this->hook(ProductController::class, [
                 ['filterAssignedPostsPostId', 'render_block_core/shortcode', 10, 3],
                 ['filterBlockRenderCallback', 'block_type_metadata_settings', 15, 2],

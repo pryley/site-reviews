@@ -71,5 +71,14 @@ $upsellUrl = add_query_arg([
             <li>In the block Style tab, change the "Typography size" option to "Medium".</li>
             <li>Save the template.</li>
         </ol>
+        <h3>Show your star ratings in Google Shopping</h3>
+        <p>Google shows product ratings in Shopping ads and free listings from a file of your product reviews. Site Reviews can write that file for you.</p>
+        <ol>
+            <li>Go to the <?php echo glsr_admin_link('settings.integrations.surecart'); ?> page, enable the <strong>Google Reviews Feed</strong> setting and save. The address of the feed is then shown under the setting.</li>
+            <li>In <a href="https://merchants.google.com/" target="_blank" rel="noopener">Google Merchant Center</a>, join the Product Ratings program.</li>
+            <li>Add the address of the feed as a product reviews source and choose how often Google fetches it. Google asks for at least once a month.</li>
+        </ol>
+        <p>The file is written again once a day. It holds your approved product reviews with the SKU of each assigned product and variant. A review needs a rating and some text to be included.</p>
+        <p>Google needs at least 50 product reviews before it shows any ratings. The first ratings may take a few weeks to show.</p>
     </div>
 </div>
