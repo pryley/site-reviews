@@ -144,6 +144,25 @@ test('a review assigned to nothing is imported with just its rating, no assignme
         ->and($imported->assigned_posts)->toBe([]); // nothing was assigned, nothing rebuilt
 });
 
+test('an imported assignment is published when its post is, whatever the status of the review', function () {
+    $draftId = createPost();
+    $postId = createPost();
+    createReview(['assigned_posts' => [$draftId, $postId], 'is_approved' => false, 'rating' => 4]);
+
+    (new ExportRatings(glsr()->args(['content' => glsr()->post_type])))->handle();
+
+    global $wpdb;
+    $wpdb->query('DELETE FROM '.reviewsTable('ratings'));
+    wp_update_post(['ID' => $draftId, 'post_status' => 'draft']);
+
+    (new ImportRatings())->handle();
+
+    $rows = $wpdb->get_results('SELECT post_id, is_published FROM '.reviewsTable('assigned_posts'), OBJECT_K);
+    expect($rows)->toHaveCount(2)
+        ->and((int) $rows[$draftId]->is_published)->toBe(0)
+        ->and((int) $rows[$postId]->is_published)->toBe(1);
+});
+
 test('the export meta is rebuilt rather than appended to', function () {
     // handle() deletes every export key before it writes, so exporting twice does
     // not leave two copies of every rating behind.
