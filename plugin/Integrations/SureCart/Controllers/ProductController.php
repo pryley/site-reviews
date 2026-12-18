@@ -212,6 +212,9 @@ class ProductController implements ControllerContract
                 break; // only check the first product
             }
         }
+        if (null === $verified) {
+            return false; // check again on the next request
+        }
         glsr(PostMeta::class)->set($review->ID, '_sc_verified', (int) $verified);
         return $verified;
     }
@@ -387,12 +390,19 @@ class ProductController implements ControllerContract
         ];
     }
 
-    protected function isProductOwner(int $userId, int $productId): bool
+    /**
+     * Check if a user has bought a product, or null when SureCart returns an error.
+     */
+    protected function isProductOwner(int $userId, int $productId): ?bool
     {
         if (!$user = User::getUserBy('id', $userId)) { // @phpstan-ignore-line
             return false;
         }
-        if (!$customer = $user->customer()) { // @phpstan-ignore-line
+        $customer = $user->customer(); // @phpstan-ignore-line
+        if (is_wp_error($customer)) {
+            return null;
+        }
+        if (empty($customer->id)) {
             return false;
         }
         if (!$product = sc_get_product($productId)) {
@@ -402,6 +412,9 @@ class ProductController implements ControllerContract
             'customer_ids' => [$customer->id],
             'product_ids' => [$product->id], // @phpstan-ignore-line
         ])->get(); // @phpstan-ignore-line
+        if (is_wp_error($purchases)) {
+            return null;
+        }
         return !empty($purchases);
     }
 }
