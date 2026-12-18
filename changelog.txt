@@ -32,6 +32,7 @@
 - Fixed rgb, rgba and hsl colors being removed from shortcode styles
 - Fixed shortcodes and smilies typed in a review not showing as typed
 - Fixed shortcodes running in widget titles
+- Fixed some reviews not showing on their assigned pages after a WordPress import
 - Fixed special characters in reviews not showing as typed
 - Fixed template tags in email links not working with Avada Builder
 - Fixed the author of a review not being saved by the REST API
