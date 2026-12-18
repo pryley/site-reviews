@@ -13,6 +13,7 @@ class QueueHooks extends AbstractHooks
             ['geolocateReview', 'site-reviews/queue/geolocation'],
             ['geolocateReviews', 'site-reviews/queue/geolocations'],
             ['recalculateAssignmentMeta', 'site-reviews/queue/recalculate-meta'],
+            ['restoreGoogleFeed', 'action_scheduler_ensure_recurring_actions'],
             ['runMigration', 'site-reviews/queue/migration'],
             ['sendNotification', 'site-reviews/queue/notification'],
             ['writeGoogleFeed', 'site-reviews/queue/google-feed', 10, 2],

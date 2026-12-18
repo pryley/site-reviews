@@ -2,6 +2,8 @@
 
 namespace GeminiLabs\SiteReviews\Commands;
 
+use GeminiLabs\SiteReviews\Database;
+use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Defaults\GoogleFeedProductDefaults;
 use GeminiLabs\SiteReviews\Defaults\GoogleFeedReviewDefaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
@@ -13,22 +15,22 @@ use GeminiLabs\SiteReviews\Modules\Rating;
 use GeminiLabs\SiteReviews\Review;
 
 /**
- * Writes one page of reviews to the Google product reviews feed and queues the next.
+ * Writes one batch of reviews to the Google product reviews feed and queues the next.
  */
 class WriteGoogleFeed extends AbstractCommand
 {
-    public const PER_PAGE = 250;
+    public const PER_BATCH = 250;
 
+    protected int $afterId;
     protected GoogleFeed $feed;
-    protected int $page;
     /** @var array<int, array> post ID => the product's values */
     protected array $products = [];
     protected int $run;
 
-    public function __construct(int $page = 1, int $run = 0)
+    public function __construct(int $afterId = 0, int $run = 0)
     {
+        $this->afterId = max(0, $afterId);
         $this->feed = glsr(GoogleFeed::class);
-        $this->page = max(1, $page);
         $this->run = $run;
     }
 
@@ -38,27 +40,20 @@ class WriteGoogleFeed extends AbstractCommand
             $this->feed->remove();
             return;
         }
-        if (!$this->start()) {
+        if (!$this->feed->isReady() || !$this->start()) {
             return;
         }
-        $reviews = glsr_get_reviews([
-            'assigned_posts_types' => $this->postTypes(),
-            'order' => 'asc',
-            'orderby' => 'id',
-            'page' => $this->page,
-            'per_page' => static::PER_PAGE,
-            'rating' => 1, // minimum rating
-        ]);
-        $entries = array_filter(array_map([$this, 'entry'], $reviews->reviews));
+        $reviewIds = $this->reviewIds();
+        $entries = array_filter(array_map([$this, 'entry'], $this->reviews($reviewIds)));
         $xml = implode('', array_map([glsr(Xml::class), 'review'], $entries));
         if (!$this->write($xml, \FILE_APPEND)) {
             return;
         }
         $pending = $this->feed->state()['pending'] + count($entries);
         $this->feed->update(['pending' => $pending]);
-        if ($this->page < $reviews->max_num_pages) {
+        if (count($reviewIds) === static::PER_BATCH) {
             glsr(Queue::class)->once(time(), GoogleFeed::QUEUED_ACTION, [
-                'page' => $this->page + 1,
+                'after_id' => end($reviewIds),
                 'run' => $this->run,
             ]);
         } else {
@@ -135,21 +130,13 @@ class WriteGoogleFeed extends AbstractCommand
     }
 
     /**
-     * @return string[] the feed's post types that are registered
-     */
-    protected function postTypes(): array
-    {
-        return array_values(array_filter($this->feed->postTypes(), 'post_type_exists'));
-    }
-
-    /**
      * The values of an assigned post for the file or an empty array if it isn't a product.
      */
     protected function product(int $postId): array
     {
         if (!isset($this->products[$postId])) {
             $product = [];
-            if (in_array(get_post_type($postId), $this->postTypes()) && 'publish' === get_post_status($postId)) {
+            if (in_array(get_post_type($postId), $this->feed->postTypes()) && 'publish' === get_post_status($postId)) {
                 $product = glsr()->filterArray('google-feed/product', [
                     'name' => (string) get_post_field('post_title', $postId), // the title without texturize
                     'url' => (string) get_permalink($postId),
@@ -167,12 +154,52 @@ class WriteGoogleFeed extends AbstractCommand
     }
 
     /**
-     * Begin a run on the first page or check that this page belongs to the current run.
+     * The IDs of the next batch of approved local reviews.
+     *
+     * @return int[]
+     */
+    protected function reviewIds(): array
+    {
+        $postTypes = $this->feed->postTypes();
+        $query = glsr(Query::class);
+        $sql = $query->sql("
+            SELECT DISTINCT r.review_id
+            FROM table|ratings AS r
+            INNER JOIN table|assigned_posts AS apt ON (apt.rating_id = r.ID)
+            INNER JOIN table|posts AS p ON (p.ID = apt.post_id)
+            WHERE r.is_approved = 1
+            AND r.rating > 0
+            AND r.type = 'local'
+            AND r.review_id > %d
+            AND apt.is_published = 1
+            AND p.post_type IN ({$query->placeholders($postTypes)})
+            ORDER BY r.review_id ASC
+            LIMIT %d
+        ", $this->afterId, ...array_merge($postTypes, [static::PER_BATCH]));
+        return array_map('intval', glsr(Database::class)->dbGetCol($sql));
+    }
+
+    /**
+     * @param int[] $reviewIds
+     *
+     * @return Review[]
+     */
+    protected function reviews(array $reviewIds): array
+    {
+        if (empty($reviewIds)) {
+            return [];
+        }
+        return glsr(Query::class)->reviews(['order' => 'asc', 'orderby' => 'id'], $reviewIds);
+    }
+
+    /**
+     * Begin a run on the first batch or check that this batch continues the current run.
      */
     protected function start(): bool
     {
-        if ($this->page > 1) {
-            return $this->run === $this->feed->state()['run'];
+        if ($this->afterId > 0) {
+            return $this->run === $this->feed->state()['run']
+                && is_file($this->feed->tempPath());
         }
         $this->run = time();
         $this->feed->update([

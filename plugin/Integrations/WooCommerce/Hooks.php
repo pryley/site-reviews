@@ -59,6 +59,7 @@ class Hooks extends AbstractHooks
             ]);
         }
         $this->hook(FeedController::class, [
+            ['filterPostTypes', 'site-reviews/google-feed/post_types'],
             ['filterProduct', 'site-reviews/google-feed/product', 10, 2],
             ['filterReview', 'site-reviews/google-feed/review', 10, 2],
         ]);

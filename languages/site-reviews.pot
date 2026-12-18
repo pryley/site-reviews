@@ -2675,7 +2675,7 @@ msgid "Site Reviews was unable to fetch the System Info because your server thre
 msgstr ""
 
 #: plugin/Commands/EnqueueAdminAssets.php:44
-#: plugin/Controllers/Api/Version1/RestPluginController.php:171
+#: plugin/Controllers/Api/Version1/RestPluginController.php:167
 msgctxt "admin-text"
 msgid "Unable to fetch the System Info."
 msgstr ""
@@ -3396,18 +3396,18 @@ msgstr ""
 msgid "Please verify your review"
 msgstr ""
 
-#: plugin/Commands/WriteGoogleFeed.php:76
+#: plugin/Commands/WriteGoogleFeed.php:71
 #: plugin/Modules/Avatar.php:80
 #: plugin/Review.php:89
 msgid "Anonymous"
 msgstr ""
 
-#: plugin/Compat/Controllers/V9Controller.php:131
+#: plugin/Compat/Controllers/V9Controller.php:89
 #: plugin/Controllers/Api/Version1/RestRenderController.php:109
 msgid "Thank you, your review has been verified."
 msgstr ""
 
-#: plugin/Compat/Controllers/V9Controller.php:132
+#: plugin/Compat/Controllers/V9Controller.php:90
 #: plugin/Controllers/Api/Version1/RestRenderController.php:110
 msgid "Thank you, your review has been verified and is awaiting approval."
 msgstr ""
@@ -3465,7 +3465,7 @@ msgid "The form could not be submitted. Please notify the site administrator."
 msgstr ""
 
 #: plugin/Controllers/Api/Version1/AbstractRestController.php:75
-#: plugin/Controllers/Api/Version1/RestPluginController.php:60
+#: plugin/Controllers/Api/Version1/RestPluginController.php:56
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
@@ -3675,34 +3675,34 @@ msgctxt "admin-text"
 msgid "Whether to answer with the rendered HTML instead of the data."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestPluginController.php:63
+#: plugin/Controllers/Api/Version1/RestPluginController.php:59
 msgctxt "admin-text"
 msgid "Invalid notice."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestPluginController.php:83
+#: plugin/Controllers/Api/Version1/RestPluginController.php:79
 msgctxt "admin-text"
 msgid "You do not have permission to rollback the plugin."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestPluginController.php:89
+#: plugin/Controllers/Api/Version1/RestPluginController.php:85
 #: views/pages/tools/general/rollback-plugin.php:21
 msgctxt "admin-text"
 msgid "Rollback is unavailable because the Site Reviews folder is a git repository."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestPluginController.php:152
+#: plugin/Controllers/Api/Version1/RestPluginController.php:148
 msgctxt "admin-text"
 msgid "Console reloaded."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/RestPluginController.php:353
+#: plugin/Controllers/Api/Version1/RestPluginController.php:349
 msgctxt "admin-text"
 msgid "reload the page"
 msgstr ""
 
 #. translators: %s: a link with the text "reload the page"
-#: plugin/Controllers/Api/Version1/RestPluginController.php:357
+#: plugin/Controllers/Api/Version1/RestPluginController.php:353
 #, php-format
 msgctxt "admin-text"
 msgid "The permissions have been repaired, please %s for them to take effect."
@@ -6885,29 +6885,34 @@ msgstr ""
 msgid "Edit Review"
 msgstr ""
 
-#: plugin/Modules/GoogleFeed.php:108
+#: plugin/Modules/GoogleFeed.php:125
 msgctxt "admin-text"
 msgid "The feed file could not be written. Check that your uploads folder is writable."
 msgstr ""
 
-#: plugin/Modules/GoogleFeed.php:112
+#: plugin/Modules/GoogleFeed.php:129
 msgctxt "admin-text"
 msgid "Add this address to Google Merchant Center as a product reviews source."
 msgstr ""
 
-#: plugin/Modules/GoogleFeed.php:115
-msgctxt "admin-text"
-msgid "The file is being written."
-msgstr ""
-
 #. translators: 1: date, 2: time, 3: number of reviews
-#: plugin/Modules/GoogleFeed.php:120
+#: plugin/Modules/GoogleFeed.php:134
 #, php-format
 msgctxt "admin-text"
 msgid "Written %1$s at %2$s with %3$s review."
 msgid_plural "Written %1$s at %2$s with %3$s reviews."
 msgstr[0] ""
 msgstr[1] ""
+
+#: plugin/Modules/GoogleFeed.php:140
+msgctxt "admin-text"
+msgid "The file is being written."
+msgstr ""
+
+#: plugin/Modules/GoogleFeed.php:143
+msgctxt "admin-text"
+msgid "Updates are paused because the store plugin, its integration or its product reviews are disabled."
+msgstr ""
 
 #: plugin/Modules/Html/Excerpt.php:200
 msgid "Show less"
@@ -7132,7 +7137,7 @@ msgid "This review cannot be submitted, please refresh the page and try again."
 msgstr ""
 
 #. translators: %1$s: this plugin's name, %2$s: link(s) to the required plugin(s)
-#: plugin/Notices/GatekeeperNotice.php:46
+#: plugin/Notices/GatekeeperNotice.php:44
 #, php-format
 msgctxt "admin-text"
 msgid "%1$s requires the latest version of %2$s to enable the integration."
@@ -7141,7 +7146,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %1$s: this plugin's name, %2$s: link(s) to the untested plugin(s)
-#: plugin/Notices/GatekeeperNotice.php:59
+#: plugin/Notices/GatekeeperNotice.php:57
 #, php-format
 msgctxt "admin-text"
 msgid "%1$s has not been tested with the installed version of %2$s and may need an update."
@@ -7150,21 +7155,21 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the plugin name
-#: plugin/Notices/GatekeeperNotice.php:117
+#: plugin/Notices/GatekeeperNotice.php:134
 #, php-format
 msgctxt "admin-text"
 msgid "Activate %s"
 msgstr ""
 
 #. translators: %s: the plugin name
-#: plugin/Notices/GatekeeperNotice.php:136
+#: plugin/Notices/GatekeeperNotice.php:153
 #, php-format
 msgctxt "admin-text"
 msgid "Install %s"
 msgstr ""
 
 #. translators: %s: the plugin name
-#: plugin/Notices/GatekeeperNotice.php:152
+#: plugin/Notices/GatekeeperNotice.php:169
 #, php-format
 msgctxt "admin-text"
 msgid "Update %s"

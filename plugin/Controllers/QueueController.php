@@ -8,6 +8,7 @@ use GeminiLabs\SiteReviews\Commands\SendNotification;
 use GeminiLabs\SiteReviews\Commands\WriteGoogleFeed;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\CountManager;
+use GeminiLabs\SiteReviews\Modules\GoogleFeed;
 use GeminiLabs\SiteReviews\Modules\Migrate;
 use GeminiLabs\SiteReviews\Request;
 
@@ -47,6 +48,16 @@ class QueueController extends AbstractController
     }
 
     /**
+     * @action action_scheduler_ensure_recurring_actions
+     */
+    public function restoreGoogleFeed(): void
+    {
+        if (glsr(GoogleFeed::class)->isEnabled()) {
+            glsr(GoogleFeed::class)->schedule();
+        }
+    }
+
+    /**
      * @action site-reviews/queue/migration
      */
     public function runMigration(): void
@@ -66,8 +77,8 @@ class QueueController extends AbstractController
     /**
      * @action site-reviews/queue/google-feed
      */
-    public function writeGoogleFeed(int $page = 1, int $run = 0): void
+    public function writeGoogleFeed(int $afterId = 0, int $run = 0): void
     {
-        $this->execute(new WriteGoogleFeed($page, $run));
+        $this->execute(new WriteGoogleFeed($afterId, $run));
     }
 }
