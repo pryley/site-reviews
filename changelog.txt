@@ -34,6 +34,7 @@
 - Fixed shortcodes running in widget titles
 - Fixed some reviews not showing on their assigned pages after a WordPress import
 - Fixed special characters in reviews not showing as typed
+- Fixed SureCart reviews being marked as verified when the purchase could not be checked
 - Fixed template tags in email links not working with Avada Builder
 - Fixed the author of a review not being saved by the REST API
 - Fixed the Blacklist and whitelists not matching some entries

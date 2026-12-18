@@ -367,7 +367,7 @@ msgid_plural "%1$s reviews for %2$s"
 msgstr[0] "%1$s review for %2$s"
 msgstr[1] "%1$s reviews for %2$s"
 
-#: plugin/Integrations/SureCart/Controllers/ProductController.php:235
+#: plugin/Integrations/SureCart/Controllers/ProductController.php:238
 #: templates/woocommerce/reviews.php:35
 msgid "Only logged in customers who have purchased this product may leave a review."
 msgstr "Only logged in customers who have purchased this product may leave a review."
