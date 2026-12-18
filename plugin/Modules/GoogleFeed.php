@@ -37,15 +37,23 @@ class GoogleFeed
         if (!in_array($postType, $postTypes)) {
             $postTypes[] = $postType;
             $this->update(['post_types' => $postTypes]);
+            glsr(Queue::class)->cancelAll(static::QUEUED_ACTION); // write the new reviews today
         }
-        if (!glsr(Queue::class)->isPending(static::QUEUED_ACTION)) {
-            glsr(Queue::class)->recurring(time(), \DAY_IN_SECONDS, static::QUEUED_ACTION);
-        }
+        $this->schedule();
     }
 
     public function isEnabled(): bool
     {
         return !empty($this->postTypes());
+    }
+
+    /**
+     * Check that the store of every post type is running.
+     */
+    public function isReady(): bool
+    {
+        $postTypes = glsr()->filterArray('google-feed/post_types', []);
+        return empty(array_diff($this->postTypes(), $postTypes));
     }
 
     public function path(): string
@@ -73,6 +81,15 @@ class GoogleFeed
             }
         }
         delete_option($this->optionKey());
+    }
+
+    /**
+     * Schedule the daily write unless it is scheduled already.
+     */
+    public function schedule(): void
+    {
+        $timestamp = time() + \MINUTE_IN_SECONDS; // let requests that began before the save finish
+        glsr(Queue::class)->recurring($timestamp, \DAY_IN_SECONDS, static::QUEUED_ACTION, [], true);
     }
 
     /**
@@ -111,17 +128,20 @@ class GoogleFeed
             sprintf('<code>%s</code>', esc_url($this->url())),
             esc_html_x('Add this address to Google Merchant Center as a product reviews source.', 'admin-text', 'site-reviews'),
         ];
-        if (empty($state['written'])) {
+        if (!empty($state['written'])) {
+            $lines[] = sprintf(
+                /* translators: 1: date, 2: time, 3: number of reviews */
+                esc_html(_nx('Written %1$s at %2$s with %3$s review.', 'Written %1$s at %2$s with %3$s reviews.', $state['count'], 'admin-text', 'site-reviews')),
+                esc_html(wp_date(get_option('date_format'), $state['written'])),
+                esc_html(wp_date(get_option('time_format'), $state['written'])),
+                esc_html(number_format_i18n($state['count']))
+            );
+        } elseif ($this->isReady()) {
             $lines[] = esc_html_x('The file is being written.', 'admin-text', 'site-reviews');
-            return implode('<br>', $lines);
         }
-        $lines[] = sprintf(
-            /* translators: 1: date, 2: time, 3: number of reviews */
-            esc_html(_nx('Written %1$s at %2$s with %3$s review.', 'Written %1$s at %2$s with %3$s reviews.', $state['count'], 'admin-text', 'site-reviews')),
-            esc_html(wp_date(get_option('date_format'), $state['written'])),
-            esc_html(wp_date(get_option('time_format'), $state['written'])),
-            esc_html(number_format_i18n($state['count']))
-        );
+        if (!$this->isReady()) {
+            $lines[] = esc_html_x('Updates are paused because the store plugin, its integration or its product reviews are disabled.', 'admin-text', 'site-reviews');
+        }
         return implode('<br>', $lines);
     }
 

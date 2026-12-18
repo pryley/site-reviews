@@ -28,7 +28,7 @@
             <li>In <a href="https://merchants.google.com/" target="_blank" rel="noopener">Google Merchant Center</a>, join the Product Ratings program.</li>
             <li>Add the address of the feed as a product reviews source and choose how often Google fetches it. Google asks for at least once a month.</li>
         </ol>
-        <p>The file is written again once a day. It holds your approved product reviews with each product's GTIN, SKU and brand, which Google uses to match a review to a product. A review needs a rating and some text to be included.</p>
-        <p>Google needs at least 50 product reviews before it shows any ratings, and the first ratings can take a few weeks to show.</p>
+        <p>The file is written again once a day. It holds your approved product reviews with the GTIN, SKU and brand of each assigned product. A review needs a rating and some text to be included.</p>
+        <p>Google needs at least 50 product reviews before it shows any ratings. The first ratings may take a few weeks to show.</p>
     </div>
 </div>
