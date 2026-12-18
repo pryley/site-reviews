@@ -672,21 +672,33 @@ msgid "This will display the rating stars even if the product has no reviews."
 msgstr ""
 
 #: config/integrations/surecart.php:45
+#: config/integrations/woocommerce.php:100
+msgctxt "admin-text"
+msgid "Enable Google Reviews Feed?"
+msgstr ""
+
+#: config/integrations/surecart.php:47
+#: config/integrations/woocommerce.php:102
+msgctxt "admin-text"
+msgid "This writes a file of your product reviews once a day. Google Merchant Center reads it to show your star ratings in Shopping ads and free listings. Google needs at least 50 before it shows ratings."
+msgstr ""
+
+#: config/integrations/surecart.php:55
 msgctxt "admin-text"
 msgid "Verified Ownership"
 msgstr ""
 
-#: config/integrations/surecart.php:47
+#: config/integrations/surecart.php:57
 msgctxt "admin-text"
 msgid "Display a \"verified owner\" label on customer reviews"
 msgstr ""
 
-#: config/integrations/surecart.php:48
+#: config/integrations/surecart.php:58
 msgctxt "admin-text"
 msgid "Reviews can only be left by customers who purchased the product"
 msgstr ""
 
-#: config/integrations/surecart.php:51
+#: config/integrations/surecart.php:61
 msgctxt "admin-text"
 msgid "Select the Verified Ownership options."
 msgstr ""
@@ -791,16 +803,6 @@ msgstr ""
 #: config/integrations/woocommerce.php:63
 msgctxt "admin-text"
 msgid "Enter the form shortcode used on the product page"
-msgstr ""
-
-#: config/integrations/woocommerce.php:100
-msgctxt "admin-text"
-msgid "Enable Google Reviews Feed?"
-msgstr ""
-
-#: config/integrations/woocommerce.php:102
-msgctxt "admin-text"
-msgid "This writes a file of your product reviews once a day. Google Merchant Center reads it to show your star ratings in Shopping ads and free listings. Google needs at least 50 before it shows ratings."
 msgstr ""
 
 #: config/integrations/woocommerce.php:110
