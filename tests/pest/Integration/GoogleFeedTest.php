@@ -22,6 +22,7 @@ use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 beforeEach(function () {
     resetPluginState();
     glsr(GoogleFeed::class)->remove();
+    add_filter('site-reviews/google-feed/post_types', fn () => ['page', 'post']); // the stores that are running
 });
 
 afterEach(function () {
@@ -31,6 +32,16 @@ afterEach(function () {
 function feedXml(): \SimpleXMLElement
 {
     return new \SimpleXMLElement((string) file_get_contents(glsr(GoogleFeed::class)->path()));
+}
+
+/**
+ * A writer of two reviews at a time.
+ */
+function smallBatches(): \Closure
+{
+    return fn (int $afterId, int $run) => new class($afterId, $run) extends WriteGoogleFeed {
+        public const PER_BATCH = 2;
+    };
 }
 
 function writeFeed(): void
@@ -45,7 +56,48 @@ test('enabling a post type schedules the daily write', function () {
 
     expect(glsr(GoogleFeed::class)->postTypes())->toBe(['post'])
         ->and($calls)->toHaveCount(1)
-        ->and($calls[0]['args'])->toBe([]);
+        ->and($calls[0]['args'])->toBe([])
+        ->and($calls[0]['timestamp'])->toBeGreaterThan(time() + 30);
+});
+
+test('enabling a second post type writes the file again without waiting a day', function () {
+    glsr(GoogleFeed::class)->enable('post');
+    NullQueue::$calls = [];
+
+    glsr(GoogleFeed::class)->enable('page');
+
+    expect(NullQueue::calls('cancelAll', GoogleFeed::QUEUED_ACTION))->toHaveCount(1)
+        ->and(NullQueue::calls('recurring', GoogleFeed::QUEUED_ACTION))->toHaveCount(1);
+
+    NullQueue::$calls = [];
+    glsr(GoogleFeed::class)->enable('page');
+
+    expect(NullQueue::calls('cancelAll', GoogleFeed::QUEUED_ACTION))->toBe([]);
+});
+
+test('a lost schedule is restored only while the feed is on', function () {
+    do_action('action_scheduler_ensure_recurring_actions');
+    expect(NullQueue::calls('recurring', GoogleFeed::QUEUED_ACTION))->toBe([]);
+
+    glsr(GoogleFeed::class)->update(['post_types' => ['post']]);
+    do_action('action_scheduler_ensure_recurring_actions');
+
+    expect(NullQueue::calls('recurring', GoogleFeed::QUEUED_ACTION))->toHaveCount(1);
+});
+
+test('the last file is kept while a store is not running', function () {
+    createReview(['assigned_posts' => createPost()]);
+    glsr(GoogleFeed::class)->enable('post');
+    writeFeed();
+    $before = file_get_contents(glsr(GoogleFeed::class)->path());
+    remove_all_filters('site-reviews/google-feed/post_types');
+    createReview(['assigned_posts' => createPost()]);
+
+    writeFeed();
+
+    expect(file_get_contents(glsr(GoogleFeed::class)->path()))->toBe($before)
+        ->and(glsr(GoogleFeed::class)->isEnabled())->toBeTrue()
+        ->and(glsr(GoogleFeed::class)->status())->toContain('with 1 review.<br>Updates are paused');
 });
 
 test('disabling the last post type deletes the file and its schedule', function () {
@@ -120,6 +172,8 @@ test('the file leaves out what Google does not take', function () {
     $kept = createReview(['assigned_posts' => $postId]);
     createReview(['assigned_posts' => $postId, 'is_approved' => false]);
     createReview(['assigned_posts' => $postId, 'content' => '']);
+    $google = createReview(['assigned_posts' => $postId]);
+    glsr(\GeminiLabs\SiteReviews\Database::class)->update('ratings', ['type' => 'google'], ['review_id' => $google->ID]);
     createReview(['assigned_posts' => createPost(['post_type' => 'page'])]);
     createReview(['assigned_posts' => createPost(['post_status' => 'draft'])]);
     createReview();
@@ -233,36 +287,78 @@ test('a review with an empty name is anonymous', function () {
         ->and((string) $name['is_anonymous'])->toBe('true');
 });
 
-test('a large feed is written a page at a time and replaces the file only when complete', function () {
+test('a large feed is written a batch at a time and replaces the file only when complete', function () {
     $postId = createPost();
+    $ids = [];
     foreach (range(1, 5) as $i) {
-        createReview(['assigned_posts' => $postId]);
+        $ids[] = createReview(['assigned_posts' => $postId])->ID;
     }
     glsr(GoogleFeed::class)->enable('post');
     wp_mkdir_p(dirname(glsr(GoogleFeed::class)->path()));
     file_put_contents(glsr(GoogleFeed::class)->path(), 'the previous file');
-    $command = fn (int $page, int $run) => new class($page, $run) extends WriteGoogleFeed {
-        public const PER_PAGE = 2;
-    };
+    $command = smallBatches();
 
-    $command(1, 0)->handle();
+    $command(0, 0)->handle();
     $run = glsr(GoogleFeed::class)->state()['run'];
     $next = NullQueue::calls('once', GoogleFeed::QUEUED_ACTION);
 
     expect($next)->toHaveCount(1)
-        ->and($next[0]['args'])->toBe(['page' => 2, 'run' => $run])
+        ->and($next[0]['args'])->toBe(['after_id' => $ids[1], 'run' => $run])
         ->and(file_get_contents(glsr(GoogleFeed::class)->path()))->toBe('the previous file');
 
-    $command(2, $run)->handle();
-    $command(3, $run)->handle();
+    $command($ids[1], $run)->handle();
+    $command($ids[3], $run)->handle();
 
-    expect(feedXml()->xpath('//review'))->toHaveCount(5)
+    expect(array_map('intval', array_map('strval', feedXml()->xpath('//review_id'))))->toBe($ids)
         ->and(glsr(GoogleFeed::class)->state()['count'])->toBe(5)
         ->and(glsr(GoogleFeed::class)->state()['written'])->toBeGreaterThan(0)
         ->and(file_exists(glsr(GoogleFeed::class)->tempPath()))->toBeFalse();
 });
 
-test('a page from a run that was replaced writes nothing', function () {
+test('a review approved or unapproved between batches does not repeat or drop another', function () {
+    $postId = createPost();
+    $ids = [];
+    foreach (range(1, 5) as $i) {
+        $ids[] = createReview(['assigned_posts' => $postId, 'is_approved' => 1 !== $i])->ID;
+    }
+    glsr(GoogleFeed::class)->enable('post');
+    $command = smallBatches();
+
+    $command(0, 0)->handle(); // the second and third review
+    wp_update_post(['ID' => $ids[0], 'post_status' => 'publish']);
+    $command($ids[2], glsr(GoogleFeed::class)->state()['run'])->handle();
+    $command($ids[4], glsr(GoogleFeed::class)->state()['run'])->handle();
+
+    expect(array_map('intval', array_map('strval', feedXml()->xpath('//review_id'))))->toBe(array_slice($ids, 1));
+
+    $command(0, 0)->handle(); // the first and second review
+    wp_update_post(['ID' => $ids[0], 'post_status' => 'pending']);
+    $command($ids[1], glsr(GoogleFeed::class)->state()['run'])->handle();
+    $command($ids[3], glsr(GoogleFeed::class)->state()['run'])->handle();
+
+    expect(array_map('intval', array_map('strval', feedXml()->xpath('//review_id'))))->toBe($ids);
+});
+
+test('a batch that finds the temporary file gone keeps the last file', function () {
+    $postId = createPost();
+    $ids = [];
+    foreach (range(1, 3) as $i) {
+        $ids[] = createReview(['assigned_posts' => $postId])->ID;
+    }
+    glsr(GoogleFeed::class)->enable('post');
+    writeFeed();
+    $before = file_get_contents(glsr(GoogleFeed::class)->path());
+    $command = smallBatches();
+    $command(0, 0)->handle();
+    unlink(glsr(GoogleFeed::class)->tempPath());
+
+    $command($ids[1], glsr(GoogleFeed::class)->state()['run'])->handle();
+
+    expect(file_get_contents(glsr(GoogleFeed::class)->path()))->toBe($before)
+        ->and(file_exists(glsr(GoogleFeed::class)->tempPath()))->toBeFalse();
+});
+
+test('a batch from a run that was replaced writes nothing', function () {
     $postId = createPost();
     createReview(['assigned_posts' => $postId]);
     glsr(GoogleFeed::class)->enable('post');

@@ -138,6 +138,7 @@ site-reviews/flatsome/register                                   (array $options
 site-reviews/flyoutmenu/enabled                                  (bool $bool): bool
 site-reviews/flyoutmenu/items                                    (array $items): array
 site-reviews/gamipress/posts/post_types                          (array $postTypes): array
+site-reviews/google-feed/post_types                              (string[] $postTypes): string[]
 site-reviews/google-feed/product                                 (array $product, int $postId): array
 site-reviews/google-feed/review                                  (array $review, Review $review): array
 site-reviews/hook/rethrow                                        (bool $rethrow, Throwable $error, string $method): bool

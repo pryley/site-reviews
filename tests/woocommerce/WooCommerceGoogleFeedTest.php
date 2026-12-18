@@ -113,6 +113,26 @@ test('a product review carries the numbers of every variation', function () {
         ->and(array_map('strval', $ids->xpath('skus/sku')))->toBe(['SHIRT', 'SHIRT-S', 'SHIRT-M']);
 });
 
+test('a grouped product does not carry the numbers of the products in it', function () {
+    $child = wooProduct();
+    $child->set_sku('FORK');
+    $child->set_global_unique_id('00012345600012');
+    $child->save();
+    $product = new \WC_Product_Grouped();
+    $product->set_name('Cutlery');
+    $product->set_sku('SET');
+    $product->set_status('publish');
+    $product->set_children([$child->get_id()]);
+    $product->save();
+    createReview(['assigned_posts' => $product->get_id()]);
+    glsr(GoogleFeed::class)->enable('product');
+
+    $ids = wooFeedXml()->reviews->review[0]->products->product->product_ids;
+
+    expect(array_map('strval', $ids->xpath('skus/sku')))->toBe(['SET'])
+        ->and($ids->xpath('gtins/gtin'))->toBe([]);
+});
+
 test('a product without numbers is matched by its address', function () {
     $product = wooProduct();
     createReview(['assigned_posts' => $product->get_id()]);
