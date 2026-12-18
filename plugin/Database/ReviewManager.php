@@ -196,6 +196,12 @@ class ReviewManager
         return glsr(Query::class)->review($reviewId, $bypassCache);
     }
 
+    public function isPublishedPost(int $postId): bool
+    {
+        $isPublished = 'publish' === get_post_status($postId);
+        return glsr()->filterBool('post/is-published', $isPublished, $postId);
+    }
+
     public function reviews(array $args = []): Reviews
     {
         $args = (new PaginationArgs($args))->toArray();
@@ -400,12 +406,6 @@ class ReviewManager
             return -1; // errored
         }
         return $reviewId;
-    }
-
-    protected function isPublishedPost(int $postId): bool
-    {
-        $isPublished = 'publish' === get_post_status($postId);
-        return glsr()->filterBool('post/is-published', $isPublished, $postId);
     }
 
     protected function postStatus(CreateReview $command): string

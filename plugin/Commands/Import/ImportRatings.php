@@ -5,6 +5,7 @@ namespace GeminiLabs\SiteReviews\Commands\Import;
 use GeminiLabs\SiteReviews\Commands\AbstractCommand;
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Query;
+use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Defaults\RatingDefaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Modules\Avatars\InitialsAvatar;
@@ -89,7 +90,7 @@ class ImportRatings extends AbstractCommand
                     $assignedKey => $assignedId,
                 ];
                 if ('post' === $key) {
-                    $value['is_published'] = Arr::getAs('bool', $meta, 'is_approved');
+                    $value['is_published'] = glsr(ReviewManager::class)->isPublishedPost($assignedId);
                 }
                 $values[] = $value;
             }
