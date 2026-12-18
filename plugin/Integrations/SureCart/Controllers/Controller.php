@@ -73,7 +73,7 @@ class Controller extends AbstractController
                 'minimum_version' => '3.7',
                 'name' => 'SureCart',
                 'plugin_uri' => 'https://wordpress.org/plugins/surecart/',
-                'untested_version' => '4.0',
+                'untested_version' => '5.0',
             ],
         ]);
     }
