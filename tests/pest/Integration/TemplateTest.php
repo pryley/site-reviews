@@ -68,7 +68,9 @@ test('a substituted value is not scanned for tags', function () {
 
 test('a tag no value fills is removed, unless the template has no context at all', function () {
     expect(glsr(Template::class)->interpolateContext('{{ known }}|{{ unknown }}', ['known' => 'x']))->toBe('x|')
-        ->and(glsr(Template::class)->interpolateContext('{{ known }}|{{ unknown }}'))->toBe('{{ known }}|{{ unknown }}');
+        ->and(glsr(Template::class)->interpolateContext('{{ known }}|{{ unknown }}'))->toBe('{{ known }}|{{ unknown }}')
+        ->and(glsr(Template::class)->interpolateContext('{known}|{unknown}|{{{ data.x }}}|{Not a tag}', ['known' => 'x']))->toBe('x||{{{ data.x }}}|{Not a tag}')
+        ->and(glsr(Template::class)->interpolateContext('{known}|{unknown}'))->toBe('{known}|{unknown}');
 });
 
 test('a template built without a tag it holds doesn\'t print the tag', function () {

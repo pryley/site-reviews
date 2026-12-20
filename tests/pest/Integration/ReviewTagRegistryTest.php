@@ -173,7 +173,7 @@ it('removes a tag the template still holds but nothing produces', function () {
 });
 
 it('leaves alone what is not a tag', function () {
-    $template = '{{ data.title }} {{ NOT-A-TAG }} {{ }} {{{ triple }}} {single}';
+    $template = '{{ data.title }} {{ NOT-A-TAG }} {{ }} {{{ triple }}} {Not a tag} {}';
 
     expect(glsr(Template::class)->interpolateContext($template, ['live_tag' => 'x']))->toBe($template);
 });

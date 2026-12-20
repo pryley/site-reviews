@@ -246,7 +246,7 @@ test('a test notification email is the unsaved template filled with the sample r
     $response = restRequest('POST', PLUGIN_NS.'/emails/notification/test', [
         'message' => '<strong>{review_title}</strong> {review_stars} by {review_author} ({review_email}) of {review_assigned_links}'
             .' in {review_categories} for {review_assigned_users}. <a href="{edit_url}">Edit</a> <a href="{approve_url}">Approve</a>'
-            .'<script>alert(1)</script>',
+            .' {verify_url}<script>alert(1)</script>',
         'to' => 'someone@example.org',
     ]);
 
@@ -261,6 +261,7 @@ test('a test notification email is the unsaved template filled with the sample r
         ->toContain('of <a href="'.esc_url(home_url('/')).'">Fjord raincoat</a> in Dog Coats for Daniel Reed.')
         ->toContain('<a href="'.esc_url(glsr_admin_url()).'">Edit</a> <a href="'.esc_url(glsr_admin_url()).'">Approve</a>');
     expect($mail['message'])->not->toContain('<script>');
+    expect($mail['message'])->not->toContain('{verify_url}'); // the notification has no verify link
     expect(glsr_get_option('general.notification_message'))->toBe($saved);
     expect(get_posts(['post_status' => 'any', 'post_type' => glsr()->post_type]))->toBe([]);
 });
