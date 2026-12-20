@@ -24,6 +24,20 @@ class SendNotification extends AbstractCommand
         $this->types = glsr_get_option('general.notifications', [], 'array');
     }
 
+    public function buildEmail(): array
+    {
+        $includedTags = Arr::consolidate(glsr()->settings['settings.general.notification_message']['tags'] ?? []);
+        $templateTags = glsr(TemplateTags::class)->tags($this->review, [
+            'include' => array_keys($includedTags),
+        ]);
+        return [
+            'message' => trim(glsr_get_option('general.notification_message', '', 'string')),
+            'to' => $this->recipients(),
+            'subject' => $this->subject(true),
+            'template-tags' => $templateTags,
+        ];
+    }
+
     public function handle(): void
     {
         if (!$this->review->isValid()) {
@@ -42,20 +56,6 @@ class SendNotification extends AbstractCommand
             $this->sendToSlack();
         }
         $this->pass();
-    }
-
-    protected function buildEmail(): array
-    {
-        $includedTags = Arr::consolidate(glsr()->settings['settings.general.notification_message']['tags'] ?? []);
-        $templateTags = glsr(TemplateTags::class)->tags($this->review, [
-            'include' => array_keys($includedTags),
-        ]);
-        return [
-            'message' => trim(glsr_get_option('general.notification_message', '', 'string')),
-            'to' => $this->recipients(),
-            'subject' => $this->subject(true),
-            'template-tags' => $templateTags,
-        ];
     }
 
     protected function recipients(): array

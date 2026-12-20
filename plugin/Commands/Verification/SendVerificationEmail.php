@@ -22,6 +22,21 @@ class SendVerificationEmail extends AbstractCommand
         $this->verifyUrl = $verifyUrl;
     }
 
+    public function buildEmail(string $recipient): array
+    {
+        $includedTags = Arr::consolidate(glsr()->settings['settings.general.request_verification_message']['tags'] ?? []);
+        $templateTags = glsr(TemplateTags::class)->tags($this->review, [
+            'include' => array_keys($includedTags),
+        ]);
+        $templateTags['verify_url'] = $this->verifyUrl; // use the provided verify_url with the redirect path
+        return [
+            'message' => trim(glsr_get_option('general.request_verification_message', '', 'string')),
+            'to' => $recipient,
+            'subject' => __('Please verify your review', 'site-reviews'),
+            'template-tags' => $templateTags,
+        ];
+    }
+
     public function handle(): void
     {
         if (!$this->review->isValid()) {
@@ -67,21 +82,6 @@ class SendVerificationEmail extends AbstractCommand
         return [
             'notices' => glsr(Notice::class)->get(),
             'text' => esc_html_x('Resend Verification Request', 'admin-text', 'site-reviews'),
-        ];
-    }
-
-    protected function buildEmail(string $recipient): array
-    {
-        $includedTags = Arr::consolidate(glsr()->settings['settings.general.request_verification_message']['tags'] ?? []);
-        $templateTags = glsr(TemplateTags::class)->tags($this->review, [
-            'include' => array_keys($includedTags),
-        ]);
-        $templateTags['verify_url'] = $this->verifyUrl; // use the provided verify_url with the redirect path
-        return [
-            'message' => trim(glsr_get_option('general.request_verification_message', '', 'string')),
-            'to' => $recipient,
-            'subject' => __('Please verify your review', 'site-reviews'),
-            'template-tags' => $templateTags,
         ];
     }
 }

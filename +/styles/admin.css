@@ -17,6 +17,7 @@
 @import "admin/setting-field";
 @import "admin/strings";
 @import "admin/tabs";
+@import "admin/test-email";
 @import "admin/textarea-editor";
 @import "admin/toggle";
 @import "admin/tooltip";

@@ -101,11 +101,10 @@ const ALLOWED_HTML = {
  * Add a notice with a level. The message is read as HTML and only its allowed tags are kept.
  */
 const add = (level, message) => {
-    const { body } = new DOMParser().parseFromString(String(message ?? ''), 'text/html');
     const el = document.createElement('div');
     el.className = `notice notice-${level} inline is-dismissible`;
     const p = document.createElement('p');
-    p.append(...nodesOf(body))
+    p.append(...nodes(message))
     el.append(p)
     show(container => container.replaceChildren(el))
 }
@@ -136,6 +135,11 @@ const isLink = (el) => {
     if (null === href || !URL.canParse(href, window.location.href)) return false;
     return ['http:', 'https:'].includes(new URL(href, window.location.href).protocol);
 }
+
+/**
+ * The text and allowed elements of a message read as HTML.
+ */
+const nodes = (message) => nodesOf(new DOMParser().parseFromString(String(message ?? ''), 'text/html').body)
 
 // get the text and allowed elements of the message
 const nodesOf = (parent) => [...parent.childNodes].flatMap(node => {
@@ -168,6 +172,6 @@ const show = (fill) => {
     window.scrollTo({ behavior: 'smooth', top: 0 })
 }
 
-export { Notices }
+export { Notices, nodes }
 
 export default { add, error, render }

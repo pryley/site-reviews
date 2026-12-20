@@ -6,9 +6,12 @@ use GeminiLabs\SiteReviews\Modules\UpdateLock;
 use GeminiLabs\SiteReviews\Notices\AbstractNotice;
 
 use function GeminiLabs\SiteReviews\Tests\createUser;
+use function GeminiLabs\SiteReviews\Tests\emptyMailbox;
 use function GeminiLabs\SiteReviews\Tests\interceptHttp;
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 use function GeminiLabs\SiteReviews\Tests\restRequest;
+use function GeminiLabs\SiteReviews\Tests\sentMail;
+use function GeminiLabs\SiteReviews\Tests\sentTo;
 use function GeminiLabs\SiteReviews\Tests\swapInstance;
 
 /*
@@ -34,8 +37,9 @@ afterEach(function () {
 test('registers the plugin routes', function () {
     $routes = $GLOBALS['wp_rest_server']->get_routes();
     foreach ([
-        'console', 'console/level', 'ip-address', 'ip-address/proxy', 'migrations', 'permissions',
-        'rollback', 'system-info', 'tables/(?P<table>[a-zA-Z0-9_]+)/engine',
+        'console', 'console/level', 'emails/(?P<email>notification|verification)/test', 'ip-address',
+        'ip-address/proxy', 'migrations', 'permissions', 'rollback', 'system-info',
+        'tables/(?P<table>[a-zA-Z0-9_]+)/engine',
     ] as $route) {
         expect($routes)->toHaveKey(PLUGIN_NS.'/'.$route);
     }
@@ -48,6 +52,7 @@ test('every plugin route refuses an author with a glsr_ code', function () {
         ['GET', '/console'],
         ['GET', '/ip-address'],
         ['GET', '/system-info'],
+        ['POST', '/emails/notification/test', ['message' => 'The message.', 'to' => 'someone@example.org']],
         ['POST', '/migrations'],
         ['POST', '/rollback', ['version' => '8.0.0']],
         ['PUT', '/console/level', ['level' => 1]],
@@ -231,4 +236,74 @@ test('the deactivation feedback is posted home by whoever may deactivate plugins
     $refused = restRequest('POST', PLUGIN_NS.'/feedback', ['reason' => 'other-reason']);
     expect($refused->get_status())->toBe(403);
     expect($refused->get_data()['code'])->toBe('glsr_forbidden');
+});
+
+test('a test notification email is the unsaved template filled with the sample review', function () {
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    emptyMailbox();
+    $saved = glsr_get_option('general.notification_message');
+
+    $response = restRequest('POST', PLUGIN_NS.'/emails/notification/test', [
+        'message' => '<strong>{review_title}</strong> {review_stars} by {review_author} ({review_email}) of {review_assigned_links}'
+            .' in {review_categories} for {review_assigned_users}. <a href="{edit_url}">Edit</a> <a href="{approve_url}">Approve</a>'
+            .'<script>alert(1)</script>',
+        'to' => 'someone@example.org',
+    ]);
+
+    expect($response->get_status())->toBe(200);
+    expect($response->get_data())->toBe(['message' => 'Test email sent to someone@example.org.']);
+    expect(sentMail())->toHaveCount(1);
+    expect(sentTo())->toBe(['someone@example.org']);
+    $mail = sentMail()[0];
+    expect($mail['subject'])->toStartWith('[Test] ')->toContain('New 4-star review');
+    expect($mail['message'])
+        ->toContain('<strong>Dry through a full hour of rain</strong> ★★★★☆ by Emma Carter (emma@example.com)')
+        ->toContain('of <a href="'.esc_url(home_url('/')).'">Fjord raincoat</a> in Dog Coats for Daniel Reed.')
+        ->toContain('<a href="'.esc_url(glsr_admin_url()).'">Edit</a> <a href="'.esc_url(glsr_admin_url()).'">Approve</a>');
+    expect($mail['message'])->not->toContain('<script>');
+    expect(glsr_get_option('general.notification_message'))->toBe($saved);
+    expect(get_posts(['post_status' => 'any', 'post_type' => glsr()->post_type]))->toBe([]);
+});
+
+test('a test verification email links to the home page, which verifies nothing', function () {
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    emptyMailbox();
+
+    $response = restRequest('POST', PLUGIN_NS.'/emails/verification/test', [
+        'message' => 'Howdy {review_author}, <a href="{verify_url}">Verify Review</a>',
+        'to' => 'someone@example.org',
+    ]);
+
+    expect($response->get_status())->toBe(200);
+    $mail = sentMail()[0];
+    expect($mail['subject'])->toBe('[Test] Please verify your review');
+    expect($mail['message'])->toContain('Howdy Emma Carter, <a href="'.esc_url(home_url('/')).'">Verify Review</a>');
+});
+
+test('a test email that cannot be sent answers with the link to the console', function () {
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    add_filter('pre_wp_mail', '__return_false', 20); // fail the send after the mailbox has answered
+
+    $response = restRequest('POST', PLUGIN_NS.'/emails/notification/test', [
+        'message' => 'The message.',
+        'to' => 'someone@example.org',
+    ]);
+
+    expect($response->get_status())->toBe(400);
+    expect($response->get_data()['message'])->toContain('could not be sent')->toContain('tab=console');
+});
+
+test('a test email is refused for an address that is not one and for an email that does not exist', function () {
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    emptyMailbox();
+
+    $invalid = restRequest('POST', PLUGIN_NS.'/emails/notification/test', ['message' => 'The message.', 'to' => 'someone']);
+    $missing = restRequest('POST', PLUGIN_NS.'/emails/notification/test', ['to' => 'someone@example.org']);
+    $unknown = restRequest('POST', PLUGIN_NS.'/emails/digest/test', ['message' => 'The message.', 'to' => 'someone@example.org']);
+
+    expect($invalid->get_status())->toBe(400);
+    expect($invalid->get_data()['code'])->toBe('rest_invalid_param');
+    expect($missing->get_status())->toBe(400);
+    expect($unknown->get_status())->toBe(404);
+    expect(sentMail())->toBe([]);
 });
