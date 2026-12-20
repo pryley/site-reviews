@@ -97,8 +97,8 @@ class Template implements TemplateContract
             return $text; // the editors build templates without a context
         }
         return (string) preg_replace_callback(
-            '/(?<!\{)\{\{\s*([a-z0-9_]+)\s*\}\}(?!\})/', // not a triple-brace underscore tag
-            fn (array $matches) => array_key_exists($matches[1], $context) ? $matches[0] : '',
+            '/(?<!\{)(?:\{\{\s*([a-z0-9_]+)\s*\}\}|\{([a-z0-9_]+)\})(?!\})/', // not a triple-brace underscore tag
+            fn (array $matches) => array_key_exists($matches[2] ?? $matches[1], $context) ? $matches[0] : '',
             $text
         );
     }
