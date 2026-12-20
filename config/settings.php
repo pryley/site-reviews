@@ -208,13 +208,10 @@ return [ // order is intentional
     ],
     'settings.general.notification_from' => [
         'default' => '',
-        'depends_on' => [
-            'settings.general.notifications' => ['admin', 'author', 'custom'],
-        ],
         'label' => _x('Send Emails From', 'admin-text', 'site-reviews'),
         'placeholder' => get_option('admin_email'),
         'sanitizer' => 'email',
-        'tooltip' => _x('If emails are not sending, make sure that this email address uses the same domain as your website.', 'admin-text', 'site-reviews'),
+        'tooltip' => _x('The notification and verification emails are sent from this address. If emails are not sending, make sure that this email address uses the same domain as your website.', 'admin-text', 'site-reviews'),
         'type' => 'text',
     ],
     'settings.general.notification_email' => [
