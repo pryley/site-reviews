@@ -400,6 +400,11 @@ test('build general notification from', function () {
         '</tr>');
 });
 
+test('the notification from setting always shows', function () {
+    // the verification email uses this address too
+    expect(glsr()->settings('settings.general.notification_from'))->toHaveKey('label')->not->toHaveKey('depends_on');
+});
+
 test('build general notification email', function () {
     expect(buildSetting('settings.general.notification_email'))->toEqual('<tr class="glsr-setting-field" data-field="settings.general.notification_email">'.
             '<th scope="row">'.

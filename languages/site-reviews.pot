@@ -214,7 +214,7 @@ msgid "Export as Term Slugs"
 msgstr ""
 
 #: config/export.php:13
-#: config/settings.php:833
+#: config/settings.php:830
 #: plugin/Defaults/PostTypeColumnDefaults.php:13
 #: plugin/Defaults/ReviewTagsDefaults.php:35
 #: plugin/Metaboxes/AssignedPostsMetabox.php:19
@@ -236,7 +236,7 @@ msgid "Export as %s"
 msgstr ""
 
 #: config/export.php:22
-#: config/settings.php:835
+#: config/settings.php:832
 #: plugin/Defaults/PostTypeColumnDefaults.php:14
 #: plugin/Defaults/ReviewTagsDefaults.php:47
 #: plugin/Metaboxes/AssignedUsersMetabox.php:19
@@ -311,7 +311,7 @@ msgid "URL"
 msgstr ""
 
 #: config/forms/metabox-fields.php:14
-#: config/settings.php:789
+#: config/settings.php:786
 #: plugin/Controllers/ListTableColumns/ColumnFilterRating.php:37
 #: plugin/Defaults/PostTypeColumnDefaults.php:20
 #: plugin/Defaults/ReviewTagsDefaults.php:134
@@ -330,8 +330,8 @@ msgid "Rating"
 msgstr ""
 
 #: config/forms/metabox-fields.php:18
-#: config/settings.php:777
-#: config/settings.php:792
+#: config/settings.php:774
+#: config/settings.php:789
 #: plugin/Controllers/PrivacyController.php:122
 #: plugin/Defaults/PostTypeColumnDefaults.php:15
 #: plugin/Defaults/RevisionFieldsDefaults.php:13
@@ -340,8 +340,8 @@ msgid "Name"
 msgstr ""
 
 #: config/forms/metabox-fields.php:22
-#: config/settings.php:778
-#: config/settings.php:793
+#: config/settings.php:775
+#: config/settings.php:790
 #: plugin/Controllers/PrivacyController.php:123
 #: plugin/Defaults/PostTypeColumnDefaults.php:16
 #: plugin/Defaults/RevisionFieldsDefaults.php:14
@@ -365,7 +365,7 @@ msgid "Avatar"
 msgstr ""
 
 #: config/forms/metabox-fields.php:34
-#: config/settings.php:794
+#: config/settings.php:791
 #: plugin/Controllers/ListTableColumns/ColumnFilterTerms.php:27
 msgctxt "admin-text"
 msgid "Terms"
@@ -1061,7 +1061,7 @@ msgid "Multilingual"
 msgstr ""
 
 #: config/settings.php:161
-#: config/settings.php:496
+#: config/settings.php:493
 msgctxt "admin-text"
 msgid "No Integration"
 msgstr ""
@@ -1135,334 +1135,334 @@ msgctxt "admin-text"
 msgid "create an Incoming Webhook"
 msgstr ""
 
-#: config/settings.php:214
+#: config/settings.php:211
 msgctxt "admin-text"
 msgid "Send Emails From"
 msgstr ""
 
-#: config/settings.php:217
+#: config/settings.php:214
 msgctxt "admin-text"
-msgid "If emails are not sending, make sure that this email address uses the same domain as your website."
+msgid "The notification and verification emails are sent from this address. If emails are not sending, make sure that this email address uses the same domain as your website."
 msgstr ""
 
-#: config/settings.php:225
+#: config/settings.php:222
 msgctxt "admin-text"
 msgid "Send Emails To"
 msgstr ""
 
-#: config/settings.php:226
-#: config/settings.php:228
+#: config/settings.php:223
+#: config/settings.php:225
 msgctxt "admin-text"
 msgid "Separate multiple emails with a comma"
 msgstr ""
 
-#: config/settings.php:237
+#: config/settings.php:234
 msgctxt "admin-text"
 msgid "Notification Template"
 msgstr ""
 
-#: config/settings.php:250
+#: config/settings.php:247
 msgctxt "admin-text"
 msgid "If you are sending notifications to Slack then this template will only be used as a fallback in the event that <a href=\"https://api.slack.com/docs/attachments\" target=\"_blank\">Message Attachments</a> have been disabled."
 msgstr ""
 
-#: config/settings.php:256
+#: config/settings.php:253
 #: views/pages/tools/general/import-reviews.php:82
 msgctxt "admin-text"
 msgid "Date Format"
 msgstr ""
 
-#: config/settings.php:258
+#: config/settings.php:255
 msgctxt "admin-text"
 msgid "Use the default date format"
 msgstr ""
 
-#: config/settings.php:259
+#: config/settings.php:256
 msgctxt "admin-text"
 msgid "Use a relative date format"
 msgstr ""
 
-#: config/settings.php:260
+#: config/settings.php:257
 msgctxt "admin-text"
 msgid "Use a custom date format"
 msgstr ""
 
 #. translators: %s is replaced with a link to the date format option in the WordPress settings
-#: config/settings.php:264
+#: config/settings.php:261
 #, php-format
 msgctxt "admin-text"
 msgid "The default date format is the one set in your %s."
 msgstr ""
 
-#: config/settings.php:265
+#: config/settings.php:262
 msgctxt "admin-text"
 msgid "WordPress settings"
 msgstr ""
 
-#: config/settings.php:274
+#: config/settings.php:271
 msgctxt "admin-text"
 msgid "Custom Date Format"
 msgstr ""
 
-#: config/settings.php:276
+#: config/settings.php:273
 msgctxt "admin-text"
 msgid "Enter a custom date format (<a href=\"https://wordpress.org/support/article/formatting-date-and-time/\" target=\"_blank\">documentation on date and time formatting</a>)."
 msgstr ""
 
-#: config/settings.php:282
+#: config/settings.php:279
 msgctxt "admin-text"
 msgid "Name Format"
 msgstr ""
 
-#: config/settings.php:284
+#: config/settings.php:281
 msgctxt "admin-text"
 msgid "Use the name as given"
 msgstr ""
 
-#: config/settings.php:285
+#: config/settings.php:282
 msgctxt "admin-text"
 msgid "Use the first name only"
 msgstr ""
 
-#: config/settings.php:286
+#: config/settings.php:283
 msgctxt "admin-text"
 msgid "Convert first name to an initial"
 msgstr ""
 
-#: config/settings.php:287
+#: config/settings.php:284
 msgctxt "admin-text"
 msgid "Convert last name to an initial"
 msgstr ""
 
-#: config/settings.php:288
+#: config/settings.php:285
 msgctxt "admin-text"
 msgid "Convert to all initials"
 msgstr ""
 
-#: config/settings.php:291
+#: config/settings.php:288
 msgctxt "admin-text"
 msgid "Choose how author names are shown in your reviews."
 msgstr ""
 
-#: config/settings.php:300
+#: config/settings.php:297
 msgctxt "admin-text"
 msgid "Initial Format"
 msgstr ""
 
-#: config/settings.php:302
+#: config/settings.php:299
 msgctxt "admin-text"
 msgid "Initial with a space"
 msgstr ""
 
-#: config/settings.php:303
+#: config/settings.php:300
 msgctxt "admin-text"
 msgid "Initial with a period"
 msgstr ""
 
-#: config/settings.php:304
+#: config/settings.php:301
 msgctxt "admin-text"
 msgid "Initial with a period and a space"
 msgstr ""
 
-#: config/settings.php:307
+#: config/settings.php:304
 msgctxt "admin-text"
 msgid "Choose how the initial is displayed."
 msgstr ""
 
-#: config/settings.php:314
+#: config/settings.php:311
 msgctxt "admin-text"
 msgid "Loose Assignment: display reviews assigned to the values of this option <code>OR</code> that option."
 msgstr ""
 
-#: config/settings.php:315
+#: config/settings.php:312
 msgctxt "admin-text"
 msgid "Strict Assignment: display reviews assigned to the values of this option <code>AND</code> that option."
 msgstr ""
 
-#: config/settings.php:317
+#: config/settings.php:314
 msgctxt "admin-text"
 msgid "Review Assignment"
 msgstr ""
 
-#: config/settings.php:319
+#: config/settings.php:316
 msgctxt "admin-text"
 msgid "Loose Assignment (slower database queries)"
 msgstr ""
 
-#: config/settings.php:320
+#: config/settings.php:317
 msgctxt "admin-text"
 msgid "Strict Assignment (faster database queries)"
 msgstr ""
 
-#: config/settings.php:323
+#: config/settings.php:320
 msgctxt "admin-text"
 msgid "This setting determines how the assignment options (<code>assigned_posts</code>, <code>assigned_terms</code>, and <code>assigned_users</code>) work together in the reviews and summary shortcodes and blocks."
 msgstr ""
 
-#: config/settings.php:328
+#: config/settings.php:325
 msgctxt "admin-text"
 msgid "Enable Assigned Links"
 msgstr ""
 
-#: config/settings.php:330
+#: config/settings.php:327
 msgctxt "admin-text"
 msgid "This will display a link to the assigned posts of a review."
 msgstr ""
 
-#: config/settings.php:335
+#: config/settings.php:332
 msgctxt "admin-text"
 msgid "Enable Avatars"
 msgstr ""
 
-#: config/settings.php:337
+#: config/settings.php:334
 msgctxt "admin-text"
 msgid "The avatars are generated from the email address of the reviewer using <a href=\"https://gravatar.com\" target=\"_blank\">Gravatar</a>."
 msgstr ""
 
-#: config/settings.php:346
+#: config/settings.php:343
 msgctxt "admin-text"
 msgid "Fallback Avatar"
 msgstr ""
 
-#: config/settings.php:348
-#: config/settings.php:648
+#: config/settings.php:345
+#: config/settings.php:645
 msgctxt "admin-text"
 msgid "Custom Image URL"
 msgstr ""
 
-#: config/settings.php:349
+#: config/settings.php:346
 msgctxt "admin-text"
 msgid "Identicon (geometric patterns)"
 msgstr ""
 
-#: config/settings.php:350
+#: config/settings.php:347
 msgctxt "admin-text"
 msgid "Initials (initials of reviewer's name)"
 msgstr ""
 
-#: config/settings.php:351
+#: config/settings.php:348
 msgctxt "admin-text"
 msgid "Monster (monsters with generated faces)"
 msgstr ""
 
-#: config/settings.php:352
+#: config/settings.php:349
 msgctxt "admin-text"
 msgid "Mystery (silhouetted outline of a person)"
 msgstr ""
 
-#: config/settings.php:353
+#: config/settings.php:350
 msgctxt "admin-text"
 msgid "None (select this if you want an avatar plugin to manage the fallback avatar)"
 msgstr ""
 
-#: config/settings.php:354
+#: config/settings.php:351
 msgctxt "admin-text"
 msgid "Pixel Avatars (locally generated)"
 msgstr ""
 
-#: config/settings.php:355
+#: config/settings.php:352
 msgctxt "admin-text"
 msgid "Retro (8-bit arcade-style pixelated faces)"
 msgstr ""
 
-#: config/settings.php:356
+#: config/settings.php:353
 msgctxt "admin-text"
 msgid "Robohash (robots with generated faces)"
 msgstr ""
 
-#: config/settings.php:357
+#: config/settings.php:354
 msgctxt "admin-text"
 msgid "Wavatar (faces with generated features)"
 msgstr ""
 
-#: config/settings.php:360
+#: config/settings.php:357
 msgctxt "admin-text"
 msgid "This image is displayed when there is no avatar."
 msgstr ""
 
-#: config/settings.php:370
+#: config/settings.php:367
 msgctxt "admin-text"
 msgid "Fallback Avatar URL"
 msgstr ""
 
-#: config/settings.php:372
+#: config/settings.php:369
 msgctxt "admin-text"
 msgid "Enter a custom image URL to use as the fallback avatar."
 msgstr ""
 
-#: config/settings.php:380
+#: config/settings.php:377
 msgctxt "admin-text"
 msgid "Regenerate Avatars"
 msgstr ""
 
-#: config/settings.php:382
+#: config/settings.php:379
 msgctxt "admin-text"
 msgid "This will regenerate the avatar whenever a local review is shown."
 msgstr ""
 
-#: config/settings.php:386
+#: config/settings.php:383
 msgctxt "avatar size (admin-text)"
 msgid "pixels"
 msgstr ""
 
-#: config/settings.php:391
+#: config/settings.php:388
 msgctxt "admin-text"
 msgid "Avatar Size"
 msgstr ""
 
-#: config/settings.php:394
+#: config/settings.php:391
 msgctxt "admin-text"
 msgid "Set the height/width of the avatar in pixels."
 msgstr ""
 
-#: config/settings.php:399
+#: config/settings.php:396
 msgctxt "admin-text"
 msgid "Enable Excerpts"
 msgstr ""
 
-#: config/settings.php:401
+#: config/settings.php:398
 msgctxt "admin-text"
 msgid "Display an excerpt instead of the full review."
 msgstr ""
 
-#: config/settings.php:410
+#: config/settings.php:407
 msgctxt "admin-text"
 msgid "Excerpt Action"
 msgstr ""
 
-#: config/settings.php:412
+#: config/settings.php:409
 msgctxt "admin-text"
 msgid "Collapse/Expand the review"
 msgstr ""
 
-#: config/settings.php:413
+#: config/settings.php:410
 msgctxt "admin-text"
 msgid "Display the review in a modal"
 msgstr ""
 
-#: config/settings.php:420
+#: config/settings.php:417
 msgctxt "exceprt length (admin-text)"
 msgid "words"
 msgstr ""
 
-#: config/settings.php:425
+#: config/settings.php:422
 msgctxt "admin-text"
 msgid "Excerpt Length"
 msgstr ""
 
-#: config/settings.php:427
+#: config/settings.php:424
 msgctxt "admin-text"
 msgid "Set the excerpt length."
 msgstr ""
 
 #. translators: %s: the default fallback text
-#: config/settings.php:433
+#: config/settings.php:430
 #, php-format
 msgctxt "admin-text"
 msgid "The default text is: %s"
 msgstr ""
 
-#: config/settings.php:434
+#: config/settings.php:431
 #: plugin/Integrations/ProfilePress/Controllers/AccountController.php:55
 #: plugin/Integrations/ProfilePress/Controllers/ProfileController.php:83
 #: plugin/Integrations/UltimateMember/Controllers/AccountController.php:54
@@ -1471,388 +1471,388 @@ msgstr ""
 msgid "There are no reviews yet. Be the first one to write one."
 msgstr ""
 
-#: config/settings.php:436
+#: config/settings.php:433
 msgctxt "admin-text"
 msgid "Enable Fallback Text"
 msgstr ""
 
 #. translators: %s: link to the Strings settings page
-#: config/settings.php:439
+#: config/settings.php:436
 #, php-format
 msgctxt "admin-text"
 msgid "Display the fallback text when there are no reviews to display. This can be changed on the %s page. You may also override this by using the \"fallback\" option on the shortcode."
 msgstr ""
 
-#: config/settings.php:440
+#: config/settings.php:437
 #: helpers.php:128
 #: plugin/Controllers/MenuController.php:181
 msgctxt "admin-text"
 msgid "Strings"
 msgstr ""
 
-#: config/settings.php:446
+#: config/settings.php:443
 msgctxt "admin-text"
 msgid "Enable Geolocation"
 msgstr ""
 
-#: config/settings.php:448
+#: config/settings.php:445
 msgctxt "admin-text"
 msgid "The geographic location is extracted from the IP address of the reviewer."
 msgstr ""
 
 #. translators: %s: link to the Geolocate Reviews tool
-#: config/settings.php:458
+#: config/settings.php:455
 #, php-format
 msgctxt "admin-text"
 msgid "Use the %s tool to extract geolocation from existing reviews."
 msgstr ""
 
-#: config/settings.php:459
+#: config/settings.php:456
 #: views/pages/tools/general/geolocate-reviews.php:7
 #: views/pages/tools/general/geolocate-reviews.php:32
 msgctxt "admin-text"
 msgid "Geolocate Reviews"
 msgstr ""
 
-#: config/settings.php:461
+#: config/settings.php:458
 msgctxt "admin-text"
 msgid "Geolocation Format"
 msgstr ""
 
-#: config/settings.php:463
+#: config/settings.php:460
 msgctxt "admin-text"
 msgid "Display the flag"
 msgstr ""
 
-#: config/settings.php:464
+#: config/settings.php:461
 msgctxt "admin-text"
 msgid "Display the flag and country"
 msgstr ""
 
-#: config/settings.php:465
+#: config/settings.php:462
 msgctxt "admin-text"
 msgid "Display the flag, city, and region/state"
 msgstr ""
 
-#: config/settings.php:466
+#: config/settings.php:463
 msgctxt "admin-text"
 msgid "Display the country"
 msgstr ""
 
-#: config/settings.php:467
+#: config/settings.php:464
 msgctxt "admin-text"
 msgid "Display the city and region/state"
 msgstr ""
 
-#: config/settings.php:470
+#: config/settings.php:467
 msgctxt "admin-text"
 msgid "Choose how the geographic location of the reviewer is displayed in the review."
 msgstr ""
 
 #. translators: %1$s: link to the robots.txt website, %2$s: the robots.txt rules to add
-#: config/settings.php:477
+#: config/settings.php:474
 #, php-format
 msgctxt "admin-text"
 msgid "If you would like to keep the pagination links but prevent search engines from indexing them, add the following lines to your %1$s file: %2$s"
 msgstr ""
 
-#: config/settings.php:483
+#: config/settings.php:480
 msgctxt "admin-text"
 msgid "Enable Paginated URLs"
 msgstr ""
 
 #. translators: %s: the pagination URL parameter
-#: config/settings.php:486
+#: config/settings.php:483
 #, php-format
 msgctxt "admin-text"
 msgid "Paginated URLs include the %s URL parameter."
 msgstr ""
 
-#: config/settings.php:494
+#: config/settings.php:491
 msgctxt "admin-text"
 msgid "Integrate with plugin"
 msgstr ""
 
-#: config/settings.php:497
+#: config/settings.php:494
 msgctxt "plugin name (admin-text)"
 msgid "RankMath Pro"
 msgstr ""
 
-#: config/settings.php:498
+#: config/settings.php:495
 msgctxt "plugin name (admin-text)"
 msgid "Schema & Structured Data for WP & AMP"
 msgstr ""
 
-#: config/settings.php:499
+#: config/settings.php:496
 msgctxt "plugin name (admin-text)"
 msgid "Schema Pro"
 msgstr ""
 
-#: config/settings.php:500
+#: config/settings.php:497
 msgctxt "plugin name (admin-text)"
 msgid "SEOPress Pro"
 msgstr ""
 
-#: config/settings.php:501
+#: config/settings.php:498
 msgctxt "plugin name (admin-text)"
 msgid "Yoast SEO"
 msgstr ""
 
-#: config/settings.php:504
+#: config/settings.php:501
 msgctxt "admin-text"
 msgid "Integrate Site Reviews with a third-party schema plugin?"
 msgstr ""
 
-#: config/settings.php:513
+#: config/settings.php:510
 msgctxt "admin-text"
 msgid "Default Schema Type"
 msgstr ""
 
-#: config/settings.php:515
+#: config/settings.php:512
 msgctxt "admin-text"
 msgid "Local Business"
 msgstr ""
 
-#: config/settings.php:516
+#: config/settings.php:513
 msgctxt "admin-text"
 msgid "Product"
 msgstr ""
 
-#: config/settings.php:517
+#: config/settings.php:514
 #: views/pages/tools/general/configure-ip-detection.php:47
 msgctxt "admin-text"
 msgid "Custom"
 msgstr ""
 
 #. translators: %s: link to the Custom Fields metabox documentation
-#: config/settings.php:521
-#: config/settings.php:553
-#: config/settings.php:581
-#: config/settings.php:609
-#: config/settings.php:637
-#: config/settings.php:662
-#: config/settings.php:676
-#: config/settings.php:690
-#: config/settings.php:708
-#: config/settings.php:723
-#: config/settings.php:738
-#: config/settings.php:753
-#: config/settings.php:767
+#: config/settings.php:518
+#: config/settings.php:550
+#: config/settings.php:578
+#: config/settings.php:606
+#: config/settings.php:634
+#: config/settings.php:659
+#: config/settings.php:673
+#: config/settings.php:687
+#: config/settings.php:705
+#: config/settings.php:720
+#: config/settings.php:735
+#: config/settings.php:750
+#: config/settings.php:764
 #, php-format
 msgctxt "admin-text"
 msgid "You can use the %s to override this value on your page. The Custom Field name to use is:"
 msgstr ""
 
-#: config/settings.php:522
-#: config/settings.php:554
-#: config/settings.php:582
-#: config/settings.php:610
-#: config/settings.php:638
-#: config/settings.php:663
-#: config/settings.php:677
-#: config/settings.php:691
-#: config/settings.php:709
-#: config/settings.php:724
-#: config/settings.php:739
-#: config/settings.php:754
-#: config/settings.php:768
+#: config/settings.php:519
+#: config/settings.php:551
+#: config/settings.php:579
+#: config/settings.php:607
+#: config/settings.php:635
+#: config/settings.php:660
+#: config/settings.php:674
+#: config/settings.php:688
+#: config/settings.php:706
+#: config/settings.php:721
+#: config/settings.php:736
+#: config/settings.php:751
+#: config/settings.php:765
 #: views/pages/settings/schema.php:26
 msgctxt "admin-text"
 msgid "Custom Fields metabox"
 msgstr ""
 
-#: config/settings.php:532
+#: config/settings.php:529
 msgctxt "admin-text"
 msgid "Custom Schema Type"
 msgstr ""
 
 #. translators: %1$s: opening link tag, %2$s: closing link tag
-#: config/settings.php:535
+#: config/settings.php:532
 #: views/pages/settings/schema.php:11
 #, php-format
 msgctxt "admin-text"
 msgid "Google limits the schema types that can trigger review rich results in search. To learn more, please %1$sread this%2$s."
 msgstr ""
 
-#: config/settings.php:547
+#: config/settings.php:544
 msgctxt "admin-text"
 msgid "Default Name"
 msgstr ""
 
-#: config/settings.php:549
+#: config/settings.php:546
 msgctxt "admin-text"
 msgid "Use the current page title"
 msgstr ""
 
-#: config/settings.php:550
-#: config/settings.php:566
+#: config/settings.php:547
+#: config/settings.php:563
 msgctxt "admin-text"
 msgid "Enter a custom title"
 msgstr ""
 
-#: config/settings.php:564
+#: config/settings.php:561
 msgctxt "admin-text"
 msgid "Custom Name"
 msgstr ""
 
-#: config/settings.php:575
+#: config/settings.php:572
 msgctxt "admin-text"
 msgid "Default Description"
 msgstr ""
 
-#: config/settings.php:577
+#: config/settings.php:574
 msgctxt "admin-text"
 msgid "Use the current page excerpt"
 msgstr ""
 
-#: config/settings.php:578
-#: config/settings.php:594
+#: config/settings.php:575
+#: config/settings.php:591
 msgctxt "admin-text"
 msgid "Enter a custom description"
 msgstr ""
 
-#: config/settings.php:592
+#: config/settings.php:589
 msgctxt "admin-text"
 msgid "Custom Description"
 msgstr ""
 
-#: config/settings.php:603
+#: config/settings.php:600
 msgctxt "admin-text"
 msgid "Default URL"
 msgstr ""
 
-#: config/settings.php:605
+#: config/settings.php:602
 msgctxt "admin-text"
 msgid "Use the current page URL"
 msgstr ""
 
-#: config/settings.php:606
-#: config/settings.php:622
+#: config/settings.php:603
+#: config/settings.php:619
 msgctxt "admin-text"
 msgid "Enter a custom URL"
 msgstr ""
 
-#: config/settings.php:620
+#: config/settings.php:617
 msgctxt "admin-text"
 msgid "Custom URL"
 msgstr ""
 
-#: config/settings.php:631
+#: config/settings.php:628
 msgctxt "admin-text"
 msgid "Default Image"
 msgstr ""
 
-#: config/settings.php:633
+#: config/settings.php:630
 msgctxt "admin-text"
 msgid "Use the featured image of the current page"
 msgstr ""
 
-#: config/settings.php:634
-#: config/settings.php:650
+#: config/settings.php:631
+#: config/settings.php:647
 msgctxt "admin-text"
 msgid "Enter a custom image URL"
 msgstr ""
 
-#: config/settings.php:659
+#: config/settings.php:656
 msgctxt "admin-text"
 msgid "Address"
 msgstr ""
 
-#: config/settings.php:660
+#: config/settings.php:657
 msgctxt "admin-text"
 msgid "60 29th Street #343, San Francisco, CA 94110, US"
 msgstr ""
 
-#: config/settings.php:673
+#: config/settings.php:670
 msgctxt "admin-text"
 msgid "Telephone Number"
 msgstr ""
 
-#: config/settings.php:674
+#: config/settings.php:671
 msgctxt "admin-text"
 msgid "+1 (877) 273-3049"
 msgstr ""
 
-#: config/settings.php:687
+#: config/settings.php:684
 msgctxt "admin-text"
 msgid "Price Range"
 msgstr ""
 
-#: config/settings.php:688
+#: config/settings.php:685
 msgctxt "admin-text"
 msgid "$$-$$$"
 msgstr ""
 
-#: config/settings.php:702
+#: config/settings.php:699
 msgctxt "admin-text"
 msgid "Offer Type"
 msgstr ""
 
-#: config/settings.php:704
+#: config/settings.php:701
 msgctxt "admin-text"
 msgid "AggregateOffer"
 msgstr ""
 
-#: config/settings.php:705
+#: config/settings.php:702
 msgctxt "admin-text"
 msgid "Offer"
 msgstr ""
 
-#: config/settings.php:720
+#: config/settings.php:717
 msgctxt "admin-text"
 msgid "Price"
 msgstr ""
 
-#: config/settings.php:735
+#: config/settings.php:732
 msgctxt "admin-text"
 msgid "Low Price"
 msgstr ""
 
-#: config/settings.php:750
+#: config/settings.php:747
 msgctxt "admin-text"
 msgid "High Price"
 msgstr ""
 
-#: config/settings.php:764
+#: config/settings.php:761
 msgctxt "admin-text"
 msgid "Price Currency"
 msgstr ""
 
-#: config/settings.php:765
+#: config/settings.php:762
 msgctxt "admin-text"
 msgid "USD"
 msgstr ""
 
-#: config/settings.php:774
-#: config/settings.php:781
+#: config/settings.php:771
+#: config/settings.php:778
 msgctxt "admin-text"
 msgid "Choose which fields should be autofilled with the details of the logged in user."
 msgstr ""
 
-#: config/settings.php:775
+#: config/settings.php:772
 msgctxt "admin-text"
 msgid "Autofill Fields"
 msgstr ""
 
-#: config/settings.php:785
-#: config/settings.php:797
+#: config/settings.php:782
+#: config/settings.php:794
 msgctxt "admin-text"
 msgid "Choose which fields should be required (mandatory) instead of optional."
 msgstr ""
 
-#: config/settings.php:787
+#: config/settings.php:784
 msgctxt "admin-text"
 msgid "Required Fields"
 msgstr ""
 
-#: config/settings.php:790
+#: config/settings.php:787
 #: plugin/Defaults/ReviewTagsDefaults.php:173
 #: plugin/Integrations/ProfilePress/RatingField.php:32
 msgctxt "admin-text"
 msgid "Title"
 msgstr ""
 
-#: config/settings.php:791
+#: config/settings.php:788
 #: plugin/Defaults/PostTypeLabelDefaults.php:34
 #: plugin/Integrations/Bricks/Elements/BricksSiteReviews.php:24
 #: plugin/Integrations/Elementor/Widgets/AbstractWidget.php:90
@@ -1860,434 +1860,434 @@ msgctxt "admin-text"
 msgid "Review"
 msgstr ""
 
-#: config/settings.php:803
+#: config/settings.php:800
 msgctxt "admin-text"
 msgid "Limit Reviews"
 msgstr ""
 
-#: config/settings.php:805
+#: config/settings.php:802
 msgctxt "admin-text"
 msgid "No Limit"
 msgstr ""
 
-#: config/settings.php:806
+#: config/settings.php:803
 msgctxt "admin-text"
 msgid "By Email Address"
 msgstr ""
 
-#: config/settings.php:807
+#: config/settings.php:804
 msgctxt "admin-text"
 msgid "By IP Address"
 msgstr ""
 
-#: config/settings.php:808
+#: config/settings.php:805
 msgctxt "admin-text"
 msgid "By Username (will only work for registered users)"
 msgstr ""
 
-#: config/settings.php:811
+#: config/settings.php:808
 msgctxt "admin-text"
 msgid "Limits the number of reviews that can be submitted to one-per-person."
 msgstr ""
 
-#: config/settings.php:815
+#: config/settings.php:812
 msgctxt "limit time (admin-text)"
 msgid "days"
 msgstr ""
 
-#: config/settings.php:820
+#: config/settings.php:817
 msgctxt "admin-text"
 msgid "Limit Reviews For"
 msgstr ""
 
-#: config/settings.php:823
+#: config/settings.php:820
 msgctxt "admin-text"
 msgid "Set the amount of days that the review limits apply for. \"0\" means the limit applies forever."
 msgstr ""
 
-#: config/settings.php:831
+#: config/settings.php:828
 msgctxt "admin-text"
 msgid "Restrict Limits To"
 msgstr ""
 
-#: config/settings.php:834
+#: config/settings.php:831
 #: plugin/Defaults/ReviewTagsDefaults.php:41
 msgctxt "admin-text"
 msgid "Assigned Terms"
 msgstr ""
 
-#: config/settings.php:839
+#: config/settings.php:836
 msgctxt "admin-text"
 msgid "Select which assignments the review limits should be restricted to."
 msgstr ""
 
-#: config/settings.php:840
+#: config/settings.php:837
 msgctxt "admin-text"
 msgid "The review limits use strict assignment, i.e. <code>restrict limits to reviews assigned to this AND this</code>."
 msgstr ""
 
-#: config/settings.php:851
+#: config/settings.php:848
 msgctxt "admin-text"
 msgid "Email Whitelist"
 msgstr ""
 
-#: config/settings.php:854
+#: config/settings.php:851
 msgctxt "admin-text"
 msgid "One Email per line. All emails in the whitelist will be excluded from the review submission limit."
 msgstr ""
 
-#: config/settings.php:864
+#: config/settings.php:861
 msgctxt "admin-text"
 msgid "IP Address Whitelist"
 msgstr ""
 
-#: config/settings.php:867
+#: config/settings.php:864
 msgctxt "admin-text"
 msgid "One IP Address per line. All IP Addresses in the whitelist will be excluded from the review submission limit.."
 msgstr ""
 
-#: config/settings.php:877
+#: config/settings.php:874
 msgctxt "admin-text"
 msgid "Username Whitelist"
 msgstr ""
 
-#: config/settings.php:880
+#: config/settings.php:877
 msgctxt "admin-text"
 msgid "One Username per line. All registered users with a Username in the whitelist will be excluded from the review submission limit."
 msgstr ""
 
-#: config/settings.php:886
+#: config/settings.php:883
 msgctxt "admin-text"
 msgid "CAPTCHA"
 msgstr ""
 
-#: config/settings.php:888
+#: config/settings.php:885
 msgctxt "admin-text"
 msgid "Do not use"
 msgstr ""
 
-#: config/settings.php:889
+#: config/settings.php:886
 msgctxt "admin-text"
 msgid "Use Cloudflare Turnstile"
 msgstr ""
 
-#: config/settings.php:890
+#: config/settings.php:887
 msgctxt "admin-text"
 msgid "Use Friendly Captcha v1"
 msgstr ""
 
-#: config/settings.php:891
+#: config/settings.php:888
 msgctxt "admin-text"
 msgid "Use Friendly Captcha v2"
 msgstr ""
 
-#: config/settings.php:892
+#: config/settings.php:889
 msgctxt "admin-text"
 msgid "Use hCaptcha"
 msgstr ""
 
-#: config/settings.php:893
+#: config/settings.php:890
 msgctxt "admin-text"
 msgid "Use Prosopo Procaptcha"
 msgstr ""
 
-#: config/settings.php:894
+#: config/settings.php:891
 msgctxt "admin-text"
 msgid "Use reCAPTCHA v2 Invisible"
 msgstr ""
 
-#: config/settings.php:895
+#: config/settings.php:892
 msgctxt "admin-text"
 msgid "Use reCAPTCHA v3"
 msgstr ""
 
-#: config/settings.php:898
+#: config/settings.php:895
 msgctxt "admin-text"
 msgid "CAPTCHAs (Completely Automated Public Turing test to tell Computers and Humans Apart) are anti-bot solutions that protect forms from spam."
 msgstr ""
 
-#: config/settings.php:909
-#: config/settings.php:932
-#: config/settings.php:952
-#: config/settings.php:988
-#: config/settings.php:1008
-#: config/settings.php:1042
+#: config/settings.php:906
+#: config/settings.php:929
+#: config/settings.php:949
+#: config/settings.php:985
+#: config/settings.php:1005
+#: config/settings.php:1039
 msgctxt "admin-text"
 msgid "Site Key"
 msgstr ""
 
-#: config/settings.php:911
-#: config/settings.php:924
+#: config/settings.php:908
+#: config/settings.php:921
 msgctxt "admin-text"
 msgid "<a href=\"https://friendlycaptcha.com/signup\" target=\"_blank\">Friendly Captcha</a> is privacy-first Schrems II and GDPR compliant anti-bot solution."
 msgstr ""
 
-#: config/settings.php:922
+#: config/settings.php:919
 msgctxt "admin-text"
 msgid "API Key"
 msgstr ""
 
-#: config/settings.php:934
-#: config/settings.php:944
+#: config/settings.php:931
+#: config/settings.php:941
 msgctxt "admin-text"
 msgid "hCaptcha is an anti-bot solution that protects user privacy. It is the most popular reCAPTCHA alternative. To use it, you will need to <a href=\"https://dashboard.hcaptcha.com/\" target=\"_blank\">sign up</a> for an API key pair for your site."
 msgstr ""
 
-#: config/settings.php:942
-#: config/settings.php:962
-#: config/settings.php:998
-#: config/settings.php:1018
-#: config/settings.php:1052
+#: config/settings.php:939
+#: config/settings.php:959
+#: config/settings.php:995
+#: config/settings.php:1015
+#: config/settings.php:1049
 msgctxt "admin-text"
 msgid "Secret Key"
 msgstr ""
 
-#: config/settings.php:954
-#: config/settings.php:964
+#: config/settings.php:951
+#: config/settings.php:961
 msgctxt "admin-text"
 msgid "<a href=\"https://prosopo.io/\" target=\"_blank\">Prosopo Procaptcha</a> is a GDPR compliant and privacy friendly anti-bot solution. To use it, you will need to <a href=\"https://portal.prosopo.io/\" target=\"_blank\">sign up</a> for an API key pair for your site."
 msgstr ""
 
-#: config/settings.php:973
+#: config/settings.php:970
 msgctxt "admin-text"
 msgid "CAPTCHA Type"
 msgstr ""
 
-#: config/settings.php:975
+#: config/settings.php:972
 msgctxt "admin-text"
 msgid "Frictionless (invisible to the user)"
 msgstr ""
 
-#: config/settings.php:976
+#: config/settings.php:973
 msgctxt "admin-text"
 msgid "Image Captcha (identify objects in images)"
 msgstr ""
 
-#: config/settings.php:977
+#: config/settings.php:974
 msgctxt "admin-text"
 msgid "Proof of Work (perform computational tasks)"
 msgstr ""
 
-#: config/settings.php:980
+#: config/settings.php:977
 msgctxt "admin-text"
 msgid "This should match the CAPTCHA Type in your portal settings."
 msgstr ""
 
-#: config/settings.php:990
-#: config/settings.php:1000
+#: config/settings.php:987
+#: config/settings.php:997
 msgctxt "admin-text"
 msgid "reCAPTCHA v2 Invisible is a free anti-spam service from Google. To use it, you will need to <a href=\"https://www.google.com/recaptcha/admin\" target=\"_blank\">sign up</a> for an API key pair for your site."
 msgstr ""
 
-#: config/settings.php:1010
-#: config/settings.php:1020
+#: config/settings.php:1007
+#: config/settings.php:1017
 msgctxt "admin-text"
 msgid "reCAPTCHA v3 is a free anti-spam service from Google. To use it, you will need to <a href=\"https://www.google.com/recaptcha/admin\" target=\"_blank\">sign up</a> for an API key pair for your site."
 msgstr ""
 
-#: config/settings.php:1028
+#: config/settings.php:1025
 msgctxt "admin-text"
 msgid "Score threshold should be a value between 0 and 1, default: 0.5"
 msgstr ""
 
-#: config/settings.php:1029
+#: config/settings.php:1026
 msgctxt "admin-text"
 msgid "Score Threshold"
 msgstr ""
 
-#: config/settings.php:1034
+#: config/settings.php:1031
 msgctxt "admin-text"
 msgid "Where 0 is a robot and 1 is a human"
 msgstr ""
 
-#: config/settings.php:1044
-#: config/settings.php:1054
+#: config/settings.php:1041
+#: config/settings.php:1051
 msgctxt "admin-text"
 msgid "Turnstile is Cloudflare’s privacy-first CAPTCHA alternative. To use it, you will need to <a href=\"https://dash.cloudflare.com/?to=/:account/turnstile\" target=\"_blank\">obtain</a> a site key and a secret key."
+msgstr ""
+
+#: config/settings.php:1060
+#: config/settings.php:1083
+msgctxt "admin-text"
+msgid "CAPTCHA Placement"
+msgstr ""
+
+#: config/settings.php:1062
+#: config/settings.php:1085
+msgctxt "admin-text"
+msgid "Above Submit Button"
 msgstr ""
 
 #: config/settings.php:1063
 #: config/settings.php:1086
 msgctxt "admin-text"
-msgid "CAPTCHA Placement"
-msgstr ""
-
-#: config/settings.php:1065
-#: config/settings.php:1088
-msgctxt "admin-text"
-msgid "Above Submit Button"
-msgstr ""
-
-#: config/settings.php:1066
-#: config/settings.php:1089
-msgctxt "admin-text"
 msgid "Below Submit Button"
 msgstr ""
 
-#: config/settings.php:1067
+#: config/settings.php:1064
 msgctxt "admin-text"
 msgid "Bottom Left"
 msgstr ""
 
-#: config/settings.php:1068
+#: config/settings.php:1065
 msgctxt "admin-text"
 msgid "Bottom Right"
 msgstr ""
 
-#: config/settings.php:1071
+#: config/settings.php:1068
 msgctxt "admin-text"
 msgid "Set the position of the CAPTCHA badge. This option may not work consistently if another plugin is loading reCAPTCHA on the same page as Site Reviews."
 msgstr ""
 
-#: config/settings.php:1092
+#: config/settings.php:1089
 msgctxt "admin-text"
 msgid "Set the placement of the CAPTCHA widget in the form."
 msgstr ""
 
-#: config/settings.php:1109
+#: config/settings.php:1106
 msgctxt "admin-text"
 msgid "CAPTCHA Theme"
 msgstr ""
 
-#: config/settings.php:1111
+#: config/settings.php:1108
 msgctxt "admin-text"
 msgid "Light"
 msgstr ""
 
-#: config/settings.php:1112
+#: config/settings.php:1109
 msgctxt "admin-text"
 msgid "Dark"
 msgstr ""
 
-#: config/settings.php:1115
+#: config/settings.php:1112
 msgctxt "admin-text"
 msgid "Set the color theme of the CAPTCHA widget."
 msgstr ""
 
-#: config/settings.php:1132
+#: config/settings.php:1129
 msgctxt "admin-text"
 msgid "CAPTCHA Usage"
 msgstr ""
 
-#: config/settings.php:1134
+#: config/settings.php:1131
 msgctxt "admin-text"
 msgid "Use for everyone"
 msgstr ""
 
-#: config/settings.php:1135
+#: config/settings.php:1132
 msgctxt "admin-text"
 msgid "Use only for guest users"
 msgstr ""
 
-#: config/settings.php:1138
+#: config/settings.php:1135
 msgctxt "admin-text"
 msgid "Choose who you want to load the CAPTCHA for."
 msgstr ""
 
-#: config/settings.php:1143
+#: config/settings.php:1140
 msgctxt "admin-text"
 msgid "Enable Akismet"
 msgstr ""
 
-#: config/settings.php:1145
+#: config/settings.php:1142
 msgctxt "admin-text"
 msgid "The <a href=\"https://akismet.com\" target=\"_blank\">Akismet plugin</a> integration provides spam-filtering for your reviews. In order for this setting to have any affect, you will need to first install and activate the Akismet plugin and set up a WordPress.com API key."
 msgstr ""
 
-#: config/settings.php:1151
+#: config/settings.php:1148
 msgctxt "admin-text"
 msgid "Prevent Duplicates"
 msgstr ""
 
-#: config/settings.php:1153
+#: config/settings.php:1150
 msgctxt "admin-text"
 msgid "This will prevent people from submitting multiple reviews with the same content."
 msgstr ""
 
-#: config/settings.php:1159
+#: config/settings.php:1156
 msgctxt "admin-text"
 msgid "Blacklist"
 msgstr ""
 
-#: config/settings.php:1161
+#: config/settings.php:1158
 msgctxt "admin-text"
 msgid "Use the Site Reviews Blacklist"
 msgstr ""
 
-#: config/settings.php:1162
+#: config/settings.php:1159
 msgctxt "admin-text"
 msgid "Use the WordPress Disallowed Comment Keys"
 msgstr ""
 
 #. translators: %s: link to the Disallowed Comment Keys setting
-#: config/settings.php:1166
+#: config/settings.php:1163
 #, php-format
 msgctxt "admin-text"
 msgid "Choose which Blacklist you would prefer to use for reviews. The %s option can be found in the WordPress Discussion Settings page."
 msgstr ""
 
-#: config/settings.php:1167
+#: config/settings.php:1164
 msgctxt "admin-text"
 msgid "Disallowed Comment Keys"
 msgstr ""
 
-#: config/settings.php:1178
+#: config/settings.php:1175
 msgctxt "admin-text"
 msgid "Review Blacklist"
 msgstr ""
 
-#: config/settings.php:1181
+#: config/settings.php:1178
 msgctxt "admin-text"
 msgid "One entry or IP address per line. When a review contains any of these entries in its title, content, name, email, or IP address, it will be rejected. It is case-insensitive and will match partial words, so \"press\" will match \"WordPress\"."
 msgstr ""
 
-#: config/settings.php:1187
+#: config/settings.php:1184
 msgctxt "admin-text"
 msgid "Blacklist Action"
 msgstr ""
 
-#: config/settings.php:1189
+#: config/settings.php:1186
 msgctxt "admin-text"
 msgid "Require approval"
 msgstr ""
 
-#: config/settings.php:1190
+#: config/settings.php:1187
 msgctxt "admin-text"
 msgid "Reject submission"
 msgstr ""
 
-#: config/settings.php:1193
+#: config/settings.php:1190
 msgctxt "admin-text"
 msgid "Choose the action that should be taken when a review is blacklisted."
 msgstr ""
 
-#: config/settings.php:1198
+#: config/settings.php:1195
 msgctxt "admin-text"
 msgid "Enable Session Storage"
 msgstr ""
 
-#: config/settings.php:1200
+#: config/settings.php:1197
 msgctxt "admin-text"
 msgid "Enabling this option will persist field values entered into the review form until either the review is submitted or the browser tab or window is closed."
 msgstr ""
 
-#: config/settings.php:1205
+#: config/settings.php:1202
 msgctxt "admin-text"
 msgid "Compatibility Mode"
 msgstr ""
 
-#: config/settings.php:1207
+#: config/settings.php:1204
 msgctxt "admin-text"
 msgid "Enable this setting to keep code working that was written for earlier versions of Site Reviews. Turn it off if your site no longer needs it."
 msgstr ""
 
-#: config/settings.php:1212
+#: config/settings.php:1209
 msgctxt "admin-text"
 msgid "Debug Mode"
 msgstr ""
 
 #. translators: %s: link to the Tools > Console page
-#: config/settings.php:1215
+#: config/settings.php:1212
 #, php-format
 msgctxt "admin-text"
 msgid "Enable this setting to enable debug mode, this will log additional information on the %s page and in the browser console. Turn this on when you troubleshoot a problem and turn it off when you are done."
