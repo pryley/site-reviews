@@ -1,0 +1,38 @@
+/* a dialog element with the classes of WordPress's Modal */
+.glsr-test-email {
+  border: 0;
+  padding: 0;
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.35);
+  }
+}
+
+@media screen and (max-width: 599px) {
+  .glsr-test-email {
+    margin: auto 0 0;
+    max-width: none;
+  }
+}
+
+.glsr-test-email__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.glsr-test-email__label {
+  color: #1e1e1e;
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.glsr-test-email__notice {
+  &:not(:empty) {
+    margin-bottom: 16px;
+  }
+}

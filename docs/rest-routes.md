@@ -20,6 +20,7 @@
 | `site-reviews/v1/categories/{id}` | POST, PUT, PATCH | update a review category |
 | `site-reviews/v1/plugin/console` | GET, DELETE | read or clear the Console log |
 | `site-reviews/v1/plugin/console/level` | PUT | set the log level of the Console |
+| `site-reviews/v1/plugin/emails/{email}/test` | POST | send a test of the notification or verification email |
 | `site-reviews/v1/plugin/feedback` | POST | send the feedback of the deactivation dialog |
 | `site-reviews/v1/plugin/ip-address` | GET | detect the header that holds the IP address of a visitor |
 | `site-reviews/v1/plugin/ip-address/proxy` | PUT | save the detected proxy header |

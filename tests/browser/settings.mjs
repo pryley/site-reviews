@@ -1,7 +1,7 @@
 /**
- * The Settings page: the tabs, a dependent field, a textarea's tag select and reset button, the
- * Strings tab's search and rows, and the License Key field's show/hide toggle, as a user sees them.
- * Nothing is saved.
+ * The Settings page: the tabs, a dependent field, a textarea's tag select, test email dialog and
+ * reset button, the Strings tab's search and rows, and the License Key field's show/hide toggle, as
+ * a user sees them. Nothing is saved and no email is sent.
  *
  * Needs wp-env running. Run: npm run test:browser -- settings
  */
@@ -55,6 +55,48 @@ try {
     assert(await textarea.evaluate(el => el === document.activeElement), 'and the textarea has the focus');
     await inserter.selectOption(tag);
     assert((await textarea.inputValue()).includes(`{${tag}}{${tag}}`), 'the same tag inserts a second time');
+
+    // the test email dialog
+    const from = page.locator('input[name$="[notification_from]"]');
+    const fromBefore = await from.inputValue();
+    const send = editor.locator('button.glsr-textarea-editor__test');
+    const dialog = page.locator('dialog.glsr-test-email');
+    const to = dialog.locator('input[type="email"]');
+    const submit = dialog.locator('button[type="submit"]');
+    const adminEmail = await page.locator('#glsr-test-email-dialog').evaluate(el => el.content.querySelector('input').value);
+    await from.fill('');
+    await send.click();
+    equal(await to.inputValue(), adminEmail, 'the test email dialog opens with the admin email while Send Emails From is empty');
+    assert(await to.evaluate(el => el === document.activeElement), 'and its Send to field has the focus');
+    await page.keyboard.press('Escape');
+    assert(0 === await dialog.count(), 'Escape closes it');
+    assert(await send.evaluate(el => el === document.activeElement), 'and gives the focus back to its button');
+    await from.fill('from@example.org');
+    await send.click();
+    equal(await to.inputValue(), 'from@example.org', 'it opens with the unsaved address of Send Emails From');
+    await to.fill('someone');
+    assert(await submit.isDisabled(), 'its send button is disabled until the address is valid');
+    await to.fill('someone@example.org');
+    assert(await submit.isEnabled(), 'and enabled once it is');
+    // the route is answered here so no email is sent
+    const isTestRoute = url => decodeURIComponent(url.href).includes('/site-reviews/v1/plugin/emails/verification/test');
+    let answer = { json: { message: 'The email could not be sent.' }, status: 400 };
+    let sent = null;
+    await page.route(isTestRoute, route => {
+        sent = route.request().postDataJSON();
+        return route.fulfill(answer);
+    });
+    await submit.click();
+    await dialog.locator('.components-notice.is-error').waitFor();
+    equal(await dialog.locator('.components-notice.is-error').innerText(), 'The email could not be sent.', 'a test that fails shows why in the dialog');
+    equal(JSON.stringify(sent), JSON.stringify({ message: await textarea.inputValue(), to: 'someone@example.org' }), 'the request has the template as it is in the editor and the address');
+    answer = { json: { message: 'Test email sent to someone@example.org.' } };
+    await submit.click();
+    await page.locator('#glsr-notices .notice-success').waitFor();
+    assert(0 === await dialog.count(), 'a test that is sent closes the dialog');
+    equal(await page.locator('#glsr-notices .notice-success p').innerText(), 'Test email sent to someone@example.org.', 'and shows its notice on the page');
+    await page.unroute(isTestRoute);
+    await from.fill(fromBefore);
 
     // a reset button
     const reset = page.locator('#general .glsr-setting-field:not(.hidden) button.glsr-textarea-editor__reset').first();

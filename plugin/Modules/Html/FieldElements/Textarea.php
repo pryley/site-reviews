@@ -92,6 +92,22 @@ class Textarea extends AbstractFieldElement
         ]);
     }
 
+    protected function testButton(Arguments $args): string
+    {
+        if (empty($args->test_email)) {
+            return '';
+        }
+        $tooltipId = "{$this->field->id}-test-tooltip";
+        $button = $this->field->builder()->button([
+            'aria-label' => esc_attr_x('Send a test email', 'admin-text', 'site-reviews'),
+            'class' => 'button glsr-textarea-editor__test dashicons dashicons-email hide-if-no-js',
+            'data-email' => esc_attr($args->test_email),
+            'data-tooltip' => $tooltipId,
+            'type' => 'button',
+        ]);
+        return $button.glsr(Tooltip::class)->tooltip($tooltipId, _x('Send a test email', 'admin-text', 'site-reviews'));
+    }
+
     protected function toolbar(Arguments $args): string
     {
         if (empty($args->tags)) {
@@ -99,7 +115,7 @@ class Textarea extends AbstractFieldElement
         }
         return $this->field->builder()->div([
             'class' => 'glsr-textarea-editor__toolbar',
-            'text' => $this->tagInserter($args).$this->resetButton($args),
+            'text' => $this->tagInserter($args).$this->testButton($args).$this->resetButton($args),
         ]);
     }
 }

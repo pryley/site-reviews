@@ -2,6 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Controllers\Api\Version1;
 
+use GeminiLabs\SiteReviews\Commands\SendTestEmail;
 use GeminiLabs\SiteReviews\Commands\Tools\ChangeLogLevel;
 use GeminiLabs\SiteReviews\Commands\Tools\ClearConsole;
 use GeminiLabs\SiteReviews\Commands\Tools\ConfigureIpAddressProxy;
@@ -203,6 +204,26 @@ class RestPluginController extends AbstractRestController
                 'permission_callback' => [$this, 'checkConsolePermission'],
             ],
         ]);
+        register_rest_route($this->restNamespace(), '/plugin/emails/(?P<email>notification|verification)/test', [
+            [
+                'args' => [
+                    'message' => [
+                        'maxLength' => Limits::TEXT,
+                        'required' => true,
+                        'type' => 'string',
+                    ],
+                    'to' => [
+                        'format' => 'email',
+                        'maxLength' => Limits::EMAIL,
+                        'required' => true,
+                        'type' => 'string',
+                    ],
+                ],
+                'callback' => [$this, 'sendTestEmail'],
+                'methods' => \WP_REST_Server::CREATABLE,
+                'permission_callback' => [$this, 'checkSettingsPermission'],
+            ],
+        ]);
         register_rest_route($this->restNamespace(), '/plugin/feedback', [
             [
                 'args' => [
@@ -362,6 +383,11 @@ class RestPluginController extends AbstractRestController
     public function rollback(\WP_REST_Request $request): \WP_REST_Response
     {
         return $this->respond(glsr(Rollback::class)->rollbackData($request['version']));
+    }
+
+    public function sendTestEmail(\WP_REST_Request $request): \WP_REST_Response
+    {
+        return $this->handle(new SendTestEmail($request['email'], $request['message'], $request['to']));
     }
 
     /**

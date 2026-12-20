@@ -14,4 +14,5 @@
         <?php echo $fields; ?>
         <?php submit_button(); ?>
     </form>
+    <?php glsr()->render('partials/settings/test-email'); ?>
 </div>

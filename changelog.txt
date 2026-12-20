@@ -5,6 +5,7 @@
 - Added a "Compatibility Mode" setting that keeps older add-ons, code snippets and blocks working (enabled by default)
 - Added a "Debug Mode" setting to help with troubleshooting
 - Added a "License Key" setting to activate Site Reviews Premium and install it with one click
+- Added a "Send a test email" button to the Notification Template and Verification Template settings
 - Added a Google product reviews feed to the SureCart and WooCommerce integrations
 - Changed reviews without a title to no longer show "No Title"
 - Changed scripts and styles to only load on pages that use them

@@ -12,6 +12,7 @@ use GeminiLabs\SiteReviews\Modules\Sanitizer;
  * @property array  $depends_on
  * @property bool   $is_hidden
  * @property array  $tags
+ * @property string $test_email the email that the Send a test email button sends
  * @property string $tooltip
  */
 class SettingField extends Field
@@ -23,6 +24,7 @@ class SettingField extends Field
             'default' => '',
             'depends_on' => [],
             'tags' => [],
+            'test_email' => '',
             'tooltip' => '',
         ]);
         parent::__construct($field);

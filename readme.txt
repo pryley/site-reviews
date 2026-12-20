@@ -216,6 +216,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Added a "Compatibility Mode" setting that keeps older add-ons, code snippets and blocks working (enabled by default)
 - Added a "Debug Mode" setting to help with troubleshooting
 - Added a "License Key" setting to activate Site Reviews Premium and install it with one click
+- Added a "Send a test email" button to the Notification Template and Verification Template settings
 - Changed reviews without a title to no longer show "No Title"
 - Changed scripts and styles to only load on pages that use them
 - Changed the Licenses tab to only show when a standalone addon is active
