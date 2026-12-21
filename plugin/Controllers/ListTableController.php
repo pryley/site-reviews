@@ -69,7 +69,7 @@ class ListTableController extends AbstractController
      *
      * @filter manage_{glsr()->post_type}_posts_columns
      */
-    public function filterColumnsForPostType(array $columns): array
+    public function filterColumns(array $columns): array
     {
         $postTypeColumns = glsr()->retrieveAs('array', 'columns.'.glsr()->post_type, []);
         foreach ($postTypeColumns as $key => &$value) {
