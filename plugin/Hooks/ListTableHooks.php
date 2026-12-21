@@ -10,7 +10,7 @@ class ListTableHooks extends AbstractHooks
     {
         $this->hook(ListTableController::class, [
             ['filterCheckLockedReviews', 'heartbeat_received', 20, 2],
-            ['filterColumnsForPostType', "manage_{$this->type}_posts_columns"],
+            ['filterColumns', "manage_{$this->type}_posts_columns"],
             ['filterDateColumnStatus', 'post_date_column_status', 10, 2],
             ['filterDefaultHiddenColumns', 'default_hidden_columns', 10, 2],
             ['filterListTableClass', 'wp_list_table_class_name'],

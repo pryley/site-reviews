@@ -65,7 +65,7 @@ function mainReviewQuery(array $args = []): WP_Query
 test('the review columns replace the ones wordpress would have shown', function () {
     // The stored column list is built at registration (RegisterPostType::setColumns).
     // A key WordPress already knows about keeps WordPress's label; the rest are ours.
-    $columns = glsr(ListTableController::class)->filterColumnsForPostType([
+    $columns = glsr(ListTableController::class)->filterColumns([
         'cb' => '<input type="checkbox" />',
         'title' => 'Title',
         'date' => 'Date',
