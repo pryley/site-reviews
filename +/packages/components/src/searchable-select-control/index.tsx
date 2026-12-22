@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { _x } from '@wordpress/i18n';
 import { chevronDown, closeSmall } from '@wordpress/icons';
 import type { FocusEvent, KeyboardEvent } from 'react';
-import SearchableResults, { LoadingIndicator, opensAbove } from '../searchable-results';
+import SearchableResults, { listHeight, LoadingIndicator, opensAbove } from '../searchable-results';
 import type { Item } from '../searchable-results/types';
 import type { ControlProps } from './types';
 import '../searchable.scss';
 
 /**
- * A clearable single select with a search field.
+ * A clearable single select with a search field, or a plain list without one.
  *
  * @see @wordpress/ui SearchableSelectControl
  */
@@ -27,6 +27,7 @@ const SearchableSelectControl = (props: ControlProps) => {
         placeholder = _x('Select', 'admin-text', 'site-reviews'),
         searchPlaceholder = _x('Search', 'admin-text', 'site-reviews'),
         showClearButton = false,
+        showSearch = true,
         statusContent,
         value,
     } = props;
@@ -65,7 +66,7 @@ const SearchableSelectControl = (props: ControlProps) => {
 
     const open = () => {
         if (field.current && !disabled) {
-            setIsAbove(opensAbove(field.current));
+            setIsAbove(opensAbove(field.current, showSearch ? undefined : listHeight(items.length)));
             setIsOpen(true);
         }
     };
@@ -76,10 +77,10 @@ const SearchableSelectControl = (props: ControlProps) => {
     };
 
     useEffect(() => {
-        if (isOpen) {
+        if (isOpen && showSearch) {
             input.current?.focus();
         }
-    }, [isOpen]);
+    }, [isOpen, showSearch]);
 
     const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -87,7 +88,7 @@ const SearchableSelectControl = (props: ControlProps) => {
         }
     };
 
-    const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    const handleListKeyDown = (event: KeyboardEvent<HTMLElement>) => {
         const move = (step: number) => {
             if (items.length) {
                 setActiveIndex(highlighted < 0 && step < 0 ? items.length - 1 : (highlighted + step + items.length) % items.length);
@@ -118,10 +119,36 @@ const SearchableSelectControl = (props: ControlProps) => {
         }
     };
 
+    // highlight the next item that starts with the typed character
+    const highlightByCharacter = (character: string) => {
+        const from = Math.max(highlighted, -1) + 1;
+        const index = [...items.slice(from), ...items.slice(0, from)]
+            .findIndex((item) => item.label.toLowerCase().startsWith(character.toLowerCase()));
+        if (index > -1) {
+            setActiveIndex((from + index) % items.length);
+        }
+    };
+
     const handleTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-        if ([' ', 'ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) {
+        if (!isOpen) {
+            if ([' ', 'ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) {
+                event.preventDefault();
+                open();
+            }
+            return;
+        }
+        if (showSearch) return;
+        if ('Tab' === event.key) {
+            close(false);
+        } else if (' ' === event.key) {
             event.preventDefault();
-            open();
+            if (items[highlighted]) {
+                pick(items[highlighted]);
+            }
+        } else if (1 === event.key.length && !event.altKey && !event.ctrlKey && !event.metaKey) {
+            highlightByCharacter(event.key);
+        } else {
+            handleListKeyDown(event);
         }
     };
 
@@ -139,10 +166,11 @@ const SearchableSelectControl = (props: ControlProps) => {
                     ref={field}
                 >
                     <button
-                        aria-controls={isOpen ? `${id}-popup` : undefined}
+                        aria-activedescendant={isOpen && !showSearch && items[highlighted] ? `${id}-list-${highlighted}` : undefined}
+                        aria-controls={isOpen ? (showSearch ? `${id}-popup` : `${id}-list`) : undefined}
                         aria-describedby={description ? `${id}-trigger__help` : undefined}
                         aria-expanded={isOpen}
-                        aria-haspopup="dialog"
+                        aria-haspopup={showSearch ? 'dialog' : 'listbox'}
                         className="glsr-searchable__trigger"
                         disabled={disabled}
                         id={`${id}-trigger`}
@@ -153,6 +181,7 @@ const SearchableSelectControl = (props: ControlProps) => {
                         type="button"
                     >
                         <span className={value ? 'glsr-searchable__trigger-text' : 'glsr-searchable__trigger-text is-placeholder'}>
+                            {!!value?.icon && <span className="glsr-searchable__icon">{value.icon}</span>}
                             {value ? value.label : placeholder}
                         </span>
                         <Icon icon={chevronDown} size={18} />
@@ -171,8 +200,13 @@ const SearchableSelectControl = (props: ControlProps) => {
                     )}
                 </div>
                 {isOpen && (
-                    <div aria-label={label} className="glsr-searchable__popup" id={`${id}-popup`} role="dialog">
-                        <div className="glsr-searchable__search">
+                    <div
+                        aria-label={showSearch ? label : undefined}
+                        className="glsr-searchable__popup"
+                        id={`${id}-popup`}
+                        role={showSearch ? 'dialog' : undefined}
+                    >
+                        {showSearch && <div className="glsr-searchable__search">
                             <input
                                 aria-activedescendant={items[highlighted] ? `${id}-list-${highlighted}` : undefined}
                                 aria-autocomplete="list"
@@ -182,15 +216,15 @@ const SearchableSelectControl = (props: ControlProps) => {
                                 autoComplete="off"
                                 className="glsr-searchable__input"
                                 onChange={(event) => search(event.target.value)}
-                                onKeyDown={handleInputKeyDown}
+                                onKeyDown={handleListKeyDown}
                                 placeholder={searchPlaceholder}
                                 ref={input}
                                 role="combobox"
                                 type="text"
                                 value={inputValue}
                             />
-                        </div>
-                        {/* keep focus in the search field */}
+                        </div>}
+                        {/* keep focus in the search field or on the button */}
                         <div onMouseDown={(event) => event.preventDefault()}>
                             <SearchableResults
                                 activeIndex={highlighted}

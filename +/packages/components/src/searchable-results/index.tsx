@@ -6,6 +6,8 @@ import type { ReactNode } from 'react';
 import type { ResultsProps } from './types';
 
 const LIST_HEIGHT = 260; // the space needed below the field
+const OPTION_HEIGHT = 32;
+const POPUP_SPACE = 18; // the popup's margin, border and padding
 
 // the nearest ancestor that clips the list
 const clippingParent = (field: HTMLElement): HTMLElement | null => {
@@ -18,13 +20,16 @@ const clippingParent = (field: HTMLElement): HTMLElement | null => {
     return null;
 };
 
-export const opensAbove = (field: HTMLElement): boolean => {
+// the space a list without a search field needs below the field
+export const listHeight = (count: number): number => Math.min(LIST_HEIGHT, count * OPTION_HEIGHT + POPUP_SPACE);
+
+export const opensAbove = (field: HTMLElement, height: number = LIST_HEIGHT): boolean => {
     const view = field.ownerDocument.defaultView || window;
     const { bottom, top } = field.getBoundingClientRect();
     const box = clippingParent(field)?.getBoundingClientRect();
     const above = top - Math.max(0, box?.top ?? 0);
     const below = Math.min(view.innerHeight, box?.bottom ?? view.innerHeight) - bottom;
-    return below < LIST_HEIGHT && above > below;
+    return below < height && above > below;
 };
 
 /**
@@ -79,7 +84,10 @@ const SearchableResults = (props: ResultsProps) => {
                         <span className="glsr-searchable__option-indicator">
                             {isPicked(item) && <Icon icon={check} size={16} />}
                         </span>
-                        <span className="glsr-searchable__option-label">{item.label}</span>
+                        <span className="glsr-searchable__option-label">
+                            {!!item.icon && <span className="glsr-searchable__icon">{item.icon}</span>}
+                            {item.label}
+                        </span>
                         {!!item.description && (
                             <span className="glsr-searchable__option-description">{item.description}</span>
                         )}
