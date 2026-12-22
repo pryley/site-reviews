@@ -26,6 +26,7 @@ const modal = GLSR.Modal.get('glsr-modal-review');
 modal.header(html, attributes)   // html can be a string or a Node
 modal.content(html, attributes)  // html can be a string or a Node
 modal.footer(html, attributes)   // html can be a string or a Node
+modal.label(text)                // names the dialog for a screen reader; the header's text is used without it
 modal.style('max-width: 640px')  // a cssText string or an object of style properties
 modal.hideClose()                // hides the close button
 modal.close()                    // closes the modal

@@ -98,16 +98,7 @@ class Modal {
 
     header (html, attributes) {
         const el = this._region('header', html, attributes);
-        if (el && this._dialog) {
-            // An IDREF cannot cross the shadow boundary, so the dialog's
-            // accessible name is copied from the header text instead.
-            const label = el.textContent.trim();
-            if (label) {
-                this._dialog.setAttribute('aria-label', label)
-            } else {
-                this._dialog.removeAttribute('aria-label')
-            }
-        }
+        this._setLabel()
         return el
     }
 
@@ -115,6 +106,11 @@ class Modal {
         if (this._close) {
             this._close.hidden = true;
         }
+    }
+
+    label (text) {
+        this._label = text || '';
+        this._setLabel()
     }
 
     style (styles) {
@@ -341,11 +337,24 @@ class Modal {
         this._cancelWarned = false;
         this._close = null;
         this._dialog = null;
+        this._label = '';
         this._lastHeight = null;
         this._observer = null;
         this._regions = null;
         this._resizeObserver = null;
         this._trigger = null;
+    }
+
+    // An IDREF cannot cross the shadow boundary, so the dialog's
+    // accessible name is the label or a copy of the header text.
+    _setLabel () {
+        if (!this._dialog) return;
+        const label = this._label || this._regions.header.textContent.trim();
+        if (label) {
+            this._dialog.setAttribute('aria-label', label)
+        } else {
+            this._dialog.removeAttribute('aria-label')
+        }
     }
 
     _setFocusToFirstNode () {
