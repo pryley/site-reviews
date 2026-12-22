@@ -7,10 +7,24 @@ import type { ResultsProps } from './types';
 
 const LIST_HEIGHT = 260; // the space needed below the field
 
+// the nearest ancestor that clips the list
+const clippingParent = (field: HTMLElement): HTMLElement | null => {
+    const view = field.ownerDocument.defaultView || window;
+    for (let parent = field.parentElement; parent; parent = parent.parentElement) {
+        if ('visible' !== view.getComputedStyle(parent).overflowY) {
+            return parent;
+        }
+    }
+    return null;
+};
+
 export const opensAbove = (field: HTMLElement): boolean => {
+    const view = field.ownerDocument.defaultView || window;
     const { bottom, top } = field.getBoundingClientRect();
-    const below = (field.ownerDocument.defaultView || window).innerHeight - bottom;
-    return below < LIST_HEIGHT && top > below;
+    const box = clippingParent(field)?.getBoundingClientRect();
+    const above = top - Math.max(0, box?.top ?? 0);
+    const below = Math.min(view.innerHeight, box?.bottom ?? view.innerHeight) - bottom;
+    return below < LIST_HEIGHT && above > below;
 };
 
 /**
