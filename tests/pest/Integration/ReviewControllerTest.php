@@ -471,6 +471,47 @@ test('editing the details of a review empties a custom value that was left out',
     expect(glsr_get_review($review->ID)->custom()->color)->toBeNull();
 });
 
+/*
+ * The excerpt WordPress builds for the All Reviews list.
+ */
+
+test('the excerpt of a review does not run a shortcode typed in its content', function () {
+    $ran = false;
+    add_shortcode('glsr_probe', function () use (&$ran) {
+        $ran = true;
+        return 'ran';
+    });
+    $review = createReview(['content' => 'Before [glsr_probe] after']);
+
+    $excerpt = get_the_excerpt(get_post($review->ID));
+
+    remove_shortcode('glsr_probe');
+    expect($ran)->toBeFalse()
+        ->and($excerpt)->toBe('Before &#091;glsr_probe&#093; after');
+});
+
+test('the excerpt of a review does not request the embed of a URL in its content', function () {
+    $requested = false;
+    $callback = function ($result) use (&$requested) {
+        $requested = true;
+        return $result;
+    };
+    add_filter('pre_oembed_result', $callback);
+    $review = createReview(['content' => "Before\n\nhttps://www.youtube.com/watch?v=dQw4w9WgXcQ\n\nafter"]);
+
+    $excerpt = get_the_excerpt(get_post($review->ID));
+
+    remove_filter('pre_oembed_result', $callback);
+    expect($requested)->toBeFalse()
+        ->and($excerpt)->toContain('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+});
+
+test('the excerpt of a post that is not a review is left to wordpress', function () {
+    $post = get_post(createPost(['post_content' => 'Before [glsr_probe] after']));
+
+    expect(glsr(ReviewController::class)->filterReviewExcerpt('', $post))->toBe('');
+});
+
 test('editing a review in the editor recounts what it is assigned to', function () {
     // The assigned post/user ids are read with filter_input(INPUT_POST, 'post_ids', …,
     // FILTER_FORCE_ARRAY), shadowed for tests like every other filter_input() here, and

@@ -20,6 +20,7 @@ use GeminiLabs\SiteReviews\Defaults\RatingDefaults;
 use GeminiLabs\SiteReviews\Helper;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
+use GeminiLabs\SiteReviews\Helpers\Text;
 use GeminiLabs\SiteReviews\Metaboxes\ResponseMetabox;
 use GeminiLabs\SiteReviews\Modules\Avatar;
 use GeminiLabs\SiteReviews\Modules\Html\Attributes;
@@ -57,6 +58,22 @@ class ReviewController extends AbstractController
             glsr(Query::class)->reviews([], $postIds); // this caches the associated Review objects
         }
         return $posts;
+    }
+
+    /**
+     * Protect the review excerpt used on the All Reviews page.
+     *
+     * @filter get_the_excerpt
+     */
+    public function filterReviewExcerpt(string $excerpt, \WP_Post $post): string
+    {
+        if ('' !== trim($excerpt) || glsr()->post_type !== $post->post_type) {
+            return $excerpt;
+        }
+        $text = Text::escapeShortcodes($post->post_content);
+        /* translators: Maximum number of words used in a post excerpt. */
+        $length = (int) apply_filters('excerpt_length', (int) _x('55', 'excerpt_length')); // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WordPress's own string, as wp_trim_excerpt() reads it
+        return wp_trim_words($text, $length, apply_filters('excerpt_more', ' [&hellip;]'));
     }
 
     /**
