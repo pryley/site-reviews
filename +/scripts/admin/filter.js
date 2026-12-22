@@ -238,8 +238,10 @@ export class Filter {
     }
 
     templateResult(data) {
-        const template = _.template('<span aria-selected="false" data-id="<%= id %>" data-name="<%= name %>" title="<% if (!~["","0",0].indexOf(id)) { %>ID: <%= id %><% } else { %><%= name %><% } %>"><span><%= name %></span></span>');
-        return jQuery(template(data));
+        const template = _.template('<span aria-selected="false" data-id="<%- id %>" data-name="<%- name %>" title="<% if (!~["","0",0].indexOf(id)) { %>ID: <%- id %><% } else { %><%- name %><% } %>"><span><%- name %></span></span>');
+        const textarea = document.createElement('textarea');
+        textarea.innerHTML = data.name; // decode the HTML entities
+        return jQuery(template({ id: data.id, name: textarea.value }));
     }
 
     templateSearching() {
