@@ -2,6 +2,7 @@
 
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\PostMeta;
+use GeminiLabs\SiteReviews\Modules\Html\Tags\ReviewContentTag;
 use GeminiLabs\SiteReviews\Modules\Html\Tags\ReviewLocationTag;
 use GeminiLabs\SiteReviews\Modules\Html\Tags\ReviewResponseTag;
 use GeminiLabs\SiteReviews\Review;
@@ -236,6 +237,47 @@ test('a tag with no class of its own is escaped', function () {
 
     expect((string) $review->build())
         ->toContain('data-custom="a:1:{s:3:&quot;xyz&quot;;s:5:&quot;value&quot;;}"');
+});
+
+test('an element written as entities in the review content is not rendered', function (string $content) {
+    $rendered = (new ReviewContentTag('content'))->handleFor('review', $content, createReview());
+
+    expect($rendered)->toContain('glsr-tag-value')
+        ->toContain('Before')
+        ->toContain('after')
+        ->not->toContain('<em')
+        ->not->toContain('data-probe');
+})->with([
+    'a tag' => ['Before <em class="glsr-pagination" data-probe="1">x</em> after'],
+    'encoded once' => ['Before &lt;em class="glsr-pagination" data-probe="1"&gt;x&lt;/em&gt; after'],
+    'encoded twice' => ['Before &amp;lt;em class="glsr-pagination" data-probe="1"&amp;gt;x&amp;lt;/em&amp;gt; after'],
+    'encoded three times' => ['Before &amp;amp;lt;em class="glsr-pagination" data-probe="1"&amp;amp;gt;x&amp;amp;lt;/em&amp;amp;gt; after'],
+]);
+
+test('an element written as entities in the review content is not rendered in an excerpt', function () {
+    glsr(OptionManager::class)->set('settings.reviews.excerpts', 'yes');
+    $content = 'Before &amp;lt;em class="glsr-pagination" data-probe="1"&amp;gt;x&amp;lt;/em&amp;gt; after';
+
+    $rendered = (new ReviewContentTag('content'))->handleFor('review', $content, createReview());
+
+    expect($rendered)->toContain('Before')
+        ->not->toContain('<em')
+        ->not->toContain('data-probe');
+});
+
+test('a link in a response is still rendered', function () {
+    $rendered = (new ReviewResponseTag('response'))
+        ->handleFor('review', 'See <a href="https://example.org/help" class="button">our help page</a>.', createReview());
+
+    expect($rendered)->toContain('href="https://example.org/help"')
+        ->toContain('class="button"')
+        ->toContain('>our help page</a>');
+});
+
+test('the tags allowed in a response are allowed again after a review content is rendered', function () {
+    (new ReviewContentTag('content'))->handleFor('review', 'Fine', createReview());
+
+    expect(has_filter('site-reviews/sanitize/allowed-html', '__return_empty_array'))->toBeFalse();
 });
 
 test('a tag written in the review content stays text', function () {
