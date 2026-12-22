@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 export interface Item {
     description?: string;
+    icon?: ReactNode;
     label: string;
     value: string;
 }

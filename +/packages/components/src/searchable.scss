@@ -273,6 +273,13 @@
     overflow-wrap: anywhere;
 }
 
+// an item's icon before its label
+.glsr-searchable__icon {
+    display: inline-flex;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
 .glsr-searchable__option-description {
     font-size: 12px;
     opacity: 0.6;
