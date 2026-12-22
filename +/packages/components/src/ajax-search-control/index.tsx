@@ -24,6 +24,7 @@ const AjaxSearchControl = (props: ControlProps) => {
     } = props;
 
     const [answered, setAnswered] = useState<string>(''); // the last search that finished
+    const [ended, setEnded] = useState<string>(''); // the last search that finished or failed
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [isSearching, setIsSearching] = useState<boolean>(false);
     const [search, setSearch] = useState<string>('');
@@ -80,6 +81,7 @@ const AjaxSearchControl = (props: ControlProps) => {
             setStoreValues('options', endpoint, response.map(transformItem));
             setAnswered(search);
         } finally {
+            setEnded(search);
             setIsSearching(false);
         }
     };
@@ -97,7 +99,7 @@ const AjaxSearchControl = (props: ControlProps) => {
         return option ? { label: option.label, value: option.value } : null;
     }, [options, value]);
 
-    const isWaiting = isLoading || isSearching;
+    const isWaiting = isLoading || isSearching || (isSearchable(typed) && ended !== typed);
 
     // Run only on mount
     useEffect(() => { initOptions() }, [])
@@ -118,7 +120,7 @@ const AjaxSearchControl = (props: ControlProps) => {
             onValueChange={(choice) => onChange(choice ? choice.value : null)}
             placeholder={placeholder || _x('Search...', 'admin-text', 'site-reviews')}
             showClearButton
-            statusContent={isWaiting ? <LoadingIndicator /> : (
+            statusContent={isWaiting ? <LoadingIndicator /> : (!!typed || !!choices.length) && (
                 <VisuallyHidden>
                     {sprintf(
                         /* translators: %d: the number of items found */

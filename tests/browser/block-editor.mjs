@@ -125,9 +125,18 @@ try {
         };
     });
     const empty = await picker();
+    // what wp.a11y.speak() said last
+    const spoken = async () => {
+        await page.waitForTimeout(300);
+        return page.locator('#a11y-speak-assertive').evaluate(region => region.textContent.replace(/\u00a0/g, '').trim());
+    };
+    const listOf = () => pages.input.getAttribute('aria-controls');
+    const closedList = await listOf();
     await page.keyboard.press('ArrowDown');
+    const hasList = await pages.root.locator(`[id="${await listOf()}"][role="listbox"]`).count();
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
+    const added = await spoken();
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     const picked = await picker();
@@ -143,6 +152,11 @@ try {
     await page.keyboard.press('Backspace');
     await page.waitForTimeout(300);
     const removed = await picker();
+    equal(
+        [closedList, hasList, added, await spoken()],
+        [null, 1, 'The Current Page added.', 'The Current Page removed.'],
+        'the search of a multi select names its list only while the list is open, and picking and removing an item are announced with its name'
+    );
     equal(
         [empty.sizes, { ...picked, sizes: picked.sizes.slice(1) }, itemHeight, moved, returned, [removed.focus, removed.items]],
         [
@@ -208,6 +222,7 @@ try {
     const resting = await reviews.suggestions();
     const placeholder = await reviews.input.textContent();
     await reviews.input.click();
+    const status = await reviews.root.locator('[role="status"]').textContent();
     const search = reviews.root.locator('.glsr-searchable__input');
     const isSearching = await search.evaluate(element => element === document.activeElement);
     const found = page.waitForResponse(response => decodeURIComponent(response.url()).includes('search=Suggestions probe'), { timeout: 10000 }).catch(() => {});
@@ -219,6 +234,7 @@ try {
     const chosen = [await reviews.input.textContent(), (await reviews.suggestions()).open, await reviews.input.evaluate(element => element === document.activeElement)];
     await reviews.root.getByRole('button', { name: 'Clear' }).click();
     await page.waitForTimeout(300);
+    equal(status, '', 'a single select announces no result count before a search is typed');
     equal(
         [resting.open, isSearching, opened, chosen, await reviews.input.textContent(), await reviews.input.evaluate(element => element === document.activeElement)],
         [
