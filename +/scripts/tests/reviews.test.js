@@ -142,3 +142,25 @@ test('Enter while a filter is searching chooses nothing', async () => {
     assert.equal(selected.textContent, 'All authors')
     assert.equal(document.querySelector('.glsr-filter__value').value, '')
 });
+
+test('a filter lists a title that holds markup as text', async () => {
+    const { window } = loadAdmin({ before: BEFORE, html: FILTER });
+    const { document } = window;
+    const attribute = 'x" onmouseover="window.poc=1';
+    const element = '<img src onerror="window.poc=1">';
+    const results = document.querySelector('.glsr-filter__results');
+    const selected = document.querySelector('.glsr-filter__selected');
+    document.querySelector('.glsr-filter__value').value = '6';
+    selected.textContent = attribute;
+    selected.dispatchEvent(new window.MouseEvent('mousedown', { bubbles: true }))
+    window.answer = { json: [{ id: 7, title: element }], status: 200 };
+    const input = document.querySelector('.glsr-filter__search');
+    input.value = 'x';
+    input.dispatchEvent(new window.Event('input', { bubbles: true }))
+    await new Promise(resolve => setTimeout(resolve, 300)); // the search waits 200ms after the last key
+    const rows = [...results.children];
+    assert.deepEqual(rows.map(row => row.textContent), ['All authors', element, attribute])
+    assert.equal(rows.some(row => row.hasAttribute('onmouseover')), false)
+    assert.equal(results.querySelector('img'), null)
+    assert.equal(window.poc, undefined)
+});
