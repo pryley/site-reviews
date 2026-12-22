@@ -1,3 +1,4 @@
+import { speak } from '@wordpress/a11y';
 import { BaseControl, Icon, VisuallyHidden } from '@wordpress/components';
 import { useInstanceId } from '@wordpress/compose';
 import { useRef, useState } from '@wordpress/element';
@@ -65,14 +66,28 @@ const SearchableChipSelectControl = (props: ControlProps) => {
         onInputValueChange?.(text);
     };
 
+    const announce = (item: Item, isAdded: boolean) => {
+        speak(sprintf(
+            isAdded
+                /* translators: %s: the name of an item */
+                ? _x('%s added.', 'admin-text', 'site-reviews')
+                /* translators: %s: the name of an item */
+                : _x('%s removed.', 'admin-text', 'site-reviews'),
+            chipLabel(item)
+        ), 'assertive');
+    };
+
     const toggle = (item: Item) => {
-        onValueChange(isPicked(item) ? value.filter((picked) => picked.value !== item.value) : [...value, item]);
+        const isAdded = !isPicked(item);
+        onValueChange(isAdded ? [...value, item] : value.filter((picked) => picked.value !== item.value));
+        announce(item, isAdded);
         search('');
     };
 
     const remove = (index: number, focus: HTMLElement | null | undefined) => {
         focus?.focus();
         onValueChange(value.filter((picked, position) => position !== index));
+        announce(value[index], false);
     };
 
     const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
@@ -235,7 +250,7 @@ const SearchableChipSelectControl = (props: ControlProps) => {
                     <input
                         aria-activedescendant={isOpen && items[highlighted] ? `${id}-list-${highlighted}` : undefined}
                         aria-autocomplete="list"
-                        aria-controls={`${id}-list`}
+                        aria-controls={isOpen ? `${id}-list` : undefined}
                         aria-describedby={describedBy || undefined}
                         aria-expanded={isOpen}
                         autoComplete="off"

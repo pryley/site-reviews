@@ -31,6 +31,7 @@ const AjaxFormTokenField = (props: ControlProps) => {
     } = props;
 
     const [answered, setAnswered] = useState<string>(''); // the last search that finished
+    const [ended, setEnded] = useState<string>(''); // the last search that finished or failed
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [isSearching, setIsSearching] = useState<boolean>(false);
     const [search, setSearch] = useState<string>('');
@@ -111,6 +112,7 @@ const AjaxFormTokenField = (props: ControlProps) => {
             setStoreValues('suggestedValues', endpoint, response.map(transformItem));
             setAnswered(search);
         } finally {
+            setEnded(search);
             setIsSearching(false);
         }
     };
@@ -137,6 +139,8 @@ const AjaxFormTokenField = (props: ControlProps) => {
 
     const selectedChoices = useMemo(() => selectedValues.map(toChoice), [selectedValues]);
 
+    const isWaiting = isSearching || (isSearchable(search) && ended !== search);
+
     // Run only on mount
     useEffect(() => { initValues() }, [])
 
@@ -148,14 +152,14 @@ const AjaxFormTokenField = (props: ControlProps) => {
             chipLabel={chipLabel}
             description={help}
             disabled={isLoading}
-            emptyContent={isSearching ? null : undefined}
+            emptyContent={isWaiting ? null : undefined}
             hideLabelFromVision={hideLabelFromVision}
             items={choices}
             label={label || ''}
             onInputValueChange={setSearch}
             onValueChange={handleValueChange}
             searchPlaceholder={placeholder || _x('Search...', 'admin-text', 'site-reviews')}
-            statusContent={isSearching ? <LoadingIndicator /> : (
+            statusContent={isWaiting ? <LoadingIndicator /> : (
                 <VisuallyHidden>
                     {sprintf(
                         /* translators: %d: the number of items found */
