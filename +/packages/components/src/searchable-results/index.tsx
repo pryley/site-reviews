@@ -20,7 +20,7 @@ const clippingParent = (field: HTMLElement): HTMLElement | null => {
     return null;
 };
 
-// the space a list without a search field needs below the field
+// the space a plain list needs
 export const listHeight = (count: number): number => Math.min(LIST_HEIGHT, count * OPTION_HEIGHT + POPUP_SPACE);
 
 export const opensAbove = (field: HTMLElement, height: number = LIST_HEIGHT): boolean => {

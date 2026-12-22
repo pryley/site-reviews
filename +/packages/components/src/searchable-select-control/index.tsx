@@ -119,9 +119,8 @@ const SearchableSelectControl = (props: ControlProps) => {
         }
     };
 
-    // highlight the next item that starts with the typed character
     const highlightByCharacter = (character: string) => {
-        const from = Math.max(highlighted, -1) + 1;
+        const from = Math.max(highlighted, -1) + 1; // start after the highlighted item
         const index = [...items.slice(from), ...items.slice(0, from)]
             .findIndex((item) => item.label.toLowerCase().startsWith(character.toLowerCase()));
         if (index > -1) {
@@ -224,7 +223,7 @@ const SearchableSelectControl = (props: ControlProps) => {
                                 value={inputValue}
                             />
                         </div>}
-                        {/* keep focus in the search field or on the button */}
+                        {/* keep focus where it is */}
                         <div onMouseDown={(event) => event.preventDefault()}>
                             <SearchableResults
                                 activeIndex={highlighted}

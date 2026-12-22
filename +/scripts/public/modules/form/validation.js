@@ -6,7 +6,7 @@ const allowedAttributes = [
     'required', 'max', 'maxlength', 'min', 'minlength', 'pattern',
 ];
 
-// Add or remove an id in an input's aria-describedby.
+// add or remove an id in aria-describedby
 const describe = (inputEl, id, isDescribed) => {
     const ids = (inputEl.getAttribute('aria-describedby') || '').split(/\s+/).filter(value => value && value !== id);
     if (isDescribed) {

@@ -13,7 +13,7 @@ export interface ControlProps {
     placeholder?: string;
     searchPlaceholder?: string;
     showClearButton?: boolean;
-    showSearch?: boolean; // false opens a plain list
+    showSearch?: boolean; // if the popup has a search field
     statusContent?: ReactNode;
     value: Item | null;
 }
