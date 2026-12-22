@@ -14,7 +14,11 @@ export default class PublishAction {
         this.select = this.section?.querySelector('select');
         this.value = this.section?.querySelector('input[type="hidden"]');
         if (!this.edit || !this.section || !this.select || !this.value) return;
-        root.querySelectorAll('a[data-click]').forEach(link => link.addEventListener('click', this.onClick.bind(this)))
+        root.querySelectorAll('a[data-click]').forEach(link => {
+            link.addEventListener('click', this.onClick.bind(this))
+            link.addEventListener('keydown', this.onKey.bind(this))
+            link.addEventListener('keyup', this.onKey.bind(this))
+        })
     }
 
     onCancel () {
@@ -38,6 +42,14 @@ export default class PublishAction {
         this.section.style.display = 'block';
         this.edit.style.display = 'none';
         this.select.focus()
+    }
+
+    onKey (ev) {
+        if (' ' !== ev.key) return;
+        ev.preventDefault() // don't scroll the page
+        if ('keyup' === ev.type) {
+            this.onClick(ev)
+        }
     }
 
     onSave () {

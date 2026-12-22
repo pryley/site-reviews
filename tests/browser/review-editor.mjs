@@ -77,6 +77,13 @@ try {
     await pinned.locator('a[data-click="cancel"]').click();
     await pinned.locator('#pinned-status-select').waitFor({ state: 'hidden' });
     equal(await pinned.locator('#pinned-status').inputValue(), '1', 'Cancel restores the select to the saved value');
+    await pinned.locator('a[data-click="edit"]').focus();
+    await page.keyboard.press('Space');
+    await pinned.locator('#pinned-status-select').waitFor({ state: 'visible' });
+    await pinned.locator('a[data-click="cancel"]').focus();
+    await page.keyboard.press('Space');
+    await pinned.locator('#pinned-status-select').waitFor({ state: 'hidden' });
+    assert(await pinned.locator('a[data-click="edit"]').evaluate(el => el === document.activeElement), 'Space works on the Edit and Cancel links and the focus returns to Edit');
 
     // the Edit Details toggle
     const toggle = page.locator('input[data-edit-review]');
