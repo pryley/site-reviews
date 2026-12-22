@@ -3,7 +3,7 @@ Contributors: geminilabs, pryley
 Donate link: https://ko-fi.com/pryley
 Tags: reviews, ratings, testimonials, product reviews, business reviews
 Tested up to: 7.1
-Stable tag: 8.3.8
+Stable tag: 8.3.9
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -210,6 +210,14 @@ You can report any security bugs found in the source code of this plugin through
 This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few potentially breaking changes, so please make sure to read the plugin's changelog and Upgrade Guide after updating.
 
 == Changelog ==
+
+= 8.3.9 (2026-12-22) =
+
+- Fixed a security issue in review content
+- Fixed a security issue in review excerpts in the All Reviews table
+- Fixed a security issue in the filters of the All Reviews table
+- Fixed a security issue in the profile links of the Ultimate Member and ProfilePress integrations
+- Fixed custom field values being removed from a review when it is updated without editing its details
 
 = 8.3.8 (2026-11-15) =
 

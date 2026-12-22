@@ -2,7 +2,7 @@
 # This file is distributed under the GPL3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Site Reviews 8.3.8\n"
+"Project-Id-Version: Site Reviews 8.3.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/site-reviews\n"
 "Last-Translator: Paul Ryley <paul@geminilabs.io>\n"
 "Language-Team: Gemini Labs <support@geminilabs.io>\n"
@@ -2668,17 +2668,17 @@ msgctxt "admin-text"
 msgid "The <code>%s</code> table was successly converted to InnoDB."
 msgstr ""
 
-#: plugin/Commands/CreateReview.php:208
+#: plugin/Commands/CreateReview.php:216
 #: views/pages/documentation/support/common-problems-and-solutions.php:95
 msgid "Your review could not be submitted and the error has been logged. Please notify the site administrator."
 msgstr ""
 
-#: plugin/Commands/CreateReview.php:212
+#: plugin/Commands/CreateReview.php:220
 #: plugin/Controllers/PublicController.php:117
 msgid "Your review has been submitted!"
 msgstr ""
 
-#: plugin/Commands/CreateReview.php:213
+#: plugin/Commands/CreateReview.php:221
 #: plugin/Controllers/PublicController.php:118
 msgid "Your review has been submitted and is pending approval."
 msgstr ""

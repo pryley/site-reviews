@@ -1,5 +1,13 @@
 == Changelog ==
 
+= 8.3.9 (2026-12-22) =
+
+- Fixed a security issue in review content
+- Fixed a security issue in review excerpts in the All Reviews table
+- Fixed a security issue in the filters of the All Reviews table
+- Fixed a security issue in the profile links of the Ultimate Member and ProfilePress integrations
+- Fixed custom field values being removed from a review when it is updated without editing its details
+
 = 8.3.8 (2026-11-15) =
 
 - Fixed a security issue in review excerpts
