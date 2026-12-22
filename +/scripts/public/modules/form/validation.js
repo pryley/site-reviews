@@ -6,6 +6,21 @@ const allowedAttributes = [
     'required', 'max', 'maxlength', 'min', 'minlength', 'pattern',
 ];
 
+// Add or remove an id in an input's aria-describedby.
+const describe = (inputEl, id, isDescribed) => {
+    const ids = (inputEl.getAttribute('aria-describedby') || '').split(/\s+/).filter(value => value && value !== id);
+    if (isDescribed) {
+        ids.push(id)
+    }
+    if (ids.length) {
+        inputEl.setAttribute('aria-describedby', ids.join(' '))
+    } else {
+        inputEl.removeAttribute('aria-describedby')
+    }
+};
+
+let errorIds = 0;
+
 const countGroupedElements = (inputEl) => {
     const name = inputEl.getAttribute('name');
     return inputEl.validation.form.querySelectorAll(`input[name="${name}"]:checked`).length;
@@ -139,6 +154,7 @@ class Validation {
         let fieldEl = field.input.closest(classListSelector(this.config.field));
         addRemoveClass(field.input, this.config.inputError, false)
         addRemoveClass(field.input, this.config.inputValid, false)
+        field.input.removeAttribute('aria-invalid')
         if (fieldEl) {
             addRemoveClass(fieldEl, this.config.fieldError, false)
             addRemoveClass(fieldEl, this.config.fieldValid, false)
@@ -170,6 +186,11 @@ class Validation {
         inputs.forEach(input => { // support radio/checkbox fields
             addRemoveClass(input, this.config.inputError, hasError)
             addRemoveClass(input, this.config.inputValid, !hasError)
+            if (hasError) {
+                input.setAttribute('aria-invalid', 'true')
+            } else {
+                input.removeAttribute('aria-invalid')
+            }
         })
         if (fieldEl) {
             addRemoveClass(fieldEl, this.config.fieldError, hasError)
@@ -184,6 +205,8 @@ class Validation {
                 ]) : [];
                 errorEl.replaceChildren(...nodes)
                 errorEl.style.display = (!hasError ? 'none' : '');
+                errorEl.id ||= `glsr-field-error-${++errorIds}`;
+                inputs.forEach(input => describe(input, errorEl.id, hasError))
             }
         }
     }

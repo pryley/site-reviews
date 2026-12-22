@@ -196,6 +196,7 @@ class Form {
             addRemoveClass(this.el, this._config.formError, false === success)
             addRemoveClass(resultsEl, this._config.formMessageFailed, false === success)
             addRemoveClass(resultsEl, this._config.formMessageSuccess, true === success)
+            resultsEl.setAttribute('role', false === success ? 'alert' : 'status') // do this before the message
             resultsEl.innerHTML = message;
         }
     }
