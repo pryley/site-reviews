@@ -345,8 +345,7 @@ class Modal {
         this._trigger = null;
     }
 
-    // An IDREF cannot cross the shadow boundary, so the dialog's
-    // accessible name is the label or a copy of the header text.
+    // an IDREF can't cross the shadow boundary
     _setLabel () {
         if (!this._dialog) return;
         const label = this._label || this._regions.header.textContent.trim();
