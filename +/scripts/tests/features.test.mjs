@@ -181,6 +181,28 @@ test('Summary.update replaces the content and triggers site-reviews/summary/upda
     assert.equal(updated, summary)
 });
 
+test('a field error is tied to its input and the result message is a live region', async () => {
+    const { window } = await load();
+    const { document } = window;
+    const input = document.querySelector('[name="site-reviews[title]"]');
+    input.setAttribute('aria-describedby', 'hint')
+    input.insertAdjacentHTML('afterend', '<div class="glsr-field-error"></div>')
+    const errorEl = document.querySelector('.glsr-field-error');
+
+    await submit(window, { errors: { title: ['Too short.'] }, message: 'Please fix the errors.', success: false }, 422)
+
+    assert.equal(input.getAttribute('aria-invalid'), 'true')
+    assert.equal(input.getAttribute('aria-describedby'), `hint ${errorEl.id}`)
+    assert.equal(errorEl.textContent, 'Too short.')
+    assert.equal(document.querySelector('.glsr-form-message').getAttribute('role'), 'alert')
+
+    await submit(window, { message: 'Thanks!', success: true })
+
+    assert.equal(input.hasAttribute('aria-invalid'), false)
+    assert.equal(input.getAttribute('aria-describedby'), 'hint')
+    assert.equal(document.querySelector('.glsr-form-message').getAttribute('role'), 'status')
+});
+
 test('a submission sets up only the list and the summary it replaced, and the form', async () => {
     const { window } = await load();
     const { document, GLSR } = window;
