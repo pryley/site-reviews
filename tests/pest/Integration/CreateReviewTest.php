@@ -4,6 +4,7 @@ use GeminiLabs\SiteReviews\Commands\CreateReview;
 use GeminiLabs\SiteReviews\Helpers\Url;
 use GeminiLabs\SiteReviews\Request;
 
+use function GeminiLabs\SiteReviews\Tests\createPost;
 use function GeminiLabs\SiteReviews\Tests\createReview;
 use function GeminiLabs\SiteReviews\Tests\createUser;
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;
@@ -51,6 +52,32 @@ test('an approved review reloads the reviews shortcode for the ajax response', f
     expect($command->reloadedReviews())->toContain('glsr-reviews')
         ->toContain('Reloaded into the page without a refresh.')
         ->toContain('id="review-'.$review->ID.'"');
+});
+
+test('a submission cannot set the text the reloaded reviews show when there are none', function () {
+    createReview();
+    $command = new CreateReview(new Request(['_reviews_atts' => [
+        'assigned_posts' => createPost(), // a page without reviews
+        'fallback' => 'Sent by the browser',
+    ]]));
+    (fn () => $this->review->is_approved = true)->call($command);
+
+    expect($command->reloadedReviews())->toContain('glsr-reviews')
+        ->not->toContain('Sent by the browser');
+});
+
+test('a submission cannot set the text or the labels of the reloaded summary', function () {
+    createReview(['rating' => 5]);
+    $command = new CreateReview(new Request(['_summary_atts' => [
+        'labels' => 'Label sent by the browser',
+        'rating' => 'this',
+        'text' => 'Text sent by the browser',
+    ]]));
+    (fn () => $this->review->is_approved = true)->call($command);
+
+    expect($command->reloadedSummary())->toContain('glsr-summary')
+        ->not->toContain('Label sent by the browser')
+        ->not->toContain('Text sent by the browser');
 });
 
 test('an approved review reloads the summary shortcode for the ajax response', function () {
