@@ -232,6 +232,26 @@ test('a modal fires opened once the dialog is shown, and closed', async () => {
     assert.deepEqual(fired[1], ['closed', 'glsr-modal-probe'])
 });
 
+test('a modal is named by its label, or by its header when it has no label', async () => {
+    const { window } = await load({ compat: false });
+    const { GLSR } = window;
+    await GLSR.load('modal')
+    GLSR.Modal.open('glsr-modal-probe', {})
+    const modal = GLSR.Modal.get('glsr-modal-probe');
+    assert.equal(modal._dialog.hasAttribute('aria-label'), false)
+    modal.header('<a href="#">Back</a>')
+    assert.equal(modal._dialog.getAttribute('aria-label'), 'Back')
+    modal.label('Review')
+    assert.equal(modal._dialog.getAttribute('aria-label'), 'Review')
+    modal.header('Gallery')
+    assert.equal(modal._dialog.getAttribute('aria-label'), 'Review')
+    modal.label('')
+    assert.equal(modal._dialog.getAttribute('aria-label'), 'Gallery')
+    modal.header('')
+    assert.equal(modal._dialog.hasAttribute('aria-label'), false)
+    modal._dialog.dispatchEvent(new window.Event('close'))
+});
+
 test('the review modal is set up only for a page that holds a trigger', async () => {
     const plain = await load({ compat: false });
     assert.equal('Modal' in plain.window.GLSR, false)
