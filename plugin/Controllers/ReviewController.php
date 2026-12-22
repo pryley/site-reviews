@@ -497,10 +497,10 @@ class ReviewController extends AbstractController
      */
     protected function updateReview(Review $review, \WP_Post $oldPost): void
     {
-        $customDefaults = array_fill_keys(array_keys($review->custom()->toArray()), '');
         $data = Helper::filterInputArray(glsr()->id);
-        $data = wp_parse_args($data, $customDefaults); // this ensures we save all empty custom values
         if (Arr::get($data, 'is_editing_review')) {
+            $customDefaults = array_fill_keys(array_keys($review->custom()->toArray()), '');
+            $data = wp_parse_args($data, $customDefaults); // this ensures we save all empty custom values
             $data['avatar'] = $this->refreshAvatar($data, $review);
             $data['rating'] ??= '';
             $data['terms'] ??= 0;

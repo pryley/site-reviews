@@ -3,6 +3,7 @@
 use GeminiLabs\SiteReviews\Controllers\ReviewController;
 use GeminiLabs\SiteReviews\Database\Cache;
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Review;
 
 use GeminiLabs\SiteReviews\Tests\InteractsWithExits;
@@ -440,6 +441,34 @@ test('editing a review in the editor saves what was typed into it', function () 
     $updated = glsr_get_review($review->ID);
     expect($updated->rating)->toBe(3)
         ->and($updated->is_pinned)->toBeTrue();
+});
+
+test('updating a review without editing its details keeps its custom values', function () {
+    $review = createReview(['rating' => 5, 'name' => 'Jane']);
+    glsr(ReviewManager::class)->updateCustom($review->ID, ['color' => 'red']);
+    glsr(Cache::class)->delete($review->ID, 'reviews'); // don't use the review cached by createReview()
+    set_current_screen(glsr()->post_type);
+    $_POST[glsr()->id] = ['is_pinned' => 1]; // Edit Details is not ticked
+
+    glsr(ReviewController::class)->onEditReview(
+        $review->ID, get_post($review->ID), get_post($review->ID)
+    );
+
+    expect(glsr_get_review($review->ID)->custom()->color)->toBe('red');
+});
+
+test('editing the details of a review empties a custom value that was left out', function () {
+    $review = createReview(['rating' => 5, 'name' => 'Jane']);
+    glsr(ReviewManager::class)->updateCustom($review->ID, ['color' => 'red']);
+    glsr(Cache::class)->delete($review->ID, 'reviews'); // don't use the review cached by createReview()
+    set_current_screen(glsr()->post_type);
+    $_POST[glsr()->id] = ['is_editing_review' => 1, 'name' => 'Jane', 'rating' => 5]; // an unticked checkbox is not sent
+
+    glsr(ReviewController::class)->onEditReview(
+        $review->ID, get_post($review->ID), get_post($review->ID)
+    );
+
+    expect(glsr_get_review($review->ID)->custom()->color)->toBeNull();
 });
 
 test('editing a review in the editor recounts what it is assigned to', function () {
