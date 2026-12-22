@@ -51,7 +51,7 @@ class ProfileController extends AbstractController
     {
         if ($user = $tag->review->user()) {
             if ($url = um_user_profile_url($user->ID)) {
-                return sprintf('<a href="%s">%s</a>', $url, $value);
+                return sprintf('<a href="%s">%s</a>', esc_url($url), $value);
             }
         }
         return $value;
