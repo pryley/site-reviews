@@ -329,6 +329,24 @@ test('an addon finds, registers and runs each integration it ships', function ()
     expect(has_filter('site-reviews-test-addon/example/loaded'))->not->toBeFalse();
 });
 
+test('an addon runs its legacy hooks before its hooks', function () {
+    remove_all_filters('site-reviews/settings');
+    remove_all_filters('site-reviews-test-addon/legacy/ran-first');
+
+    glsr(TestAddon::class)->init();
+
+    expect(apply_filters('site-reviews-test-addon/legacy/ran-first', null))->toBeTrue()
+        ->and(has_filter('site-reviews/settings'))->not->toBeFalse();
+});
+
+test('an addon without legacy hooks has none to run', function () {
+    $GLOBALS['wp_filter'] = [];
+
+    glsr(\GeminiLabs\SiteReviews\PlainAddon\Hooks::class)->runLegacy();
+
+    expect($GLOBALS['wp_filter'])->toBe([]);
+});
+
 test('an addon that ships no integrations directory has nothing to run', function () {
     remove_all_actions('plugins_loaded');
 

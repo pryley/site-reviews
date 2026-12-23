@@ -35,6 +35,21 @@ abstract class Hooks extends AbstractHooks
         }
     }
 
+    /**
+     * Run the Legacy\Hooks of the addon if it has one.
+     */
+    public function runLegacy(): void
+    {
+        $namespace = (new \ReflectionClass($this->app()))->getNamespaceName();
+        $hooks = "{$namespace}\Legacy\Hooks";
+        if (!class_exists($hooks)) {
+            return;
+        }
+        glsr()->singleton($hooks);
+        glsr($hooks)->runDeferred();
+        glsr($hooks)->run();
+    }
+
     protected function baseHooks(array $hooks = []): array
     {
         $defaults = [

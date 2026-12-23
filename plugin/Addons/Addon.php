@@ -151,6 +151,7 @@ abstract class Addon implements PluginContract
         $hooks = Str::replaceLast($reflection->getShortname(), 'Hooks', $reflection->getName());
         if (class_exists($hooks)) {
             glsr()->singleton($hooks);
+            glsr($hooks)->runLegacy(); // do this before the hooks
             glsr($hooks)->run();
             glsr($hooks)->runDeferred();
             glsr($hooks)->runIntegrations();
