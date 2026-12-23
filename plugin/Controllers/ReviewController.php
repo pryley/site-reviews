@@ -183,11 +183,12 @@ class ReviewController extends AbstractController
         bool $append,
         array $oldTTIds,
     ): void {
-        if (Review::isReview($postId)) {
-            $review = glsr(ReviewManager::class)->get($postId);
-            $this->execute(new UnassignTerms($review, Arr::removed($oldTTIds, $newTTIds)));
-            $this->execute(new AssignTerms($review, Arr::added($oldTTIds, $newTTIds)));
+        if (glsr()->taxonomy !== $taxonomy || !Review::isReview($postId)) {
+            return;
         }
+        $review = glsr(ReviewManager::class)->get($postId);
+        $this->execute(new UnassignTerms($review, $this->termIds(Arr::removed($oldTTIds, $newTTIds))));
+        $this->execute(new AssignTerms($review, $this->termIds(Arr::added($oldTTIds, $newTTIds))));
     }
 
     /**
@@ -464,5 +465,27 @@ class ReviewController extends AbstractController
         array_walk($reviewIds, function ($reviewId) {
             glsr(Cache::class)->delete($reviewId, 'reviews');
         });
+    }
+    /**
+     * The term IDs of term taxonomy IDs.
+     *
+     * @param int[] $termTaxonomyIds
+     *
+     * @return int[]
+     */
+    protected function termIds(array $termTaxonomyIds): array
+    {
+        $termTaxonomyIds = Arr::uniqueInt($termTaxonomyIds);
+        if (empty($termTaxonomyIds)) {
+            return []; // IN () is a syntax error
+        }
+        $query = glsr(Query::class);
+        $termIds = glsr(Database::class)->dbGetCol($query->sql("
+            SELECT tt.term_id
+            FROM table|term_taxonomy AS tt
+            WHERE tt.taxonomy = %s
+            AND tt.term_taxonomy_id IN ({$query->placeholders($termTaxonomyIds, '%d')})
+        ", glsr()->taxonomy, ...$termTaxonomyIds));
+        return Arr::uniqueInt($termIds);
     }
 }

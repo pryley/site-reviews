@@ -78,18 +78,38 @@ test('changing the assigned users assigns the new ones and unassigns the old', f
 });
 
 test('a category added in wordpress\'s own box is assigned in the plugin\'s table', function () {
-    // set_object_terms is WordPress's hook, not the plugin's — a category can be added
-    // from the Quick Edit, from the metabox, from wp_set_object_terms() in somebody
-    // else's code. The assigned_terms table has to follow all of them.
-    //
-    // READ THE OPEN QUESTION BEFORE TRUSTING THIS TEST. It passes because wp_terms and
-    // wp_term_taxonomy are still in step on this database, so a term's term_id and its
-    // term_taxonomy_id are the same number. They are not the same thing, and the
-    // controller is handed the second and stores it as the first — see the finding
-    // reported alongside this batch. On a database where the two have drifted apart,
-    // this asserts something different and the plugin stores the wrong id.
+    // A category can be added from Quick Edit, the metabox or another plugin's wp_set_object_terms().
+    // WordPress hands the hook term taxonomy ids, so a row moves them out of step with the term ids first.
+    global $wpdb;
+    $wpdb->insert($wpdb->term_taxonomy, ['taxonomy' => 'post_format', 'term_id' => createTerm()]);
     $review = createReview();
     $term = createTerm(['taxonomy' => glsr()->taxonomy]);
+    $tag = createTerm();
+
+    expect(get_term($term)->term_taxonomy_id)->not->toBe($term);
+
+    wp_set_object_terms($review->ID, [$term], glsr()->taxonomy);
+    wp_set_object_terms($review->ID, [$tag], 'post_tag'); // skipped because a tag is not a category
+
+    expect(glsr_get_review($review->ID)->assigned_terms)->toBe([$term]);
+
+    wp_set_object_terms($review->ID, [], glsr()->taxonomy);
+
+    expect(glsr_get_review($review->ID)->assigned_terms)->toBe([]);
+});
+
+test('a category that a multilingual plugin hides from term queries is still assigned and unassigned', function () {
+    // Polylang and WPML limit get_terms() to the current language through this filter.
+    add_filter('terms_clauses', function (array $clauses, array $taxonomies, array $args) {
+        if (empty($args['object_ids']) && 'all' !== $args['get']) { // let term_exists() through
+            $clauses['where'] .= ' AND 1=0';
+        }
+        return $clauses;
+    }, 10, 3);
+    $review = createReview();
+    $term = createTerm(['taxonomy' => glsr()->taxonomy]);
+
+    expect(get_terms(['hide_empty' => false, 'taxonomy' => glsr()->taxonomy]))->toBe([]);
 
     wp_set_object_terms($review->ID, [$term], glsr()->taxonomy);
 
