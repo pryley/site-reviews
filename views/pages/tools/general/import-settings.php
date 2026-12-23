@@ -15,7 +15,7 @@
         ); ?></p>
         <form method="post" class="wp-upload-form" enctype="multipart/form-data" onsubmit="submit.disabled = true;">
             <?php wp_nonce_field('import-settings'); ?>
-            <input type="hidden" name="{{ id }}[_action]" value="import-settings">
+            <input type="hidden" name="{id}[_action]" value="import-settings">
             <fieldset>
                 <div>
                     <label for="settings_import_file">

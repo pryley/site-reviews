@@ -7779,11 +7779,11 @@ msgctxt "Purchase premium (admin-text)"
 msgid "You are using the free version of Site Reviews. %s to support future development and get images, filters, themes, custom forms, and more!"
 msgstr "You are using the free version of Site Reviews. %s to support future development and get images, filters, themes, custom forms, and more!"
 
-#. translators: %s: the {{ assigned_terms }} template tag
+#. translators: %s: the {assigned_terms} template tag
 #: views/partials/taxonomy/add-term_priority.php:9
 #: views/partials/taxonomy/edit-term_priority.php:12
 #, php-format
-msgctxt "{{ assigned_terms }} (admin-text)"
+msgctxt "{assigned_terms} (admin-text)"
 msgid "Categories with a higher priority will be displayed first when using the %s template tag in the review."
 msgstr "Categories with a higher priority will be displayed first when using the %s template tag in the review."
 

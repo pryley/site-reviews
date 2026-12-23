@@ -28,10 +28,10 @@ class AssignedPostsMetabox implements MetaboxContract
             $title = Helper::ifEmpty(get_the_title($postId), __('(no title)', 'site-reviews'));
             return $carry.glsr(Template::class)->build('partials/editor/assigned-entry', [
                 'context' => [
-                    'data.id' => $postId,
-                    'data.name' => 'post_ids[]',
-                    'data.url' => esc_url((string) get_permalink($postId)),
-                    'data.title' => esc_html($title),
+                    'id' => $postId,
+                    'name' => 'post_ids[]',
+                    'title' => esc_html($title),
+                    'url' => esc_url((string) get_permalink($postId)),
                 ],
             ]);
         }, '');

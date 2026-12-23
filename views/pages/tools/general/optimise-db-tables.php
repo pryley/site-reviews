@@ -37,8 +37,8 @@
                         <td style="text-align:right;">
                             <form method="post">
                                 <?php wp_nonce_field('convert-table-engine'); ?>
-                                <input type="hidden" name="{{ id }}[_action]" value="convert-table-engine">
-                                <input type="hidden" name="{{ id }}[table]" value="<?php echo $table; ?>">
+                                <input type="hidden" name="{id}[_action]" value="convert-table-engine">
+                                <input type="hidden" name="{id}[table]" value="<?php echo $table; ?>">
                                 <div>
                                     <button type="submit" class="glsr-button button button-small"
                                         data-ajax-click

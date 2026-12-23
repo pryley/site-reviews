@@ -23,8 +23,8 @@
             <?php echo _x('Import your WooCommerce product reviews. Review replies and comments will be skipped.', 'admin-text', 'site-reviews'); ?>
         </p>
         <form method="post" enctype="multipart/form-data" onsubmit="submit.disabled = true;">
-            <?php wp_nonce_field('import-product-reviews', '{{ id }}[_nonce]'); ?>
-            <input type="hidden" name="{{ id }}[_action]" value="import-product-reviews">
+            <?php wp_nonce_field('import-product-reviews', '{id}[_nonce]'); ?>
+            <input type="hidden" name="{id}[_action]" value="import-product-reviews">
             <div>
                 <button type="submit" class="glsr-button button button-large button-primary"
                     data-ajax-import
@@ -42,7 +42,7 @@
         </p>
         <form method="post" enctype="multipart/form-data" onsubmit="submit.disabled = true;">
             <?php wp_nonce_field('migrate-product-ratings'); ?>
-            <input type="hidden" name="{{ id }}[_action]" value="migrate-product-ratings">
+            <input type="hidden" name="{id}[_action]" value="migrate-product-ratings">
             <div>
                 <button type="submit" class="glsr-button button button-large button-primary"
                     data-ajax-click

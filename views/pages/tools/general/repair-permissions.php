@@ -13,7 +13,7 @@
         <p><?php echo _x('If you have changed the capabilities of your user roles (Administrator, Editor, Author, and Contributor) and you suspect that Site Reviews is not working correctly due to your changes, click the <strong>Hard Reset</strong> button.', 'admin-text', 'site-reviews'); ?></p>
         <form method="post">
             <?php wp_nonce_field('repair-permissions'); ?>
-            <input type="hidden" name="{{ id }}[_action]" value="repair-permissions">
+            <input type="hidden" name="{id}[_action]" value="repair-permissions">
             <div>
                 <button type="submit" class="glsr-button button button-large button-primary"
                     data-ajax-click

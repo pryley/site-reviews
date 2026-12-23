@@ -221,6 +221,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Changed scripts and styles to only load on pages that use them
 - Changed the Licenses tab to only show when a standalone addon is active
 - Changed the minimum required WordPress version to 7.1
+- Changed the template tags to use single braces, for example `{title}` instead of `{{ title }}`
 - Fixed a PHP warning in the review form
 - Fixed an addon's default settings not applying until its settings were saved
 - Fixed accented letters being removed from imported reviews

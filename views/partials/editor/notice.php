@@ -1,3 +1,3 @@
 <?php defined('ABSPATH') || exit; ?>
 
-{{ notices }}
+{notices}

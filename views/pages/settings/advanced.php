@@ -4,6 +4,6 @@
 
 <table class="form-table">
     <tbody>
-        {{ rows }}
+        {rows}
     </tbody>
 </table>

@@ -1,9 +1,9 @@
 <?php defined('ABSPATH') || exit; ?>
 
-<div class="{{ class }} breakdance-form-field--{{ field_type }}" data-field="{{ field_name }}" data-type="{{ field_type }}">
-    {{ label }}
+<div class="{class} breakdance-form-field--{field_type}" data-field="{field_name}" data-type="{field_type}">
+    {label}
     <div class="glsr-field-subgroup">
-        {{ field }}
+        {field}
     </div>
-    {{ errors }}
+    {errors}
 </div>

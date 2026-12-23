@@ -32,10 +32,10 @@ class AssignedUsersMetabox implements MetaboxContract
             $name = glsr(Sanitizer::class)->sanitizeUserName($user);
             return $carry.glsr(Template::class)->build('partials/editor/assigned-entry', [
                 'context' => [
-                    'data.id' => $userId,
-                    'data.name' => 'user_ids[]',
-                    'data.url' => esc_url(get_author_posts_url($userId)),
-                    'data.title' => esc_attr("{$name} ({$user->user_nicename})"),
+                    'id' => $userId,
+                    'name' => 'user_ids[]',
+                    'title' => esc_attr("{$name} ({$user->user_nicename})"),
+                    'url' => esc_url(get_author_posts_url($userId)),
                 ],
             ]);
         }, '');

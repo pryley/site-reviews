@@ -20,19 +20,19 @@
         <div class="glsr-search__wrap">
             <span class="glsr-spinner"><span class="spinner"></span></span>
             <input type="search" class="glsr-search__input" autocomplete="off" placeholder="<?php echo _x('Search here for text to change...', 'admin-text', 'site-reviews'); ?>">
-            <div class="glsr-search__results" data-prefix="{{ database_key }}"></div>
+            <div class="glsr-search__results" data-prefix="{database_key}"></div>
         </div>
     </div>
-    <table class="glsr-strings__table wp-list-table widefat striped {{ class }}">
+    <table class="glsr-strings__table wp-list-table widefat striped {class}">
         <thead>
             <tr>
                 <th scope="col" class="manage-column column-primary"><?php echo _x('Original Text', 'admin-text', 'site-reviews'); ?></th>
                 <th scope="col" class="manage-column"><?php echo _x('Custom Text', 'admin-text', 'site-reviews'); ?></th>
             </tr>
         </thead>
-        <tbody>{{ strings }}</tbody>
+        <tbody>{strings}</tbody>
     </table>
-    <input type="hidden" name="{{ database_key }}[settings][strings][]">
+    <input type="hidden" name="{database_key}[settings][strings][]">
 </div>
 
 <template id="tmpl-glsr-string-plural"><?php include glsr()->path('views/partials/strings/plural.php'); ?></template>

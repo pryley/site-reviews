@@ -12,7 +12,7 @@
         <p><?php echo _x('Site Reviews stores the individual review count, average rating, and ranking for each assigned post, category, and user. If you suspect that these meta values are incorrect (perhaps you cloned a page that had reviews assigned to it), you may use this tool to recalculate them.', 'admin-text', 'site-reviews'); ?></p>
         <form method="post">
             <?php wp_nonce_field('reset-assigned-meta'); ?>
-            <input type="hidden" name="{{ id }}[_action]" value="reset-assigned-meta">
+            <input type="hidden" name="{id}[_action]" value="reset-assigned-meta">
             <div>
                 <button type="submit" class="glsr-button button button-large button-primary"
                     data-ajax-click

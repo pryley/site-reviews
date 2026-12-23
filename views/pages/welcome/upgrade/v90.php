@@ -62,6 +62,25 @@ echo '&lt;/div&gt;';</code></pre>
             </li>
         </ol>
 
+        <h2>Changes to template tags</h2>
+        <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
+        <ol>
+            <li>
+                <p><strong>Template tags are now written with single braces, for example <code>{title}</code> instead of <code>{{ title }}</code>.</strong></p>
+                <p>If you copied a template file to your theme, you do not need to change it. The previous tags still work.</p>
+                <p>If you use a code snippet that searches a template for a tag, it needs to search for the new tag:</p>
+                <pre><code class="language-php">/* version 8.3 */
+add_filter('site-reviews/build/template/review', function ($template) {
+    return str_replace('{{ response }}', '&lt;hr&gt;{{ response }}', $template);
+});
+
+/* version 9.0 */
+add_filter('site-reviews/build/template/review', function ($template) {
+    return str_replace('{response}', '&lt;hr&gt;{response}', $template);
+});</code></pre>
+            </li>
+        </ol>
+
         <h2>Removed hooks</h2>
         <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>

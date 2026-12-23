@@ -33,13 +33,13 @@ $trustedProxies = implode("\n", $trustedProxies);
         <p><?php echo _x('Here you can select the Proxy HTTP header that contains the real visitor IP address and the list of trusted IP addresses used by the proxy service.', 'admin-text', 'site-reviews'); ?></p>
         <form method="post">
             <?php wp_nonce_field('ip-address-detection'); ?>
-            <input type="hidden" name="{{ id }}[_action]" value="ip-address-detection">
+            <input type="hidden" name="{id}[_action]" value="ip-address-detection">
             <fieldset>
                 <div>
                     <label for="proxy_http_header">
                         <?php echo _x('Proxy HTTP Header', 'admin-text', 'site-reviews'); ?>
                     </label>
-                    <select id="proxy_http_header" name="{{ id }}[proxy_http_header]">
+                    <select id="proxy_http_header" name="{id}[proxy_http_header]">
                         <option value=""<?php selected('', $proxyHeader); ?>>None</option>
                         <?php foreach ($proxyHeaders as $header => $label) { ?>
                             <option value="<?php echo esc_attr($header); ?>"<?php selected($header, $proxyHeader); ?>><?php echo esc_html($label); ?></option>
@@ -51,13 +51,13 @@ $trustedProxies = implode("\n", $trustedProxies);
                     <label for="custom_http_header">
                         <?php echo _x('Custom HTTP Header', 'admin-text', 'site-reviews'); ?>
                     </label>
-                    <input type="text" id="custom_http_header" name="{{ id }}[custom_http_header]" value="<?php echo esc_attr($isCustomHeader ? $proxyHeader : ''); ?>" placeholder="X-Client-IP">
+                    <input type="text" id="custom_http_header" name="{id}[custom_http_header]" value="<?php echo esc_attr($isCustomHeader ? $proxyHeader : ''); ?>" placeholder="X-Client-IP">
                 </div>
                 <div class="glsr-card__wide<?php echo empty($proxyHeader) ? ' hidden' : ''; ?>">
                     <label for="trusted_proxies">
                         <?php echo _x('Trusted Proxies', 'admin-text', 'site-reviews'); ?>
                     </label>
-                    <textarea id="trusted_proxies" name="{{ id }}[trusted_proxies]" class="code" rows="5"><?php echo esc_textarea($trustedProxies); ?></textarea>
+                    <textarea id="trusted_proxies" name="{id}[trusted_proxies]" class="code" rows="5"><?php echo esc_textarea($trustedProxies); ?></textarea>
                     <span class="description"><?php echo _x('Enter the IP addresses (or CIDR ranges) of your proxy servers, one per line. The proxy HTTP header is only used when a request comes from one of these addresses.', 'admin-text', 'site-reviews'); ?></span>
                 </div>
             </fieldset>

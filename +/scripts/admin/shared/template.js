@@ -1,9 +1,9 @@
 /**
- * A copy of a <template>'s first element with the {{ data.key }} placeholders of its attributes and
+ * A copy of a <template>'s first element with the {key} placeholders of its attributes and
  * text filled from `data`.
  */
 export default (template, data) => {
-    const fill = (text) => text.replace(/\{\{\s*data\.(\w+)\s*\}\}/g, (match, key) => key in data ? String(data[key]) : '');
+    const fill = (text) => text.replace(/\{(\w+)\}/g, (match, key) => key in data ? String(data[key]) : '');
     const el = template.content.firstElementChild.cloneNode(true);
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let node = walker.currentNode; node; node = walker.nextNode()) {

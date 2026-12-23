@@ -1,6 +1,6 @@
 <?php defined('ABSPATH') || exit;
 /**
- * @version 1.0.1
+ * @version 9.0.0
  */
 ?>
 <!doctype html>
@@ -10,6 +10,6 @@
         <title><?php echo esc_html((string) get_option('blogname', '')); ?></title>
     </head>
     <body>
-        {{ message }}
+        {message}
     </body>
 </html>

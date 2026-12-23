@@ -9450,11 +9450,11 @@ msgctxt "admin-text"
 msgid "plural"
 msgstr ""
 
-#. translators: %s: the {{ assigned_terms }} template tag
+#. translators: %s: the {assigned_terms} template tag
 #: views/partials/taxonomy/add-term_priority.php:9
 #: views/partials/taxonomy/edit-term_priority.php:12
 #, php-format
-msgctxt "{{ assigned_terms }} (admin-text)"
+msgctxt "{assigned_terms} (admin-text)"
 msgid "Categories with a higher priority will be displayed first when using the %s template tag in the review."
 msgstr ""
 

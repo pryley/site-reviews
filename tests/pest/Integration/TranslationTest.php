@@ -247,7 +247,8 @@ test('a healthy custom string renders as a plain row', function () {
 
     expect($html)->toContain('glsr-strings__row')
         ->toContain('A guest')
-        ->not->toContain('is-invalid');
+        ->not->toContain('is-invalid')
+        ->not->toMatch('/\{[a-z0-9_]+\}/');
 });
 
 test('a stale custom string is rendered with a warning', function () {

@@ -164,15 +164,15 @@ class Translation
 
     public function render(string $template, array $entry): string
     {
-        $data = array_combine(array_map(fn ($key) => "data.{$key}", array_keys($entry)), $entry);
-        $data['data.class'] = '';
-        $data['data.error'] = '';
+        $data = $entry;
+        $data['class'] = '';
+        $data['error'] = '';
         if ($this->isMissing($entry)) {
-            $data['data.class'] = 'is-invalid';
-            $data['data.error'] = _x('This custom text is invalid because the original text has been changed or removed.', 'admin-text', 'site-reviews');
+            $data['class'] = 'is-invalid';
+            $data['error'] = _x('This custom text is invalid because the original text has been changed or removed.', 'admin-text', 'site-reviews');
         } elseif ($this->isInvalid($entry)) {
-            $data['data.class'] = 'is-invalid';
-            $data['data.error'] = _x('The placeholder tags are missing in your custom text.', 'admin-text', 'site-reviews');
+            $data['class'] = 'is-invalid';
+            $data['error'] = _x('The placeholder tags are missing in your custom text.', 'admin-text', 'site-reviews');
         }
         return glsr(Template::class)->build("partials/strings/{$template}", [
             'context' => array_map('esc_html', $data),

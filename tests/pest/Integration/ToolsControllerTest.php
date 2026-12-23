@@ -265,7 +265,7 @@ test('the ip detection tool shows trusted proxies, and not the custom header, fo
     expect($html)
         ->toContain('<option value="x-forwarded-for" selected=\'selected\'>X-Forwarded-For</option>')
         ->toContain('<option value="custom">Custom</option>')
-        ->toContain('name="{{ id }}[custom_http_header]" value=""')
+        ->toContain('name="{id}[custom_http_header]" value=""')
         ->toMatch('/<div class="hidden">\s*<label for="custom_http_header">/')
         ->toMatch('/<div class="glsr-card__wide">\s*<label for="trusted_proxies">/');
 });
@@ -280,7 +280,7 @@ test('the ip detection tool selects custom and shows the name for a saved header
 
     expect($html)
         ->toContain('<option value="custom" selected=\'selected\'>Custom</option>')
-        ->toContain('name="{{ id }}[custom_http_header]" value="x-sucuri-clientip"')
+        ->toContain('name="{id}[custom_http_header]" value="x-sucuri-clientip"')
         ->toMatch('/<div class="">\s*<label for="custom_http_header">/')
         ->toMatch('/<div class="glsr-card__wide">\s*<label for="trusted_proxies">/');
 });

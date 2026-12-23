@@ -26,7 +26,7 @@ $form = new \GeminiLabs\SiteReviews\Modules\Html\Form([], [], glsr()->config('ex
         ); ?></p>
         <form method="post">
             <?php wp_nonce_field('export-reviews'); ?>
-            <input type="hidden" name="{{ id }}[_action]" value="export-reviews">
+            <input type="hidden" name="{id}[_action]" value="export-reviews">
             <fieldset>
                 <?php echo implode('', $form->visible()); ?>
             </fieldset>

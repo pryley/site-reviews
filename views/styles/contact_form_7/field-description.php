@@ -1,3 +1,3 @@
 <?php defined('ABSPATH') || exit; ?>
 
-<span class="{{ class }}">{{ description }}</span>
+<span class="{class}">{description}</span>

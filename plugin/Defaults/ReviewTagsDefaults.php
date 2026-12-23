@@ -5,7 +5,7 @@ namespace GeminiLabs\SiteReviews\Defaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 
 /**
- * Declares the review tags that {{ tag }} prints in a review template.
+ * Declares the review tags that {tag} prints in a review template.
  * ReviewTags::names() also includes the tags that plugins add.
  */
 class ReviewTagsDefaults extends AbstractDefaults

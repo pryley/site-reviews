@@ -15,7 +15,7 @@
         ); ?></p>
         <form method="post">
             <?php wp_nonce_field('export-settings'); ?>
-            <input type="hidden" name="{{ id }}[_action]" value="export-settings">
+            <input type="hidden" name="{id}[_action]" value="export-settings">
             <div>
                 <button type="submit" class="glsr-button button button-large button-primary">
                     <?php echo _x('Export Settings', 'admin-text', 'site-reviews'); ?>

@@ -1,13 +1,13 @@
 <?php defined('ABSPATH') || exit; ?>
 
 <div class="glsr-form-wrap wpforms-container wpforms-container-full">
-    <form class="{{ class }}" method="post" enctype="multipart/form-data">
+    <form class="{class}" method="post" enctype="multipart/form-data">
         <div class="wpforms-field-container">
-            {{ fields }}
+            {fields}
         </div>
         <div class="wpforms-submit-container">
-            {{ submit_button }}
+            {submit_button}
         </div>
-        {{ response }}
+        {response}
     </form>
 </div>

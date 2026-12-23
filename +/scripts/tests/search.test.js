@@ -13,7 +13,7 @@ const STRINGS = `
     </div>
     <table class="glsr-strings__table"><tbody></tbody></table>
 </div>
-<template id="tmpl-glsr-string-single"><tr><td class="glsr-strings__custom"><input name="site_reviews[settings][strings][{{ data.index }}][id]" data-id value="{{ data.id }}"></td></tr></template>`;
+<template id="tmpl-glsr-string-single"><tr><td class="glsr-strings__custom"><input name="site_reviews[settings][strings][{index}][id]" data-id value="{id}"></td></tr></template>`;
 
 const ASSIGNED = `
 <div class="glsr-search glsr-search--box" id="glsr-search-posts">

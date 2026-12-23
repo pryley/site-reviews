@@ -1,6 +1,6 @@
 <?php defined('ABSPATH') || exit;
 /**
- * @version 1.0.0
+ * @version 9.0.0
  */
 ?>
-<div class="{{ class }}">{{ description }}</div>
+<div class="{class}">{description}</div>

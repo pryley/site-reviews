@@ -30,7 +30,7 @@
         <h3><?php echo esc_html_x('Step 1: Download the CSV template file', 'admin-text', 'site-reviews'); ?></h3>
         <form method="post">
             <?php wp_nonce_field('download-csv-template'); ?>
-            <input type="hidden" name="{{ id }}[_action]" value="download-csv-template">
+            <input type="hidden" name="{id}[_action]" value="download-csv-template">
             <div>
                 <button type="submit" class="glsr-button button button-large">
                     <?php echo esc_html_x('Download', 'admin-text', 'site-reviews'); ?>
@@ -68,8 +68,8 @@
 
         <h3><?php echo esc_html_x('Step 3: Upload the CSV file', 'admin-text', 'site-reviews'); ?></h3>
         <form method="post" class="wp-upload-form" enctype="multipart/form-data" onsubmit="submit.classList.add('is-busy'); submit.disabled = true;">
-            <?php wp_nonce_field('import-reviews', '{{ id }}[_nonce]'); ?>
-            <input type="hidden" name="{{ id }}[_action]" value="import-reviews">
+            <?php wp_nonce_field('import-reviews', '{id}[_nonce]'); ?>
+            <input type="hidden" name="{id}[_action]" value="import-reviews">
             <fieldset>
                 <div class="glsr-card__wide">
                     <label for="csv_import_file">
@@ -81,7 +81,7 @@
                     <label for="csv_date_format">
                         <?php echo esc_html_x('Date Format', 'admin-text', 'site-reviews'); ?>
                     </label>
-                    <select id="csv_date_format" name="{{ id }}[date_format]" required>
+                    <select id="csv_date_format" name="{id}[date_format]" required>
                         <option value=""><?php echo _x('Select the date format', 'admin-text', 'site-reviews'); ?></option>
                         <optgroup label="<?php echo sprintf('%s %s %s', _x('Year', 'admin-text', 'site-reviews'), _x('Month', 'admin-text', 'site-reviews'), _x('Day', 'admin-text', 'site-reviews')); ?>">
                             <option value="Y-m-d">2021-01-13</option>
@@ -113,7 +113,7 @@
                     <label for="csv_delimiter">
                         <?php echo esc_html_x('Delimiter', 'admin-text', 'site-reviews'); ?>
                     </label>
-                    <select id="csv_delimiter" name="{{ id }}[delimiter]">
+                    <select id="csv_delimiter" name="{id}[delimiter]">
                         <option value=""><?php echo _x('Detect automatically', 'admin-text', 'site-reviews'); ?></option>
                         <option value=","><?php echo _x('Comma (,)', 'admin-text', 'site-reviews'); ?></option>
                         <option value=";"><?php echo _x('Semicolon (;)', 'admin-text', 'site-reviews'); ?></option>
@@ -123,7 +123,7 @@
                     <label for="csv_encoding">
                         <?php echo esc_html_x('File Encoding', 'admin-text', 'site-reviews'); ?>
                     </label>
-                    <select id="csv_encoding" name="{{ id }}[encoding]">
+                    <select id="csv_encoding" name="{id}[encoding]">
                         <option value=""><?php echo _x('Detect automatically', 'admin-text', 'site-reviews'); ?></option>
                         <option value="UTF-8"><?php echo _x('Unicode (UTF-8)', 'admin-text', 'site-reviews'); ?></option>
                         <?php foreach (glsr('Database\ImportManager')->encodings() as $encoding => $label) { ?>

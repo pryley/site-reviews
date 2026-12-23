@@ -1,5 +1,5 @@
 <?php defined('ABSPATH') || exit; ?>
 
-<label class="{{ class }}">
-    {{ errors }}
+<label class="{class}">
+    {errors}
 </label>

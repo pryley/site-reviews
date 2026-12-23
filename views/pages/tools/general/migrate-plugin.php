@@ -13,7 +13,7 @@
         <p><?php echo _x('If Site Reviews stopped working after cloning your website or after restoring your website from a backup, click the <strong>Hard Reset</strong> button.', 'admin-text', 'site-reviews'); ?></p>
         <form method="post">
             <?php wp_nonce_field('migrate-plugin'); ?>
-            <input type="hidden" name="{{ id }}[_action]" value="migrate-plugin">
+            <input type="hidden" name="{id}[_action]" value="migrate-plugin">
             <div>
                 <button type="submit" class="glsr-button button button-large button-primary"
                     data-ajax-click

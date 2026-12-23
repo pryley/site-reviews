@@ -23,7 +23,7 @@
         <p><?php echo _x('This tool will repair the review relationships in your database by removing any review details in the custom database table that do not point to a valid review.', 'admin-text', 'site-reviews'); ?></p>
         <form method="post">
             <?php wp_nonce_field('repair-review-relations'); ?>
-            <input type="hidden" name="{{ id }}[_action]" value="repair-review-relations">
+            <input type="hidden" name="{id}[_action]" value="repair-review-relations">
             <div>
                 <button type="submit" class="glsr-button button button-large button-primary"
                     data-ajax-click

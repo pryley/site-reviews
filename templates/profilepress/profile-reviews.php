@@ -1,14 +1,14 @@
 <?php defined('ABSPATH') || exit;
 /**
- * @version 1.0.0
+ * @version 9.0.0
  */
 ?>
 <div class="pp-reviews-summary">
-    {{ summary }}
+    {summary}
 </div>
 <div class="pp-reviews-form">
-    {{ form }}
+    {form}
 </div>
 <div class="pp-reviews">
-    {{ reviews }}
+    {reviews}
 </div>

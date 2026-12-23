@@ -8,6 +8,12 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 
 class Template implements TemplateContract
 {
+    /**
+     * A {tag} or a {{ tag }}. Its name is the second group.
+     */
+    protected const TAG_PATTERN = '~(?:<(script|style)\b[^>]*>.*?</\1\s*>|\{\{\{[^{}]*\}\}\})(*SKIP)(*FAIL)' // skip scripts, styles and {{{ data.x }}}
+        .'|(?|\{\{\s*([^\s{}]+)\s*\}\}|\{([^\s{}]+)\})~is';
+
     public function app(): PluginContract
     {
         return glsr();
@@ -18,6 +24,7 @@ class Template implements TemplateContract
         $data = $this->normalize($data);
         $path = str_replace('templates/', '', $templatePath);
         $template = $this->app()->build($templatePath, $data);
+        $template = $this->convertTags($template); // do this before the filters
         $template = $this->app()->filterString("build/template/{$path}", $template, $data);
         $template = $this->interpolate($template, $path, $data);
         $template = $this->app()->filterString('rendered/template', $template, $templatePath, $data);
@@ -40,13 +47,15 @@ class Template implements TemplateContract
         if (empty(trim($text))) {
             return '';
         }
-        $text = $this->removeUnknownTags($text, $context); // do this before the values are added
-        $replacements = [];
-        foreach ($context as $key => $value) {
-            $replacements['{'.$key.'}'] = $value;
-            $replacements['{{ '.$key.' }}'] = $value;
+        if (empty($context)) {
+            return trim($text); // the editors build templates without a context
         }
-        return trim(strtr($text, $replacements));
+        return trim($this->replaceTags($text, function (string $name, string $tag) use ($context): string {
+            if (array_key_exists($name, $context)) {
+                return (string) $context[$name];
+            }
+            return $this->isTagName($name) ? '' : $tag;
+        }));
     }
 
     /**
@@ -72,6 +81,21 @@ class Template implements TemplateContract
         }
     }
 
+    /**
+     * Write each {{ tag }} of a template as {tag}.
+     */
+    protected function convertTags(string $template): string
+    {
+        return $this->replaceTags($template,
+            fn (string $name, string $tag): string => $this->isTagName($name) ? '{'.$name.'}' : $tag
+        );
+    }
+
+    protected function isTagName(string $name): bool
+    {
+        return 1 === preg_match('/^[a-z0-9_-]+$/', $name);
+    }
+
     protected function normalize(array $data): array
     {
         $arrayKeys = ['context', 'globals'];
@@ -91,15 +115,14 @@ class Template implements TemplateContract
         return array_map(fn ($value) => (string) $value, $context);
     }
 
-    protected function removeUnknownTags(string $text, array $context): string
+    /**
+     * @param callable(string, string): string $callback Takes the name of a tag and the tag as it's written
+     */
+    protected function replaceTags(string $text, callable $callback): string
     {
-        if (empty($context)) {
-            return $text; // the editors build templates without a context
-        }
-        return (string) preg_replace_callback(
-            '/(?<!\{)(?:\{\{\s*([a-z0-9_]+)\s*\}\}|\{([a-z0-9_]+)\})(?!\})/', // not a triple-brace underscore tag
-            fn (array $matches) => array_key_exists($matches[2] ?? $matches[1], $context) ? $matches[0] : '',
+        return preg_replace_callback(static::TAG_PATTERN,
+            fn (array $matches): string => $callback($matches[2], $matches[0]),
             $text
-        );
+        ) ?? $text;
     }
 }

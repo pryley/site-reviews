@@ -1,15 +1,15 @@
 <?php defined('ABSPATH') || exit; ?>
 
-<div class="nf-field-container label-above" data-field="{{ field_name }}">
+<div class="nf-field-container label-above" data-field="{field_name}">
     <div class="nf-field">
-        <div class="field-wrap {{ class }}">
+        <div class="field-wrap {class}">
             <div class="nf-field-label">
-                {{ label }}
+                {label}
             </div>
             <div class="nf-field-element">
-                {{ field }}
+                {field}
             </div>
-            {{ errors }}
+            {errors}
         </div>
     </div>
 </div>
