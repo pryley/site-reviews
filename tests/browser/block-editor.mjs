@@ -145,6 +145,10 @@ try {
     await page.keyboard.press('ArrowLeft');
     await page.waitForTimeout(300);
     const moved = [(await picker()).focus, (await pages.suggestions()).open];
+    const item = await page.evaluate(() => {
+        const text = attribute => document.getElementById(document.activeElement.getAttribute(attribute))?.textContent.trim();
+        return [document.activeElement.getAttribute('role'), text('aria-labelledby'), text('aria-describedby')];
+    });
     await page.keyboard.press('Enter');
     await page.waitForTimeout(300);
     const returned = [(await picker()).focus, (await picker()).items];
@@ -156,6 +160,11 @@ try {
         [closedList, hasList, added, await spoken()],
         [null, 1, 'The Current Page added.', 'The Current Page removed.'],
         'the search of a multi select names its list only while the list is open, and picking and removing an item are announced with its name'
+    );
+    equal(
+        item,
+        ['group', 'The Current Page', 'Press Backspace or Delete to remove.'],
+        'a picked item of a multi select is a group named by its label and described by how to remove it'
     );
     equal(
         [empty.sizes, { ...picked, sizes: picked.sizes.slice(1) }, itemHeight, moved, returned, [removed.focus, removed.items]],

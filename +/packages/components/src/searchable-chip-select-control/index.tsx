@@ -226,6 +226,7 @@ const SearchableChipSelectControl = (props: ControlProps) => {
                                     ref={(element) => {
                                         chips.current[index] = element;
                                     }}
+                                    role="group"
                                     tabIndex={-1} // focused by the arrow keys
                                 >
                                     <span className="glsr-searchable__chip-label" id={`${id}-chip-${index}`}>
