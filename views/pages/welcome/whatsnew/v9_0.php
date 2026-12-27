@@ -18,6 +18,7 @@
             <li>Added a "License Key" setting to activate Site Reviews Premium and install it with one click</li>
             <li>Added a "Send a test email" button to the Notification Template and Verification Template settings</li>
             <li>Added a Google product reviews feed to the SureCart and WooCommerce integrations</li>
+            <li>Added a list of the templates in your theme to System Info, it shows which ones are outdated</li>
         </ul>
 
         <h4>💅🏼 Improved</h4>

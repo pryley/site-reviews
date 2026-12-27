@@ -2,6 +2,7 @@
 
 namespace GeminiLabs\SiteReviews\Modules;
 
+use GeminiLabs\SiteReviews\Application;
 use GeminiLabs\SiteReviews\Database\Cache;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\Query;
@@ -32,6 +33,7 @@ class SystemInfo implements \Stringable
         $sections = [ // order is intentional
             'plugin' => 'Plugin',
             'addons' => 'Addons',
+            'templates' => 'Template Overrides',
             'reviews' => 'Reviews',
             'action-scheduler' => 'Action Scheduler',
             'database' => 'Database',
@@ -81,6 +83,9 @@ class SystemInfo implements \Stringable
                 $data['oldest']
             );
         }
+        if (0 !== $result['Actions (failed)']) {
+            $result['Actions (failed)'] = $this->flag($result['Actions (failed)'], true);
+        }
         $result['Data Store'] = get_class(\ActionScheduler_Store::instance());
         $result['Version'] = \ActionScheduler_Versions::instance()->latest_version();
         return $result;
@@ -118,7 +123,7 @@ class SystemInfo implements \Stringable
         }
         $engines = glsr(Tables::class)->tableEngines(true); // remove the prefix
         foreach ($engines as $engine => $tables) {
-            $engines[$engine] = sprintf('%s (%s)', $engine, implode('|', $tables));
+            $engines[$engine] = $this->flag(sprintf('%s (%s)', $engine, implode('|', $tables)), 'innodb' !== strtolower((string) $engine));
         }
         return [
             'Charset' => $this->value('wp-database.database_charset'),
@@ -147,11 +152,13 @@ class SystemInfo implements \Stringable
 
     public function sectionPlugin(): array
     {
+        $dbVersion = (string) get_option(glsr()->prefix.'db_version');
+        $lastRun = glsr(Date::class)->localized(glsr(Migrate::class)->lastRun(), 'unknown');
         return [
             'Console Level' => glsr(Console::class)->humanLevel(),
             'Console Size' => glsr(Console::class)->humanSize(),
-            'Database Version' => (string) get_option(glsr()->prefix.'db_version'),
-            'Last Migration Run' => glsr(Date::class)->localized(glsr(Migrate::class)->lastRun(), 'unknown'),
+            'Database Version' => $this->flag($dbVersion ?: 'unknown', Application::DB_VERSION !== $dbVersion),
+            'Last Migration Run' => $this->flag($lastRun, glsr(Migrate::class)->isMigrationNeeded()),
             'Network Activated' => Helper::ifTrue(is_plugin_active_for_network(glsr()->basename), 'Yes', 'No'),
             'Version' => sprintf('%s (%s)', glsr()->version, glsr(OptionManager::class)->get('version_upgraded_from') ?: '0.0.0'),
         ];
@@ -164,14 +171,17 @@ class SystemInfo implements \Stringable
 
     public function sectionServer(): array
     {
+        $curl = $this->value('wp-server.curl_version');
+        $fileUploads = $this->value('wp-media.file_uploads');
+        $permalinks = $this->value('wp-server.pretty_permalinks');
         return [
-            'cURL Version' => $this->value('wp-server.curl_version'),
+            'cURL Version' => $this->flag($curl, 'Not available' === $curl),
             'Display Errors' => $this->ini('display_errors', 'No'),
-            'File Uploads' => $this->value('wp-media.file_uploads'),
+            'File Uploads' => $this->flag($fileUploads, 'Disabled' === $fileUploads),
             'GD version' => $this->value('wp-media.gd_version'),
             'Hosting Provider' => $this->hostingProvider(),
             'ImageMagick Version' => $this->value('wp-media.imagemagick_version'),
-            'Intl' => Helper::ifEmpty(phpversion('intl'), 'No'),
+            'Intl' => $this->flag(phpversion('intl') ?: 'No', !phpversion('intl')),
             'IPv6' => var_export(defined('AF_INET6'), true),
             'Max Effective File Size' => $this->value('wp-media.max_effective_size'),
             'Max Execution Time' => $this->value('wp-server.time_limit'),
@@ -179,8 +189,8 @@ class SystemInfo implements \Stringable
             'Max Input Time' => $this->value('wp-server.max_input_time'),
             'Max Input Variables' => $this->value('wp-server.max_input_variables'),
             'Memory Limit' => $this->value('wp-server.memory_limit'),
-            'Multibyte' => Helper::ifEmpty(phpversion('mbstring'), 'No'),
-            'Permalinks Supported' => $this->value('wp-server.pretty_permalinks'),
+            'Multibyte' => $this->flag(phpversion('mbstring') ?: 'No', !phpversion('mbstring')),
+            'Permalinks Supported' => $this->flag($permalinks, 'No' === $permalinks),
             'PHP Version' => $this->value('wp-server.php_version'),
             'Post Max Size' => $this->value('wp-server.php_post_max_size'),
             'SAPI' => $this->value('wp-server.php_sapi'),
@@ -207,8 +217,35 @@ class SystemInfo implements \Stringable
         return $details;
     }
 
+    /**
+     * The templates in the theme with their version, the outdated ones with the latest version too.
+     */
+    public function sectionTemplates(): array
+    {
+        require_once \ABSPATH.'wp-admin/includes/file.php';
+        $apps = array_map(fn ($id) => glsr($id), array_keys(glsr()->retrieveAs('array', 'addons')));
+        $details = [];
+        $theme = basename(get_stylesheet_directory());
+        foreach (array_filter([glsr(), ...$apps]) as $app) {
+            $themePath = $app->themePath();
+            $files = is_dir($themePath) ? list_files($themePath) : [];
+            foreach ($files ?: [] as $file) {
+                $template = Str::removePrefix($file, $themePath);
+                $original = $app->path("templates/{$template}");
+                if (!str_ends_with($file, '.php') || 'index.php' === basename($file)) {
+                    continue;
+                }
+                $details["{$theme}/{$app->id}/{$template}"] = is_file($original)
+                    ? $this->templateStatus($file, $original)
+                    : $this->flag('not used by Site Reviews', true);
+            }
+        }
+        return $details;
+    }
+
     public function sectionWordpress(): array
     {
+        $remotePost = glsr(Cache::class)->getRemotePostTest();
         return [
             'Email Domain' => substr(strrchr((string) get_option('admin_email'), '@'), 1),
             'Environment' => $this->value('wp-core.environment_type'),
@@ -222,7 +259,7 @@ class SystemInfo implements \Stringable
             'Page On Front ID' => (string) get_option('page_on_front'),
             'Permalink Structure' => $this->value('wp-core.permalink'),
             'Post Stati' => implode(', ', get_post_stati()),
-            'Remote Post' => glsr(Cache::class)->getRemotePostTest(),
+            'Remote Post' => $this->flag($remotePost, 'Works' !== $remotePost),
             'SCRIPT_DEBUG' => $this->value('wp-constants.SCRIPT_DEBUG'),
             'Show On Front' => (string) get_option('show_on_front'),
             'Site URL' => $this->value('wp-core.site_url'),
@@ -248,6 +285,14 @@ class SystemInfo implements \Stringable
             ),
             glsr(Cache::class)->getSystemInfo()
         );
+    }
+
+    /**
+     * The value with a ❌ before it when it's invalid, failing, unsupported or outdated.
+     */
+    protected function flag(string $value, bool $hasProblem): string
+    {
+        return $hasProblem ? "❌ {$value}" : $value;
     }
 
     protected function group(string $key): array
@@ -359,6 +404,26 @@ class SystemInfo implements \Stringable
             $results = "{$results} ({$details})";
         }
         return ['Reviews' => $results];
+    }
+
+    protected function templateStatus(string $file, string $original): string
+    {
+        $latest = $this->templateVersion($original);
+        $version = $this->templateVersion($file);
+        if ('' !== $version && !Helper::isVersion($version, '<', $latest)) {
+            return $version;
+        }
+        return $this->flag(sprintf('%s (latest: %s)', $version ?: 'no version', $latest ?: 'unknown'), true);
+    }
+
+    /**
+     * The @version in the header of a template.
+     */
+    protected function templateVersion(string $file): string
+    {
+        $header = (string) file_get_contents($file, false, null, 0, 8192); // only read the first 8 KB
+        preg_match('/^[ \t\/*#]*@version[ \t]+([\w.+-]+)/m', $header, $matches);
+        return $matches[1] ?? '';
     }
 
     protected function value(string $path = '', string $fallback = ''): string

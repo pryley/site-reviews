@@ -117,8 +117,12 @@ class Console
 
     public function humanLevel(): string
     {
-        $level = $this->getLevel();
-        return sprintf('%s (%d)', strtoupper(Arr::get($this->getLevels(), $level, 'unknown')), $level);
+        $level = $this->getSavedLevel();
+        $name = strtoupper(Arr::get($this->getLevels(), $level, 'unknown'));
+        if (static::DEBUG === $this->getLevel()) {
+            return sprintf('%s (%d, debug enabled)', $name, $level);
+        }
+        return sprintf('%s (%d)', $name, $level);
     }
 
     public function humanSize(): string

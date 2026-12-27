@@ -287,6 +287,66 @@ test('and with no lookup to be had, the host is unknown', function () {
     expect(glsr(SystemInfo::class)->sectionServer()['Hosting Provider'])->toBe('unknown');
 });
 
+test('a template in the theme is listed with its version and marked when it is outdated', function () {
+    $dir = get_temp_dir().'glsr-theme-'.wp_generate_password(8, false);
+    $files = [
+        'form/field.php' => "<?php\n/**\n * @version 1.0.0\n */\n?>",
+        'index.php' => '<?php // Silence is golden.',
+        'removed-template.php' => '',
+        'review.php' => (string) file_get_contents(glsr()->path('templates/review.php')),
+        'reviews.php' => '<div>{reviews}</div>',
+    ];
+    wp_mkdir_p("{$dir}/site-reviews/form");
+    foreach ($files as $file => $contents) {
+        file_put_contents("{$dir}/site-reviews/{$file}", $contents);
+    }
+    add_filter('stylesheet_directory', fn () => $dir);
+    try {
+        $section = glsr(SystemInfo::class)->sectionTemplates();
+        $info = systemInfo();
+    } finally {
+        foreach (array_keys($files) as $file) {
+            unlink("{$dir}/site-reviews/{$file}");
+        }
+        rmdir("{$dir}/site-reviews/form");
+        rmdir("{$dir}/site-reviews");
+        rmdir($dir);
+    }
+
+    $path = basename($dir).'/site-reviews';
+    expect($section)->toHaveCount(4)
+        ->and($section["{$path}/form/field.php"])->toBe('❌ 1.0.0 (latest: 9.0.0)')
+        ->and($section["{$path}/removed-template.php"])->toBe('❌ not used by Site Reviews')
+        ->and($section["{$path}/review.php"])->toBe('9.0.0')
+        ->and($section["{$path}/reviews.php"])->toStartWith('❌ no version (latest: ')
+        ->and($info)->toContain('[TEMPLATE OVERRIDES]');
+});
+
+test('a value with a problem is flagged and the others are not', function () {
+    update_option(glsr()->prefix.'db_version', '1.0');
+    set_transient(glsr()->prefix.'remote_post_test', 'Does not work');
+    $data = wordpressDebugData();
+    $data['wp-media']['fields']['file_uploads']['value'] = 'Disabled';
+    set_transient(glsr()->prefix.'system_info', $data, HOUR_IN_SECONDS);
+    $info = glsr()->make(SystemInfo::class);
+
+    expect($info->sectionPlugin()['Database Version'])->toBe('❌ 1.0')
+        ->and($info->sectionServer()['File Uploads'])->toBe('❌ Disabled')
+        ->and($info->sectionWordpress()['Remote Post'])->toBe('❌ Does not work');
+
+    update_option(glsr()->prefix.'db_version', \GeminiLabs\SiteReviews\Application::DB_VERSION);
+    set_transient(glsr()->prefix.'remote_post_test', 'Works');
+
+    expect($info->sectionPlugin()['Database Version'])->toBe(\GeminiLabs\SiteReviews\Application::DB_VERSION)
+        ->and($info->sectionWordpress()['Remote Post'])->toBe('Works');
+});
+
+test('a theme without templates has no template section', function () {
+    add_filter('stylesheet_directory', fn () => get_temp_dir().'glsr-no-theme');
+
+    expect(systemInfo())->not->toContain('[TEMPLATE OVERRIDES]');
+});
+
 test('ratings that did not import as arrays are reported as an error, not a crash', function () {
     $fakeQuery = new class extends \GeminiLabs\SiteReviews\Database\Query {
         public function ratings(array $args = []): array

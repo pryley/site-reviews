@@ -33,10 +33,12 @@ test('Debug Mode logs the debug entries whatever level is saved, and the Tools p
     glsr(OptionManager::class)->set('settings.advanced.debug', 'yes');
 
     expect(glsr(Console::class)->getLevel())->toBe(Console::DEBUG)
-        ->and(glsr(Console::class)->getSavedLevel())->toBe(Console::WARNING);
+        ->and(glsr(Console::class)->getSavedLevel())->toBe(Console::WARNING)
+        ->and(glsr(Console::class)->humanLevel())->toBe('WARNING (4, debug enabled)');
 
     glsr(OptionManager::class)->set('settings.advanced.debug', 'no');
-    expect(glsr(Console::class)->getLevel())->toBe(Console::WARNING);
+    expect(glsr(Console::class)->getLevel())->toBe(Console::WARNING)
+        ->and(glsr(Console::class)->humanLevel())->toBe('WARNING (4)');
 
     delete_option(Console::LOG_LEVEL_KEY);
 });
