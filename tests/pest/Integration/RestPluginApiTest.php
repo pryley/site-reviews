@@ -257,8 +257,8 @@ test('a test notification email is the unsaved template filled with the sample r
     $mail = sentMail()[0];
     expect($mail['subject'])->toStartWith('[Test] ')->toContain('New 4-star review');
     expect($mail['message'])
-        ->toContain('<strong>Dry through a full hour of rain</strong> ★★★★☆ by Emma Carter (emma@example.com)')
-        ->toContain('of <a href="'.esc_url(home_url('/')).'">Fjord raincoat</a> in Dog Coats for Daniel Reed.')
+        ->toContain('<strong>Great coat, check the sizing</strong> ★★★★☆ by Emma Carter (emma@example.com)')
+        ->toContain('of <a href="'.esc_url(home_url('/')).'">Fjord raincoat WD</a> in Dog Coats for Daniel Reed.')
         ->toContain('<a href="'.esc_url(glsr_admin_url()).'">Edit</a> <a href="'.esc_url(glsr_admin_url()).'">Approve</a>');
     expect($mail['message'])->not->toContain('<script>');
     expect($mail['message'])->not->toContain('{verify_url}'); // the notification has no verify link

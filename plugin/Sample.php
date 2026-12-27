@@ -14,7 +14,7 @@ class Sample
             'ID' => 0,
             'post_excerpt' => _x('A robust, wind and waterproof raincoat for dogs on a mission. It withstands pouring rain, stays secure in strong winds, and offers excellent breathability.', 'admin-text', 'site-reviews'),
             'post_status' => 'publish',
-            'post_title' => _x('Fjord raincoat', 'admin-text', 'site-reviews'),
+            'post_title' => _x('Fjord raincoat WD', 'admin-text', 'site-reviews'),
             'post_type' => 'post',
         ]);
     }
@@ -29,7 +29,7 @@ class Sample
             'author' => _x('Emma Carter', 'admin-text', 'site-reviews'),
             'author_id' => 0,
             'avatar' => '',
-            'content' => _x('We bought the Fjord raincoat for our five year old German Shorthaired Pointer, who refuses to slow down in any weather. It kept him dry through an hour of pouring rain and did not shift once, even when he was running flat out through the forest. The fit is snug without getting in the way of his movement, and the fabric breathes well enough that he was not damp underneath afterwards. It is easy to put on, quick to rinse clean, and it still looks new after a muddy month. We are very happy with it and would buy it again.', 'admin-text', 'site-reviews'),
+            'content' => _x('My dog works outside in all weather so his gear has to hold up. We\'ve had this coat for about a month now and even after hours in the rain his back is always dry. It doesn\'t shift or catch on anything when he\'s going over rocks or through water and he moves like he isn\'t wearing it. The mud wipes straight off too which is a bonus. It does come up a little big so if your dog is between sizes like mine I\'d get the smaller one. Still the best coat he\'s worked in!', 'admin-text', 'site-reviews'),
             'custom' => [],
             'date' => current_time('mysql'),
             'date_gmt' => current_time('mysql', true),
@@ -39,9 +39,9 @@ class Sample
             'is_approved' => true,
             'is_verified' => true,
             'rating' => 4,
-            'response' => _x('Hi Emma, thank you for the wonderful review and for taking the time to share your experience. We are so pleased the Fjord raincoat is keeping your dog dry on his adventures, and we hope it serves you both well for many walks to come!', 'admin-text', 'site-reviews'),
+            'response' => _x('Hi Emma, thank you for giving it a proper test! It\'s great to hear the coat is holding up on the job. You\'re right about the sizing, we usually suggest the smaller one when a dog is between sizes. Stay safe out there both of you!', 'admin-text', 'site-reviews'),
             'status' => 'publish',
-            'title' => _x('Dry through a full hour of rain', 'admin-text', 'site-reviews'),
+            'title' => _x('Great coat, check the sizing', 'admin-text', 'site-reviews'),
             'type' => 'local',
         ], false);
     }
