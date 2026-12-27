@@ -11,6 +11,21 @@ use GeminiLabs\SiteReviews\Install;
 
 class MigrateReviews implements MigrateContract
 {
+    /**
+     * The meta keys of a review before 5.25.0.
+     */
+    protected const LEGACY_KEYS = [
+        '_author',
+        '_avatar',
+        '_email',
+        '_ip_address',
+        '_pinned',
+        '_rating',
+        '_review_type',
+        '_terms',
+        '_url',
+    ];
+
     public $limit;
 
     public function __construct()
@@ -174,8 +189,7 @@ class MigrateReviews implements MigrateContract
                 )
             ", ...array_values($postIds));
             $results = glsr(Database::class)->dbGetResults($sql, \OBJECT);
-            if (!empty($results)) {
-                $values = $this->parseRatings($results);
+            if ($values = $this->parseRatings($results)) {
                 $fields = array_keys(glsr(RatingDefaults::class)->defaults());
                 glsr(Database::class)->insertBulk('ratings', $values, $fields);
             }
@@ -234,6 +248,9 @@ class MigrateReviews implements MigrateContract
         }
         $results = [];
         foreach ($values as $postId => $value) {
+            if (empty(array_intersect_key($value, array_flip(static::LEGACY_KEYS)))) {
+                continue; // skip a review with none of the old meta
+            }
             $meta = Arr::unprefixKeys($value);
             $meta['name'] = Arr::get($meta, 'author');
             $meta['is_pinned'] = Arr::get($meta, 'pinned');

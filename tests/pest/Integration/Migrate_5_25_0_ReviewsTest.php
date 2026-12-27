@@ -64,6 +64,16 @@ test('a review with no type at all is a local one, and an unpublished one is una
     ]);
 });
 
+test('a review with none of the old meta gets no row', function () {
+    // A review that lost its row in a restore. A row of defaults would publish it with no
+    // rating and no name.
+    $review = legacyReview(['_submitted' => ['name' => 'Jane Doe', 'rating' => 5]]);
+
+    expect(glsr(MigrateReviews::class)->run())->toBeTrue();
+
+    expect(ratingRows($review))->toBe([]);
+});
+
 test('a review that already has a rating row is not migrated twice', function () {
     $review = legacyReview(['_author' => 'Jane Doe', '_rating' => '5']);
     glsr(MigrateReviews::class)->run();
