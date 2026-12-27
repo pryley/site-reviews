@@ -120,6 +120,22 @@ test('a category that a multilingual plugin hides from term queries is still ass
     expect(glsr_get_review($review->ID)->assigned_terms)->toBe([]);
 });
 
+test('a category removed with wp_remove_object_terms() is unassigned in the plugin\'s table', function () {
+    // WP-CLI and wp_delete_term() remove a category this way, and set_object_terms doesn't fire.
+    $kept = createTerm(['taxonomy' => glsr()->taxonomy]);
+    $removed = createTerm(['taxonomy' => glsr()->taxonomy]);
+    $deleted = createTerm(['taxonomy' => glsr()->taxonomy]);
+    $review = createReview(['assigned_terms' => [$kept, $removed, $deleted]]);
+
+    wp_remove_object_terms($review->ID, $removed, glsr()->taxonomy);
+
+    expect(glsr_get_review($review->ID)->assigned_terms)->toBe([$kept, $deleted]);
+
+    wp_delete_term($deleted, glsr()->taxonomy);
+
+    expect(glsr_get_review($review->ID)->assigned_terms)->toBe([$kept]);
+});
+
 /*
  * The status. A review's approval is a post status to WordPress and a column in the
  * ratings table to the plugin, and they have to agree — the ratings table is what the

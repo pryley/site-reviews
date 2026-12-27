@@ -18,6 +18,7 @@ class ReviewHooks extends AbstractHooks
             ['filterTemplateTags', 'site-reviews/review/build/after', 10, 3],
             ['onAfterChangeAssignedTerms', 'set_object_terms', 10, 6],
             ['onAfterChangeStatus', 'transition_post_status', 10, 3],
+            ['onAfterRemoveAssignedTerms', 'deleted_term_relationships', 10, 3],
             ['onApprove', 'admin_action_approve'], // non-ajax fallback
             ['onBeforeDeletePost', 'before_delete_post', 10, 2],
             ['onBeforeDeleteUser', 'delete_user'],

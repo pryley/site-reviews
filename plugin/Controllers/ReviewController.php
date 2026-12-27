@@ -232,6 +232,20 @@ class ReviewController extends AbstractController
     }
 
     /**
+     * Unassign the categories that WordPress removed from a review.
+     *
+     * @action deleted_term_relationships
+     */
+    public function onAfterRemoveAssignedTerms(int $postId, array $ttIds, string $taxonomy): void
+    {
+        if (glsr()->taxonomy !== $taxonomy || !Review::isReview($postId)) {
+            return;
+        }
+        $review = glsr(ReviewManager::class)->get($postId);
+        $this->execute(new UnassignTerms($review, $this->termIds($ttIds)));
+    }
+
+    /**
      * Approve a review from its row action link when ajax is not working.
      *
      * @action admin_action_approve
