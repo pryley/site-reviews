@@ -268,11 +268,18 @@ test('the category filter names itself, and the empty state, for the screen', fu
         ->and($filter->placeholder())->toBe('Any category');
 });
 
-test('the category filter, on a filtered screen, shows the category by its taxonomy id', function () {
+test('the category filter, on a filtered screen, shows the category by its term id', function () {
     // On the review screen WordPress puts the category SLUG in the main query; the dropdown is keyed
-    // by term_taxonomy_id, so value() translates the one to the other to stay selected.
+    // by term id, so value() translates the one to the other to stay selected. A row moves the
+    // term taxonomy ids out of step with the term ids first.
+    global $wpdb;
+    $wpdb->insert($wpdb->term_taxonomy, ['taxonomy' => 'post_format', 'term_id' => createTerm()]);
     $termId = createTerm(['name' => 'Service', 'taxonomy' => glsr()->taxonomy]);
     $term = get_term($termId, glsr()->taxonomy);
+
+    createReview(['assigned_terms' => $termId]);
+
+    expect($term->term_taxonomy_id)->not->toBe($termId);
 
     global $wp_query;
     $original = $wp_query;
@@ -284,7 +291,8 @@ test('the category filter, on a filtered screen, shows the category by its taxon
         $wp_query = $original;
     }
 
-    expect($value)->toBe((string) $term->term_taxonomy_id);
+    expect($value)->toBe((string) $termId)
+        ->and(glsr(ColumnFilterCategory::class)->options())->toHaveKey($value);
 });
 
 test('with no category in the query, the filter reads its value straight from the request', function () {

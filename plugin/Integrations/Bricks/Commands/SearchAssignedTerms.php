@@ -15,7 +15,7 @@ class SearchAssignedTerms extends AbstractSearchCommand
         ]);
         if ($missingIds = $this->missingIds($results, $this->include)) {
             $results += glsr(Database::class)->terms([
-                'term_taxonomy_id' => $missingIds,
+                'include' => $missingIds,
             ]);
         }
         $this->response = $this->formatResults($results);

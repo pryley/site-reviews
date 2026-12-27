@@ -94,7 +94,7 @@ class ShortcodeOptionManager
         $include = array_filter($args->include, fn ($id) => !array_key_exists($id, $results));
         if (!empty($include)) {
             $results += glsr(Database::class)->terms([
-                'term_taxonomy_id' => $include,
+                'include' => $include,
             ]);
         }
         return $results;

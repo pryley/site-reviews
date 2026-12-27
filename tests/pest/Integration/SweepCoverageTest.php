@@ -61,16 +61,23 @@ test('a shortcode option list that is not backed by a protected method is empty'
 });
 
 test('the assigned-terms options honour search and always include the chosen ones', function () {
+    // A block saves term ids, so a row moves the term taxonomy ids out of step with them first.
+    global $wpdb;
+    $wpdb->insert($wpdb->term_taxonomy, ['taxonomy' => 'post_format', 'term_id' => createTerm()]);
     $termId = createTerm(['taxonomy' => glsr()->taxonomy, 'name' => 'Aardvark Reviews']);
     $chosen = createTerm(['taxonomy' => glsr()->taxonomy, 'name' => 'Zebra Reviews']);
 
+    expect(get_term($chosen)->term_taxonomy_id)->not->toBe($chosen);
+
     $options = glsr(ShortcodeOptionManager::class)->get('assigned_terms', [
-        'include' => [get_term($chosen, glsr()->taxonomy)->term_taxonomy_id],
+        'include' => [$chosen],
         'search' => 'Aardvark',
     ]);
 
-    expect(implode(' ', $options))->toContain('Aardvark')
-        ->and(implode(' ', $options))->toContain('Zebra'); // chosen but not matching the search
+    expect($options)->toBe([
+        $termId => 'Aardvark Reviews',
+        $chosen => 'Zebra Reviews', // chosen but not matching the search
+    ]);
 });
 
 test('the user options honour search and always include the chosen ones', function () {
