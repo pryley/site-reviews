@@ -1,9 +1,13 @@
 <?php
 
+use GeminiLabs\SiteReviews\Database\CountManager;
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Database\Tables;
 use GeminiLabs\SiteReviews\Migrations\Migrate_9_0_0;
 use GeminiLabs\SiteReviews\Modules\Console;
 
+use function GeminiLabs\SiteReviews\Tests\createReview;
+use function GeminiLabs\SiteReviews\Tests\createTerm;
 use function GeminiLabs\SiteReviews\Tests\licenseServer;
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 
@@ -55,4 +59,51 @@ test('the migration moves a Console saved at level 0 to level 1, and leaves any 
     delete_option(Console::LOG_LEVEL_KEY);
     (new Migrate_9_0_0())->run();
     expect(get_option(Console::LOG_LEVEL_KEY))->toBeFalse();
+});
+
+/*
+ * The assigned categories. Before 9.0 the plugin saved the term taxonomy id WordPress hands to
+ * set_object_terms as a term id. Where the two differ a review was saved under another term or
+ * its row was dropped, so the migration uses the categories in WordPress.
+ */
+
+test('the migration makes the assigned categories match the categories in wordpress', function () {
+    global $wpdb;
+    $category = createTerm(['taxonomy' => glsr()->taxonomy]);
+    $removed = createTerm(['taxonomy' => glsr()->taxonomy]);
+    $tag = createTerm();
+    $review = createReview(['assigned_terms' => [$category, $removed]]);
+    $table = glsr(Tables::class)->table('assigned_terms');
+    // save the category under another term
+    $wpdb->update($table, ['term_id' => $tag], ['rating_id' => $review->rating_id, 'term_id' => $category]);
+    // remove a category in wordpress only
+    $wpdb->delete($wpdb->term_relationships, [
+        'object_id' => $review->ID,
+        'term_taxonomy_id' => get_term($removed)->term_taxonomy_id,
+    ]);
+    glsr(CountManager::class)->terms($tag);
+    wp_cache_flush();
+
+    expect(glsr_get_review($review->ID)->assigned_terms)->toBe([$removed, $tag])
+        ->and(get_term_meta($tag, CountManager::META_REVIEWS, true))->toBe('1');
+
+    (new Migrate_9_0_0())->run();
+
+    expect(glsr_get_review($review->ID)->assigned_terms)->toBe([$category])
+        ->and(get_term_meta($category, CountManager::META_REVIEWS, true))->toBe('1')
+        ->and(get_term_meta($tag, CountManager::META_REVIEWS, true))->toBe('');
+});
+
+test('the migration leaves the assigned categories alone when they match wordpress', function () {
+    $review = createReview(['assigned_terms' => createTerm(['taxonomy' => glsr()->taxonomy])]);
+    $assigned = $review->assigned_terms;
+    $recalculated = 0;
+    add_action('site-reviews/ratings/count/all', function () use (&$recalculated) {
+        ++$recalculated;
+    });
+
+    (new Migrate_9_0_0())->run();
+
+    expect(glsr_get_review($review->ID)->assigned_terms)->toBe($assigned)
+        ->and($recalculated)->toBe(0);
 });

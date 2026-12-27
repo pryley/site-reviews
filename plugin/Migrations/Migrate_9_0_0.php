@@ -4,6 +4,8 @@ namespace GeminiLabs\SiteReviews\Migrations;
 
 use GeminiLabs\SiteReviews\Contracts\MigrateContract;
 use GeminiLabs\SiteReviews\Database;
+use GeminiLabs\SiteReviews\Database\Cache;
+use GeminiLabs\SiteReviews\Database\CountManager;
 use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Database\Tables;
 use GeminiLabs\SiteReviews\Helpers\Arr;
@@ -20,6 +22,7 @@ class Migrate_9_0_0 implements MigrateContract
         $this->deleteApiIndex();
         $this->deleteLastAnswers();
         $this->moveConsoleOffDebugLevel();
+        $this->repairAssignedTerms();
         $isMigrated = $this->migrateDatabaseSchema();
         return $this->activateLicensesForMappedSite() && $isMigrated;
     }
@@ -95,5 +98,66 @@ class Migrate_9_0_0 implements MigrateContract
         if (false !== $level && Console::DEBUG === Cast::toInt($level)) {
             update_option(Console::LOG_LEVEL_KEY, Console::INFO);
         }
+    }
+
+    /**
+     * Make the assigned categories of each review match its categories in WordPress.
+     */
+    public function repairAssignedTerms(): void
+    {
+        $reviewIds = Arr::uniqueInt(array_merge(
+            $this->removeInvalidAssignedTerms(),
+            $this->restoreMissingAssignedTerms()
+        ));
+        if (empty($reviewIds)) {
+            return;
+        }
+        foreach ($reviewIds as $reviewId) {
+            glsr(Cache::class)->delete($reviewId, 'reviews');
+        }
+        glsr(CountManager::class)->recalculate();
+    }
+
+    /**
+     * @return int[] The IDs of the reviews that changed
+     */
+    protected function removeInvalidAssignedTerms(): array
+    {
+        $sql = glsr(Query::class)->sql("
+            SELECT att.rating_id, att.term_id, r.review_id
+            FROM table|assigned_terms AS att
+            INNER JOIN table|ratings AS r ON (r.ID = att.rating_id)
+            LEFT JOIN table|term_taxonomy AS tt ON (tt.term_id = att.term_id AND tt.taxonomy = %s)
+            LEFT JOIN table|term_relationships AS tr ON (tr.object_id = r.review_id AND tr.term_taxonomy_id = tt.term_taxonomy_id)
+            WHERE tr.object_id IS NULL
+        ", glsr()->taxonomy);
+        $rows = Arr::consolidate(glsr(Database::class)->dbGetResults($sql, \ARRAY_A));
+        foreach ($rows as $row) {
+            glsr(Database::class)->delete('assigned_terms', [
+                'rating_id' => $row['rating_id'],
+                'term_id' => $row['term_id'],
+            ]);
+        }
+        return array_column($rows, 'review_id');
+    }
+
+    /**
+     * @return int[] The IDs of the reviews that changed
+     */
+    protected function restoreMissingAssignedTerms(): array
+    {
+        $sql = glsr(Query::class)->sql("
+            SELECT r.ID AS rating_id, tt.term_id, r.review_id
+            FROM table|ratings AS r
+            INNER JOIN table|term_relationships AS tr ON (tr.object_id = r.review_id)
+            INNER JOIN table|term_taxonomy AS tt ON (tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = %s)
+            LEFT JOIN table|assigned_terms AS att ON (att.rating_id = r.ID AND att.term_id = tt.term_id)
+            WHERE att.rating_id IS NULL
+        ", glsr()->taxonomy);
+        $rows = Arr::consolidate(glsr(Database::class)->dbGetResults($sql, \ARRAY_A));
+        foreach (array_chunk($rows, 500) as $chunk) {
+            glsr(Database::class)->insertBulk('assigned_terms', $chunk, ['rating_id', 'term_id']);
+        }
+        return array_column($rows, 'review_id');
     }
 }
