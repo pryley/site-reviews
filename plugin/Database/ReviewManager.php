@@ -55,7 +55,7 @@ class ReviewManager
         ];
         if ($result = glsr(Database::class)->insert('assigned_terms', $data)) {
             glsr(Cache::class)->delete($review->ID, 'reviews');
-            if (!defined('WP_IMPORTING')) {
+            if ($review->is_approved && !defined('WP_IMPORTING')) { // only approved reviews are counted
                 glsr(CountManager::class)->terms($termId);
             }
         }
@@ -241,7 +241,9 @@ class ReviewManager
         ];
         if ($result = glsr(Database::class)->delete('assigned_terms', $where)) {
             glsr(Cache::class)->delete($review->ID, 'reviews');
-            glsr(CountManager::class)->terms($termId);
+            if ($review->is_approved) { // only approved reviews are counted
+                glsr(CountManager::class)->terms($termId);
+            }
         }
         return Cast::toInt($result) > 0;
     }

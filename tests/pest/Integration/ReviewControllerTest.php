@@ -3,6 +3,7 @@
 use GeminiLabs\SiteReviews\Commands\Review\UpdateReviewDetails;
 use GeminiLabs\SiteReviews\Controllers\ReviewController;
 use GeminiLabs\SiteReviews\Database\Cache;
+use GeminiLabs\SiteReviews\Database\CountManager;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Review;
 
@@ -134,6 +135,29 @@ test('a category removed with wp_remove_object_terms() is unassigned in the plug
     wp_delete_term($deleted, glsr()->taxonomy);
 
     expect(glsr_get_review($review->ID)->assigned_terms)->toBe([$kept]);
+});
+
+test('a category is only recounted when the review it is added to or removed from is approved', function () {
+    $recounted = new ArrayObject();
+    add_action('site-reviews/ratings/count/term', fn ($termId) => $recounted->append($termId));
+    $term = createTerm(['taxonomy' => glsr()->taxonomy]);
+    $approved = createReview(['is_approved' => true]);
+    $pending = createReview(['is_approved' => false]);
+
+    wp_set_object_terms($pending->ID, [$term], glsr()->taxonomy);
+    wp_set_object_terms($pending->ID, [], glsr()->taxonomy);
+
+    expect($recounted->getArrayCopy())->toBe([])
+        ->and(glsr_get_review($pending->ID)->assigned_terms)->toBe([]);
+
+    wp_set_object_terms($approved->ID, [$term], glsr()->taxonomy);
+
+    expect(glsr(CountManager::class)->termsReviews($term))->toBe(1);
+
+    wp_set_object_terms($approved->ID, [], glsr()->taxonomy);
+
+    expect($recounted->getArrayCopy())->toBe([$term, $term])
+        ->and(glsr(CountManager::class)->termsReviews($term))->toBe(0);
 });
 
 /*
