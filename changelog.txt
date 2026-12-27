@@ -41,6 +41,7 @@
 - Fixed the author of a review not being saved by the REST API
 - Fixed the Blacklist and whitelists not matching some entries
 - Fixed the block styles of the submit and load more buttons
+- Fixed the category of a review being saved as another category on some older or imported sites
 - Fixed the "Enable Session Storage" setting being used in the block editor
 - Fixed the encoding of review values in the REST API and helper functions
 - Fixed the escaping of admin notices, emails, custom review templates and form validation messages

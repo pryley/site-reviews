@@ -217,6 +217,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Added a "Debug Mode" setting to help with troubleshooting
 - Added a "License Key" setting to activate Site Reviews Premium and install it with one click
 - Added a "Send a test email" button to the Notification Template and Verification Template settings
+- Added a Google product reviews feed to the SureCart and WooCommerce integrations
 - Changed reviews without a title to no longer show "No Title"
 - Changed scripts and styles to only load on pages that use them
 - Changed the Licenses tab to only show when a standalone addon is active
@@ -244,7 +245,9 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed rgb, rgba and hsl colors being removed from shortcode styles
 - Fixed shortcodes and smilies typed in a review not showing as typed
 - Fixed shortcodes running in widget titles
+- Fixed some reviews not showing on their assigned pages after a WordPress import
 - Fixed special characters in reviews not showing as typed
+- Fixed SureCart reviews being marked as verified when the purchase could not be checked
 - Fixed template tags in email links not working with Avada Builder
 - Fixed the author of a review not being saved by the REST API
 - Fixed the Blacklist and whitelists not matching some entries
@@ -259,6 +262,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed the request to review the plugin returning a month after it was answered
 - Fixed the search fields in blocks ignoring some searches and opening their results when focused
 - Fixed the settings of blocks saved before version 8.0 being ignored
+- Fixed the SureCart integration showing an untested version notice with SureCart 4
 - Fixed the WooCommerce REST API listing approved reviews when asked for spam or trashed reviews
 - Fixed trashed reviews being listed as unapproved in the REST API and helper functions
 - Improved review excerpts, they now work better with Chinese, Japanese and Thai text
