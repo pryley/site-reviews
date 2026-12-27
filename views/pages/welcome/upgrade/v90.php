@@ -66,12 +66,12 @@ echo '&lt;/div&gt;';</code></pre>
         <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>
             <li>
-                <p><strong>Template tags are now written with single braces, for example <code>{title}</code> instead of <code>{{ title }}</code>.</strong></p>
+                <p><strong>Template tags are now written with single braces, for example <code>{title}</code> instead of <code>&#123;&#123; title }}</code>.</strong></p>
                 <p>If you copied a template file to your theme, you do not need to change it. The previous tags still work.</p>
                 <p>If you use a code snippet that searches a template for a tag, it needs to search for the new tag:</p>
                 <pre><code class="language-php">/* version 8.3 */
 add_filter('site-reviews/build/template/review', function ($template) {
-    return str_replace('{{ response }}', '&lt;hr&gt;{{ response }}', $template);
+    return str_replace('&#123;&#123; response }}', '&lt;hr&gt;&#123;&#123; response }}', $template);
 });
 
 /* version 9.0 */
@@ -86,7 +86,7 @@ add_filter('site-reviews/build/template/review', function ($template) {
         <ol>
             <li>
                 <p><strong>The hook names that version 5.0 replaced no longer work.</strong></p>
-                <p>Version 5.0 deprecated these in 2020, and they were kept working until now: <code>site-reviews/review/response</code>, <code>site-reviews/reviews/reviews-wrapper</code>, <code>site-reviews/review-table/filter</code>, <code>site-reviews/config/forms/submission-form</code>, <code>site-reviews/submission-form/order</code>, and the <code>{{ review_id }}</code> and <code>{{ assigned_to }}</code> template tags. The <code>site-reviews/support/deprecated/v5</code> filter hook is removed with them.</p>
+                <p>Version 5.0 deprecated these in 2020, and they were kept working until now: <code>site-reviews/review/response</code>, <code>site-reviews/reviews/reviews-wrapper</code>, <code>site-reviews/review-table/filter</code>, <code>site-reviews/config/forms/submission-form</code>, <code>site-reviews/submission-form/order</code>, and the <code>&#123;&#123; review_id }}</code> and <code>&#123;&#123; assigned_to }}</code> template tags. The <code>site-reviews/support/deprecated/v5</code> filter hook is removed with them.</p>
             </li>
             <li>
                 <p><strong>The hooks of the admin-ajax actions and of the Sync Reviews tab have been removed.</strong></p>
