@@ -3697,7 +3697,7 @@ msgctxt "admin-text"
 msgid "Saving is disabled: %s is currently editing this review."
 msgstr "Saving is disabled: %s is currently editing this review."
 
-#: plugin/Controllers/MainController.php:175
+#: plugin/Controllers/MainController.php:180
 msgctxt "admin-text"
 msgid "Local Review"
 msgstr "Local Review"
@@ -5241,7 +5241,7 @@ msgid "Any review type"
 msgstr "Any review type"
 
 #: plugin/Integrations/Avada/Transformer.php:38
-#: plugin/Integrations/Avada/Transformer.php:79
+#: plugin/Integrations/Avada/Transformer.php:83
 #: plugin/Integrations/Breakdance/Transformer.php:250
 #: plugin/Integrations/Flatsome/Transformer.php:41
 #: plugin/Integrations/Flatsome/Transformer.php:71
@@ -5252,7 +5252,7 @@ msgctxt "admin-text"
 msgid "Select..."
 msgstr "Select..."
 
-#: plugin/Integrations/Avada/Transformer.php:62
+#: plugin/Integrations/Avada/Transformer.php:66
 #: assets/blocks/site_reviews/index.js:1
 #: assets/blocks/site_reviews_form/index.js:1
 #: assets/blocks/site_reviews_summary/index.js:1
@@ -5260,7 +5260,7 @@ msgctxt "admin-text"
 msgid "Search Pages..."
 msgstr "Search Pages..."
 
-#: plugin/Integrations/Avada/Transformer.php:65
+#: plugin/Integrations/Avada/Transformer.php:69
 #: assets/blocks/site_reviews/index.js:1
 #: assets/blocks/site_reviews_form/index.js:1
 #: assets/blocks/site_reviews_summary/index.js:1
@@ -5268,7 +5268,7 @@ msgctxt "admin-text"
 msgid "Search Categories..."
 msgstr "Search Categories..."
 
-#: plugin/Integrations/Avada/Transformer.php:68
+#: plugin/Integrations/Avada/Transformer.php:72
 #: assets/blocks/site_reviews/index.js:1
 #: assets/blocks/site_reviews_form/index.js:1
 #: assets/blocks/site_reviews_summary/index.js:1
@@ -5276,17 +5276,17 @@ msgctxt "admin-text"
 msgid "Search Users..."
 msgstr "Search Users..."
 
-#: plugin/Integrations/Avada/Transformer.php:71
+#: plugin/Integrations/Avada/Transformer.php:75
 msgctxt "admin-text"
 msgid "Search User..."
 msgstr "Search User..."
 
-#: plugin/Integrations/Avada/Transformer.php:74
+#: plugin/Integrations/Avada/Transformer.php:78
 msgctxt "admin-text"
 msgid "Search Review..."
 msgstr "Search Review..."
 
-#: plugin/Integrations/Avada/Transformer.php:91
+#: plugin/Integrations/Avada/Transformer.php:95
 #: views/partials/listtable/filter.php:13
 #: assets/blocks/site_review/index.js:1
 #: assets/blocks/site_reviews/index.js:1
@@ -5296,22 +5296,22 @@ msgctxt "admin-text"
 msgid "Search..."
 msgstr "Search..."
 
-#: plugin/Integrations/Avada/Transformer.php:105
+#: plugin/Integrations/Avada/Transformer.php:109
 msgctxt "admin-text"
 msgid "Add an ID to the wrapping HTML element."
 msgstr "Add an ID to the wrapping HTML element."
 
-#: plugin/Integrations/Avada/Transformer.php:106
+#: plugin/Integrations/Avada/Transformer.php:110
 msgctxt "admin-text"
 msgid "Custom CSS ID"
 msgstr "Custom CSS ID"
 
-#: plugin/Integrations/Avada/Transformer.php:109
+#: plugin/Integrations/Avada/Transformer.php:113
 msgctxt "admin-text"
 msgid "Add a class to the wrapping HTML element."
 msgstr "Add a class to the wrapping HTML element."
 
-#: plugin/Integrations/Avada/Transformer.php:110
+#: plugin/Integrations/Avada/Transformer.php:114
 msgctxt "admin-text"
 msgid "Custom CSS Class"
 msgstr "Custom CSS Class"

@@ -3,7 +3,7 @@ Contributors: geminilabs, pryley
 Donate link: https://ko-fi.com/pryley
 Tags: reviews, ratings, testimonials, product reviews, business reviews
 Tested up to: 7.1
-Stable tag: 8.3.9
+Stable tag: 8.3.10
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -210,6 +210,17 @@ You can report any security bugs found in the source code of this plugin through
 This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few potentially breaking changes, so please make sure to read the plugin's changelog and Upgrade Guide after updating.
 
 == Changelog ==
+
+= 8.3.10 (2026-12-28) =
+
+- Fixed a security issue in the assigned pages, categories and users options
+- Fixed a security issue in the WooCommerce integration
+- Fixed product ratings being reset by WooCommerce 11.4 when a comment on the product changes
+- Fixed temporary files not being deleted after an import
+- Fixed the Hide option and sliders of the Site Reviews elements in Avada Builder
+- Fixed the permission check for reviewer emails and IP addresses
+- Fixed the review approval permission check
+- Fixed the validation of the review form redirect
 
 = 8.3.9 (2026-12-22) =
 

@@ -1,5 +1,16 @@
 == Changelog ==
 
+= 8.3.10 (2026-12-28) =
+
+- Fixed a security issue in the assigned pages, categories and users options
+- Fixed a security issue in the WooCommerce integration
+- Fixed product ratings being reset by WooCommerce 11.4 when a comment on the product changes
+- Fixed temporary files not being deleted after an import
+- Fixed the Hide option and sliders of the Site Reviews elements in Avada Builder
+- Fixed the permission check for reviewer emails and IP addresses
+- Fixed the review approval permission check
+- Fixed the validation of the review form redirect
+
 = 8.3.9 (2026-12-22) =
 
 - Fixed a security issue in review content
