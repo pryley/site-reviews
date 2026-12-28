@@ -116,6 +116,28 @@ class ReviewManager
     }
 
     /**
+     * Insert the ratings row of a review and log the row if the insert fails.
+     */
+    public function createRating(int $reviewId, array $values): bool
+    {
+        $data = glsr(RatingDefaults::class)->restrict($values);
+        $data['is_approved'] = 'publish' === get_post_status($reviewId);
+        $data['review_id'] = $reviewId;
+        $data['score'] = max(0, Cast::toInt($values['score'] ?? 0));
+        if (false !== glsr(Database::class)->insert('ratings', $data)) {
+            return true;
+        }
+        glsr_log()->error('A review could not be created. Here are some things to try which may fix the problem:'.
+            \PHP_EOL.'1. First, deactivate Site Reviews and then reactivate it (this should fix any broken database table indexes).'.
+            \PHP_EOL.'2. Next, hold down the ALT key (Option key if using a Mac) and run the Migrate Plugin tool.'.
+            \PHP_EOL.'3. Finally, run the "Repair Review Relations" tool.'.
+            \PHP_EOL.'4. If the problem persists, please use the "Contact Support" section on the Help page.'
+        );
+        glsr_log()->debug($data);
+        return false;
+    }
+
+    /**
      * @return int|false
      */
     public function createRaw(CreateReview $command)
@@ -144,6 +166,24 @@ class ReviewManager
         return false;
     }
 
+    /**
+     * Delete the stats rows and the stored location of a review.
+     */
+    public function deleteGeolocation(Review $review): void
+    {
+        glsr(Database::class)->delete('stats', ['rating_id' => $review->rating_id]);
+        glsr(PostMeta::class)->delete($review->ID, '_geolocation');
+    }
+
+    /**
+     * Delete every review's assignment to a post.
+     */
+    public function deletePostAssignments(int $postId): bool
+    {
+        $result = glsr(Database::class)->delete('assigned_posts', ['post_id' => $postId]);
+        return Cast::toInt($result) > 0;
+    }
+
     public function deleteRating(int $reviewId): bool
     {
         $result = glsr(Database::class)->delete('ratings', ['review_id' => $reviewId]);
@@ -157,6 +197,15 @@ class ReviewManager
         foreach ($revisionIds as $revisionId) {
             wp_delete_post_revision($revisionId);
         }
+    }
+
+    /**
+     * Delete every review's assignment to a user.
+     */
+    public function deleteUserAssignments(int $userId): bool
+    {
+        $result = glsr(Database::class)->delete('assigned_users', ['user_id' => $userId]);
+        return Cast::toInt($result) > 0;
     }
 
     /**
@@ -297,6 +346,15 @@ class ReviewManager
         return $review;
     }
 
+    public function updateApproval(int $reviewId, bool $isApproved): bool
+    {
+        $result = glsr(Database::class)->update('ratings',
+            ['is_approved' => (int) $isApproved],
+            ['review_id' => $reviewId]
+        );
+        return Cast::toInt($result) > 0;
+    }
+
     public function updateAssignedPost(int $postId): bool
     {
         $result = glsr(Database::class)->update('assigned_posts',
@@ -324,10 +382,7 @@ class ReviewManager
         if ($review->ip_address === $values['ip_address']) {
             return;
         }
-        glsr(Database::class)->delete('stats', [
-            'rating_id' => $review->rating_id,
-        ]);
-        glsr(PostMeta::class)->delete($review->ID, '_geolocation');
+        $this->deleteGeolocation($review);
         glsr()->action('cache/flush', "review_{$review->ID}_geolocated", $review);
         if (!glsr_get_option('reviews.geolocation', false, 'bool')) {
             return;

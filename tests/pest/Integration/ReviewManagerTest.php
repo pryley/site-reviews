@@ -3,8 +3,10 @@
 use Faker\Factory;
 use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
 use GeminiLabs\SiteReviews\Commands\Review\UpdateReview;
+use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
+use GeminiLabs\SiteReviews\Database\Tables;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
 
@@ -546,6 +548,61 @@ test('a created review gets the score a filter adds to its values', function () 
     remove_filter('site-reviews/create/review-values', $addScore);
 
     expect(glsr(ReviewManager::class)->get($review->ID, true)->score)->toBe(7);
+});
+
+test('the approval of a review is written by its own method', function () {
+    $review = createTestReview();
+    $manager = glsr(ReviewManager::class);
+
+    expect($manager->updateApproval($review->ID, !$review->is_approved))->toBeTrue();
+    expect($manager->get($review->ID, true)->is_approved)->toBe(!$review->is_approved);
+});
+
+test('the ratings row of a review is inserted with its approval, review id and score', function () {
+    $postId = (int) createPost(['post_type' => glsr()->post_type]);
+    $manager = glsr(ReviewManager::class);
+
+    expect($manager->createRating($postId, ['name' => 'Jane', 'rating' => 4, 'score' => 3]))->toBeTrue();
+    $review = $manager->get($postId, true);
+    expect($review->author)->toBe('Jane')
+        ->and($review->is_approved)->toBeTrue()
+        ->and($review->rating)->toBe(4)
+        ->and($review->score)->toBe(3);
+});
+
+test('the assignments of a deleted post are deleted', function () {
+    $postId = (int) createPost();
+    $review = createTestReview(['assigned_posts' => $postId]);
+    $manager = glsr(ReviewManager::class);
+
+    expect($manager->deletePostAssignments($postId))->toBeTrue();
+    expect($manager->get($review->ID, true)->assigned_posts)->toEqual([]);
+    expect($manager->deletePostAssignments($postId))->toBeFalse();
+});
+
+test('the assignments of a deleted user are deleted', function () {
+    $userId = createUser();
+    $review = createTestReview(['assigned_users' => $userId]);
+    $manager = glsr(ReviewManager::class);
+
+    expect($manager->deleteUserAssignments($userId))->toBeTrue();
+    expect($manager->get($review->ID, true)->assigned_users)->toEqual([]);
+    expect($manager->deleteUserAssignments($userId))->toBeFalse();
+});
+
+test('the stats rows and the stored location of a review are deleted', function () {
+    global $wpdb;
+    $review = createTestReview();
+    $table = glsr(Tables::class)->table('stats');
+    $rows = fn () => (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$table} WHERE rating_id = %d", $review->rating_id));
+    glsr(Database::class)->insert('stats', ['city' => '', 'continent' => 'NA', 'country' => 'CA', 'rating_id' => $review->rating_id, 'region' => '']);
+    update_post_meta($review->ID, '_geolocation', ['country' => 'CA']);
+    expect($rows())->toBe(1);
+
+    glsr(ReviewManager::class)->deleteGeolocation($review);
+
+    expect($rows())->toBe(0)
+        ->and(get_post_meta($review->ID, '_geolocation', true))->toBe('');
 });
 
 test('a response is cut at the length a textarea allows, with a line break counted as one character', function () {

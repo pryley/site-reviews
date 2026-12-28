@@ -19,7 +19,6 @@ use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
-use GeminiLabs\SiteReviews\Defaults\RatingDefaults;
 use GeminiLabs\SiteReviews\Defaults\ReviewDefaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
@@ -210,7 +209,7 @@ class ReviewController extends AbstractController
                 glsr(ReviewManager::class)->createFromPost($post->ID);
             }
             $isPublished = 'publish' === $new;
-            glsr(Database::class)->update('ratings', ['is_approved' => (int) $isPublished], ['review_id' => $post->ID]);
+            glsr(ReviewManager::class)->updateApproval($post->ID, $isPublished);
             glsr(Cache::class)->delete($post->ID, 'reviews');
             glsr(CountManager::class)->recalculate();
             $review = glsr_get_review($post->ID);
@@ -336,18 +335,7 @@ class ReviewController extends AbstractController
     public function onCreateReview(int $postId, CreateReview $command): void
     {
         $values = glsr()->args($command->toArray()); // this filters the values
-        $data = glsr(RatingDefaults::class)->restrict($values->toArray());
-        $data['review_id'] = $postId;
-        $data['is_approved'] = 'publish' === get_post_status($postId);
-        $data['score'] = max(0, $values->cast('score', 'int'));
-        if (false === glsr(Database::class)->insert('ratings', $data)) {
-            glsr_log()->error('A review could not be created. Here are some things to try which may fix the problem:'.
-                \PHP_EOL.'1. First, deactivate Site Reviews and then reactivate it (this should fix any broken database table indexes).'.
-                \PHP_EOL.'2. Next, hold down the ALT key (Option key if using a Mac) and run the Migrate Plugin tool.'.
-                \PHP_EOL.'3. Finally, run the "Repair Review Relations" tool.'.
-                \PHP_EOL.'4. If the problem persists, please use the "Contact Support" section on the Help page.'
-            );
-            glsr_log()->debug($data);
+        if (!glsr(ReviewManager::class)->createRating($postId, $values->toArray())) {
             glsr(Post::class)->delete($postId); // remove post as review was not created
             return;
         }
@@ -369,7 +357,7 @@ class ReviewController extends AbstractController
             $this->onDeleteReview($postId);
             return;
         }
-        glsr(Database::class)->delete('assigned_posts', ['post_id' => $postId]);
+        glsr(ReviewManager::class)->deletePostAssignments($postId);
         $this->purgeAssignedReviews("post_{$postId}");
     }
 
@@ -390,7 +378,7 @@ class ReviewController extends AbstractController
      */
     public function onDeleteUser(int $userId = 0): void
     {
-        glsr(Database::class)->delete('assigned_users', ['user_id' => $userId]);
+        glsr(ReviewManager::class)->deleteUserAssignments($userId);
         $this->purgeAssignedReviews("user_{$userId}");
     }
 

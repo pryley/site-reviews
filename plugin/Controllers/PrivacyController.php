@@ -102,12 +102,9 @@ class PrivacyController extends AbstractController
                 'ip_address' => '',
                 'name' => '',
             ]);
-            glsr(PostMeta::class)->delete($review->ID, '_geolocation');
+            glsr(ReviewManager::class)->deleteGeolocation($review);
             glsr(PostMeta::class)->delete($review->ID, '_submitted');
             glsr(PostMeta::class)->delete($review->ID, '_submitted_hash');
-            glsr(Database::class)->delete('stats', [
-                'rating_id' => $review->rating_id,
-            ]);
         }
         $this->itemsRemoved = $this->itemsRemoved || $isErased;
         return $isErased;
