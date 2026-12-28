@@ -9,6 +9,7 @@ use GeminiLabs\SiteReviews\Review;
 
 use function GeminiLabs\SiteReviews\Tests\createPost;
 use function GeminiLabs\SiteReviews\Tests\createPosts;
+use function GeminiLabs\SiteReviews\Tests\createReview;
 use function GeminiLabs\SiteReviews\Tests\createTerm;
 use function GeminiLabs\SiteReviews\Tests\createTerms;
 use function GeminiLabs\SiteReviews\Tests\createUser;
@@ -595,4 +596,15 @@ test('a custom field stored with an invalid name is not read', function () {
 
     expect($fresh->custom()->toArray())->toEqual(['field' => 'kept'])
         ->and(get_post_meta($review->ID, '_custom_<img src=x onerror=alert(1)>', true))->toBe('value');
+});
+
+test('an update keeps the ratings row with its review and can still approve it', function () {
+    $review = createReview(['is_approved' => false]);
+    $other = createReview();
+
+    glsr(ReviewManager::class)->updateRating($review->ID, ['is_approved' => true, 'review_id' => $other->ID]);
+
+    $updated = glsr(ReviewManager::class)->get($review->ID, true);
+    expect($updated->rating_id)->toBe($review->rating_id)
+        ->and($updated->is_approved)->toBeTrue();
 });

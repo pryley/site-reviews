@@ -443,6 +443,30 @@ test('editing a review in the editor saves what was typed into it', function () 
         ->and($updated->is_pinned)->toBeTrue();
 });
 
+test('editing a review in the editor leaves its approval, review id and score as they are', function () {
+    $review = createReview(['is_approved' => false, 'name' => 'Jane', 'rating' => 5]);
+    $other = createReview();
+    set_current_screen(glsr()->post_type);
+    $_POST[glsr()->id] = [
+        'is_approved' => 1,
+        'is_editing_review' => 1,
+        'name' => 'Jane',
+        'rating' => 3,
+        'review_id' => $other->ID,
+        'score' => 99,
+    ];
+
+    glsr(ReviewController::class)->onEditReview(
+        $review->ID, get_post($review->ID), get_post($review->ID)
+    );
+
+    $updated = glsr_get_review($review->ID);
+    expect($updated->rating)->toBe(3)
+        ->and($updated->is_approved)->toBeFalse()
+        ->and($updated->rating_id)->toBe($review->rating_id)
+        ->and($updated->score)->toBe($review->score);
+});
+
 test('updating a review without editing its details keeps its custom values', function () {
     $review = createReview(['rating' => 5, 'name' => 'Jane']);
     glsr(ReviewManager::class)->updateCustom($review->ID, ['color' => 'red']);

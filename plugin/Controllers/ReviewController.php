@@ -515,6 +515,8 @@ class ReviewController extends AbstractController
     protected function updateReview(Review $review, \WP_Post $oldPost): void
     {
         $data = Helper::filterInputArray(glsr()->id);
+        // skip values the metabox doesn't submit
+        unset($data['is_approved'], $data['review_id'], $data['score']);
         if (Arr::get($data, 'is_editing_review')) {
             $customDefaults = array_fill_keys(array_keys($review->custom()->toArray()), '');
             $data = wp_parse_args($data, $customDefaults); // this ensures we save all empty custom values

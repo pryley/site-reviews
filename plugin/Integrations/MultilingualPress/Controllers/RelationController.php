@@ -192,6 +192,8 @@ class RelationController extends AbstractController
         }
         $author = $request->bodyValue('post_author_override');
         $sourceData = Arr::consolidate($request->bodyValue(glsr()->id));
+        // skip values the metabox doesn't submit
+        unset($sourceData['is_approved'], $sourceData['review_id'], $sourceData['score']);
         $sourcePostIds = Arr::consolidate($request->bodyValue('post_ids'));
         $sourceUserIds = Arr::consolidate($request->bodyValue('user_ids'));
         $helper = new RelationSaveHelper($context);
