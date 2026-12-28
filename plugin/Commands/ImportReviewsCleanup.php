@@ -31,10 +31,10 @@ class ImportReviewsCleanup extends AbstractCommand
     public function handle(): void
     {
         glsr(ImportManager::class)->unlock(); // release even when nothing was imported
+        glsr(ImportManager::class)->unlinkTempFile();
         wp_cache_flush();
         if (0 < $this->imported) {
             glsr(ImportManager::class)->flush(); // drop the temporary table in the database
-            glsr(ImportManager::class)->unlinkTempFile(); //.delete the temporary import file if it exists
             glsr(Queue::class)->async('queue/recalculate-meta');
         }
         $this->notices();

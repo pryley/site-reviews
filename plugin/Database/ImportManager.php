@@ -10,6 +10,7 @@ use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Tables\TableTmp;
 use GeminiLabs\SiteReviews\Defaults\ImportResultDefaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
 
@@ -122,6 +123,17 @@ class ImportManager
         }
     }
 
+    /**
+     * Delete the CSV file of the last import and return the path for a new one.
+     */
+    public function newTempFile(): string
+    {
+        $this->unlinkTempFile();
+        $name = sprintf('import-%s.csv', strtolower(wp_generate_password(32, false))); // no special characters
+        update_option(glsr()->prefix.'import_file', $name, false); // not autoloaded
+        return $this->tempFilePath();
+    }
+
     public function prepare(): void
     {
         glsr(TableTmp::class)->create(); // create a temporary table for importing
@@ -138,22 +150,30 @@ class ImportManager
             ->process($reader);
     }
 
+    /**
+     * The path of the temporary CSV file or '' when there isn't one.
+     */
     public function tempFilePath(): string
     {
-        $uploads = wp_upload_dir();
-        if (!file_exists($uploads['basedir'])) {
-            $uploads = wp_upload_dir(null, true, true); // maybe the site has been moved, so refresh the cached uploads path
+        $name = sanitize_file_name(Cast::toString(get_option(glsr()->prefix.'import_file')));
+        return '' === $name ? '' : $this->tempDir().$name;
+    }
+
+    /**
+     * Delete the temporary CSV file of older plugin versions.
+     */
+    public function unlinkOldTempFile(): void
+    {
+        $path = wp_get_upload_dir()['basedir'].'/'.glsr()->id.'/temp/import.csv';
+        if (is_file($path)) {
+            unlink($path);
         }
-        $path = trailingslashit($uploads['basedir']);
-        $path = trailingslashit($path.glsr()->id);
-        $path = trailingslashit($path.'temp');
-        wp_mkdir_p($path);
-        return $path.'import.csv';
     }
 
     public function unlinkTempFile(): bool
     {
         $path = $this->tempFilePath();
+        delete_option(glsr()->prefix.'import_file');
         if (!is_file($path)) {
             return false;
         }
@@ -201,5 +221,24 @@ class ImportManager
             ++$result['failed'];
             ++$result['skipped'];
         }
+    }
+
+    protected function tempDir(): string
+    {
+        $uploads = wp_upload_dir();
+        if (!file_exists($uploads['basedir'])) {
+            $uploads = wp_upload_dir(null, true, true); // refresh the cached uploads path
+        }
+        $dir = trailingslashit($uploads['basedir']).glsr()->id.'/import/';
+        $files = [
+            $dir.'.htaccess' => 'deny from all',
+            $dir.'index.php' => '<?php',
+        ];
+        foreach ($files as $file => $contents) {
+            if (wp_mkdir_p($dir) && !file_exists($file)) {
+                file_put_contents($file, $contents);
+            }
+        }
+        return $dir;
     }
 }

@@ -127,7 +127,7 @@ class ProcessCsvFile extends AbstractCommand
             if (!empty(array_diff(static::REQUIRED_KEYS, $header))) {
                 throw new Exception(_x('The CSV file could not be imported. Please verify the following details and try again:', 'admin-text', 'site-reviews'));
             }
-            $filePath = glsr(ImportManager::class)->tempFilePath();
+            $filePath = glsr(ImportManager::class)->newTempFile();
             $writer = $this->writer($filePath);
             $writer->insertOne($header);
             $records = (new Statement())

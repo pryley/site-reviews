@@ -8,6 +8,7 @@ use GeminiLabs\SiteReviews\Commands\RegisterPostType;
 use GeminiLabs\SiteReviews\Commands\RegisterShortcodes;
 use GeminiLabs\SiteReviews\Commands\RegisterTaxonomy;
 use GeminiLabs\SiteReviews\Commands\RegisterWidgets;
+use GeminiLabs\SiteReviews\Database\ImportManager;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\Tables;
 use GeminiLabs\SiteReviews\Database\Tables\TableRatings;
@@ -91,7 +92,11 @@ class MainController extends AbstractController
     {
         $defaults = glsr()->defaults();
         glsr(OptionManager::class)->mergeDefaults($defaults);
+        $version = glsr(OptionManager::class)->get('version'); // do this before updateVersion()
         glsr(OptionManager::class)->updateVersion();
+        if (glsr()->version !== $version) {
+            glsr(ImportManager::class)->unlinkOldTempFile();
+        }
     }
 
     /**

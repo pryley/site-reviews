@@ -264,14 +264,32 @@ test('the temp table is created for the import and dropped after it', function (
     expect(glsr(TableTmp::class)->exists())->toBeFalse();
 });
 
-test('a cleanup that imported nothing leaves the file alone', function () {
-    // Nothing was imported, so nothing to clean up — and the temp file is the only record of what
-    // was staged.
+test('a cleanup that imported nothing deletes the file too', function () {
     processCsv(csvFixture());
+    $path = glsr(ImportManager::class)->tempFilePath();
+    expect(is_file($path))->toBeTrue();
 
     (new ImportReviewsCleanup(new Request(['imported' => 0, 'skipped' => 4])))->handle();
 
-    expect(is_file(glsr(ImportManager::class)->tempFilePath()))->toBeTrue();
+    expect(is_file($path))->toBeFalse();
+});
+
+test('each import stages its rows under a new file name, in a folder with guard files', function () {
+    processCsv(csvFixture());
+    $first = glsr(ImportManager::class)->tempFilePath();
+    (new ImportReviewsCleanup(new Request(['imported' => 0, 'skipped' => 4])))->handle();
+
+    processCsv(csvFixture());
+    $second = glsr(ImportManager::class)->tempFilePath();
+
+    expect(basename($first))->toMatch('/^import-[a-z0-9]{32}\.csv$/')
+        ->and(basename($second))->toMatch('/^import-[a-z0-9]{32}\.csv$/')
+        ->and($second)->not->toBe($first)
+        ->and(is_file($first))->toBeFalse()
+        ->and(is_file($second))->toBeTrue()
+        ->and(dirname($second))->toEndWith('/site-reviews/import')
+        ->and(file_get_contents(dirname($second).'/.htaccess'))->toBe('deny from all')
+        ->and(is_file(dirname($second).'/index.php'))->toBeTrue();
 });
 
 test('a file bigger than one chunk is processed once, not once per chunk', function () {
@@ -647,7 +665,7 @@ test('two identical rows in one page import once', function () {
     // importRecords() is what catches it. Staging drops these twins now, so the temp file is
     // written directly: ImportManager must hold on its own for a caller that skips stage 1.
     file_put_contents(
-        glsr(ImportManager::class)->tempFilePath(),
+        glsr(ImportManager::class)->newTempFile(),
         "date,rating,title\n2024-01-15,5,Twin\n2024-01-15,5,Twin\n"
     );
 
@@ -663,7 +681,7 @@ test('a page issues one dedupe query per chunk, not one per row', function () {
     for ($i = 1; $i <= 20; ++$i) {
         $rows[] = sprintf('2024-01-%02d,5,Review %d', $i, $i);
     }
-    file_put_contents(glsr(ImportManager::class)->tempFilePath(), implode("\n", $rows)."\n");
+    file_put_contents(glsr(ImportManager::class)->newTempFile(), implode("\n", $rows)."\n");
     $dedupeQueries = 0;
     $filter = function (string $sql) use (&$dedupeQueries): string {
         // the dedupe lookup is the only _submitted_hash SELECT that joins posts to postmeta
@@ -682,7 +700,7 @@ test('a page issues one dedupe query per chunk, not one per row', function () {
 
 test('a hash pointing at a deleted review re-imports it', function () {
     file_put_contents(
-        glsr(ImportManager::class)->tempFilePath(),
+        glsr(ImportManager::class)->newTempFile(),
         "date,rating,title\n2024-01-15,5,Loved it\n"
     );
     glsr(ImportManager::class)->import(10, 0);
@@ -726,7 +744,7 @@ test('a hash pointing at a trashed review is a duplicate, not a re-import', func
     // deleted for good (ReviewController::onDeletePost). The trashed review still matches its
     // hash and is still valid, so the row is skipped, and counted as a duplicate.
     file_put_contents(
-        glsr(ImportManager::class)->tempFilePath(),
+        glsr(ImportManager::class)->newTempFile(),
         "date,rating,title\n2024-01-15,5,Loved it\n"
     );
     glsr(ImportManager::class)->import(10, 0);
@@ -791,7 +809,7 @@ test('an import page request re-arms the lock', function () {
     // The lock expires in LOCK_EXPIRATION seconds; every page request pushes it forward, so it
     // lapses only when a run dies between requests (a closed tab, a crashed worker).
     file_put_contents(
-        glsr(ImportManager::class)->tempFilePath(),
+        glsr(ImportManager::class)->newTempFile(),
         "date,rating,title\n2024-01-15,5,Loved it\n"
     );
     expect(glsr(ImportManager::class)->locked())->toBeFalse();
@@ -863,7 +881,7 @@ test('a row that submits nothing is skipped instead of imported', function () {
     // Importing it would add an empty review on every run — the one thing this pass exists to
     // stop. Empty values are dropped and guarded keys are never submitted values, so a row
     // holding only an IP address submits nothing.
-    file_put_contents(glsr(ImportManager::class)->tempFilePath(), "date,rating,ip_address\n2024-01-15,5,127.0.0.1\n,,127.0.0.2\n");
+    file_put_contents(glsr(ImportManager::class)->newTempFile(), "date,rating,ip_address\n2024-01-15,5,127.0.0.1\n,,127.0.0.2\n");
 
     $result = glsr(ImportManager::class)->import(10, 0);
 
@@ -888,7 +906,7 @@ test('a page longer than one lookup chunk flushes the buffer as it fills', funct
     for ($i = 1; $i <= ImportManager::LOOKUP_CHUNK + 5; ++$i) {
         $rows[] = sprintf('2024-01-15,5,Review %d', $i);
     }
-    file_put_contents(glsr(ImportManager::class)->tempFilePath(), implode("\n", $rows)."\n");
+    file_put_contents(glsr(ImportManager::class)->newTempFile(), implode("\n", $rows)."\n");
     $dedupeQueries = 0;
     $filter = function (string $sql) use (&$dedupeQueries): string {
         if (str_contains($sql, '_submitted_hash') && str_contains($sql, 'INNER JOIN')) {
@@ -908,7 +926,7 @@ test('the single-hash lookup answers with the review it matches, or with nothing
     // importedReview() is the public single-hash entry point. The importer goes through the
     // batched importedReviewIds() since the batching landed, so nothing in the plugin calls
     // this any more and it is pinned here instead.
-    file_put_contents(glsr(ImportManager::class)->tempFilePath(), "date,rating,title\n2024-01-15,5,Loved it\n");
+    file_put_contents(glsr(ImportManager::class)->newTempFile(), "date,rating,title\n2024-01-15,5,Loved it\n");
     glsr(ImportManager::class)->import(10, 0);
     $reviewId = get_posts([
         'fields' => 'ids',
@@ -927,7 +945,7 @@ test('a hash on a post with no review data answers with nothing', function () {
     // ratings table did not. isValid() fails on the missing rating, so there is no review to
     // match and the row imports again rather than being skipped as a duplicate of a husk.
     global $wpdb;
-    file_put_contents(glsr(ImportManager::class)->tempFilePath(), "date,rating,title\n2024-01-15,5,Loved it\n");
+    file_put_contents(glsr(ImportManager::class)->newTempFile(), "date,rating,title\n2024-01-15,5,Loved it\n");
     glsr(ImportManager::class)->import(10, 0);
     $reviewId = get_posts([
         'fields' => 'ids',
