@@ -2,7 +2,6 @@
 
 namespace GeminiLabs\SiteReviews\Controllers;
 
-use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Query;
 use GeminiLabs\SiteReviews\Database\TermMeta;
 use GeminiLabs\SiteReviews\Helpers\Arr;
@@ -224,16 +223,7 @@ class TaxonomyController extends AbstractController
     {
         $result = get_transient(glsr()->prefix.static::PRIORITY_META_KEY);
         if (false === $result) {
-            $sql = "
-                SELECT COUNT(*) 
-                FROM table|termmeta AS tm
-                INNER JOIN table|term_taxonomy AS tt ON (tt.term_id = tm.term_id)
-                WHERE tt.taxonomy = %s
-                AND meta_key = %s
-            ";
-            $result = (int) glsr(Database::class)->dbGetVar(
-                glsr(Query::class)->sql($sql, glsr()->taxonomy, static::PRIORITY_META_KEY)
-            );
+            $result = glsr(Query::class)->termMetaCount(static::PRIORITY_META_KEY);
             set_transient(glsr()->prefix.static::PRIORITY_META_KEY, $result);
         }
         return (int) $result > 0;

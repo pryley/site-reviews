@@ -12,7 +12,6 @@ use GeminiLabs\SiteReviews\Commands\Review\UnassignPosts;
 use GeminiLabs\SiteReviews\Commands\Review\UnassignTerms;
 use GeminiLabs\SiteReviews\Commands\Review\UnassignUsers;
 use GeminiLabs\SiteReviews\Commands\Review\UpdateReviewDetails;
-use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Cache;
 use GeminiLabs\SiteReviews\Database\CountManager;
 use GeminiLabs\SiteReviews\Database\Post;
@@ -186,8 +185,8 @@ class ReviewController extends AbstractController
             return;
         }
         $review = glsr(ReviewManager::class)->get($postId);
-        $this->execute(new UnassignTerms($review, $this->termIds(Arr::removed($oldTTIds, $newTTIds))));
-        $this->execute(new AssignTerms($review, $this->termIds(Arr::added($oldTTIds, $newTTIds))));
+        $this->execute(new UnassignTerms($review, glsr(Query::class)->termIds(Arr::removed($oldTTIds, $newTTIds))));
+        $this->execute(new AssignTerms($review, glsr(Query::class)->termIds(Arr::added($oldTTIds, $newTTIds))));
     }
 
     /**
@@ -241,7 +240,7 @@ class ReviewController extends AbstractController
             return;
         }
         $review = glsr(ReviewManager::class)->get($postId);
-        $this->execute(new UnassignTerms($review, $this->termIds($ttIds)));
+        $this->execute(new UnassignTerms($review, glsr(Query::class)->termIds($ttIds)));
     }
 
     /**
@@ -468,27 +467,5 @@ class ReviewController extends AbstractController
         array_walk($reviewIds, function ($reviewId) {
             glsr(Cache::class)->delete($reviewId, 'reviews');
         });
-    }
-    /**
-     * The term IDs of term taxonomy IDs.
-     *
-     * @param int[] $termTaxonomyIds
-     *
-     * @return int[]
-     */
-    protected function termIds(array $termTaxonomyIds): array
-    {
-        $termTaxonomyIds = Arr::uniqueInt($termTaxonomyIds);
-        if (empty($termTaxonomyIds)) {
-            return []; // IN () is a syntax error
-        }
-        $query = glsr(Query::class);
-        $termIds = glsr(Database::class)->dbGetCol($query->sql("
-            SELECT tt.term_id
-            FROM table|term_taxonomy AS tt
-            WHERE tt.taxonomy = %s
-            AND tt.term_taxonomy_id IN ({$query->placeholders($termTaxonomyIds, '%d')})
-        ", glsr()->taxonomy, ...$termTaxonomyIds));
-        return Arr::uniqueInt($termIds);
     }
 }

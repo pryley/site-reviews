@@ -2,7 +2,6 @@
 
 namespace GeminiLabs\SiteReviews\Controllers;
 
-use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\Post;
 use GeminiLabs\SiteReviews\Database\PostMeta;
 use GeminiLabs\SiteReviews\Database\Query;
@@ -34,7 +33,7 @@ class PrivacyController extends AbstractController
      */
     public function erasePersonalDataCallback(string $email): array
     {
-        $reviews = $this->reviews($email, 1); // page 1 because erased reviews aren't found again
+        $reviews = glsr(Query::class)->reviewsByEmail($email, $this->perPage, 1); // page 1 because erased reviews aren't found again
         $erased = array_filter(array_map([$this, 'erasePersonalData'], $reviews));
         return [
             'done' => count($reviews) < $this->perPage || empty($erased),
@@ -49,7 +48,7 @@ class PrivacyController extends AbstractController
      */
     public function exportPersonalDataCallback(string $email, int $page = 1): array
     {
-        $reviews = $this->reviews($email, $page);
+        $reviews = glsr(Query::class)->reviewsByEmail($email, $this->perPage, $page);
         $data = array_map([$this, 'exportPersonalData'], $reviews);
         return [
             'data' => $data,
@@ -135,19 +134,5 @@ class PrivacyController extends AbstractController
             'group_label' => _x('Reviews', 'admin-text', 'site-reviews'),
             'item_id' => glsr()->post_type."-{$review->ID}",
         ];
-    }
-
-    protected function reviews(string $email, int $page): array
-    {
-        $sql = glsr(Query::class)->sql("
-            SELECT r.review_id
-            FROM table|ratings AS r
-            INNER JOIN table|posts AS p ON (p.ID = r.review_id)
-            WHERE r.email = %s AND p.post_type = %s
-            ORDER BY r.review_id ASC
-            LIMIT %d OFFSET %d
-        ", $email, glsr()->post_type, $this->perPage, ($page - 1) * $this->perPage);
-        $reviewIds = glsr(Database::class)->dbGetCol($sql);
-        return empty($reviewIds) ? [] : glsr(Query::class)->reviews(['order' => 'asc', 'orderby' => 'id'], $reviewIds);
     }
 }

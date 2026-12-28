@@ -109,6 +109,25 @@ class Query
         return $reviews;
     }
 
+    /**
+     * The reviews with an email address, one page at a time.
+     *
+     * @return Review[]
+     */
+    public function reviewsByEmail(string $email, int $perPage, int $page): array
+    {
+        $sql = $this->sql("
+            SELECT r.review_id
+            FROM table|ratings AS r
+            INNER JOIN table|posts AS p ON (p.ID = r.review_id)
+            WHERE r.email = %s AND p.post_type = %s
+            ORDER BY r.review_id ASC
+            LIMIT %d OFFSET %d
+        ", $email, glsr()->post_type, $perPage, ($page - 1) * $perPage);
+        $reviewIds = glsr(Database::class)->dbGetCol($sql);
+        return empty($reviewIds) ? [] : $this->reviews(['order' => 'asc', 'orderby' => 'id'], $reviewIds);
+    }
+
     public function revisionIds(int $postId): array
     {
         return glsr(Database::class)->dbGetCol($this->queryRevisionIds($postId));
@@ -121,6 +140,43 @@ class Query
             $args[$key] = '';
         }
         $this->args = $args;
+    }
+
+    /**
+     * The term IDs of term taxonomy IDs.
+     *
+     * @param int[] $termTaxonomyIds
+     *
+     * @return int[]
+     */
+    public function termIds(array $termTaxonomyIds): array
+    {
+        $termTaxonomyIds = Arr::uniqueInt($termTaxonomyIds);
+        if (empty($termTaxonomyIds)) {
+            return []; // IN () is a syntax error
+        }
+        $termIds = glsr(Database::class)->dbGetCol($this->sql("
+            SELECT tt.term_id
+            FROM table|term_taxonomy AS tt
+            WHERE tt.taxonomy = %s
+            AND tt.term_taxonomy_id IN ({$this->placeholders($termTaxonomyIds, '%d')})
+        ", glsr()->taxonomy, ...$termTaxonomyIds));
+        return Arr::uniqueInt($termIds);
+    }
+
+    /**
+     * The number of term meta rows with a key among the review categories.
+     */
+    public function termMetaCount(string $metaKey): int
+    {
+        $sql = $this->sql("
+            SELECT COUNT(*)
+            FROM table|termmeta AS tm
+            INNER JOIN table|term_taxonomy AS tt ON (tt.term_id = tm.term_id)
+            WHERE tt.taxonomy = %s
+            AND meta_key = %s
+        ", glsr()->taxonomy, $metaKey);
+        return (int) glsr(Database::class)->dbGetVar($sql);
     }
 
     public function totalReviews(array $args = [], array $reviews = []): int
