@@ -88,3 +88,16 @@ test('an approved review reloads the summary shortcode for the ajax response', f
     expect($command->reloadedSummary())->toContain('glsr-summary')
         ->toContain('data-reviews="1"');
 });
+
+test('the redirect of a form is a web address or nothing', function () {
+    $redirect = function (string $url) {
+        $postId = createPost();
+        update_post_meta($postId, 'redirect_to', $url);
+        return (new CreateReview(new Request(['_post_id' => $postId])))->response()['redirect'];
+    };
+
+    expect($redirect('https://shop.test/thanks/?a=1&b=2'))->toBe('https://shop.test/thanks/?a=1&b=2')
+        ->and($redirect('/thanks/'))->toBe('/thanks/')
+        ->and($redirect('javascript:alert(1)'))->toBe('')
+        ->and($redirect('data:text/html,hello'))->toBe('');
+});

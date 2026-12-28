@@ -267,7 +267,7 @@ class CreateReview extends AbstractCommand
         if (empty($redirect)) {
             $redirect = $fallback;
         }
-        return sanitize_text_field($redirect);
+        return esc_url_raw($redirect, ['http', 'https']);
     }
 
     protected function setProperties(): void
