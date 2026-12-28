@@ -10,7 +10,6 @@ use GeminiLabs\SiteReviews\Commands\Main\RegisterShortcodes;
 use GeminiLabs\SiteReviews\Commands\Main\RegisterTaxonomy;
 use GeminiLabs\SiteReviews\Commands\Main\RegisterUserMeta;
 use GeminiLabs\SiteReviews\Commands\Main\RegisterWidgets;
-use GeminiLabs\SiteReviews\Database\ImportManager;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\OptionNormalizer;
 use GeminiLabs\SiteReviews\Database\Tables;
@@ -93,11 +92,7 @@ class MainController extends AbstractController
     {
         $defaults = glsr()->defaults();
         glsr(OptionNormalizer::class)->mergeDefaults($defaults);
-        $version = glsr(OptionManager::class)->get('version'); // do this before updateVersion()
         glsr(OptionManager::class)->updateVersion();
-        if (glsr()->version !== $version) {
-            glsr(ImportManager::class)->unlinkOldTempFile();
-        }
     }
 
     /**

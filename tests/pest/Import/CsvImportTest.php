@@ -1163,7 +1163,7 @@ test('stage 2 returns a row whose review could not be created with its date and 
 
 test('stage 2 returns no row for a review that already exists or for a row that submits nothing', function () {
     $csv = "date,rating,title,ip_address\n2024-01-15 00:00:00,5,Loved it,\n,,,127.0.0.2\n";
-    file_put_contents(glsr(ImportManager::class)->tempFilePath(), $csv);
+    file_put_contents(glsr(ImportManager::class)->newTempFile(), $csv);
     glsr(ImportManager::class)->import(10, 0);
     $import = new ImportReviews(new Request(['page' => 1, 'per_page' => 10]));
     $import->handle();

@@ -38,6 +38,19 @@ test('the migration deletes the per-addon rows 8.3.6 kept for the last licence s
         ->and(get_option(glsr()->prefix.'license_answer_site-reviews-forms'))->toBeFalse();
 });
 
+test('the migration deletes the import file an earlier version left in the temp folder', function () {
+    $dir = wp_get_upload_dir()['basedir'].'/site-reviews/temp';
+    wp_mkdir_p($dir);
+    file_put_contents($dir.'/import.csv', "date,rating\n");
+    file_put_contents($dir.'/photo.jpg', 'kept');
+
+    (new Migrate_9_0_0())->run();
+
+    expect(is_file($dir.'/import.csv'))->toBeFalse()
+        ->and(is_file($dir.'/photo.jpg'))->toBeTrue();
+    unlink($dir.'/photo.jpg');
+});
+
 test('on a single site the migration asks the licence server nothing', function () {
     glsr(OptionManager::class)->set('settings.licenses.site-reviews-images', 'a-saved-key');
     $asked = licenseServer([]);

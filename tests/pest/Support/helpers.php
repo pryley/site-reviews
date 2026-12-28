@@ -106,6 +106,9 @@ function purgeCommittedRows(): void
          WHERE u.ID IS NULL"
     );
 
+    // an import's staged file is named in an option, which commits too
+    glsr(\GeminiLabs\SiteReviews\Database\ImportManager::class)->unlinkTempFile();
+
     // The plugin's transients are options, so they commit too. They are disposable; the settings,
     // the migration record and the db version stay.
     $wpdb->query(

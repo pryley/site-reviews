@@ -223,17 +223,3 @@ test('a moved site refreshes its cached uploads path for the import temp file', 
     expect($path)->not->toContain('no-longer-here')
         ->and($path)->toContain('site-reviews/import/');
 });
-
-test('an update of the plugin deletes the import file an earlier version left in the temp folder', function () {
-    $dir = wp_get_upload_dir()['basedir'].'/site-reviews/temp';
-    wp_mkdir_p($dir);
-    file_put_contents($dir.'/import.csv', "date,rating\n");
-    file_put_contents($dir.'/photo.jpg', 'kept');
-
-    glsr(\GeminiLabs\SiteReviews\Database\OptionManager::class)->set('version', '8.3.9.1');
-    glsr(\GeminiLabs\SiteReviews\Controllers\MainController::class)->onInit();
-
-    expect(is_file($dir.'/import.csv'))->toBeFalse()
-        ->and(is_file($dir.'/photo.jpg'))->toBeTrue();
-    unlink($dir.'/photo.jpg');
-});

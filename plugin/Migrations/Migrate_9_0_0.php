@@ -20,6 +20,7 @@ class Migrate_9_0_0 implements MigrateContract
     public function run(): bool
     {
         $this->deleteApiIndex();
+        $this->deleteImportFile();
         $this->deleteLastAnswers();
         $this->moveConsoleOffDebugLevel();
         $this->repairAssignedTerms();
@@ -52,6 +53,17 @@ class Migrate_9_0_0 implements MigrateContract
     public function deleteApiIndex(): void
     {
         delete_site_option(glsr()->prefix.'api_transients');
+    }
+
+    /**
+     * Delete the CSV file an import of an earlier version left in the temp folder.
+     */
+    public function deleteImportFile(): void
+    {
+        $file = wp_get_upload_dir()['basedir'].'/'.glsr()->id.'/temp/import.csv';
+        if (is_file($file)) {
+            unlink($file);
+        }
     }
 
     /**

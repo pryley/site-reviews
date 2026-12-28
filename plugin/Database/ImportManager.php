@@ -165,7 +165,7 @@ class ImportManager
     }
 
     /**
-     * Delete the CSV file of the last import and return the path for a new one.
+     * Start the CSV file of a new import and return its path.
      */
     public function newTempFile(): string
     {
@@ -194,23 +194,12 @@ class ImportManager
     }
 
     /**
-     * The path of the temporary CSV file or '' when there isn't one.
+     * The path of the staged CSV file, or '' when no import has one.
      */
     public function tempFilePath(): string
     {
         $name = sanitize_file_name(Cast::toString(get_option(glsr()->prefix.'import_file')));
         return '' === $name ? '' : $this->tempDir().$name;
-    }
-
-    /**
-     * Delete the temporary CSV file of older plugin versions.
-     */
-    public function unlinkOldTempFile(): void
-    {
-        $path = wp_get_upload_dir()['basedir'].'/'.glsr()->id.'/temp/import.csv';
-        if (is_file($path)) {
-            unlink($path);
-        }
     }
 
     public function unlinkTempFile(): bool
