@@ -16,6 +16,7 @@ I18N_HEADERS := {"Last-Translator":"Paul Ryley <paul@geminilabs.io>","Language-T
 MULTILINGUALPRESS_SOURCE ?= $(HOME)/Local Sites/test-multilingualpress/app/public/wp-content/plugins/multilingualpress
 TEST_JS = npm run test:js
 TEST_ALL_EXTRA = test:woocommerce
+CHECK_ALL_EXTRA = lint test:browser check:woocommerce
 COVERAGE_ALL_EXTRA = coverage:woocommerce
 ENV_UPDATE_AFTER = (cd tests/woocommerce && env WP_ENV_PORT=$(WOOCOMMERCE_PORT) npx @wordpress/env start --update) && $(MAKE) --no-print-directory woocommerce-env
 # MultilingualPress is proprietary: the multisite instance maps a local copy of it from tests/bin/plugins.

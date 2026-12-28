@@ -2294,16 +2294,16 @@
         },
         {
             "name": "pryley/wp-plugin-tooling",
-            "version": "v1.1.0",
+            "version": "v1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/pryley/wp-plugin-tooling.git",
-                "reference": "ebd2d74fb4cb94923f24027ca354c25ea6f3236c"
+                "reference": "dd85df3662311c9eeffe5d5f3c4847c41575df86"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pryley/wp-plugin-tooling/zipball/ebd2d74fb4cb94923f24027ca354c25ea6f3236c",
-                "reference": "ebd2d74fb4cb94923f24027ca354c25ea6f3236c",
+                "url": "https://api.github.com/repos/pryley/wp-plugin-tooling/zipball/dd85df3662311c9eeffe5d5f3c4847c41575df86",
+                "reference": "dd85df3662311c9eeffe5d5f3c4847c41575df86",
                 "shasum": ""
             },
             "require": {
@@ -2354,10 +2354,10 @@
             ],
             "description": "Development tooling for WordPress plugins: Makefile targets for wp-env, a Pest isolation harness, a third-party stub generator, phpstan and phpcs bases, and release checks.",
             "support": {
-                "source": "https://github.com/pryley/wp-plugin-tooling/tree/v1.1.0",
+                "source": "https://github.com/pryley/wp-plugin-tooling/tree/v1.2.0",
                 "issues": "https://github.com/pryley/wp-plugin-tooling/issues"
             },
-            "time": "2026-12-11T16:00:20+00:00"
+            "time": "2026-12-28T04:07:01+00:00"
         },
         {
             "name": "psr/container",
