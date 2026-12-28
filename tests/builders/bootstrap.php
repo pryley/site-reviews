@@ -19,6 +19,10 @@ $builders = [
         'loaded' => 'BRICKS_VERSION',
         'theme' => 'bricks',
     ],
+    'divi' => [
+        'loaded' => 'ET_BUILDER_VERSION',
+        'theme' => 'Divi',
+    ],
 ];
 
 $builder = (string) getenv('BUILDER');

@@ -18,5 +18,8 @@
         <testsuite name="bricks">
             <directory>./Bricks</directory>
         </testsuite>
+        <testsuite name="divi">
+            <directory>./Divi</directory>
+        </testsuite>
     </testsuites>
 </phpunit>
