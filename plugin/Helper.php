@@ -243,10 +243,10 @@ class Helper
 
     public static function isLocalServer(): bool
     {
-        $host = static::ifEmpty(static::input(\INPUT_SERVER, 'HTTP_HOST'), 'localhost');
-        $ipAddress = static::ifEmpty(static::input(\INPUT_SERVER, 'SERVER_ADDR'), '::1');
+        $host = (string) wp_parse_url(home_url(), \PHP_URL_HOST);
+        $ipAddress = (string) static::input(\INPUT_SERVER, 'SERVER_ADDR');
         $result = false;
-        if (static::isLocalIpAddress($ipAddress)
+        if (('' !== $ipAddress && static::isLocalIpAddress($ipAddress))
             || !mb_strpos($host, '.')
             || in_array(mb_strrchr($host, '.'), ['.test', '.testing', '.local', '.localhost', '.localdomain'])) {
             $result = true;

@@ -142,14 +142,37 @@ test('is local server', function () {
     // filter_input(INPUT_SERVER) is shadowed onto $_SERVER by the suite, so the branches
     // are drivable. Restore what wp-env had afterwards.
     $original = $_SERVER;
+    $home = 'https://staging.example.test';
+    $filter = function () use (&$home) { return $home; };
+    add_filter('home_url', $filter);
     try {
         $_SERVER['SERVER_ADDR'] = '203.0.113.5';
-        $_SERVER['HTTP_HOST'] = 'staging.example.test';
         expect(Helper::isLocalServer())->toBeTrue(); // a .test domain is a dev site
 
-        $_SERVER['HTTP_HOST'] = 'www.example.com';
+        $home = 'https://www.example.com';
         expect(Helper::isLocalServer())->toBeFalse(); // public address, public host
+
+        $_SERVER['SERVER_ADDR'] = '127.0.0.1';
+        expect(Helper::isLocalServer())->toBeTrue(); // the server answers on its loopback address
     } finally {
+        remove_filter('home_url', $filter);
+        $_SERVER = $original;
+    }
+});
+
+test('the site address decides a local server, not the Host header of the request', function () {
+    $original = $_SERVER;
+    $filter = fn () => 'https://www.example.com';
+    add_filter('home_url', $filter);
+    try {
+        $_SERVER['SERVER_ADDR'] = '203.0.113.5';
+        $_SERVER['HTTP_HOST'] = 'localhost';
+        expect(Helper::isLocalServer())->toBeFalse();
+
+        unset($_SERVER['SERVER_ADDR'], $_SERVER['HTTP_HOST']); // a run from the command line
+        expect(Helper::isLocalServer())->toBeFalse();
+    } finally {
+        remove_filter('home_url', $filter);
         $_SERVER = $original;
     }
 });
@@ -157,20 +180,21 @@ test('is local server', function () {
 test('is local server when filter_input() cannot see the request', function () {
     // The FastCGI quirk (PHP #49184): the SAPI request table is empty while
     // $_SERVER is populated. Armed, the filter_input() shadow answers as if
-    // the table were empty whatever the superglobal holds — a public site
-    // must still read as public via the $_SERVER fallback, and the local
-    // default must only apply when both sources are empty.
+    // the table were empty whatever the superglobal holds, so the server's
+    // address must still be read from $_SERVER.
     $original = $_SERVER;
+    $filter = fn () => 'https://www.example.com';
+    add_filter('home_url', $filter);
     armFailingFunction('filter_input');
     try {
         $_SERVER['SERVER_ADDR'] = '203.0.113.5';
-        $_SERVER['HTTP_HOST'] = 'www.example.com';
         expect(Helper::isLocalServer())->toBeFalse();
 
-        unset($_SERVER['SERVER_ADDR'], $_SERVER['HTTP_HOST']);
+        $_SERVER['SERVER_ADDR'] = '::1';
         expect(Helper::isLocalServer())->toBeTrue();
     } finally {
         disarmFailingFunctions();
+        remove_filter('home_url', $filter);
         $_SERVER = $original;
     }
 });
