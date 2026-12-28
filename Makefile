@@ -35,16 +35,16 @@ else
 endif
 
 .PHONY: build
-build: ## Build the languages and assets
-	@$(MAKE) --no-print-directory build:i18n
+build: ## Build the assets, then the languages
 	@$(MAKE) --no-print-directory build:assets
+	@$(MAKE) --no-print-directory build:i18n
 
 .PHONY: build\:all
-build\:all: ## Build everything: languages, assets, blocks, and Divi elements
-	@$(MAKE) --no-print-directory build:i18n
+build\:all: ## Build everything: blocks, Divi elements and assets, then the languages
 	@$(MAKE) --no-print-directory build:blocks
 	@$(MAKE) --no-print-directory build:divi
 	@$(MAKE) --no-print-directory build:assets
+	@$(MAKE) --no-print-directory build:i18n
 
 .PHONY: build\:assets
 build\:assets: ## Build the frontend assets with Rollup
@@ -80,7 +80,7 @@ release: ## Release a new version
 	sh ./release.sh
 
 .PHONY: test\:install
-test\:install: docker-check ## Start wp-env and install the composer dev dependencies inside it [WP_ENV_PORT=8896 for a second worktree]
+test\:install: docker-check ## Start wp-env and install the composer dev dependencies inside it [WP_ENV_PORT=8900 for a second worktree]
 	@test ! -d vendor/pryley/wp-plugin-tooling/.git || test -z "$$(git -C vendor/pryley/wp-plugin-tooling status --porcelain)" || { \
 		printf '\nvendor/pryley/wp-plugin-tooling has uncommitted changes. Commit or discard them first.\n\n'; \
 		exit 1; \
