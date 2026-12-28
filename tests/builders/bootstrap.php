@@ -27,6 +27,22 @@ $builders = [
         'loaded' => 'ET_BUILDER_VERSION',
         'theme' => 'Divi',
     ],
+    'elementor' => [
+        'loaded' => 'ELEMENTOR_VERSION',
+        'plugins' => ['elementor/elementor.php'],
+    ],
+    'elementor-pro' => [
+        'loaded' => 'ELEMENTOR_PRO_VERSION',
+        'plugins' => ['elementor/elementor.php', 'elementor-pro/elementor-pro.php', 'woocommerce/woocommerce.php'],
+    ],
+    'flatsome' => [
+        'loaded' => 'UX_BUILDER_VERSION',
+        'theme' => 'flatsome',
+    ],
+    'wpbakery' => [
+        'loaded' => 'WPB_VC_VERSION',
+        'plugins' => ['js_composer/js_composer.php'],
+    ],
 ];
 
 $builder = (string) getenv('BUILDER');
@@ -40,6 +56,7 @@ if (!isset($builders[$builder])) {
 }
 
 define('GLSR_TEST_WITHOUT_STUBS', true);
+define('FLATSOME_TESTSUITE', true); // loads the UX Builder without a request for its editor
 if (isset($builders[$builder]['plugins'])) {
     define('GLSR_TEST_PLUGINS', $builders[$builder]['plugins']);
 }

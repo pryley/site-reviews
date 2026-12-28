@@ -299,7 +299,7 @@ For another copy of WooCommerce, run `php tests/bin/check-woocommerce.php /path/
 
 ### The builders suite
 
-`make test:builders` runs `tests/builders` against the real page builders. A stub declares a builder's classes without their bodies, so in the main suite nothing is registered, loaded or rendered by the builder. Here the builder's own classes do that. The suite runs on a developer's machine only, because the builders are paid products.
+`make test:builders` runs `tests/builders` against the real page builders. A stub declares a builder's classes without their bodies, so in the main suite nothing is registered, loaded or rendered by the builder. Here the builder's own classes do that. The suite runs on a developer's machine only, because most of the builders are paid products.
 
 | Builder | Zips in `tests/bin/zips/` | Tests |
 |---|---|---|
@@ -307,13 +307,17 @@ For another copy of WooCommerce, run `php tests/bin/check-woocommerce.php /path/
 | `breakdance` | `breakdance.zip` | `tests/builders/Breakdance` |
 | `bricks` | `bricks.zip` | `tests/builders/Bricks` |
 | `divi` | `divi.zip` | `tests/builders/Divi` |
+| `elementor` | none, wp-env downloads it from wordpress.org | `tests/builders/Elementor` |
+| `elementor-pro` | `elementor-pro.zip`, wp-env downloads Elementor and WooCommerce from wordpress.org | `tests/builders/Elementor`, `tests/builders/ElementorPro` |
+| `flatsome` | `flatsome.zip` | `tests/builders/Flatsome` |
+| `wpbakery` | `js_composer.zip` | `tests/builders/WPBakery` |
 
 - **The zips.** Each zip is the product as it is downloaded. `make test:builders` unpacks them into `tests/bin/plugins/` and unpacks a zip again only when it has changed. Both folders are gitignored.
-- **The instance.** `tests/builders/.wp-env.json` (port 8898) maps each unpacked product into the themes or plugins folder. No builder is activated.
+- **The instance.** `tests/builders/.wp-env.json` (port 8898) maps each unpacked product into the themes or plugins folder. No builder is activated. WooCommerce is activated once when the instance starts, which creates its tables, and only the `elementor-pro` run loads it.
 - **One run per builder.** Pest runs once per builder, with its name in the `BUILDER` environment variable. `tests/builders/bootstrap.php` reads it and names the builder's theme and plugins, and the mu-plugin answers the theme and active plugins options with them for that process. No stub is loaded, because a builder takes the stub of another plugin for the plugin.
 - **A missing zip.** A builder is skipped when one of its zips is missing, and the output names the zip. `make test:builders BUILDER=bricks` runs one builder.
 
-To add a builder: put its zip in `tests/bin/zips/`, map the unpacked folder in `tests/builders/.wp-env.json`, add its name to `BUILDERS` in the Makefile (and `BUILDER_ZIPS_{name}` when it is more than one zip), add its entry to `tests/builders/bootstrap.php` and its test suite to `tests/builders/phpunit.xml`.
+To add a builder: put its zip in `tests/bin/zips/`, map the unpacked folder in `tests/builders/.wp-env.json`, add its name to `BUILDERS` in the Makefile (and `BUILDER_ZIPS_{name}` when its zips aren't one of the same name), add its entry to `tests/builders/bootstrap.php` and its test suite to `tests/builders/phpunit.xml`. A free builder needs no zip: map its wordpress.org download instead, as `elementor` does.
 
 ## Conventions
 

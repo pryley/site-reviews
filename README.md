@@ -40,7 +40,7 @@ The tests need Docker and Node and run in wp-env. Run `make test:install` once f
 | `make test:woocommerce` | The WooCommerce suite, on a test site with the latest WooCommerce |
 | `make test:all` | `make test`, then the multisite and WooCommerce suites |
 | `make test:browser` | The admin screens in Chromium and WebKit |
-| `make test:builders` | The real Avada, Breakdance, Bricks and Divi, each unpacked from its zip in `tests/bin/zips/`. A builder with a missing zip is skipped. |
+| `make test:builders` | The real Avada, Breakdance, Bricks, Divi, Elementor Pro, Flatsome and WPBakery, each unpacked from its zip in `tests/bin/zips/`, and Elementor from wordpress.org. A builder with a missing zip is skipped. |
 | `make analyse` | PHPStan |
 | `make lint` | ESLint on the scripts |
 | `make compat` | The PHP and WordPress compatibility checks |

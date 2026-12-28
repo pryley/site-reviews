@@ -1,13 +1,21 @@
 {
     "core": "https://wordpress.org/wordpress-7.2.zip",
+    "lifecycleScripts": {
+        "afterStart": "npx @wordpress/env run cli wp plugin activate woocommerce && npx @wordpress/env run cli wp plugin deactivate woocommerce"
+    },
     "mappings": {
         "wp-content/mu-plugins": "../pest/mu-plugins",
         "wp-content/plugins/breakdance": "../bin/plugins/breakdance",
+        "wp-content/plugins/elementor": "https://downloads.wordpress.org/plugin/elementor.zip",
+        "wp-content/plugins/elementor-pro": "../bin/plugins/elementor-pro",
         "wp-content/plugins/fusion-builder": "../bin/plugins/fusion-builder",
         "wp-content/plugins/fusion-core": "../bin/plugins/fusion-core",
+        "wp-content/plugins/js_composer": "../bin/plugins/js_composer",
+        "wp-content/plugins/woocommerce": "https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip",
         "wp-content/themes/Avada": "../bin/plugins/avada",
         "wp-content/themes/Divi": "../bin/plugins/divi",
-        "wp-content/themes/bricks": "../bin/plugins/bricks"
+        "wp-content/themes/bricks": "../bin/plugins/bricks",
+        "wp-content/themes/flatsome": "../bin/plugins/flatsome"
     },
     "phpVersion": "8.3",
     "plugins": [

@@ -24,5 +24,18 @@
         <testsuite name="divi">
             <directory>./Divi</directory>
         </testsuite>
+        <testsuite name="elementor">
+            <directory>./Elementor</directory>
+        </testsuite>
+        <testsuite name="elementor-pro">
+            <directory>./Elementor</directory>
+            <directory>./ElementorPro</directory>
+        </testsuite>
+        <testsuite name="flatsome">
+            <directory>./Flatsome</directory>
+        </testsuite>
+        <testsuite name="wpbakery">
+            <directory>./WPBakery</directory>
+        </testsuite>
     </testsuites>
 </phpunit>
