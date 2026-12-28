@@ -1214,6 +1214,12 @@ function importedTitles(): array
     return array_column(glsr_get_reviews(['order' => 'ASC', 'orderby' => 'date', 'per_page' => 10, 'status' => 'all'])->reviews, 'title');
 }
 
+function noticeText(): string
+{
+    // WordPress 7.2 writes an apostrophe as &#39; and WordPress 7.1 as &#039;
+    return html_entity_decode(glsr(Notice::class)->get(), ENT_QUOTES);
+}
+
 test('a UTF-8 file is read as UTF-8 whatever File Encoding is picked', function (string $encoding) {
     $command = processCsv(frenchCsv(), ['encoding' => $encoding]);
 
@@ -1230,16 +1236,16 @@ test('Unicode (UTF-8) reads a UTF-16 file and refuses a file in another encoding
 
     processCsv(iconv('UTF-8', 'WINDOWS-1252', frenchCsv()), ['encoding' => 'UTF-8']);
 
-    expect(glsr(Notice::class)->get())->toContain('This file isn&#039;t saved as UTF-8');
+    expect(noticeText())->toContain("This file isn't saved as UTF-8");
 });
 
 test('a file in another encoding is refused with Detect automatically before any row is staged', function () {
     $command = processCsv(iconv('UTF-8', 'WINDOWS-1252', frenchCsv()));
 
     expect($command->response()['total'])->toBe(0)
-        ->and(glsr(Notice::class)->get())
-            ->toContain('This file isn&#039;t saved as UTF-8')
-            ->toContain('Choose the file&#039;s language under File Encoding')
+        ->and(noticeText())
+            ->toContain("This file isn't saved as UTF-8")
+            ->toContain("Choose the file's language under File Encoding")
             ->not->toContain('Does the CSV file include all required columns?')
         ->and(is_file(glsr(ImportManager::class)->tempFilePath()))->toBeFalse();
 });
@@ -1247,7 +1253,7 @@ test('a file in another encoding is refused with Detect automatically before any
 test('an encoding the dropdown does not list is read as Detect automatically', function () {
     processCsv(iconv('UTF-8', 'WINDOWS-1252', frenchCsv()), ['encoding' => 'ISO-8859-1']);
 
-    expect(glsr(Notice::class)->get())->toContain('This file isn&#039;t saved as UTF-8');
+    expect(noticeText())->toContain("This file isn't saved as UTF-8");
 });
 
 test('a file in the picked encoding is converted', function (string $encoding, string $csv, array $expected) {
@@ -1276,8 +1282,8 @@ test('a file that does not match the picked encoding is refused whole', function
     $csv = iconv('UTF-8', 'WINDOWS-1252', "date,rating,title\n2024-01-15,5,Très bon\n")."2024-01-16,5,caf\xE9 a\x81b\n"; // Windows-1252 has no 0x81
     processCsv($csv, ['encoding' => 'WINDOWS-1252']);
 
-    expect(glsr(Notice::class)->get())
-            ->toContain('This file doesn&#039;t match &quot;Western European (Windows-1252)&quot;.')
+    expect(noticeText())
+            ->toContain('This file doesn\'t match "Western European (Windows-1252)".')
             ->toContain('Choose a different File Encoding')
         ->and(is_file(glsr(ImportManager::class)->tempFilePath()))->toBeFalse();
 });

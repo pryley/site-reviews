@@ -12,6 +12,10 @@
 
 defined('ABSPATH') || exit;
 
+if (defined('WP_CLI') && WP_CLI) {
+    wp_raise_memory_limit('admin'); // 256M because WP-CLI runs out of 128M with WooCommerce
+}
+
 if (!defined('GLSR_UNIT_TESTS')) {
     return; // an ordinary web request to the same install
 }
