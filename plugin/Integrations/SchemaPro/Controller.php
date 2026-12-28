@@ -61,8 +61,7 @@ class Controller extends AbstractController
             return;
         }
         if ($oldIntegration !== $newIntegration) {
-            global $wpdb;
-            $wpdb->delete($wpdb->postmeta, ['meta_key' => \BSF_AIOSRS_PRO_CACHE_KEY]);
+            delete_post_meta_by_key(\BSF_AIOSRS_PRO_CACHE_KEY);
         }
     }
 }

@@ -431,6 +431,24 @@ test('schema pro receives the rating unless the schema is custom markup', functi
         ->and($custom)->not->toHaveKey('aggregateRating');
 });
 
+test('choosing schema pro deletes its cached schema from every post', function () {
+    if (!defined('BSF_AIOSRS_PRO_CACHE_KEY')) {
+        define('BSF_AIOSRS_PRO_CACHE_KEY', 'wp_schema_pro_optimized_structured_data');
+    }
+    $postIds = [createPost(), createPost()];
+    foreach ($postIds as $postId) {
+        update_post_meta($postId, BSF_AIOSRS_PRO_CACHE_KEY, 'cached');
+        get_post_meta($postId, BSF_AIOSRS_PRO_CACHE_KEY, true); // prime the meta cache
+    }
+
+    glsr(SchemaProController::class)->onSettingsUpdated([
+        'settings' => ['schema' => ['integration' => ['plugin' => 'schema_pro']]],
+    ]);
+
+    expect(get_post_meta($postIds[0], BSF_AIOSRS_PRO_CACHE_KEY, true))->toBe('')
+        ->and(get_post_meta($postIds[1], BSF_AIOSRS_PRO_CACHE_KEY, true))->toBe('');
+});
+
 test('no reviews means no injection at all', function () {
     schemaPost();
     // no reviews: Schema::buildSummary() returns [] when the rating count is zero
