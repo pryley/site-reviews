@@ -191,6 +191,7 @@ class MigrateReviews implements MigrateContract
             $results = glsr(Database::class)->dbGetResults($sql, \OBJECT);
             if ($values = $this->parseRatings($results)) {
                 $fields = array_keys(glsr(RatingDefaults::class)->defaults());
+                array_push($fields, 'is_approved', 'review_id'); // set in parseRatings()
                 glsr(Database::class)->insertBulk('ratings', $values, $fields);
             }
             $offset += $this->limit;
@@ -254,10 +255,11 @@ class MigrateReviews implements MigrateContract
             $meta = Arr::unprefixKeys($value);
             $meta['name'] = Arr::get($meta, 'author');
             $meta['is_pinned'] = Arr::get($meta, 'pinned');
-            $meta['review_id'] = $postId;
             $meta['type'] = Arr::get($meta, 'review_type', 'local');
             $meta = Arr::removeEmptyValues($meta);
             $meta = glsr(RatingDefaults::class)->restrict($meta);
+            $meta['is_approved'] = $value['is_approved'];
+            $meta['review_id'] = $postId;
             $results[] = $meta;
         }
         return $results;

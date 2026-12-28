@@ -51,8 +51,6 @@ class UpdateReviewDetails extends AbstractCommand
     protected function data(): array
     {
         $data = Helper::filterInputArray(glsr()->id);
-        // skip values the metabox doesn't submit
-        unset($data['is_approved'], $data['review_id'], $data['score']);
         if (Arr::get($data, 'is_editing_review')) {
             $rendered = array_keys((new MetaboxForm($this->review, ['editable' => true]))->configKeyedByName());
             $stored = array_keys($this->review->custom()->toArray());

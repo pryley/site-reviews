@@ -10,7 +10,6 @@ use GeminiLabs\SiteReviews\Review;
 
 use function GeminiLabs\SiteReviews\Tests\createPost;
 use function GeminiLabs\SiteReviews\Tests\createPosts;
-use function GeminiLabs\SiteReviews\Tests\createReview;
 use function GeminiLabs\SiteReviews\Tests\createTerm;
 use function GeminiLabs\SiteReviews\Tests\createTerms;
 use function GeminiLabs\SiteReviews\Tests\createUser;
@@ -527,6 +526,28 @@ test('updates with nothing relevant to say change nothing', function () {
     expect($manager->updateResponse($review->ID, ['response' => '']))->toBe(0); // no response before or after
 });
 
+test('an update leaves the approval, review id and score of a ratings row as they are', function () {
+    $review = createTestReview();
+    $manager = glsr(ReviewManager::class);
+    $values = ['is_approved' => !$review->is_approved, 'name' => 'A new name', 'review_id' => 1, 'score' => 99];
+
+    expect($manager->updateRating($review->ID, $values))->toBe(1);
+    $updated = $manager->get($review->ID, true);
+    expect($updated->name)->toBe('A new name')
+        ->and($updated->is_approved)->toBe($review->is_approved)
+        ->and($updated->rating_id)->toBe($review->rating_id)
+        ->and($updated->score)->toBe($review->score);
+});
+
+test('a created review gets the score a filter adds to its values', function () {
+    $addScore = fn (array $values) => ['score' => 7] + $values;
+    add_filter('site-reviews/create/review-values', $addScore);
+    $review = createTestReview();
+    remove_filter('site-reviews/create/review-values', $addScore);
+
+    expect(glsr(ReviewManager::class)->get($review->ID, true)->score)->toBe(7);
+});
+
 test('a response is cut at the length a textarea allows, with a line break counted as one character', function () {
     $review = createTestReview();
     $manager = glsr(ReviewManager::class);
@@ -645,17 +666,6 @@ test('a custom field stored with an invalid name is not read', function () {
 
     expect($fresh->custom()->toArray())->toEqual(['field' => 'kept'])
         ->and(get_post_meta($review->ID, '_custom_<img src=x onerror=alert(1)>', true))->toBe('value');
-});
-
-test('an update keeps the ratings row with its review and can still approve it', function () {
-    $review = createReview(['is_approved' => false]);
-    $other = createReview();
-
-    glsr(ReviewManager::class)->updateRating($review->ID, ['is_approved' => true, 'review_id' => $other->ID]);
-
-    $updated = glsr(ReviewManager::class)->get($review->ID, true);
-    expect($updated->rating_id)->toBe($review->rating_id)
-        ->and($updated->is_approved)->toBeTrue();
 });
 
 test('an update names the responder when it carries response_by', function () {

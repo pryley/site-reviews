@@ -15,6 +15,9 @@ class RatingDefaults extends AbstractDefaults
 
     public array $guarded = [
         'ID',
+        'is_approved',
+        'review_id',
+        'score',
     ];
 
     public array $sanitize = [

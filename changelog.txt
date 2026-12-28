@@ -35,7 +35,7 @@
 - Fixed reviews being given an empty rating and name when a restore leaves out the review tables
 - Fixed reviews not being fully approved or unapproved when updated with the REST API or the `glsr_update_review` function
 - Fixed rgb, rgba and hsl colors being removed from shortcode styles
-- Fixed security issues in the CSV import and verification link
+- Fixed security issues in the CSV import, review editor, review form and verification link
 - Fixed shortcodes and smilies typed in a review not showing as typed
 - Fixed shortcodes running in widget titles
 - Fixed some reviews not showing on their assigned pages after a WordPress import

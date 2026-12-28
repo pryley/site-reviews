@@ -187,8 +187,8 @@ class RelationSaveHelper
                     array_intersect_key($sourceReview->toArray(), $metaboxConfig)
                 );
             }
-            $sourceData['review_id'] = $this->context->remotePostId();
             $sourceData = glsr(RatingDefaults::class)->restrict($sourceData);
+            $sourceData['review_id'] = $this->context->remotePostId();
             if (false === glsr(Database::class)->insert('ratings', $sourceData)) {
                 glsr_log()->error('MLP: insert rating failed on remote site')
                           ->debug($sourceData)

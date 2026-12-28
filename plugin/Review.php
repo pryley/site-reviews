@@ -390,7 +390,9 @@ class Review extends Arguments
         $meta = glsr(PostMeta::class)->all($this->ID);
         $meta = array_map(fn ($item) => array_shift($item), array_filter($meta));
         $meta = array_filter($meta, fn ($value) => !Helper::isEmpty($value));
-        return array_map('maybe_unserialize', $meta);
+        return array_map(fn ($value) => is_serialized($value)
+            ? @unserialize(trim($value), ['allowed_classes' => false])
+            : $value, $meta);
     }
 
     protected function tokenUrl(string $action, array $args, string $baseUrl): string

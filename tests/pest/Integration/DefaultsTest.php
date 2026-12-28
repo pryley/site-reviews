@@ -113,3 +113,9 @@ test('site reviews restrict', function () {
         'verified' => '',
    ]);
 });
+
+test('a custom field cannot take the name of a review\'s id', function () {
+    $fields = glsr(GeminiLabs\SiteReviews\Defaults\CustomFieldsDefaults::class)->filter(['colour' => 'blue', 'id' => '12', 'ID' => '13']);
+
+    expect($fields)->toBe(['colour' => 'blue']);
+});

@@ -32,7 +32,7 @@ class CustomFieldsDefaults extends AbstractDefaults
         'excluded',
         'form_id',
         'form_signature',
-        'ID',
+        'id',
         'ip_address',
         'is_approved',
         'is_editing_review',

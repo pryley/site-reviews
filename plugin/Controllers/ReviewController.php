@@ -210,7 +210,7 @@ class ReviewController extends AbstractController
                 glsr(ReviewManager::class)->createFromPost($post->ID);
             }
             $isPublished = 'publish' === $new;
-            glsr(ReviewManager::class)->updateRating($post->ID, ['is_approved' => $isPublished]);
+            glsr(Database::class)->update('ratings', ['is_approved' => (int) $isPublished], ['review_id' => $post->ID]);
             glsr(Cache::class)->delete($post->ID, 'reviews');
             glsr(CountManager::class)->recalculate();
             $review = glsr_get_review($post->ID);
@@ -339,6 +339,7 @@ class ReviewController extends AbstractController
         $data = glsr(RatingDefaults::class)->restrict($values->toArray());
         $data['review_id'] = $postId;
         $data['is_approved'] = 'publish' === get_post_status($postId);
+        $data['score'] = max(0, $values->cast('score', 'int'));
         if (false === glsr(Database::class)->insert('ratings', $data)) {
             glsr_log()->error('A review could not be created. Here are some things to try which may fix the problem:'.
                 \PHP_EOL.'1. First, deactivate Site Reviews and then reactivate it (this should fix any broken database table indexes).'.

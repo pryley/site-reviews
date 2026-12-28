@@ -344,7 +344,6 @@ class ReviewManager
         glsr(Cache::class)->delete($reviewId, 'reviews');
         $sanitized = glsr(RatingDefaults::class)->restrict($values);
         $data = array_intersect_key($sanitized, $values);
-        unset($data['review_id']); // don't move the rating to another review
         if (empty($data)) {
             return 0;
         }

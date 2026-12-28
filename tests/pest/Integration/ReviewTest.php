@@ -115,3 +115,20 @@ test('assigned users resolve to user objects', function () {
 
     expect(createReview()->assignedUsers())->toBe([]);
 });
+
+test('a stored meta value is read without creating the object it describes', function () {
+    $review = createReview();
+    update_post_meta($review->ID, '_custom_list', ['a', 'b']);
+    global $wpdb;
+    $wpdb->insert($wpdb->postmeta, [ // add_post_meta() would serialize the text again
+        'meta_key' => '_custom_object',
+        'meta_value' => serialize(new ArrayObject(['a'])),
+        'post_id' => $review->ID,
+    ]);
+    wp_cache_delete($review->ID, 'post_meta');
+
+    $meta = glsr(ReviewManager::class)->get($review->ID, true)->meta(); // bypass the cache
+
+    expect($meta->_custom_list)->toBe(['a', 'b'])
+        ->and($meta->_custom_object)->toBeInstanceOf(__PHP_Incomplete_Class::class);
+});

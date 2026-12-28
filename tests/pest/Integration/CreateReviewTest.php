@@ -109,11 +109,14 @@ test('an approved review reloads the summary shortcode for the ajax response', f
 });
 
 test('the redirect of a form is a web address or nothing', function () {
-    $redirect = function (string $url) {
-        $postId = createPost();
-        update_post_meta($postId, 'redirect_to', $url);
-        return (new CreateReview(new Request(['_post_id' => $postId])))->response()['redirect'];
-    };
+    $redirect = fn (string $url) => (function () use ($url) {
+        add_filter('site-reviews/review/redirect', $filter = fn () => $url);
+        try {
+            return $this->redirect();
+        } finally {
+            remove_filter('site-reviews/review/redirect', $filter);
+        }
+    })->call(new CreateReview(new Request(['content' => 'Fine', 'rating' => '4'])));
 
     expect($redirect('https://shop.test/thanks/?a=1&b=2'))->toBe('https://shop.test/thanks/?a=1&b=2')
         ->and($redirect('/thanks/'))->toBe('/thanks/')
