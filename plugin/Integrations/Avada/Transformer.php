@@ -53,6 +53,10 @@ class Transformer
     protected function transformNumber(array $control): array
     {
         $control['type'] = 'range';
+        if (isset($control['default'])) {
+            $control['value'] = $control['default'];
+            unset($control['default']); // Avada Builder doesn't save ranges with defaults
+        }
         return $control;
     }
 
