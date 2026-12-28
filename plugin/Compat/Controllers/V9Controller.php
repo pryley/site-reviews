@@ -78,8 +78,8 @@ class V9Controller extends AbstractController
     {
         $reviewId = $request->cast('review_id', 'int');
         $token = sanitize_text_field($request->get('verified'));
-        $token = (int) glsr(Encryption::class)->decrypt($token);
-        if (empty($reviewId) || $reviewId !== $token) {
+        $token = glsr(Encryption::class)->decrypt($token);
+        if (empty($reviewId) || "verified:{$reviewId}" !== $token) {
             wp_send_json_error();
         }
         $review = glsr_get_review($reviewId);

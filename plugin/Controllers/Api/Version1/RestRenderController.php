@@ -80,7 +80,7 @@ class RestRenderController extends AbstractRestController
         $reviewId = (int) $request['id'];
         $token = (string) $request['verified'];
         $isVerification = '' !== $token;
-        if ($isVerification && $reviewId !== (int) glsr(Encryption::class)->decrypt($token)) {
+        if ($isVerification && "verified:{$reviewId}" !== glsr(Encryption::class)->decrypt($token)) {
             return new \WP_Error('glsr_invalid_token',
                 __('The review verification token is invalid.', 'site-reviews'),
                 ['status' => 400]

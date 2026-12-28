@@ -71,7 +71,7 @@ class VerificationController extends AbstractController
             $redirectUrl .= $path;
             $redirectUrl = add_query_arg('review_id', $review->ID, $redirectUrl);
             if ($command->successful()) {
-                $token = glsr(Encryption::class)->encrypt($review->ID);
+                $token = glsr(Encryption::class)->encrypt("verified:{$review->ID}");
                 $redirectUrl = add_query_arg('verified', $token, $redirectUrl);
             }
         }

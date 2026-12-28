@@ -14,7 +14,6 @@
 - Changed the minimum required WordPress version to 7.1
 - Changed the template tags to use single braces, for example `{title}` instead of `{{ title }}`
 - Fixed a PHP warning in the review form
-- Fixed a security issue in the CSV import
 - Fixed an addon's default settings not applying until its settings were saved
 - Fixed accented letters being removed from imported reviews
 - Fixed an apostrophe being added to imported reviews
@@ -36,6 +35,7 @@
 - Fixed reviews being given an empty rating and name when a restore leaves out the review tables
 - Fixed reviews not being fully approved or unapproved when updated with the REST API or the `glsr_update_review` function
 - Fixed rgb, rgba and hsl colors being removed from shortcode styles
+- Fixed security issues in the CSV import and verification link
 - Fixed shortcodes and smilies typed in a review not showing as typed
 - Fixed shortcodes running in widget titles
 - Fixed some reviews not showing on their assigned pages after a WordPress import

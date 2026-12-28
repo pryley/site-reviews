@@ -25,7 +25,7 @@ uses(InteractsWithAjax::class, InteractsWithExits::class);
  * marks the review verified — so the ONLY thing between "verified" and anyone who can guess a review
  * id is the token in that link.
  *
- * The token is the review's id, encrypted (Modules\Encryption, sodium secretbox, keyed off
+ * The token is "verified:" and the review's id, encrypted (Modules\Encryption, sodium secretbox, keyed off
  * wp_salt('nonce')). Two places check it:
  *
  *   verifyReview()        the GET the mail client opens. The token IS the route — the router has
@@ -55,7 +55,7 @@ afterEach(function () {
  */
 function verificationToken(int $reviewId): string
 {
-    return glsr(Encryption::class)->encrypt($reviewId);
+    return glsr(Encryption::class)->encrypt("verified:{$reviewId}");
 }
 
 /*

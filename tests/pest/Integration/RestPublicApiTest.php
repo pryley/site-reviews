@@ -554,7 +554,7 @@ test('an id that is not a review at all is refused', function () {
 
 test('the verification redirect can fetch the review with its token', function () {
     $review = createReview(['content' => 'Verified content.']);
-    $token = glsr(Encryption::class)->encrypt($review->ID);
+    $token = glsr(Encryption::class)->encrypt("verified:{$review->ID}");
 
     $response = restRequest('GET', "/site-reviews/v1/render/reviews/{$review->ID}", [
         'verified' => $token,
@@ -568,7 +568,7 @@ test('a verified review still awaiting approval says so, and is reachable only b
     // The token outranks is_approved: the person who owns the review may see it pending;
     // without the token the same review is a 404 (asserted above).
     $pending = createReview(['content' => 'Verified but pending.', 'is_approved' => false]);
-    $token = glsr(Encryption::class)->encrypt($pending->ID);
+    $token = glsr(Encryption::class)->encrypt("verified:{$pending->ID}");
 
     $response = restRequest('GET', "/site-reviews/v1/render/reviews/{$pending->ID}", [
         'verified' => $token,
@@ -581,7 +581,19 @@ test('a verified review still awaiting approval says so, and is reachable only b
 test('a token for a different review opens nothing', function () {
     $review = createReview();
     $other = createReview();
-    $token = glsr(Encryption::class)->encrypt($other->ID);
+    $token = glsr(Encryption::class)->encrypt("verified:{$other->ID}");
+
+    $response = restRequest('GET', "/site-reviews/v1/render/reviews/{$review->ID}", [
+        'verified' => $token,
+    ]);
+
+    expect($response->get_status())->toBe(400);
+    expect($response->get_data()['code'])->toBe('glsr_invalid_token');
+});
+
+test('a token made for another purpose opens nothing', function () {
+    $review = createReview();
+    $token = glsr(Encryption::class)->encrypt($review->ID); // the ID alone, as any other encrypted value holds it
 
     $response = restRequest('GET', "/site-reviews/v1/render/reviews/{$review->ID}", [
         'verified' => $token,
