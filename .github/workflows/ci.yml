@@ -55,6 +55,9 @@ jobs:
         if: steps.node-modules.outputs.cache-hit != 'true'
         run: npm ci
 
+      - name: Lint the scripts
+        run: npm run lint:js
+
       # The suite loads the built scripts in assets/, which are committed.
       - name: Run the script suite
         run: npm run test:js

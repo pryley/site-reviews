@@ -67,6 +67,7 @@
     "check": "wp-scripts check-engines",
     "divi": "NODE_ENV=production webpack --config=+/integrations/divi/webpack.config.js --progress",
     "divi:watch": "NODE_ENV=development webpack -w --config=+/integrations/divi/webpack.config.js --progress",
+    "lint:js": "wp-scripts lint-js '+/scripts'",
     "rollup": "NODE_ENV=production site-reviews-build",
     "rollup:watch": "NODE_ENV=development rollup -c --watch",
     "test:browser": "node tests/browser/run.mjs",

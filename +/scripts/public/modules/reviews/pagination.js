@@ -62,7 +62,7 @@ class Pagination {
                 schema: false,
                 url: el.href || location.href,
             };
-            for (var key of Object.keys(dataset)) {
+            for (const key of Object.keys(dataset)) {
                 try {
                     data.atts[key] = JSON.parse(dataset[key]);
                 } catch(e) {

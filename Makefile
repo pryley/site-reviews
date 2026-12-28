@@ -70,6 +70,10 @@ coverage\:woocommerce: woocommerce-env ## Run the WooCommerce suite with coverag
 		--test-directory=tests/woocommerce -c tests/woocommerce/phpunit.xml --colors=always \
 		--coverage-clover=tests/coverage/woocommerce.xml
 
+.PHONY: lint
+lint: ## Check the scripts against the rules of the JS standard that ESLint can check
+	npm run lint:js
+
 .PHONY: release
 release: ## Release a new version
 	sh ./release.sh

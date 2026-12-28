@@ -101,6 +101,7 @@ dependencies are installed in the container (PHP 8.3, see `.wp-env.json`).
     make test:multisite     # the multisite suite, in its own wp-env instance (see Coverage)
     make test:woocommerce   # the WooCommerce suite, in its own wp-env instance (see Coverage)
     make test:all           # the four suites, then multisite, then WooCommerce
+    make lint               # the rules of the JS standard that ESLint can check, in +/scripts (eslint.config.mjs)
     make coverage           # the PLUGIN, gated at 80% (restarts wp-env with Xdebug)
 
 Pest needs `--test-directory=tests/pest` (it is where it looks for `Pest.php`);
