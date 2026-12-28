@@ -76,3 +76,15 @@ it('stops filtering the upload folder once the review images are copied', functi
     expect(has_filter('upload_dir', [$copier, 'filterUploadDir']))->toBeFalse()
         ->and(wp_upload_dir()['subdir'])->not->toStartWith('/site-reviews');
 });
+
+it('finds an existing attachment by the file name as written', function () {
+    $basedir = trailingslashit(wp_upload_dir()['basedir']);
+    $attachmentId = storedAttachment('site-reviews/photoX1.jpg');
+    update_post_meta($attachmentId, '_wp_attached_file', 'site-reviews/photoX1.jpg');
+    $find = fn (string $file) => protectedMethod(ImageCopier::class, 'existingAttachmentId')
+        ->invoke(folderRecordingImageCopier(), $basedir.$file);
+
+    expect($find('site-reviews/photoX1.jpg'))->toBe($attachmentId)
+        ->and($find('site-reviews/photo_1.jpg'))->toBe(0) // an underscore is not any character
+        ->and($find('site-reviews/photo%.jpg'))->toBe(0);
+});

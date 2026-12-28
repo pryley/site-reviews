@@ -267,6 +267,7 @@ class ImageCopier
      */
     protected function existingAttachmentId(string $attachmentPath): int
     {
+        global $wpdb;
         $relativeAttachmentPath = Str::removePrefix(
             $attachmentPath,
             trailingslashit(wp_upload_dir()['basedir'] ?? '')
@@ -276,7 +277,7 @@ class ImageCopier
             FROM table|postmeta
             WHERE meta_key = '_wp_attached_file'
             AND meta_value LIKE %s
-        ", "%{$relativeAttachmentPath}");
+        ", '%'.$wpdb->esc_like($relativeAttachmentPath));
         return Cast::toInt(glsr(Database::class)->dbGetVar($sql));
     }
 

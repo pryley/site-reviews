@@ -247,7 +247,8 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed reviews not being fully approved or unapproved when updated with the REST API or the `glsr_update_review` function
 - Fixed rgb, rgba and hsl colors being removed from shortcode styles
 - Fixed security issues in the CSV import, review editor, review form and verification link
-- Fixed security issues in the page builder, SureCart and WooCommerce integrations
+- Fixed security issues in the page builder, MultilingualPress, SureCart and WooCommerce integrations
+- Fixed settings being copied to every site of a network with MultilingualPress instead of the related sites
 - Fixed shortcodes and smilies typed in a review not showing as typed
 - Fixed shortcodes running in widget titles
 - Fixed some reviews not showing on their assigned pages after a WordPress import

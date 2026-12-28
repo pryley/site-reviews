@@ -4,7 +4,10 @@ namespace GeminiLabs\SiteReviews\Integrations\MultilingualPress;
 
 use GeminiLabs\SiteReviews\Database;
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use Inpsyde\MultilingualPress\Framework\Api\SiteRelations;
 use Inpsyde\MultilingualPress\Framework\SwitchSiteTrait;
+
+use function Inpsyde\MultilingualPress\resolve;
 
 class SettingsCopier
 {
@@ -20,13 +23,7 @@ class SettingsCopier
     public function sync(array $sanitizedSettings): void
     {
         $option = glsr(OptionManager::class)->optionKey();
-        $sites = get_sites([
-            'count' => false, // this ensures we return an array
-            'fields' => 'ids',
-            'network_id' => get_current_network_id(),
-            'number' => 0, // get_sites() returns 100 by default
-            'site__not_in' => [$this->sourceSiteId],
-        ]);
+        $sites = resolve(SiteRelations::class)->relatedSiteIds($this->sourceSiteId);
         foreach ($sites as $remoteSiteId) {
             if (!current_user_can_for_site($remoteSiteId, 'manage_options')) {
                 continue;

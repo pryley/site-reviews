@@ -2,9 +2,11 @@
 
 use GeminiLabs\SiteReviews\Commands\Review\CreateReview;
 use GeminiLabs\SiteReviews\Commands\Review\UpdateReview;
+use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Integrations\MultilingualPress\Controllers\RelationController;
 use GeminiLabs\SiteReviews\Integrations\MultilingualPress\RelationSaveHelper;
+use GeminiLabs\SiteReviews\Integrations\MultilingualPress\SettingsCopier;
 use GeminiLabs\SiteReviews\Request;
 use GeminiLabs\SiteReviews\Review;
 use Inpsyde\MultilingualPress\Framework\Api\ContentRelations;
@@ -347,5 +349,34 @@ test('a source with no assigned pages or users clears them on its translation', 
     } finally {
         wp_delete_post($pageId, true);
         mlpOnSecondSite(fn () => wp_delete_post($remotePageId, true));
+    }
+});
+
+test('a settings save is copied to the related sites the user manages and to no other site', function () {
+    $key = glsr(OptionManager::class)->optionKey();
+    $remoteSiteId = mlpSecondSiteId();
+    $original = get_blog_option($remoteSiteId, $key);
+    $marker = fn () => get_blog_option($remoteSiteId, $key)['settings']['general']['probe'] ?? '';
+    $settings = ['settings' => ['general' => ['probe' => 'copied']]];
+    update_blog_option($remoteSiteId, $key, ['settings' => ['general' => ['probe' => '']]]);
+    try {
+        wp_set_current_user(mlpUser('settings_admin'));
+        get_userdata(get_current_user_id())->set_role('administrator'); // an administrator of the first site only
+        (new SettingsCopier(1))->sync($settings);
+        expect($marker())->toBe('');
+
+        grant_super_admin(get_current_user_id());
+        (new SettingsCopier(999))->sync($settings); // a site MultilingualPress relates to no other
+        expect($marker())->toBe('');
+
+        (new SettingsCopier(1))->sync($settings);
+        expect($marker())->toBe('copied');
+    } finally {
+        revoke_super_admin(get_current_user_id());
+        if (false === $original) {
+            delete_blog_option($remoteSiteId, $key);
+        } else {
+            update_blog_option($remoteSiteId, $key, $original);
+        }
     }
 });
