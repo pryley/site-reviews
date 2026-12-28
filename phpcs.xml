@@ -28,4 +28,8 @@
     <rule ref="PHPCompatibility.ParameterValues.RemovedTriggerErrorLevel">
         <exclude-pattern>*/vendors/*</exclude-pattern>
     </rule>
+    <!-- The bundled symfony/polyfill-mbstring defines mb_trim() before PHP 8.4. -->
+    <rule ref="PHPCompatibility.FunctionUse.NewFunctions.mb_trimFound">
+        <severity>0</severity>
+    </rule>
 </ruleset>
