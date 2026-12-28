@@ -57,33 +57,6 @@ class RestApiController implements ControllerContract
     }
 
     /**
-     * @param bool   $hasPermission
-     * @param string $context
-     * @param int    $objectId
-     * @param string $permissionType
-     *
-     * @return bool
-     *
-     * @filter woocommerce_rest_check_permissions
-     */
-    public function filterRestPermissions($hasPermission, $context, $objectId, $permissionType)
-    {
-        if ('product_review' === $permissionType) {
-            $contexts = [
-                'read' => 'edit_posts',
-                'create' => 'create_posts',
-                'edit' => 'edit_posts',
-                'delete' => 'delete_posts',
-                'batch' => '', // disabled
-            ];
-            if (isset($contexts[$context])) {
-                return glsr()->can($contexts[$context]);
-            }
-        }
-        return $hasPermission;
-    }
-
-    /**
      * @param \GeminiLabs\SiteReviews\Database\Query $query
      *
      * @filter site-reviews/query/sql/join

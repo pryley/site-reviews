@@ -224,6 +224,12 @@ class ProductReviewsController extends \WC_REST_Product_Reviews_Controller
         }
         // update review post
         $postArgs = $this->prepare_item_for_update($request);
+        $isApproving = 'publish' === ($postArgs['post_status'] ?? '') && !$review->is_approved;
+        if ($isApproving && !glsr()->can('publish_post', $review->ID)) {
+            return new \WP_Error('woocommerce_rest_cannot_edit', 'Sorry, you cannot edit this resource.', [
+                'status' => rest_authorization_required_code(),
+            ]);
+        }
         $postArgs['ID'] = $review->ID;
         $updatePost = wp_update_post($postArgs, true); // return a WP_Error on failure
         if (is_wp_error($updatePost)) {

@@ -110,7 +110,6 @@ class Hooks extends IntegrationHooks
         $this->hook(RestApiController::class, [
             ['filterRestEndpoints', 'rest_endpoints'],
             ['filterRestNamespaces', 'woocommerce_rest_api_get_rest_namespaces'],
-            ['filterRestPermissions', 'woocommerce_rest_check_permissions', 10, 4],
             ['filterSqlJoin', 'site-reviews/query/sql/join', 10, 3],
             ['filterSqlOrderBy', 'site-reviews/query/sql/order-by', 10, 3],
         ]);

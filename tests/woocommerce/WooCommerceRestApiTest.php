@@ -161,3 +161,30 @@ test('the wc-analytics reviews route is rewired to the plugin', function () {
     expect($review['_links']['up'][0]['href'])
         ->toEndWith("/wc-analytics/products/{$product->get_id()}");
 });
+
+test('the wc/v3 route approves a review only for a user who may publish it', function () {
+    $product = wooProduct();
+    $review = createReview(['assigned_posts' => $product->get_id(), 'is_approved' => false]);
+    $contributor = createUser(['role' => 'contributor']);
+    wp_update_post(['ID' => $review->ID, 'post_author' => $contributor]);
+    $approve = fn () => restRequest('PUT', "/wc/v3/products/reviews/{$review->ID}", ['status' => 'approved']);
+
+    wp_set_current_user($contributor);
+    expect($approve()->get_status())->toBe(403)
+        ->and(get_post_status($review->ID))->toBe('pending');
+    $edited = restRequest('PUT', "/wc/v3/products/reviews/{$review->ID}", ['review' => 'Edited by its author.']);
+    expect($edited->get_status())->toBe(200); // editing the text is allowed
+
+    wooActAsAdmin();
+    expect($approve()->get_status())->toBe(200)
+        ->and(get_post_status($review->ID))->toBe('publish');
+});
+
+test('woocommerce answers who may use its own review routes', function () {
+    foreach (['contributor' => false, 'shop_manager' => true] as $role => $isAllowed) {
+        wp_set_current_user(createUser(['role' => $role]));
+        foreach (['read', 'create', 'edit', 'delete'] as $context) {
+            expect(wc_rest_check_product_reviews_permissions($context))->toBe($isAllowed, "{$role} {$context}");
+        }
+    }
+});
