@@ -150,7 +150,7 @@ return [
         'the callback on comment_post' => 'add_action\( "comment_post", array\( __CLASS__, "add_comment_purchase_verification" \) \)',
         'the callback on comments_open' => 'add_filter\( "comments_open", array\( __CLASS__, "comments_open" \), 10\b',
         'the callback on posts_clauses' => 'add_filter\( "posts_clauses", array\( \$this, "order_by_rating_post_clauses" \) \)',
-        'the callback on wp_update_comment_count' => 'add_action\( "wp_update_comment_count", array\( __CLASS__, "clear_transients" \) \)',
+        'the callback on wp_update_comment_count' => 'add_action\( "wp_update_comment_count", array\( __CLASS__, "(clear_transients|maybe_update_product_average_rating)" \) \)',
         'the comment_id of a submitted order review' => '\$result\[ "comment_id" \]',
         'the custom_order_tables feature' => '"custom_order_tables"',
         'the function wc_update_500_fix_product_review_count' => 'function wc_update_500_fix_product_review_count \(',

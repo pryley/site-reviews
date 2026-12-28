@@ -240,6 +240,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed missing field classes in the Contact Form 7 style
 - Fixed missing length limits in the review form, CSV import and REST API
 - Fixed plugins in a renamed folder not being found by the plugin requirement notice
+- Fixed product ratings being reset by WooCommerce 11.4 when a comment on the product changes
 - Fixed relative `src` addresses getting an `http://` prefix
 - Fixed reviews being able to change the formatting, links or mentions in Discord and Slack notifications
 - Fixed reviews being given an empty rating and name when a restore leaves out the review tables
