@@ -9,6 +9,7 @@ use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Helpers\Str;
 use GeminiLabs\SiteReviews\Integrations\GamiPress\Commands\AwardAchievement;
+use GeminiLabs\SiteReviews\Integrations\GamiPress\Commands\SearchUsers;
 use GeminiLabs\SiteReviews\Integrations\GamiPress\Commands\TriggerEvent;
 use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
@@ -22,34 +23,11 @@ class Controller extends AbstractController
     public function ajaxFetchUsers(): void
     {
         check_ajax_referer('gamipress_admin', 'nonce');
-        global $wpdb;
-        $limit = 20;
-        $paged = Helper::ifEmpty(absint(filter_input(\INPUT_POST, 'page')), 1, true);
-        $offset = $limit * ($paged - 1);
-        $searchId = '%%'.absint(filter_input(\INPUT_POST, 'q')).'%%';
-        $searchName = '%%'.$wpdb->esc_like(trim(filter_input(\INPUT_POST, 'q'))).'%%';
-        $results = $wpdb->get_results($wpdb->prepare("
-            SELECT ID, display_name, user_nicename
-            FROM {$wpdb->users}
-            WHERE (display_name LIKE %s OR user_nicename LIKE %s OR ID LIKE %s)
-            ORDER BY display_name ASC 
-            LIMIT {$offset}, {$limit}
-        ", $searchName, $searchName, $searchId));
-        array_walk($results, function ($user) {
-            $user->display_name = glsr(Sanitizer::class)->sanitizeUserName(
-                $user->display_name,
-                $user->user_nicename
-            );
-        });
-        $count = absint($wpdb->get_var($wpdb->prepare("
-            SELECT COUNT(*)
-            FROM {$wpdb->users}
-            WHERE (display_name LIKE %s OR user_nicename LIKE %s OR ID LIKE %s)
-        ", $searchName, $searchName, $searchId)));
-        wp_send_json_success([
-            'results' => $results,
-            'more_results' => $count > $limit && $count > $offset,
-        ]);
+        $command = $this->execute(new SearchUsers(
+            Cast::toString(filter_input(\INPUT_POST, 'q')),
+            Cast::toInt(filter_input(\INPUT_POST, 'page'))
+        ));
+        wp_send_json_success($command->response());
     }
 
     /**
