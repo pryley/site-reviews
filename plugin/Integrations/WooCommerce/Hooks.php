@@ -45,7 +45,8 @@ class Hooks extends IntegrationHooks
     public function runIfEnabled(): void
     {
         remove_action('comment_post', ['WC_Comments', 'add_comment_purchase_verification'], 10);
-        remove_action('wp_update_comment_count', ['WC_Comments', 'clear_transients'], 10);
+        remove_action('wp_update_comment_count', ['WC_Comments', 'clear_transients'], 10); // before 11.4
+        remove_action('wp_update_comment_count', ['WC_Comments', 'maybe_update_product_average_rating'], 10);
         remove_filter('comments_open', ['WC_Comments', 'comments_open'], 10);
         if ('yes' === $this->option('integrations.woocommerce.wp_comments')) {
             $this->hook(ExperimentsController::class, [

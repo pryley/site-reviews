@@ -66,6 +66,20 @@ test('a second review moves the average and the counts', function () {
         ->and((int) wooLookupRow($product->get_id())->rating_count)->toBe(2);
 });
 
+test('a comment count update leaves the ratings the plugin wrote into the product', function () {
+    $product = wooProduct();
+    createReview(['assigned_posts' => $product->get_id(), 'rating' => 5]);
+
+    // WooCommerce recounts the product's comments on this action and has none
+    wp_update_comment_count($product->get_id());
+
+    expect((float) get_post_meta($product->get_id(), '_wc_average_rating', true))->toBe(5.0)
+        ->and((int) get_post_meta($product->get_id(), '_wc_review_count', true))->toBe(1);
+    $row = wooLookupRow($product->get_id());
+    expect((float) $row->average_rating)->toBe(5.0)
+        ->and((int) $row->rating_count)->toBe(1);
+});
+
 test('woocommerce answers with the plugin\'s average, not its own stale meta', function () {
     // A product whose WooCommerce meta still holds a comment-era average: the
     // getter's filter reads the plugin's count meta, which does not exist yet.
