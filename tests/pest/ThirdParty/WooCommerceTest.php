@@ -7,6 +7,7 @@ use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\ExperimentsContr
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\OrderReviewsController;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Commands\MigrateProductRatings;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Controllers\ProductController;
+use GeminiLabs\SiteReviews\Integrations\WooCommerce\ProductCommentQuery;
 use GeminiLabs\SiteReviews\Modules\Console;
 use GeminiLabs\SiteReviews\Request;
 
@@ -215,6 +216,18 @@ test('a comment query with no faithful translation is left to wordpress, and its
         ->and(glsr(Console::class)->getRaw())->toContain('[key] => _review_order_id');
 
     glsr(OptionManager::class)->set('settings.advanced.debug', 'no');
+});
+
+test('a translated comment query is cached by its review args and the kind of result', function () {
+    $translator = glsr(ProductCommentQuery::class);
+    $vars = ['post_id' => 12, 'type' => 'review'];
+
+    $comments = $translator->hash(glsr()->args($vars));
+
+    expect($translator->hash(glsr()->args($vars)))->toBe($comments)
+        ->and($translator->hash(glsr()->args($vars + ['count' => true])))->not->toBe($comments)
+        ->and($translator->hash(glsr()->args($vars + ['fields' => 'ids'])))->not->toBe($comments)
+        ->and($translator->hash(glsr()->args(['post_id' => 13, 'type' => 'review'])))->not->toBe($comments);
 });
 
 test('a comment query scoped by author email answers with matching reviews', function () {
