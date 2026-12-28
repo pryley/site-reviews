@@ -154,7 +154,7 @@ test('wpbakery turns an options-less select into an autocomplete', function () {
     $control = wpbakeryControl('assigned_posts');
 
     expect($control['type'])->toBe('autocomplete')
-        ->and($control['settings'])->toBe(['multiple' => true, 'sortable' => true])
+        ->and($control['settings'])->toBe(['multiple' => true, 'sortable' => true, 'default' => ''])
         ->and($control['param_name'])->toBe('assigned_posts')
         ->and($control['heading'])->toBe(shortcodeControl('assigned_posts')['label']);
 });
@@ -173,6 +173,18 @@ test('wpbakery flips a select with options into a dropdown value list', function
             'Local Reviews' => 'local',
         ])
         ->and($control)->not->toHaveKey('options');
+});
+
+test('wpbakery gets the default and placeholder as settings too', function () {
+    $control = (new WPBakeryTransformer('labels', [
+        'default' => 'Excellent',
+        'placeholder' => 'Enter the labels',
+        'type' => 'text',
+    ]))->control();
+
+    expect($control['std'])->toBe('Excellent')
+        ->and($control['placeholder'])->toBe('Enter the labels')
+        ->and($control['settings'])->toBe(['default' => 'Excellent', 'placeholder' => 'Enter the labels']);
 });
 
 test('wpbakery turns a number into its own range control', function () {

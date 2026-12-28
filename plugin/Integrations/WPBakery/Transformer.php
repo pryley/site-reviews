@@ -20,9 +20,10 @@ class Transformer
         $control = wp_parse_args(compact('name'), $control);
         $control = glsr(ControlDefaults::class)->merge($control);
         $method = Helper::buildMethodName('transform', $control['type']);
-        $this->control = method_exists($this, $method)
+        $control = method_exists($this, $method)
             ? call_user_func([$this, $method], $control)
             : $control;
+        $this->control = $this->withSettings($control);
     }
 
     public function control(): array
@@ -79,6 +80,24 @@ class Transformer
     protected function transformText(array $control): array
     {
         $control['type'] = 'textfield';
+        return $control;
+    }
+
+    /**
+     * Set the default and placeholder where WPBakery 9 reads them.
+     */
+    protected function withSettings(array $control): array
+    {
+        if (empty($control)) {
+            return $control; // invalid control
+        }
+        $control['settings']['default'] = $control['std'];
+        if ('textfield' === $control['type'] && isset($control['placeholder'])) {
+            $control['settings']['placeholder'] = $control['placeholder'];
+            if (version_compare(\WPB_VC_VERSION, '9.0', '>=')) {
+                unset($control['placeholder']); // deprecated in WPBakery 9
+            }
+        }
         return $control;
     }
 }
