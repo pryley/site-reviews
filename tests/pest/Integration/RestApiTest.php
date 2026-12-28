@@ -341,6 +341,18 @@ test('a subscriber cannot read the personal data on a review', function () {
     expect((string) wp_json_encode($response->get_data()))->not->toContain('jane@example.org');
 });
 
+test('a contributor reads the personal data of their own reviews only', function () {
+    $values = ['email' => 'jane@example.org', 'ip_address' => '203.0.113.9'];
+    $other = createReview($values);
+    actAs('contributor');
+    $own = createReview($values + ['is_approved' => false]); // a contributor can't edit a published review
+    $read = fn (int $id) => restRequest('GET', '/'.REST_NS.'/reviews/'.$id, ['context' => 'edit'])->get_data();
+
+    expect($read($own->ID))->toHaveKeys(['email', 'ip_address'])
+        ->and($read($other->ID))->not->toHaveKey('email')
+        ->and($read($other->ID))->not->toHaveKey('ip_address');
+});
+
 test('a subscriber cannot list the reviews in the edit context either', function () {
     createReview();
     actAs('subscriber');

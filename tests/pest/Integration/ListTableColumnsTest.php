@@ -121,8 +121,17 @@ test('the author name is plain text for a review left by a stranger', function (
     expect(glsr(ColumnValueAuthorName::class)->handle($review))->toBe('A Visitor');
 });
 
+test('the email and ip address columns are empty for a user who cannot edit the review', function () {
+    $review = createReview(['email' => 'someone@example.org', 'ip_address' => '127.0.0.1']);
+    wp_set_current_user(createUser(['role' => 'contributor']));
+
+    expect(glsr(ColumnValueAuthorEmail::class)->handle($review))->toBe('')
+        ->and(glsr(ColumnValueIpAddress::class)->handle($review))->toBe('');
+});
+
 test('the email and ip address columns are the raw values', function () {
     $review = createReview(['email' => 'someone@example.org', 'ip_address' => '127.0.0.1']);
+    wp_set_current_user(createUser(['role' => 'administrator']));
 
     expect(glsr(ColumnValueAuthorEmail::class)->handle($review))->toBe('someone@example.org');
     expect(glsr(ColumnValueIpAddress::class)->handle($review))->toBe('127.0.0.1');

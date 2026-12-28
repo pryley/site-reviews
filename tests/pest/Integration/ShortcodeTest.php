@@ -435,8 +435,13 @@ test('a class is put on the element it belongs on', function () {
 test('a shortcode can be asked to explain itself', function () {
     // debug=true, and only from an actual shortcode — a block or a function call must
     // never print it (Shortcode::debug checks $this->from).
-    createReview();
+    $review = createReview(['email' => 'jane@example.org']);
+    wp_set_current_user(createUser(['role' => 'contributor']));
+    expect(do_shortcode("[site_review post_id={$review->ID} debug=true]"))
+        ->not->toContain('glsr-debug')
+        ->not->toContain('jane@example.org');
 
+    wp_set_current_user(createUser(['role' => 'administrator']));
     expect(do_shortcode('[site_reviews debug=true]'))->toContain('glsr-debug');
 
     expect(glsr()->shortcode('site_reviews')->build(['debug' => true], 'function'))

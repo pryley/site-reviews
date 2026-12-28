@@ -194,7 +194,8 @@ abstract class Shortcode implements ShortcodeContract
 
     protected function debug(array $data = []): void
     {
-        if (empty($this->args['debug']) || 'shortcode' !== $this->from) {
+        // only let editors see emails and IP addresses
+        if (empty($this->args['debug']) || 'shortcode' !== $this->from || !glsr()->can('edit_others_posts')) {
             return;
         }
         $data = wp_parse_args($data, [
