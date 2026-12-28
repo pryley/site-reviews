@@ -10,6 +10,7 @@ use GeminiLabs\SiteReviews\Router;
 use GeminiLabs\SiteReviews\Tests\InteractsWithAjax;
 use GeminiLabs\SiteReviews\Tests\InteractsWithExits;
 
+use function GeminiLabs\SiteReviews\Tests\capturesDownload;
 use function GeminiLabs\SiteReviews\Tests\createUser;
 use function GeminiLabs\SiteReviews\Tests\mutexLock;
 use function GeminiLabs\SiteReviews\Tests\protectedMethod;
@@ -31,8 +32,8 @@ uses(InteractsWithAjax::class, InteractsWithExits::class);
  * a real route the whole way through to prove the halves meet.
  *
  * The ajax routes end in wp_send_json_error() then wp_die(), so they run inside the ajax harness
- * (InteractsWithAjax::jsonSentBy()); the admin POST route ends in check_admin_referer(), which calls
- * wp_die() itself, so it needs InteractsWithExits.
+ * (InteractsWithAjax::jsonSentBy()); the admin POST route ends in wp_die() for a bad nonce and in a
+ * redirect and glsr_exit() once its route ran, so it needs InteractsWithExits.
  */
 
 beforeEach(function () {
@@ -40,9 +41,13 @@ beforeEach(function () {
     glsr(Console::class)->clear();
     glsr(Notice::class)->clear(); // Notice is a singleton: errors from an earlier test would still be in it
     set_current_screen('front');  // routePublicPostRequest asks glsr()->isAdmin()
+    $this->requestUri = $_SERVER['REQUEST_URI'] ?? '';
 });
 
-afterEach(fn () => $this->tearDownAjax());
+afterEach(function () {
+    $_SERVER['REQUEST_URI'] = $this->requestUri;
+    $this->tearDownAjax();
+});
 
 /**
  * A listener on a route, and everything it was handed.
@@ -204,9 +209,63 @@ test('an admin form post with a valid nonce is routed', function () {
     formPost(['_action' => 'test-route'], wp_create_nonce('test-route'));
     $recorded = recordRoute('route/admin/test-route');
 
-    glsr(Router::class)->routeAdminPostRequest();
+    $this->expectsRedirectAndExit(fn () => glsr(Router::class)->routeAdminPostRequest());
 
     expect($recorded)->toHaveCount(1);
+});
+
+test('an admin form post stores its notices and loads the page of the form again', function () {
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    add_filter('site-reviews/router/admin/capabilities', fn ($capabilities) => $capabilities + ['route/admin/test-route' => 'manage_options']);
+    add_action('site-reviews/route/admin/test-route', fn () => glsr(Notice::class)->addSuccess('Done.'));
+    delete_transient(glsr()->prefix.'notices');
+    formPost(['_action' => 'test-route'], wp_create_nonce('test-route'));
+    $_REQUEST['_wp_http_referer'] = '/wp-admin/edit.php?post_type=site-review&page=glsr-tools&tab=general';
+    $_SERVER['REQUEST_URI'] = '/wp-admin/admin.php';
+
+    $location = $this->expectsRedirectAndExit(fn () => glsr(Router::class)->routeAdminPostRequest());
+
+    expect($location)->toBe('/wp-admin/edit.php?post_type=site-review&page=glsr-tools&tab=general');
+    expect(get_transient(glsr()->prefix.'notices'))->toBeArray()->toHaveCount(1);
+});
+
+test('a form that posts to its own page is loaded again from the address of the request', function () {
+    // wp_get_referer() is false when the referer field holds the address of the
+    // request, and wp_safe_redirect() would then fall back to the dashboard.
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    add_filter('site-reviews/router/admin/capabilities', fn ($capabilities) => $capabilities + ['route/admin/test-route' => 'manage_options']);
+    recordRoute('route/admin/test-route');
+    formPost(['_action' => 'test-route'], wp_create_nonce('test-route'));
+    $_REQUEST['_wp_http_referer'] = '/wp-admin/admin.php?import=site-review';
+    $_SERVER['REQUEST_URI'] = '/wp-admin/admin.php?import=site-review';
+
+    $location = $this->expectsRedirectAndExit(fn () => glsr(Router::class)->routeAdminPostRequest());
+
+    expect($location)->toBe('/wp-admin/admin.php?import=site-review');
+});
+
+test('an admin form post that nothing answers is not redirected', function () {
+    // a redirect ends in glsr_exit(), which throws here
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    formPost(['_action' => 'nobody-answers-this'], wp_create_nonce('nobody-answers-this'));
+
+    glsr(Router::class)->routeAdminPostRequest();
+
+    expect(glsr(Console::class)->get())->toContain('Unknown admin router POST request: nobody-answers-this');
+});
+
+test('a download ends the request before the redirect', function () {
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    $redirects = 0;
+    add_filter('wp_redirect', function () use (&$redirects) {
+        ++$redirects;
+        return false;
+    });
+    formPost(['_action' => 'download-console'], wp_create_nonce('download-console'));
+
+    capturesDownload(fn () => glsr(Router::class)->routeAdminPostRequest());
+
+    expect($redirects)->toBe(0);
 });
 
 test('an admin route is not run for a user without the capability it names', function () {
@@ -302,9 +361,19 @@ test('an admin form post reaches the controller that answers the action', functi
     glsr_log()->error('an error worth clearing');
     formPost(['_action' => 'clear-console'], wp_create_nonce('clear-console'));
 
-    glsr(Router::class)->routeAdminPostRequest();
+    $this->expectsRedirectAndExit(fn () => glsr(Router::class)->routeAdminPostRequest());
 
     expect(glsr(Console::class)->get())->toContain('Console is empty');
+});
+
+test('the Import Settings form keeps its notices', function () {
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    delete_transient(glsr()->prefix.'notices');
+    formPost(['_action' => 'import-settings'], wp_create_nonce('import-settings')); // no upload: the failure path
+
+    $this->expectsRedirectAndExit(fn () => glsr(Router::class)->routeAdminPostRequest());
+
+    expect(get_transient(glsr()->prefix.'notices'))->toBeArray()->not->toBeEmpty();
 });
 
 /*

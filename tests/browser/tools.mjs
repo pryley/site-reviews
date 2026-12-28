@@ -175,6 +175,16 @@ try {
     assert(refused.includes('restricts file uploads'), 'an upload the server refuses shows the upload size message');
     await page.unrouteAll({ behavior: 'ignoreErrors' });
 
+    // Export Reviews posts its form: no review is newer than the date, and the page comes back with the message
+    const exportCard = page.locator('#tools-export-reviews').locator('xpath=ancestor::div[contains(@class,"glsr-card ")][1]');
+    if (await exportCard.evaluate(el => el.classList.contains('closed'))) {
+        await exportCard.locator('.glsr-card__heading').click();
+    }
+    await exportCard.locator('input[type="date"]').fill('2099-01-01');
+    await Promise.all([page.waitForNavigation(), exportCard.locator('button[type="submit"]').click()]);
+    const exported = (await page.locator('#glsr-notices .notice').allInnerTexts()).join(' ');
+    assert(exported.includes('No reviews were found to export'), 'Export Reviews shows its message when it finds no reviews');
+
     // Import Settings posts its form: a file that is not JSON changes no setting, and the page comes back
     const settingsCard = page.locator('#tools-import-plugin-settings').locator('xpath=ancestor::div[contains(@class,"glsr-card ")][1]');
     if (await settingsCard.evaluate(el => el.classList.contains('closed'))) {

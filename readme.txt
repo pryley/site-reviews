@@ -258,6 +258,7 @@ This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few p
 - Fixed the "Enable Session Storage" setting being used in the block editor
 - Fixed the encoding of review values in the REST API and helper functions
 - Fixed the escaping of admin notices, emails, custom review templates and form validation messages
+- Fixed the Export Reviews tool showing no message when there are no reviews to export
 - Fixed the Hide option and sliders of the Site Reviews elements in Avada Builder
 - Fixed the next page of reviews and the submission response using the default language on Polylang pages
 - Fixed the permission checks for the reviewer email, IP address and the `debug` shortcode option

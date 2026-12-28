@@ -5,7 +5,6 @@ use GeminiLabs\SiteReviews\Commands\Import\ExportReviews;
 use GeminiLabs\SiteReviews\Commands\Import\ImportRatings;
 use GeminiLabs\SiteReviews\Commands\Import\ImportSettings;
 use GeminiLabs\SiteReviews\Controllers\SettingsController;
-use GeminiLabs\SiteReviews\Controllers\ToolsController;
 use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\ReviewManager;
 use GeminiLabs\SiteReviews\Database\Tables;
@@ -361,19 +360,6 @@ test('a version-crossing import does not re-flag its strings once per migration 
     $strings = glsr(OptionManager::class)->get('settings.strings');
     expect($strings)->toHaveCount(1)
         ->and($strings[0]['s2'])->toBe('Response from staff');
-});
-
-test('the import-settings route stores its notices for the reload', function () {
-    // The admin route ends in a page reload, so a notice that is not stored
-    // dies with the request. That was the imported-settings success notice's
-    // fate: added after the last store(), never seen — while the errors raised
-    // mid-migration survived via the sanitize callback's own store().
-    wp_set_current_user(createUser(['role' => 'administrator']));
-    delete_transient(glsr()->prefix.'notices');
-
-    glsr(ToolsController::class)->importSettings(); // no upload: the failure path
-
-    expect(get_transient(glsr()->prefix.'notices'))->toBeArray()->not->toBeEmpty();
 });
 
 test('the settings import handles a whole upload, stubbed past the SAPI check', function () {

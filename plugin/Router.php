@@ -4,7 +4,9 @@ namespace GeminiLabs\SiteReviews;
 
 use GeminiLabs\SiteReviews\Concerns\HookProxy;
 use GeminiLabs\SiteReviews\Contracts\ControllerContract;
+use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Modules\Mutex;
+use GeminiLabs\SiteReviews\Modules\Notice;
 
 class Router implements ControllerContract
 {
@@ -36,7 +38,9 @@ class Router implements ControllerContract
         if (!$this->lockRequest($request)) {
             return;
         }
-        $this->post('admin', $request);
+        if ($this->post('admin', $request)) {
+            $this->redirect();
+        }
     }
 
     /**
@@ -214,18 +218,34 @@ class Router implements ControllerContract
         return !empty($request->_action) && empty($request->_ajax_request);
     }
 
-    protected function post(string $type, Request $request): void
+    /**
+     * @return bool if the route ran
+     */
+    protected function post(string $type, Request $request): bool
     {
         $hook = "route/{$type}/{$request->_action}";
         glsr()->action('route/request', $request, $hook); // do this before isRouted()
         if (!$this->isRouted($hook)) {
             glsr_log()->warning("Unknown {$type} router POST request: {$request->_action}");
-            return;
+            return false;
         }
         if ('admin' === $type && !$this->isPermitted($hook)) {
-            return;
+            return false;
         }
         glsr()->action($hook, $request);
+        return true;
+    }
+
+    /**
+     * Store the notices and load the page of the form again.
+     */
+    protected function redirect(): never
+    {
+        glsr(Notice::class)->store();
+        $requestUri = Cast::toString(wp_unslash($_SERVER['REQUEST_URI'] ?? ''));
+        // fall back when a form posts to its page
+        wp_safe_redirect(wp_get_referer() ?: $requestUri);
+        glsr_exit();
     }
 
     protected function sendAjaxError(string $error, Request $request, int $errCode, string $message): void

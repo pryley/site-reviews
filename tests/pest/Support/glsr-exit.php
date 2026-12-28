@@ -25,6 +25,17 @@ class GlsrExitException extends \Exception
     }
 }
 
+namespace GeminiLabs\SiteReviews;
+
+use GeminiLabs\SiteReviews\Tests\GlsrExitException;
+
+if (!function_exists(__NAMESPACE__.'\glsr_exit')) {
+    function glsr_exit(int $status = 0): never
+    {
+        throw new GlsrExitException($status);
+    }
+}
+
 namespace GeminiLabs\SiteReviews\Controllers;
 
 use GeminiLabs\SiteReviews\Tests\GlsrExitException;
