@@ -230,9 +230,7 @@ coverage GATE stays on the main suite alone.
 
 The multisite suite runs the real MultilingualPress, since the integration's behaviour is what happens across two sites and a stub can reach none of it. `tests/multisite/MultilingualPressTest.php` submits a review on site 1 and reads what reached the second site: the copy, a front-end edit, a response and a delete. Without the plugin those tests skip, so a fork and a machine without the plugin still pass. Trash and restore are not covered: `EMPTY_TRASH_DAYS` is 0 in this env, so a trash is a delete on both sites.
 
-The plugin is mapped into the env from `tests/bin/plugins/multilingualpress` (gitignored). `make multisite-env` copies it there from `MULTILINGUALPRESS_SOURCE`, which defaults to the plugin in the `test-multilingualpress` Local site, and runs `tests/multisite/setup-multilingualpress.sh`: it network-activates the plugin, creates the second site, activates the Site Reviews module, gives the sites en-US and de-DE and relates them. To use another copy:
-
-    make test:multisite MULTILINGUALPRESS_SOURCE=/path/to/multilingualpress
+The plugin is mapped into the env from `tests/bin/plugins/multilingualpress` (gitignored). `make multisite-env` unpacks it there from `tests/bin/zips/multilingualpress.zip` (gitignored too) and runs `tests/multisite/setup-multilingualpress.sh`: it network-activates the plugin, creates the second site, activates the Site Reviews module, gives the sites en-US and de-DE and relates them. It unpacks the zip again only when the zip has changed.
 
 CI checks the plugin out of a private repository that holds the release as it ships, `vendor/` included, tagged by version. The repository and the tag are the `MULTILINGUALPRESS_REPOSITORY` and `MULTILINGUALPRESS_REF` values of the `multisite` job in `.github/workflows/ci.yml`. To set it up:
 

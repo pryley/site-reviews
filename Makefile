@@ -13,17 +13,14 @@ COVERAGE_CLOVERS := tests/coverage/clover.xml tests/coverage/multisite.xml tests
 WPENV_CONFIGS := .wp-env.json tests/multisite/.wp-env.json tests/woocommerce/.wp-env.json
 I18N_EXCLUDE := +,node_modules,tests,vendor,vendors
 I18N_HEADERS := {"Last-Translator":"Paul Ryley <paul@geminilabs.io>","Language-Team":"Gemini Labs <support@geminilabs.io>"}
-MULTILINGUALPRESS_SOURCE ?= $(HOME)/Local Sites/test-multilingualpress/app/public/wp-content/plugins/multilingualpress
+ZIPS_EXTRA := multilingualpress
 TEST_JS = npm run test:js
 TEST_ALL_EXTRA = test:woocommerce
 CHECK_ALL_EXTRA = lint test:browser check:woocommerce
 COVERAGE_ALL_EXTRA = coverage:woocommerce
 ENV_UPDATE_AFTER = (cd tests/woocommerce && env WP_ENV_PORT=$(WOOCOMMERCE_PORT) npx @wordpress/env start --update) && $(MAKE) --no-print-directory woocommerce-env
-# MultilingualPress is proprietary: the multisite instance maps a local copy of it from tests/bin/plugins.
-MULTISITE_PREPARE = mkdir -p tests/bin/plugins/multilingualpress; \
-	if [ -f "$(MULTILINGUALPRESS_SOURCE)/multilingualpress.php" ]; then \
-		rsync -a --delete "$(MULTILINGUALPRESS_SOURCE)/" tests/bin/plugins/multilingualpress/; \
-	fi
+# MultilingualPress is proprietary: the multisite instance maps the copy unpacked from tests/bin/zips.
+MULTISITE_PREPARE = quietly $(UNPACK_ZIPS); mkdir -p tests/bin/plugins/multilingualpress
 MULTISITE_SETUP = quietly npx @wordpress/env run cli bash wp-content/plugins/site-reviews/tests/multisite/setup-multilingualpress.sh
 
 TOOLING_MK := vendor/pryley/wp-plugin-tooling/make/plugin.mk

@@ -2298,12 +2298,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/pryley/wp-plugin-tooling.git",
-                "reference": "dd85df3662311c9eeffe5d5f3c4847c41575df86"
+                "reference": "8515e3e4853d5a87259a2af4b515463c16bc8456"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pryley/wp-plugin-tooling/zipball/dd85df3662311c9eeffe5d5f3c4847c41575df86",
-                "reference": "dd85df3662311c9eeffe5d5f3c4847c41575df86",
+                "url": "https://api.github.com/repos/pryley/wp-plugin-tooling/zipball/8515e3e4853d5a87259a2af4b515463c16bc8456",
+                "reference": "8515e3e4853d5a87259a2af4b515463c16bc8456",
                 "shasum": ""
             },
             "require": {
@@ -2357,7 +2357,7 @@
                 "source": "https://github.com/pryley/wp-plugin-tooling/tree/v1.2.0",
                 "issues": "https://github.com/pryley/wp-plugin-tooling/issues"
             },
-            "time": "2026-12-28T04:07:01+00:00"
+            "time": "2026-12-28T05:08:28+00:00"
         },
         {
             "name": "psr/container",
