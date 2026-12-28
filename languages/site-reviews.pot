@@ -2,39 +2,39 @@
 # This file is distributed under the GPL3.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Gemini Labs <support@geminilabs.io>\n"
+"Last-Translator: Paul Ryley <paul@geminilabs.io>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Project-Id-Version: Site Reviews 9.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/site-reviews\n"
-"Last-Translator: Paul Ryley <paul@geminilabs.io>\n"
-"Language-Team: Gemini Labs <support@geminilabs.io>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: site-reviews\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: site-reviews.php
+#: site-reviews.php:7
 msgid "Site Reviews"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: site-reviews.php
+#: site-reviews.php:8
 msgid "https://wordpress.org/plugins/site-reviews"
 msgstr ""
 
 #. Description of the plugin
-#: site-reviews.php
+#: site-reviews.php:9
 msgid "Receive and display reviews on your website"
 msgstr ""
 
 #. Author of the plugin
-#: site-reviews.php
+#: site-reviews.php:11
 msgid "Paul Ryley"
 msgstr ""
 
 #. Author URI of the plugin
-#: site-reviews.php
+#: site-reviews.php:12
 msgid "https://site-reviews.com"
 msgstr ""
 
@@ -318,7 +318,7 @@ msgstr ""
 #: plugin/Defaults/RevisionFieldsDefaults.php:11
 #: plugin/Integrations/Bricks/Elements/BricksSiteReviewsSummary.php:41
 #: plugin/Integrations/Elementor/Widgets/AbstractWidget.php:94
-#: plugin/Integrations/GamiPress/Controller.php:135
+#: plugin/Integrations/GamiPress/Controller.php:113
 #: plugin/Integrations/ProfilePress/RatingField.php:24
 #: assets/blocks/site_review/index.js:2
 #: assets/blocks/site_reviews/index.js:6
@@ -332,7 +332,7 @@ msgstr ""
 #: config/forms/metabox-fields.php:18
 #: config/settings.php:776
 #: config/settings.php:791
-#: plugin/Controllers/PrivacyController.php:122
+#: plugin/Controllers/PrivacyController.php:118
 #: plugin/Defaults/PostTypeColumnDefaults.php:15
 #: plugin/Defaults/RevisionFieldsDefaults.php:13
 msgctxt "admin-text"
@@ -342,7 +342,7 @@ msgstr ""
 #: config/forms/metabox-fields.php:22
 #: config/settings.php:777
 #: config/settings.php:792
-#: plugin/Controllers/PrivacyController.php:123
+#: plugin/Controllers/PrivacyController.php:119
 #: plugin/Defaults/PostTypeColumnDefaults.php:16
 #: plugin/Defaults/RevisionFieldsDefaults.php:14
 msgctxt "admin-text"
@@ -350,7 +350,7 @@ msgid "Email"
 msgstr ""
 
 #: config/forms/metabox-fields.php:26
-#: plugin/Controllers/PrivacyController.php:124
+#: plugin/Controllers/PrivacyController.php:120
 #: plugin/Defaults/PostTypeColumnDefaults.php:17
 #: plugin/Defaults/RevisionFieldsDefaults.php:15
 msgctxt "admin-text"
@@ -372,7 +372,7 @@ msgid "Terms"
 msgstr ""
 
 #: config/forms/metabox-fields.php:35
-#: plugin/Controllers/PrivacyController.php:125
+#: plugin/Controllers/PrivacyController.php:121
 msgctxt "admin-text"
 msgid "Terms Accepted"
 msgstr ""
@@ -2379,7 +2379,7 @@ msgstr ""
 
 #: helpers.php:123
 #: plugin/Controllers/MenuController.php:178
-#: plugin/Controllers/PrivacyController.php:138
+#: plugin/Controllers/PrivacyController.php:134
 #: plugin/Defaults/PostTypeLabelDefaults.php:29
 #: plugin/Integrations/Elementor/Widgets/AbstractWidget.php:91
 #: plugin/Integrations/SureCart/Controllers/ProductController.php:158
@@ -2863,7 +2863,7 @@ msgstr ""
 #: plugin/Integrations/Avada/Transformer.php:47
 #: plugin/Integrations/Elementor/Controls/MultiSwitcher.php:53
 #: plugin/Integrations/Flatsome/Transformer.php:51
-#: plugin/Integrations/WPBakery/Transformer.php:41
+#: plugin/Integrations/WPBakery/Transformer.php:42
 #: views/pages/premium/index.php:40
 #: views/partials/editor/pinned.php:6
 #: views/partials/editor/pinned.php:19
@@ -3482,7 +3482,7 @@ msgid "Import"
 msgstr ""
 
 #: plugin/Controllers/Api/Version1/AbstractRestController.php:57
-#: plugin/Router.php:240
+#: plugin/Router.php:260
 #: views/pages/documentation/support/common-problems-and-solutions.php:62
 msgid "The form could not be submitted. Please notify the site administrator."
 msgstr ""
@@ -4206,7 +4206,7 @@ msgid "%s star rating"
 msgstr ""
 
 #: plugin/Controllers/ListTableColumns/ColumnFilterRating.php:32
-#: plugin/Integrations/GamiPress/Controller.php:298
+#: plugin/Integrations/GamiPress/Controller.php:276
 msgctxt "admin-text"
 msgid "Any rating"
 msgstr ""
@@ -4343,17 +4343,17 @@ msgctxt "admin-text"
 msgid "Manage Reviews"
 msgstr ""
 
-#: plugin/Controllers/PrivacyController.php:28
+#: plugin/Controllers/PrivacyController.php:27
 msgctxt "admin-text"
 msgid "The email and associated name and IP address has been removed from all reviews, but the reviews themselves were not removed."
 msgstr ""
 
-#: plugin/Controllers/PrivacyController.php:120
+#: plugin/Controllers/PrivacyController.php:116
 msgctxt "admin-text"
 msgid "Review Title"
 msgstr ""
 
-#: plugin/Controllers/PrivacyController.php:121
+#: plugin/Controllers/PrivacyController.php:117
 msgctxt "admin-text"
 msgid "Review Content"
 msgstr ""
@@ -4363,7 +4363,7 @@ msgctxt "admin-text"
 msgid "Settings updated."
 msgstr ""
 
-#: plugin/Controllers/TaxonomyController.php:24
+#: plugin/Controllers/TaxonomyController.php:23
 #: views/partials/taxonomy/add-term_priority.php:5
 #: views/partials/taxonomy/edit-term_priority.php:6
 #: views/partials/taxonomy/quickedit-term_priority.php:6
@@ -4371,12 +4371,12 @@ msgctxt "admin-text"
 msgid "Priority"
 msgstr ""
 
-#: plugin/Controllers/TaxonomyController.php:25
+#: plugin/Controllers/TaxonomyController.php:24
 msgctxt "admin-text"
 msgid "TID"
 msgstr ""
 
-#: plugin/Controllers/TaxonomyController.php:26
+#: plugin/Controllers/TaxonomyController.php:25
 msgctxt "admin-text"
 msgid "TTID"
 msgstr ""
@@ -4401,7 +4401,7 @@ msgctxt "admin-text"
 msgid "You do not have permission to import settings."
 msgstr ""
 
-#: plugin/Controllers/ToolsController.php:169
+#: plugin/Controllers/ToolsController.php:167
 msgctxt "admin-text"
 msgid "You do not have permission to change the IP address detection."
 msgstr ""
@@ -5450,7 +5450,7 @@ msgstr ""
 #: plugin/Integrations/Bricks/Controller.php:37
 #: plugin/Integrations/Elementor/Widgets/AbstractWidget.php:77
 #: plugin/Integrations/Flatsome/Shortcodes/AbstractShortcode.php:27
-#: plugin/Integrations/WPBakery/Transformer.php:36
+#: plugin/Integrations/WPBakery/Transformer.php:37
 #: assets/blocks/site_review/index.js:2
 #: assets/blocks/site_reviews/index.js:6
 #: assets/blocks/site_reviews_form/index.js:5
@@ -5669,32 +5669,32 @@ msgctxt "admin-text"
 msgid "Flatsome does not support multiple checkboxes here so use the dropdown to select fields that you want to hide."
 msgstr ""
 
-#: plugin/Integrations/GamiPress/Controller.php:133
+#: plugin/Integrations/GamiPress/Controller.php:111
 msgctxt "admin-text"
 msgid "The rating of the review which triggered this event."
 msgstr ""
 
-#: plugin/Integrations/GamiPress/Controller.php:141
+#: plugin/Integrations/GamiPress/Controller.php:119
 msgctxt "admin-text"
 msgid "The ID of the review which triggered this event."
 msgstr ""
 
-#: plugin/Integrations/GamiPress/Controller.php:143
+#: plugin/Integrations/GamiPress/Controller.php:121
 msgctxt "admin-text"
 msgid "Review ID"
 msgstr ""
 
-#: plugin/Integrations/GamiPress/Controller.php:299
+#: plugin/Integrations/GamiPress/Controller.php:277
 msgctxt "admin-text"
 msgid "Exact rating of"
 msgstr ""
 
-#: plugin/Integrations/GamiPress/Controller.php:300
+#: plugin/Integrations/GamiPress/Controller.php:278
 msgctxt "admin-text"
 msgid "Minimum rating of"
 msgstr ""
 
-#: plugin/Integrations/GamiPress/Controller.php:314
+#: plugin/Integrations/GamiPress/Controller.php:292
 msgctxt "admin-text"
 msgid "star(s)"
 msgstr ""
@@ -6685,7 +6685,7 @@ msgctxt "admin-text"
 msgid "Console is empty"
 msgstr ""
 
-#: plugin/Modules/Console.php:303
+#: plugin/Modules/Console.php:307
 msgctxt "admin-text"
 msgid "Console was automatically cleared (512KB maximum size)"
 msgstr ""
@@ -7016,16 +7016,16 @@ msgstr ""
 msgid "Submit Review"
 msgstr ""
 
-#. translators: %1$s: average rating, %2$s: maximum rating, %3$s: number of ratings
-#: plugin/Modules/Html/StarRating.php:40
-#, php-format
-msgid "Rated %1$s out of %2$s stars based on %3$s ratings"
-msgstr ""
-
 #. translators: %1$s: average rating, %2$s: maximum rating
-#: plugin/Modules/Html/StarRating.php:42
+#: plugin/Modules/Html/StarRating.php:39
 #, php-format
 msgid "Rated %1$s out of %2$s stars"
+msgstr ""
+
+#. translators: %1$s: average rating, %2$s: maximum rating, %3$s: number of ratings
+#: plugin/Modules/Html/StarRating.php:42
+#, php-format
+msgid "Rated %1$s out of %2$s stars based on %3$s ratings"
 msgstr ""
 
 #. translators: %s: the name of the site
@@ -7446,7 +7446,7 @@ msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsFormShortcode.php:149
 #: plugin/Shortcodes/SiteReviewsShortcode.php:68
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:83
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:90
 msgctxt "admin-text"
 msgid "Select a Page..."
 msgstr ""
@@ -7460,7 +7460,7 @@ msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsFormShortcode.php:156
 #: plugin/Shortcodes/SiteReviewsShortcode.php:75
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:90
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:97
 msgctxt "admin-text"
 msgid "Select a Category..."
 msgstr ""
@@ -7475,8 +7475,8 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewsFormShortcode.php:163
 #: plugin/Shortcodes/SiteReviewsShortcode.php:82
 #: plugin/Shortcodes/SiteReviewsShortcode.php:89
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:97
 #: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:104
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:111
 msgctxt "admin-text"
 msgid "Select a User..."
 msgstr ""
@@ -7506,7 +7506,7 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewsFormShortcode.php:184
 #: plugin/Shortcodes/SiteReviewShortcode.php:65
 #: plugin/Shortcodes/SiteReviewsShortcode.php:149
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:174
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:176
 #: plugin/Widgets/AbstractWidget.php:55
 #: assets/blocks/site_review/index.js:2
 #: assets/blocks/site_reviews/index.js:6
@@ -7519,7 +7519,7 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewsFormShortcode.php:186
 #: plugin/Shortcodes/SiteReviewShortcode.php:67
 #: plugin/Shortcodes/SiteReviewsShortcode.php:151
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:176
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:178
 #: plugin/Widgets/AbstractWidget.php:56
 #: assets/blocks/site_review/index.js:2
 #: assets/blocks/site_reviews/index.js:6
@@ -7532,7 +7532,7 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewsFormShortcode.php:190
 #: plugin/Shortcodes/SiteReviewShortcode.php:71
 #: plugin/Shortcodes/SiteReviewsShortcode.php:155
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:180
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:182
 #: plugin/Widgets/AbstractWidget.php:60
 msgctxt "admin-text"
 msgid "Separate multiple classes with spaces."
@@ -7541,7 +7541,7 @@ msgstr ""
 #: plugin/Shortcodes/SiteReviewsFormShortcode.php:192
 #: plugin/Shortcodes/SiteReviewShortcode.php:73
 #: plugin/Shortcodes/SiteReviewsShortcode.php:157
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:182
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:184
 #: plugin/Widgets/AbstractWidget.php:61
 msgctxt "admin-text"
 msgid "Additional CSS classes"
@@ -7612,7 +7612,7 @@ msgstr ""
 
 #: plugin/Shortcodes/SiteReviewShortcode.php:83
 #: plugin/Shortcodes/SiteReviewsShortcode.php:179
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:200
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:202
 msgctxt "admin-text"
 msgid "Hide the rating"
 msgstr ""
@@ -7670,7 +7670,7 @@ msgid "Latest Reviews"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:66
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:81
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:88
 #: plugin/Widgets/SiteReviewsSummaryWidget.php:20
 #: plugin/Widgets/SiteReviewsWidget.php:20
 #: assets/blocks/site_reviews/index.js:6
@@ -7680,7 +7680,7 @@ msgid "Limit Reviews by Assigned Pages"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:73
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:88
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:95
 #: plugin/Widgets/SiteReviewsSummaryWidget.php:25
 #: plugin/Widgets/SiteReviewsWidget.php:25
 msgctxt "admin-text"
@@ -7688,7 +7688,7 @@ msgid "Limit Reviews by Assigned Categories"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:80
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:95
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:102
 #: plugin/Widgets/SiteReviewsSummaryWidget.php:30
 #: plugin/Widgets/SiteReviewsWidget.php:30
 #: assets/blocks/site_reviews/index.js:6
@@ -7698,7 +7698,7 @@ msgid "Limit Reviews by Assigned Users"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:87
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:102
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:109
 #: assets/blocks/site_reviews/index.js:6
 #: assets/blocks/site_reviews_summary/index.js:6
 msgctxt "admin-text"
@@ -7706,7 +7706,7 @@ msgid "Limit Reviews by Review Author"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:94
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:109
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:116
 #: plugin/Widgets/SiteReviewsSummaryWidget.php:34
 #: plugin/Widgets/SiteReviewsWidget.php:34
 #: assets/blocks/site_reviews/index.js:6
@@ -7716,7 +7716,7 @@ msgid "Limit Reviews by Accepted Terms"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:96
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:111
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:118
 #: assets/blocks/site_reviews/index.js:6
 #: assets/blocks/site_reviews_summary/index.js:6
 msgctxt "admin-text"
@@ -7724,7 +7724,7 @@ msgid "Select Review Terms..."
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:101
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:116
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:123
 #: plugin/Widgets/SiteReviewsSummaryWidget.php:41
 #: plugin/Widgets/SiteReviewsWidget.php:41
 #: assets/blocks/site_reviews/index.js:6
@@ -7734,7 +7734,7 @@ msgid "Limit Reviews by Type"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:103
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:118
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:125
 #: assets/blocks/site_reviews/index.js:6
 #: assets/blocks/site_reviews_summary/index.js:6
 msgctxt "admin-text"
@@ -7742,7 +7742,7 @@ msgid "Select a Review Type..."
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:108
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:123
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:130
 #: assets/blocks/site_reviews/index.js:6
 #: assets/blocks/site_reviews_summary/index.js:6
 msgctxt "admin-text"
@@ -7750,7 +7750,7 @@ msgid "Limit Reviews by Verified Status"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:110
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:125
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:132
 #: assets/blocks/site_reviews/index.js:6
 #: assets/blocks/site_reviews_summary/index.js:6
 msgctxt "admin-text"
@@ -7776,7 +7776,7 @@ msgid "Reviews Per Page"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:131
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:131
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:138
 #: plugin/Widgets/SiteReviewsSummaryWidget.php:47
 #: plugin/Widgets/SiteReviewsWidget.php:54
 #: assets/blocks/site_reviews/index.js:6
@@ -7786,7 +7786,7 @@ msgid "Minimum Rating"
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:138
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:149
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:151
 #: assets/blocks/site_reviews/index.js:6
 #: assets/blocks/site_reviews_summary/index.js:6
 msgctxt "admin-text"
@@ -7794,7 +7794,7 @@ msgid "The schema should only be enabled once on your page."
 msgstr ""
 
 #: plugin/Shortcodes/SiteReviewsShortcode.php:140
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:151
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:153
 msgctxt "admin-text"
 msgid "Enable the schema?"
 msgstr ""
@@ -7810,64 +7810,64 @@ msgid "Rating Summary"
 msgstr ""
 
 #. translators: %s: link to the Review Forms addon
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:140
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:81
 #, php-format
 msgctxt "admin-text"
 msgid "Use the %s addon to add custom rating fields."
 msgstr ""
 
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:145
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:147
 #: assets/blocks/site_reviews_summary/index.js:6
 msgctxt "admin-text"
 msgid "Custom Rating Field Name"
 msgstr ""
 
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:160
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:162
 #: assets/blocks/site_reviews_summary/index.js:6
 msgctxt "admin-text"
 msgid "Use {num} to display the number of reviews, {rating} to display the average rating, and {max} to display the maximum rating value."
 msgstr ""
 
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:162
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:164
 #: assets/blocks/site_reviews_summary/index.js:6
 msgctxt "admin-text"
 msgid "Summary Text"
 msgstr ""
 
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:163
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:165
 #: assets/blocks/site_reviews_summary/index.js:6
 msgctxt "admin-text"
 msgid "{rating} out of {max} stars (based on {num} reviews)"
 msgstr ""
 
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:167
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:169
 #: assets/blocks/site_reviews_summary/index.js:6
 msgctxt "admin-text"
 msgid "Enter custom labels for the percentage bar levels (from high to low) and separate them with a comma."
 msgstr ""
 
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:169
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:171
 #: assets/blocks/site_reviews_summary/index.js:6
 msgctxt "admin-text"
 msgid "Summary Labels"
 msgstr ""
 
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:201
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:203
 msgctxt "admin-text"
 msgid "Hide the stars"
 msgstr ""
 
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:202
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:204
 msgctxt "admin-text"
 msgid "Hide the summary"
 msgstr ""
 
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:203
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:205
 msgctxt "admin-text"
 msgid "Hide the percentage bars"
 msgstr ""
 
-#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:204
+#: plugin/Shortcodes/SiteReviewsSummaryShortcode.php:206
 msgctxt "admin-text"
 msgid "Hide if no reviews are found"
 msgstr ""
@@ -8385,7 +8385,6 @@ msgctxt "admin-text"
 msgid "The schema is used to display rich review snippets in Google's search results. If the schema has been enabled, you can use the %s tool to test your pages for valid schema."
 msgstr ""
 
-#. translators: %s: link with the text "Google Rich Results"
 #: views/pages/settings/schema.php:20
 msgctxt "admin-text"
 msgid "Google Rich Results"
@@ -8933,7 +8932,6 @@ msgctxt "admin-text"
 msgid "Reset Meta Values"
 msgstr ""
 
-#. translators: %s: the selected plugin version
 #: views/pages/tools/general/rollback-plugin.php:7
 #: views/pages/tools/general/rollback-plugin.php:59
 #: views/pages/tools/general/rollback-plugin.php:91
