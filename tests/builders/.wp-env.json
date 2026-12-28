@@ -2,6 +2,7 @@
     "core": "https://wordpress.org/wordpress-7.2.zip",
     "mappings": {
         "wp-content/mu-plugins": "../pest/mu-plugins",
+        "wp-content/plugins/breakdance": "../bin/plugins/breakdance",
         "wp-content/plugins/fusion-builder": "../bin/plugins/fusion-builder",
         "wp-content/plugins/fusion-core": "../bin/plugins/fusion-core",
         "wp-content/themes/Avada": "../bin/plugins/avada",

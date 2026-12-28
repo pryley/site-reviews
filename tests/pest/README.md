@@ -304,6 +304,7 @@ For another copy of WooCommerce, run `php tests/bin/check-woocommerce.php /path/
 | Builder | Zips in `tests/bin/zips/` | Tests |
 |---|---|---|
 | `avada` | `avada.zip`, `fusion-builder.zip`, `fusion-core.zip` | `tests/builders/Avada` |
+| `breakdance` | `breakdance.zip` | `tests/builders/Breakdance` |
 | `bricks` | `bricks.zip` | `tests/builders/Bricks` |
 | `divi` | `divi.zip` | `tests/builders/Divi` |
 

@@ -15,6 +15,10 @@ $builders = [
         'plugins' => ['fusion-builder/fusion-builder.php', 'fusion-core/fusion-core.php'],
         'theme' => 'Avada',
     ],
+    'breakdance' => [
+        'loaded' => '__BREAKDANCE_VERSION',
+        'plugins' => ['breakdance/plugin.php'],
+    ],
     'bricks' => [
         'loaded' => 'BRICKS_VERSION',
         'theme' => 'bricks',

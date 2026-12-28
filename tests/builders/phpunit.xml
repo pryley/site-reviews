@@ -15,6 +15,9 @@
         <testsuite name="avada">
             <directory>./Avada</directory>
         </testsuite>
+        <testsuite name="breakdance">
+            <directory>./Breakdance</directory>
+        </testsuite>
         <testsuite name="bricks">
             <directory>./Bricks</directory>
         </testsuite>
