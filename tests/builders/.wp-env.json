@@ -2,6 +2,9 @@
     "core": "https://wordpress.org/wordpress-7.2.zip",
     "mappings": {
         "wp-content/mu-plugins": "../pest/mu-plugins",
+        "wp-content/plugins/fusion-builder": "../bin/plugins/fusion-builder",
+        "wp-content/plugins/fusion-core": "../bin/plugins/fusion-core",
+        "wp-content/themes/Avada": "../bin/plugins/avada",
         "wp-content/themes/bricks": "../bin/plugins/bricks"
     },
     "phpVersion": "8.3",

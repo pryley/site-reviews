@@ -303,6 +303,7 @@ For another copy of WooCommerce, run `php tests/bin/check-woocommerce.php /path/
 
 | Builder | Zips in `tests/bin/zips/` | Tests |
 |---|---|---|
+| `avada` | `avada.zip`, `fusion-builder.zip`, `fusion-core.zip` | `tests/builders/Avada` |
 | `bricks` | `bricks.zip` | `tests/builders/Bricks` |
 
 - **The zips.** Each zip is the product as it is downloaded. `make test:builders` unpacks them into `tests/bin/plugins/` and unpacks a zip again only when it has changed. Both folders are gitignored.

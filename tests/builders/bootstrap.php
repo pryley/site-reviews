@@ -10,6 +10,11 @@
  */
 
 $builders = [
+    'avada' => [
+        'loaded' => 'FUSION_BUILDER_VERSION',
+        'plugins' => ['fusion-builder/fusion-builder.php', 'fusion-core/fusion-core.php'],
+        'theme' => 'Avada',
+    ],
     'bricks' => [
         'loaded' => 'BRICKS_VERSION',
         'theme' => 'bricks',

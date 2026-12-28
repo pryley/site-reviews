@@ -12,6 +12,9 @@
          failOnWarning="true"
          >
     <testsuites>
+        <testsuite name="avada">
+            <directory>./Avada</directory>
+        </testsuite>
         <testsuite name="bricks">
             <directory>./Bricks</directory>
         </testsuite>
