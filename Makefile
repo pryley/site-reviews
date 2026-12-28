@@ -9,14 +9,16 @@ WP_ENV_PORT ?= 8890
 MULTISITE_PORT := 8892
 MULTISITE_TITLE := Site Reviews Network
 WOOCOMMERCE_PORT := 8894
+BUILDERS := bricks
+BUILDERS_PORT := 8898
 COVERAGE_CLOVERS := tests/coverage/clover.xml tests/coverage/multisite.xml tests/coverage/woocommerce.xml
-WPENV_CONFIGS := .wp-env.json tests/multisite/.wp-env.json tests/woocommerce/.wp-env.json
+WPENV_CONFIGS := .wp-env.json tests/builders/.wp-env.json tests/multisite/.wp-env.json tests/woocommerce/.wp-env.json
 I18N_EXCLUDE := +,node_modules,tests,vendor,vendors
 I18N_HEADERS := {"Last-Translator":"Paul Ryley <paul@geminilabs.io>","Language-Team":"Gemini Labs <support@geminilabs.io>"}
 ZIPS_EXTRA := multilingualpress
 TEST_JS = npm run test:js
 TEST_ALL_EXTRA = test:woocommerce
-CHECK_ALL_EXTRA = lint test:browser check:woocommerce
+CHECK_ALL_EXTRA = lint test:browser test:builders check:woocommerce
 COVERAGE_ALL_EXTRA = coverage:woocommerce
 ENV_UPDATE_AFTER = (cd tests/woocommerce && env WP_ENV_PORT=$(WOOCOMMERCE_PORT) npx @wordpress/env start --update) && $(MAKE) --no-print-directory woocommerce-env
 # MultilingualPress is proprietary: the multisite instance maps the copy unpacked from tests/bin/zips.

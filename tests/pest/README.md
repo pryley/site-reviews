@@ -101,8 +101,9 @@ dependencies are installed in the container (PHP 8.3, see `.wp-env.json`).
     make test:multisite     # the multisite suite, in its own wp-env instance (see Coverage)
     make test:woocommerce   # the WooCommerce suite, in its own wp-env instance (see Coverage)
     make test:all           # the four suites, then multisite, then WooCommerce
+    make test:builders      # the real page builders, in their own wp-env instance (see The builders suite)
     make lint               # the rules of the JS standard that ESLint can check, in +/scripts (eslint.config.mjs)
-    make check:all          # before a release: PHPStan, test:all, compat, lint, the browser suite and the WooCommerce check
+    make check:all          # before a release: PHPStan, test:all, compat, lint, the browser suite, the builders suite and the WooCommerce check
     make coverage           # the PLUGIN, gated at 80% (restarts wp-env with Xdebug)
 
 Pest needs `--test-directory=tests/pest` (it is where it looks for `Pest.php`);
@@ -295,6 +296,21 @@ loads it itself.
 `make check:woocommerce` searches the WooCommerce of that instance for everything `tests/bin/woocommerce-manifest.php` names: the hooks the integration listens to, the callbacks it removes, the methods it overrides, the options, templates, routes and markup. A hook is fired from a function body, which the stub generator strips, so PHPStan and the suite pass when WooCommerce removes one. Run it for each WooCommerce release, after `make env:update` has installed the release in the instance. It prints the entries that are gone or deprecated and exits 1 when there are any.
 
 For another copy of WooCommerce, run `php tests/bin/check-woocommerce.php /path/to/woocommerce`. When the integration starts to use something new of WooCommerce, add it to the manifest: its header says what each section holds. The check doesn't see what WooCommerce adds, such as a new place that reviews are printed, so the changelog of each major release is still read by hand.
+
+### The builders suite
+
+`make test:builders` runs `tests/builders` against the real page builders. A stub declares a builder's classes without their bodies, so in the main suite nothing is registered, loaded or rendered by the builder. Here the builder's own classes do that. The suite runs on a developer's machine only, because the builders are paid products.
+
+| Builder | Zips in `tests/bin/zips/` | Tests |
+|---|---|---|
+| `bricks` | `bricks.zip` | `tests/builders/Bricks` |
+
+- **The zips.** Each zip is the product as it is downloaded. `make test:builders` unpacks them into `tests/bin/plugins/` and unpacks a zip again only when it has changed. Both folders are gitignored.
+- **The instance.** `tests/builders/.wp-env.json` (port 8898) maps each unpacked product into the themes or plugins folder. No builder is activated.
+- **One run per builder.** Pest runs once per builder, with its name in the `BUILDER` environment variable. `tests/builders/bootstrap.php` reads it and names the builder's theme and plugins, and the mu-plugin answers the theme and active plugins options with them for that process. No stub is loaded, because a builder takes the stub of another plugin for the plugin.
+- **A missing zip.** A builder is skipped when one of its zips is missing, and the output names the zip. `make test:builders BUILDER=bricks` runs one builder.
+
+To add a builder: put its zip in `tests/bin/zips/`, map the unpacked folder in `tests/builders/.wp-env.json`, add its name to `BUILDERS` in the Makefile (and `BUILDER_ZIPS_{name}` when it is more than one zip), add its entry to `tests/builders/bootstrap.php` and its test suite to `tests/builders/phpunit.xml`.
 
 ## Conventions
 

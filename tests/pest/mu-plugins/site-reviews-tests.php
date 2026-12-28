@@ -22,7 +22,19 @@ if (!defined('GLSR_UNIT_TESTS')) {
 
 define('GLSR_TEST_MU_PLUGIN', true);
 
+// A suite's bootstrap names a real theme or real plugins to load for its process only
+if (defined('GLSR_TEST_THEME')) {
+    add_filter('pre_option_stylesheet', fn () => GLSR_TEST_THEME);
+    add_filter('pre_option_template', fn () => GLSR_TEST_THEME);
+}
+if (defined('GLSR_TEST_PLUGINS')) {
+    add_filter('option_active_plugins', fn ($plugins) => array_merge((array) $plugins, GLSR_TEST_PLUGINS));
+}
+
 add_action('muplugins_loaded', function () {
+    if (defined('GLSR_TEST_WITHOUT_STUBS')) {
+        return; // a stub misleads a real builder
+    }
     $stubsDir = '';
     $pluginDirs = [WP_PLUGIN_DIR.'/site-reviews']; // the usual folder name
     $pluginDirs = array_merge($pluginDirs, glob(WP_PLUGIN_DIR.'/*', GLOB_ONLYDIR) ?: []);
@@ -148,6 +160,9 @@ add_action('muplugins_loaded', function () {
         $requireStub(basename($stubFile));
     }
     require_once dirname($stubsDir).'/pest/Support/polylang-functions.php';
+}, 0);
+
+add_action('muplugins_loaded', function () {
     remove_action('admin_init', '_maybe_update_core');
     remove_action('admin_init', '_maybe_update_plugins');
     remove_action('admin_init', '_maybe_update_themes');

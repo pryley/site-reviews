@@ -1,0 +1,13 @@
+{
+    "core": "https://wordpress.org/wordpress-7.2.zip",
+    "mappings": {
+        "wp-content/mu-plugins": "../pest/mu-plugins",
+        "wp-content/themes/bricks": "../bin/plugins/bricks"
+    },
+    "phpVersion": "8.3",
+    "plugins": [
+        "../.."
+    ],
+    "port": 8898,
+    "testsEnvironment": false
+}
