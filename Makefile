@@ -58,6 +58,11 @@ build\:blocks: ## Check the node/npm engines and build the Gutenberg blocks
 build\:divi: ## Build the Divi elements
 	npm run divi
 
+.PHONY: check\:woocommerce
+check\:woocommerce: woocommerce-env ## Check that the WooCommerce of its wp-env instance still has what the integration uses (run env:update first for the latest release)
+	@cd tests/woocommerce && npx @wordpress/env run cli --env-cwd=wp-content/plugins/site-reviews \
+		php tests/bin/check-woocommerce.php
+
 .PHONY: coverage\:woocommerce
 coverage\:woocommerce: woocommerce-env ## Run the WooCommerce suite with coverage (its clover feeds coverage:merge)
 	@cd tests/woocommerce && npx @wordpress/env run cli --env-cwd=wp-content/plugins/site-reviews \

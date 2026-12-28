@@ -290,6 +290,12 @@ Two things the instance decides, and no test may lean on:
 completed order, the `$post`/`$product` globals a product page has); Pest
 loads it itself.
 
+### The WooCommerce check
+
+`make check:woocommerce` searches the WooCommerce of that instance for everything `tests/bin/woocommerce-manifest.php` names: the hooks the integration listens to, the callbacks it removes, the methods it overrides, the options, templates, routes and markup. A hook is fired from a function body, which the stub generator strips, so PHPStan and the suite pass when WooCommerce removes one. Run it for each WooCommerce release, after `make env:update` has installed the release in the instance. It prints the entries that are gone or deprecated and exits 1 when there are any.
+
+For another copy of WooCommerce, run `php tests/bin/check-woocommerce.php /path/to/woocommerce`. When the integration starts to use something new of WooCommerce, add it to the manifest: its header says what each section holds. The check doesn't see what WooCommerce adds, such as a new place that reviews are printed, so the changelog of each major release is still read by hand.
+
 ## Conventions
 
 - Assertions are `expect()`, with the actual value as the subject.
