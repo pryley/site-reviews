@@ -34,7 +34,7 @@
 
 .glsr-premium-license__connecting {
   align-items: center;
-  background: rgba(0, 0, 0, 0.5);
+  background: color-mix(in srgb, var(--glsr-admin-black) 50%, transparent);
   display: flex;
   inset: 0;
   justify-content: center;
@@ -44,8 +44,8 @@
 
 .glsr-premium-license__connecting p {
   align-items: center;
-  background: #fff;
-  border: 1px solid #949494;
+  background: var(--glsr-admin-white);
+  border: 1px solid var(--glsr-admin-gray-600);
   border-radius: 4px;
   display: flex;
   font-size: 14px;

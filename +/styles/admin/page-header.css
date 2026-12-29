@@ -12,8 +12,8 @@
 
 .glsr-page-header__content {
   align-items: center;
-  background: #fff;
-  box-shadow: 0 1px 0 #b5bfc9;
+  background: var(--glsr-admin-white);
+  box-shadow: 0 1px 0 var(--glsr-admin-slate-300);
   box-sizing: border-box;
   display: flex;
   padding-right: 20px;
@@ -57,8 +57,8 @@
   width: 64px;
   margin-right: 16px;
   align-items: center;
-  box-shadow: 1px 0 0 #b5bfc9;
-  color: #1d2327;
+  box-shadow: 1px 0 0 var(--glsr-admin-slate-300);
+  color: var(--glsr-admin-slate-950);
   display: flex;
   flex-shrink: 0;
   justify-content: center;
@@ -75,7 +75,7 @@
 }
 
 .glsr-page-header__content .has-icon {
-  color: #787c82;
+  color: var(--glsr-admin-gray-700);
   padding: 3px;
 }
 

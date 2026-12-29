@@ -8,6 +8,7 @@
   },
   "exports": {
     ".": "./index.mjs",
+    "./css-colors": "./css-colors.mjs",
     "./css-names": "./css-names.mjs",
     "./runner": "./runner.mjs"
   },

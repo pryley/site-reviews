@@ -2,7 +2,7 @@
   nav .glsr-tabs__tab,
   nav .glsr-tabs__tab.nav-tab-active:hover {
     transition-property: background, color;
-    border-bottom: 1px solid #ccc !important; /* fixes tabs on welcome page */
+    border-bottom: 1px solid var(--glsr-admin-slate-300) !important; /* fixes tabs on welcome page */
     margin: 10px 10px 0 0;
   }
   .wrap .glsr-tabs__nav {
@@ -18,7 +18,7 @@
 .glsr-tabs__nav .glsr-tabs__tab:focus {
   box-shadow: none;
   outline-offset: -1px;
-  outline: 2px solid #0071a1;
+  outline: 2px solid var(--wp-admin-theme-color);
 }
 
 /* the buttons of a narrow screen (settings.css) for a row that tabs-wrap.js wraps */
@@ -29,7 +29,7 @@
 .glsr-tabs__nav.is-wrapped .glsr-tabs__tab,
 .glsr-tabs__nav.is-wrapped .glsr-tabs__tab.nav-tab-active:hover {
   transition-property: background, color;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--glsr-admin-slate-300);
   margin: 10px 10px 0 0;
 }
 
@@ -89,36 +89,36 @@
 }
 
 #scheduled.glsr-tabs__panel tbody tr.action-in-progress .check-column {
-  border-color: #c3c4c7;
-  box-shadow: -1px 0 0 0 #c3c4c7;
+  border-color: var(--glsr-admin-slate-300);
+  box-shadow: -1px 0 0 0 var(--glsr-admin-slate-300);
 }
 
 #scheduled.glsr-tabs__panel tbody tr.action-pending .check-column {
-  border-color: #FFB900;
-  box-shadow: -1px 0 0 0 #FFB900;
+  border-color: var(--glsr-admin-yellow-400);
+  box-shadow: -1px 0 0 0 var(--glsr-admin-yellow-400);
 }
 
 #scheduled.glsr-tabs__panel tbody tr.action-failed .check-column {
-  border-color: #d54e21;
-  box-shadow: -1px 0 0 0 #d54e21;
+  border-color: var(--glsr-admin-red-500);
+  box-shadow: -1px 0 0 0 var(--glsr-admin-red-500);
 }
 
 #scheduled.glsr-tabs__panel tbody tr.action-failed > * {
-  background-color: color-mix(in srgb, #d54e21 5%, transparent);
+  background-color: color-mix(in srgb, var(--glsr-admin-red-500) 5%, transparent);
 }
 
 @media screen and (max-width: 782px) {
   #scheduled.glsr-tabs__panel tbody tr.action-in-progress td {
-    border-left: 3px solid #c3c4c7;
-    box-shadow: -1px 0 0 0 #c3c4c7;
+    border-left: 3px solid var(--glsr-admin-slate-300);
+    box-shadow: -1px 0 0 0 var(--glsr-admin-slate-300);
   }
   #scheduled.glsr-tabs__panel tbody tr.action-pending td {
-    border-left: 3px solid #FFB900;
-    box-shadow: -1px 0 0 0 #FFB900;
+    border-left: 3px solid var(--glsr-admin-yellow-400);
+    box-shadow: -1px 0 0 0 var(--glsr-admin-yellow-400);
   }
   #scheduled.glsr-tabs__panel tbody tr.action-failed td {
-    border-left: 3px solid #d54e21;
-    box-shadow: -1px 0 0 0 #d54e21;
+    border-left: 3px solid var(--glsr-admin-red-500);
+    box-shadow: -1px 0 0 0 var(--glsr-admin-red-500);
   }
 }
 

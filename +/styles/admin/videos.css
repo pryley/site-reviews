@@ -1,5 +1,5 @@
 .glsr-videos {
-  background-color: #2E2E2E;
+  background-color: var(--glsr-admin-gray-800);
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
@@ -26,7 +26,7 @@
 }
 
 .glsr-videos__playlist {
-  border: 1px solid #0c0c0c;
+  border: 1px solid var(--glsr-admin-black);
   box-sizing: border-box;
   position: relative;
   width: 100%;
@@ -35,7 +35,7 @@
 
 @media screen and (min-width: 783px) {
   .glsr-videos--responsive .glsr-videos__playlist {
-    background-color: #2E2E2E;
+    background-color: var(--glsr-admin-gray-800);
     height: 100%;
     position: absolute;
     right: 0;
@@ -69,7 +69,7 @@
 
 .glsr-videos__playlist li {
   margin: 0;
-  border-bottom: 1px solid #1a1a1a;
+  border-bottom: 1px solid var(--glsr-admin-gray-900);
   &:last-of-type {
     border-bottom: none;
   }
@@ -78,7 +78,7 @@
 .glsr-videos__playlist li a {
   align-items: center;
   box-sizing: border-box;
-  color: #fff;
+  color: var(--glsr-admin-white);
   display: flex;
   font-size: 14px;
   height: 48px;
@@ -86,11 +86,11 @@
   text-decoration: none;
   transition: background-color .15s ease-in-out;
   &:hover {
-    background-color: #454545;
-    color: #fff;
+    background-color: var(--glsr-admin-gray-750);
+    color: var(--glsr-admin-white);
   }
   &:focus {
-    color: #fff;
+    color: var(--glsr-admin-white);
   }
 }
 
@@ -98,7 +98,7 @@
 .glsr-videos__playlist li a.is-active:focus,
 .glsr-videos__playlist li a.is-active:hover {
   background-color: var(--wp-admin-theme-color);
-  color: #fff;
+  color: var(--glsr-admin-white);
 }
 
 .glsr-videos__playlist li a span {
@@ -121,7 +121,7 @@
   background-position: 50% 50%;
   background-repeat: no-repeat;
   background-size: 100%;
-  background-color: #000;
+  background-color: var(--glsr-admin-black);
   overflow: hidden;
 }
 

@@ -31,7 +31,7 @@
 }
 
 .admin-color-fresh.post-type-site-review .misc-pub-section[data-action]::before {
-  color: #8c8f94;
+  color: var(--glsr-admin-slate-500);
 }
 
 .post-type-site-review .misc-pub-section[data-action="toggle-pinned"]::before {

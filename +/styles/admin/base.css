@@ -9,7 +9,7 @@
   right: 5px;
   height: 20px;
   width: 20px;
-  background-color: #fff;
+  background-color: var(--glsr-admin-white);
   z-index: 30;
   .spinner {
     margin: 0;
@@ -17,9 +17,9 @@
 }
 
 .glsr-tag {
-  background-color: #dcdcde;
+  background-color: var(--glsr-admin-slate-200);
   border-radius: 3px;
-  color: #3c434a;
+  color: var(--glsr-admin-slate-800);
   display: inline-block;
   font-size: 11px;
   line-height: 1;
@@ -30,8 +30,8 @@
 }
 
 .glsr-tag.glsr-tag--required {
-  background-color: #d63638;
-  color: #fff;
+  background-color: var(--glsr-admin-red-500);
+  color: var(--glsr-admin-white);
 }
 
 .glsr-no-margins {
@@ -39,7 +39,7 @@
 }
 
 ::placeholder {
-  color: #72777c;
+  color: var(--glsr-admin-gray-700);
   font-size: inherit;
   line-height: inherit;
   opacity: 1;

@@ -58,15 +58,15 @@
 
 .glsr-filter .glsr-filter__search,
 .glsr-filter__selected {
-  background-color: #fff;
+  background-color: var(--glsr-admin-white);
   background-size: 16px 16px;
   background-repeat: no-repeat;
   background-position: right 5px top 55%;
-  border: 1px solid #8c8f94;
+  border: 1px solid var(--glsr-admin-gray-600);
   border-radius: 2px;
   box-shadow: none;
   box-sizing: border-box;
-  color: #2c3338;
+  color: var(--glsr-admin-gray-900);
   display: block;
   font-size: var(--filter-font-size);
   font-weight: 400;
@@ -82,7 +82,7 @@
 
 /* selected */
 .glsr-filter__selected {
-  background: #fff url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%231e1e1e%22%2F%3E%3C%2Fsvg%3E') no-repeat right 8px top 55%;
+  background: var(--glsr-admin-white) url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%231e1e1e%22%2F%3E%3C%2Fsvg%3E') no-repeat right 8px top 55%;
   background-size: auto;
   background-size: 16px 16px;
   cursor: pointer;
@@ -105,10 +105,10 @@
 
 /* dropdown */
 .glsr-filter__dropdown {
-  background-color: #fff;
+  background-color: var(--glsr-admin-white);
   border-radius: 2px;
-  border: 1px solid #7e8993;
-  box-shadow: 0 1px 1px rgb(0 0 0 / 4%);
+  border: 1px solid var(--glsr-admin-gray-600);
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--glsr-admin-black) 4%, transparent);
   box-sizing: border-box;
   display: none;
   font-size: var(--filter-font-size);
@@ -139,7 +139,7 @@
 }
 
 .glsr-filter__search::placeholder {
-  color: #2c3338;
+  color: var(--glsr-admin-gray-900);
 }
 
 .glsr-filter.is-active .glsr-filter__search {
@@ -185,18 +185,18 @@
 
 .glsr-filter__results span[data-id]:hover {
   background-color: var(--glsr-theme-color);
-  color: #fff;
+  color: var(--glsr-admin-white);
   cursor: pointer;
 }
 
 .glsr-filter__results span[data-id].is-selected {
   background-color: var(--glsr-theme-color);
-  color: #fff;
+  color: var(--glsr-admin-white);
   outline: none;
 }
 
 .glsr-filter__results > span[data-searching] {
-  color: #646970;
+  color: var(--glsr-admin-slate-600);
 }
 
 .glsr-filter__results .spinner {

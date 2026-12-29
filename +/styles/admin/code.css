@@ -19,7 +19,7 @@
 }
 
 a[data-expand]:not(.components-button):not(.button):not(.glsr-notice *) {
-  background-color: rgba(0,0,0,.07);
+  background-color: color-mix(in srgb, var(--glsr-admin-black) 7%, transparent);
   font-family: "Fira Code", Consolas, Monaco, monospace;
   hyphens: none;
   margin: 0 1px;
@@ -75,7 +75,7 @@ pre > code[class*="language-"] {
 
 pre:has(> code[class*="language-"])::after {
   background-color: var(--base02);
-  color: #fff;
+  color: var(--glsr-admin-white);
   display: block;
   font-weight: 300;
   margin: 12px;

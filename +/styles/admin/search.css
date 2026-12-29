@@ -48,7 +48,7 @@
 
 .glsr-search--box .glsr-search__remove:hover .glsr-search__remove-icon::before,
 .glsr-search--box .glsr-search__remove:focus .glsr-search__remove-icon::before {
-  color: #1e1e1e;
+  color: var(--glsr-admin-gray-900);
 }
 
 .glsr-search--box .glsr-search__input {
@@ -80,7 +80,7 @@
 }
 
 .glsr-search--box .glsr-search__entry {
-  color: #444;
+  color: var(--glsr-admin-slate-800);
   display: block;
   margin-left: 20px;
 }
@@ -95,10 +95,10 @@
   overflow-x: hidden;
   overflow-y: scroll;
   -webkit-overflow-scrolling: touch;
-  border: 1px solid #7e8993;
+  border: 1px solid var(--glsr-admin-gray-600);
   border-top: none;
-  box-shadow: 0 1px 1px rgba(0,0,0,0.04);
-  background-color: #fff;
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--glsr-admin-black) 4%, transparent);
+  background-color: var(--glsr-admin-white);
   box-sizing: border-box;
   border-radius: 0 0 4px 4px;
   z-index: 3;
@@ -107,9 +107,9 @@
   }
   &::before {
     display: block;
-    background: #fff;
-    border-left: 1px solid #7e8993;
-    border-right: 1px solid #7e8993;
+    background: var(--glsr-admin-white);
+    border-left: 1px solid var(--glsr-admin-gray-600);
+    border-right: 1px solid var(--glsr-admin-gray-600);
     box-sizing: border-box;
     content: "";
     height: 4px;
@@ -138,14 +138,14 @@
 }
 
 .glsr-search--box .glsr-search__results > div {
-  background-color: #f6fbfd;
+  background-color: var(--glsr-admin-slate-50);
 }
 
 .glsr-search--box .glsr-search__results > span:hover,
 .glsr-search--box .glsr-search__results > span:active,
 .glsr-search--box .glsr-search__results > span:focus,
 .glsr-search--box .glsr-search__results > span.is-highlighted {
-  color: #fff;
+  color: var(--glsr-admin-white);
   background-color: var(--glsr-theme-color);
   cursor: pointer;
   outline: none;
@@ -181,7 +181,7 @@
     -webkit-font-smoothing: antialiased;
     background: 0 0;
     border-radius: 50%;
-    color: #757575;
+    color: var(--glsr-admin-gray-700);
     content: "\f153";
     display: block;
     font: 400 16px/20px dashicons;
@@ -194,7 +194,7 @@
   }
   &:hover::before,
   &:focus::before {
-    color: #1e1e1e;
+    color: var(--glsr-admin-gray-900);
   }
 }
 
@@ -213,11 +213,11 @@
 }
 
 .glsr-search--multibox .glsr-search__field {
-  background-color: #fff;
+  background-color: var(--glsr-admin-white);
   border-radius: 4px;
-  border: 1px solid #7e8993;
+  border: 1px solid var(--glsr-admin-gray-600);
   box-shadow: 0 0 0 transparent;
-  color: #32373c;
+  color: var(--glsr-admin-gray-900);
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -254,7 +254,7 @@
 
 .glsr-search--multibox .glsr-search__entries > span {
   align-items: center;
-  background: rgba(0,0,0,.07);
+  background: color-mix(in srgb, var(--glsr-admin-black) 7%, transparent);
   border-radius: 3px;
   box-sizing: border-box;
   display: flex;
@@ -269,11 +269,11 @@
 
 .glsr-search--multibox .glsr-search__results {
   -webkit-overflow-scrolling: touch;
-  background-color: #fff;
+  background-color: var(--glsr-admin-white);
   border-radius: 0 0 4px 4px;
-  border: 1px solid #7e8993;
+  border: 1px solid var(--glsr-admin-gray-600);
   border-top: none;
-  box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--glsr-admin-black) 4%, transparent);
   box-sizing: border-box;
   left: 0;
   max-height: calc(calc(10 * 32px) - 6px);
@@ -288,9 +288,9 @@
     display: none;
   }
   &::before {
-    background: #fff;
-    border-left: 1px solid #7e8993;
-    border-right: 1px solid #7e8993;
+    background: var(--glsr-admin-white);
+    border-left: 1px solid var(--glsr-admin-gray-600);
+    border-right: 1px solid var(--glsr-admin-gray-600);
     box-sizing: content-box;
     content: "";
     display: block;
@@ -326,13 +326,13 @@
 .glsr-search--multibox .glsr-search__results > span:focus,
 .glsr-search--multibox .glsr-search__results > span.is-highlighted {
   background-color: var(--glsr-theme-color);
-  color: #fff;
+  color: var(--glsr-admin-white);
   cursor: pointer;
   outline: none;
 }
 
 .glsr-search--multibox .glsr-search__entry {
-  color: #444;
+  color: var(--glsr-admin-slate-800);
   display: block;
   margin-left: 20px;
 }
@@ -382,7 +382,7 @@
 
 .glsr-strings .glsr-search__results > span::after {
   align-items: center;
-  background: rgba(0,0,0,.07);
+  background: color-mix(in srgb, var(--glsr-admin-black) 7%, transparent);
   border-radius: 2px;
   content: attr(data-domain);
   display: inline-flex;
