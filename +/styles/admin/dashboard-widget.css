@@ -3,13 +3,14 @@
   margin: 0;
 }
 .glsr-dashboard__items {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   margin: 0;
   gap: 1px;
 }
 .glsr-dashboard__item {
   box-shadow: -1px 0 0 0 #eee, 0 1px 0 0 #eee;
+  flex: 1 1 48%;
   margin: 0;
 }
 .glsr-dashboard__item:nth-child(odd) {
@@ -19,10 +20,10 @@
   flex: 1;
 }
 .glsr-dashboard__item a {
+  align-items: center;
   display: flex;
   column-gap: 10px;
   color: #646970;
-  transition: all ease .5s;
   padding: 8px 12px;
   position: relative;
 }
@@ -41,6 +42,9 @@
 }
 .glsr-dashboard__item a:not(.count-0).dashicons-clock::before {
   color: #dba617;
+}
+.glsr-dashboard__item a:hover {
+  background-color: #f0f0f0;
 }
 .glsr-dashboard__item a:hover,
 .glsr-dashboard__item a:hover::before {
