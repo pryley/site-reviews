@@ -169,23 +169,3 @@
   display: inline-flex;
   margin: 3px !important;
 }
-
-#glsr-premium-button {
-  border-radius: 2px;
-  line-height: normal;
-  margin-left: 5px;
-  margin-right: 5px;
-  min-height: auto;
-  padding: 4px 8px;
-  position: relative;
-  top: -3px;
-  vertical-align: baseline;
-}
-
-@media screen and (max-width: 782px) {
-  #glsr-premium-button {
-    font-size: 14px;
-    padding: 10px 15px;
-    white-space: nowrap;
-  }
-}
