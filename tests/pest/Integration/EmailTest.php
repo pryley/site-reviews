@@ -273,6 +273,22 @@ test('a plain text alternative that is already there is left alone', function ()
  * The body.
  */
 
+test('the quotes of a link are kept in each part of the message', function (string $part) {
+    $email = array_merge(['message' => 'A message.'], [
+        $part => '<a href="https://example.org/" title="It\'s a link">link</a>',
+        'subject' => 's',
+        'to' => 'a@example.org',
+    ]);
+    $processor = new WP_HTML_Tag_Processor(glsr(Email::class)->compose($email)->read());
+    while ($processor->next_tag('a')) {
+        if ('https://example.org/' === $processor->get_attribute('href')) {
+            break;
+        }
+    }
+    expect($processor->get_attribute('href'))->toBe('https://example.org/')
+        ->and($processor->get_attribute('title'))->toBe('It\'s a link');
+})->with(['after', 'before', 'message']);
+
 test('the template tags are replaced in the message, and in whatever wraps it', function () {
     // The caller hands over the raw template and the tags; Email interpolates all three parts.
     // Miss this and every notification goes out reading "A review by {review_author}."

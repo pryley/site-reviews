@@ -83,6 +83,26 @@ test('renders no reviews when there are none', function () {
         ->toContain('<p class="glsr-no-margins">Nothing to read yet.</p>');
 });
 
+test('the fallback keeps the quotes of its attributes', function (string $fallback, array $attributes) {
+    $html = do_shortcode("[site_reviews fallback='{$fallback}']");
+    $processor = new WP_HTML_Tag_Processor($html);
+    $processor->next_tag('b');
+    $values = [];
+    foreach ($processor->get_attribute_names_with_prefix('') as $name) {
+        $values[$name] = $processor->get_attribute($name);
+    }
+    expect($values)->toBe($attributes);
+})->with([
+    'a title' => [
+        '<b title="plain title">text</b>',
+        ['title' => 'plain title'],
+    ],
+    'a title that reads as attributes' => [
+        '<b title="a style=color:red onanimationstart=alert(1) b=">text</b>',
+        ['title' => 'a style=color:red onanimationstart=alert(1) b='],
+    ],
+]);
+
 test('limits the number of reviews rendered', function () {
     createReviews(5);
     $html = do_shortcode('[site_reviews display=2]');
