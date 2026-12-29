@@ -6,6 +6,7 @@
 - Added a "Debug Mode" setting to help with troubleshooting
 - Added a "License Key" setting to activate Site Reviews Premium and install it with one click
 - Added a "Send a test email" button to the Notification Template and Verification Template settings
+- Added a `{admin_email}` tag to the "Send Emails From" setting
 - Added a Google product reviews feed to the SureCart and WooCommerce integrations
 - Added a list of the templates in your theme to System Info, it shows which ones are outdated
 - Changed reviews without a title to no longer show "No Title"

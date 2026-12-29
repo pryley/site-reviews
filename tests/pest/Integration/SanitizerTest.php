@@ -430,6 +430,13 @@ test('sanitize date', function () {
     ]);
 });
 
+test('sanitize email keeps a tag that the sanitizer names', function () {
+    $values = ['{admin_email}', ' {admin_email} ', '{review_email}', 'jane@example.org'];
+
+    expect(sanitizeValues('email:{admin_email}', $values))->toBe(['{admin_email}', '{admin_email}', '', 'jane@example.org'])
+        ->and(sanitizeValues('email', $values))->toBe(['', '', '', 'jane@example.org']);
+});
+
 test('sanitize email', function () {
     $sanitized = sanitizeValues('email');
     expect($sanitized)->toBe([

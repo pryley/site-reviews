@@ -83,6 +83,9 @@ export default class TestEmail {
         if (from) {
             input.value = from;
         }
+        if (!input.checkValidity()) {
+            input.value = input.defaultValue; // a tag such as {admin_email}
+        }
         submit.disabled = !input.checkValidity();
         input.addEventListener('input', () => (submit.disabled = !input.checkValidity()))
         this.dialog.addEventListener('cancel', ev => { // the Escape key

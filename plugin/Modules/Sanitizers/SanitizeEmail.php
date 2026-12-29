@@ -10,6 +10,10 @@ class SanitizeEmail extends AbstractStringSanitizer
 
     public function run(): string
     {
-        return sanitize_email($this->value());
+        $value = $this->value();
+        if ('' !== $value && in_array($value, $this->args, true)) { // a tag such as {admin_email}
+            return $value;
+        }
+        return sanitize_email($value);
     }
 }

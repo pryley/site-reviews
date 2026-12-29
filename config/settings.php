@@ -211,8 +211,13 @@ return [ // order is intentional
         'default' => '',
         'label' => _x('Send Emails From', 'admin-text', 'site-reviews'),
         'placeholder' => get_option('admin_email'),
-        'sanitizer' => 'email',
-        'tooltip' => _x('The notification and verification emails are sent from this address. If emails are not sending, make sure that this email address uses the same domain as your website.', 'admin-text', 'site-reviews'),
+        'sanitizer' => 'email:{admin_email}',
+        'tooltip' => sprintf(
+            /* translators: 1: the {admin_email} tag, 2: a link to the Administration Email Address setting of WordPress */
+            _x('The emails are sent from this address. Use %1$s to use the %2$s. If emails are not sending, make sure that this email address uses the same domain as your website.', 'admin-text', 'site-reviews'),
+            '<code>{admin_email}</code>',
+            sprintf('<a href="%s">%s</a>', esc_url(admin_url('options-general.php')), __('Administration Email Address')) // phpcs:ignore WordPress.WP.I18n.MissingArgDomain
+        ),
         'type' => 'text',
     ],
     'settings.general.notification_email' => [

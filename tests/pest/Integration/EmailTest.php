@@ -104,6 +104,19 @@ test('an email from a site that has not said falls back to the wordpress admin',
     ));
 });
 
+test('an email from a site that uses the {admin_email} tag comes from the wordpress admin', function () {
+    $sanitizer = glsr()->settings('settings.general.notification_from')['sanitizer'];
+    $saved = (new GeminiLabs\SiteReviews\Modules\Sanitizer(['from' => '{admin_email}'], ['from' => $sanitizer]))->run();
+    glsr(OptionManager::class)->set('settings.general.notification_from', $saved['from']);
+
+    sendEmail(['to' => 'a@example.org', 'subject' => 's', 'message' => 'm']);
+
+    expect($saved['from'])->toBe('{admin_email}')
+        ->and(sentHeaders())->toContain(sprintf('from: %s <%s>',
+            get_bloginfo('name'), get_bloginfo('admin_email')
+        ));
+});
+
 test('an email can be given its own reply-to, cc and bcc', function () {
     sendEmail([
         'to' => 'a@example.org',
