@@ -39,7 +39,8 @@ export default class Flyout {
         ev?.preventDefault()
         const opening = !this.menu.classList.contains('is-open');
         this.items.forEach((item, index) => {
-            const time = opening ? index * DELAY : ((this.items.length - 1) * DELAY) - (index * DELAY);
+            // open from the bottom, close from the top
+            const time = opening ? ((this.items.length - 1) * DELAY) - (index * DELAY) : index * DELAY;
             item.style.transitionDelay = `${time}ms`;
         })
         this.menu.classList.toggle('is-open')
