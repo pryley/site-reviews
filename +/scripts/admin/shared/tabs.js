@@ -2,7 +2,7 @@
  * The tabs of a plugin page.
  */
 const SELECTORS = {
-    link: '.glsr-card a, #glsr-notices a', // the links to a tab of this page
+    link: '.glsr-card a, .glsr-tabs__panel .notice a, #glsr-notices a', // the links to a tab of this page
     section: '.glsr-tabs__section',
     subsubsub: '.glsr-subsubsub a',
     tab: 'a.glsr-tabs__tab',
@@ -42,6 +42,9 @@ export default class Tabs {
         this.tabs = tabs;
         this.views = views;
         let current = param(location.href, 'tab');
+        if (null !== current) {
+            this.remember(location.href, current, 'replaceState') // so the Back button returns to this tab
+        }
         tabs.forEach((tab, index) => {
             const id = param(tab.href, 'tab');
             if (null === current && 0 === index) {

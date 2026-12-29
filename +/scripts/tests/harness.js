@@ -122,10 +122,10 @@ const scripts = (name, modes) => ['compat', 'debug'].filter(mode => modes[mode])
  * @param {Object} options.config Subjects that replace those of the default config
  * @param {string} options.inline The whole inline script, in place of the default
  */
-const loadAdmin = ({ added, before = '', compat = true, config = {}, debug = false, html, inline } = {}) => load(
+const loadAdmin = ({ added, before = '', compat = true, config = {}, debug = false, html, inline, url } = {}) => load(
     'admin/admin.js',
     inline ?? inlineScript({ ...adminConfig(), ...config, compat, debug: { enabled: debug, ...config.debug } }, added),
-    { after: scripts('admin/admin', { compat, debug }), before: DEPENDENCIES() + before, html }
+    { after: scripts('admin/admin', { compat, debug }), before: DEPENDENCIES() + before, html, url }
 );
 
 // the notices bundle of a screen without the admin bundle
