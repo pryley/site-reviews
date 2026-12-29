@@ -1,15 +1,15 @@
-.glsr-setting-field textarea.glsr-setting-field__autosize {
+.glsr-setting-field .glsr-setting-field__autosize {
   field-sizing: content;
   width: 100%;
 }
 
 @media screen and (max-width: 782px) {
-  .glsr-setting-field textarea.glsr-setting-field__autosize {
+  .glsr-setting-field .glsr-setting-field__autosize {
     line-height: 1.5;
   }
 }
 
-.glsr-setting-field .glsr-setting-field__grid {
+.glsr-setting-field__grid {
   --grid-gap: 1em;
   --grid-min-width: 170px;
   display: grid;
@@ -20,36 +20,36 @@
 }
 
 @media only screen and (min-width: 1200px) {
-  .glsr-setting-field .glsr-setting-field__grid {
+  .glsr-setting-field__grid {
     grid-template-columns: repeat(4, minmax(max-content, var(--grid-min-width)));
   }
 }
 
-.glsr-setting-field .glsr-setting-field__grid br {
+.glsr-setting-field__grid br {
   display: none;
 }
 
 /* Field
  ------------------------- */
 
-tr.glsr-setting-field th[scope="row"] {
+.glsr-setting-field th[scope="row"] {
   width: 240px;
 }
-tr.glsr-setting-field th[scope="row"] > div {
+.glsr-setting-field th[scope="row"] > div {
   align-items: flex-start;
   display: flex;
   gap: 4px;
 }
 
-tr.glsr-setting-field .glsr-tooltip__button {
+.glsr-setting-field .glsr-tooltip__button {
   transform: translateY(-1px);
 }
 
-tr.glsr-setting-field td .inline br {
+.glsr-setting-field td .inline br {
   display: none;
 }
 
-tr.glsr-setting-field td .inline label::after {
+.glsr-setting-field td .inline label::after {
   content: '';
   margin-right: 1em;
 }

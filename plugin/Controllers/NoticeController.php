@@ -48,7 +48,7 @@ class NoticeController extends AbstractController
     public function injectBeforeNotices(): void
     {
         if (str_contains(glsr_current_screen()->id, glsr()->post_type)) {
-            echo '<div id="glsr-notice-catcher">';
+            echo '<div id="glsr-notice-catcher" class="glsr-notice-catcher">';
         }
     }
 

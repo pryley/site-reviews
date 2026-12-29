@@ -46,8 +46,8 @@
   }
 }
 
-.glsr-textarea-editor button.glsr-textarea-editor__reset,
-.glsr-textarea-editor button.glsr-textarea-editor__test {
+.glsr-textarea-editor .glsr-textarea-editor__reset,
+.glsr-textarea-editor .glsr-textarea-editor__test {
   align-items: center;
   display: flex;
   font-size: 16px;
@@ -60,18 +60,18 @@
 }
 
 @media screen and (max-width: 782px) {
-  .glsr-textarea-editor button.glsr-textarea-editor__reset,
-  .glsr-textarea-editor button.glsr-textarea-editor__test {
+  .glsr-textarea-editor .glsr-textarea-editor__reset,
+  .glsr-textarea-editor .glsr-textarea-editor__test {
     min-height: 36px;
     min-width: 36px;
   }
 }
 
-.glsr-textarea-editor:not(:has(.glsr-textarea-editor__toolbar)) textarea.glsr-setting-field__autosize {
+.glsr-textarea-editor:not(:has(.glsr-textarea-editor__toolbar)) .glsr-setting-field__autosize {
   padding-right: 40px;
 }
 
-.glsr-textarea-editor:not(:has(.glsr-textarea-editor__toolbar)) button.glsr-textarea-editor__reset {
+.glsr-textarea-editor:not(:has(.glsr-textarea-editor__toolbar)) .glsr-textarea-editor__reset {
   background-color: transparent;
   border-color: transparent;
   position: absolute;

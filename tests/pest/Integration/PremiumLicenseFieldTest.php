@@ -442,7 +442,7 @@ test('the rollback card prints the popup that confirms the rollback', function (
     ]);
     $version = glsr()->version;
 
-    expect($page)->toContain('<div id="rollback-dialog" class="notification-dialog-wrap hidden">')
+    expect($page)->toContain('<div id="rollback-dialog" class="glsr-rollback notification-dialog-wrap hidden">')
         ->and($page)->toContain('<div class="notification-dialog-background"></div>')
         ->and($page)->toContain('role="dialog" aria-modal="true" aria-labelledby="rollback-dialog-title"')
         ->and($page)->toContain('Roll back Site Reviews to version <span data-version></span>?')

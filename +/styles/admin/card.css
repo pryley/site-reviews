@@ -78,7 +78,7 @@
   border-bottom: 1px solid #ccd0d4;
 }
 
-.glsr-card h3.glsr-card__heading {
+.glsr-card .glsr-card__heading {
   border-top: 1px solid #ccd0d4;
   color: inherit;
   font-size: inherit;
@@ -87,7 +87,7 @@
   margin: 0;
 }
 
-.glsr-card h3.glsr-card__heading:first-child {
+.glsr-card .glsr-card__heading:first-child {
   border-top: none;
 }
 

@@ -265,8 +265,8 @@
   content: "\f154";
 }
 
-.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > span.gl-active::before,
-.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > span.gl-active.gl-selected::before {
+.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > .gl-active::before,
+.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > .gl-active.gl-selected::before {
   content: "\f155";
 }
 

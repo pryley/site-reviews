@@ -31,7 +31,7 @@
   box-sizing: border-box;
 }
 
-.glsr-welcome .glsr-welcome__version {
+.glsr-welcome__version {
   position: absolute;
   top: 1em;
   right: 0;
@@ -45,7 +45,7 @@
 }
 
 @media only screen and (max-width: 500px) {
-  .glsr-welcome .glsr-welcome__version {
+  .glsr-welcome__version {
     display: inline-block;
     position: relative;
     top: auto;

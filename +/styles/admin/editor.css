@@ -30,7 +30,7 @@
   vertical-align: top;
 }
 
-body.admin-color-fresh.post-type-site-review .misc-pub-section[data-action]::before {
+.admin-color-fresh.post-type-site-review .misc-pub-section[data-action]::before {
   color: #8c8f94;
 }
 
@@ -50,7 +50,7 @@ body.admin-color-fresh.post-type-site-review .misc-pub-section[data-action]::bef
   margin-top: 3px;
 }
 
-.post-type-site-review #side-sortables .glsr-publish-action__select select {
+.glsr-publish-action__select select {
   max-width: 150px;
 }
 

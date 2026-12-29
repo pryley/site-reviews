@@ -34,7 +34,7 @@
                     glsr()->name
                 ); ?>
             </p>
-            <div id="rollback-dialog" class="notification-dialog-wrap hidden">
+            <div id="rollback-dialog" class="glsr-rollback notification-dialog-wrap hidden">
                 <div class="notification-dialog-background"></div>
                 <div class="notification-dialog" role="dialog" aria-modal="true" aria-labelledby="rollback-dialog-title">
                     <div class="glsr-rollback__dialog">

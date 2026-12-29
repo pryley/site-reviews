@@ -1,6 +1,6 @@
 <?php defined('ABSPATH') || exit; ?>
 
-<div id="glsr-flyout">
+<div id="glsr-flyout" class="glsr-flyout">
     <div class="glsr-flyout__items">
         <?php foreach ($items as $index => $item) { ?>
             <a href="<?php echo esc_url($item['url']); ?>"

@@ -378,7 +378,7 @@ test('the notices on a review screen are caught before wordpress moves them', fu
     glsr(NoticeController::class)->injectAfterNotices();
     $ours = (string) ob_get_clean();
 
-    expect($ours)->toBe('<div id="glsr-notice-catcher"></div>');
+    expect($ours)->toBe('<div id="glsr-notice-catcher" class="glsr-notice-catcher"></div>');
 
     set_current_screen('edit-post');
 

@@ -36,6 +36,7 @@ const PARTIALS = {
     'label': 'metabox',
     'no-margins': 'base',
     'notice': 'notices',
+    'notice-catcher': 'notices',
     'premium': 'addons',
     'progress': 'progress-bar',
     'publish-action': 'editor',

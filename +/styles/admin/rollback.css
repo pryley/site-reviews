@@ -18,7 +18,7 @@
 }
 
 @media only screen and (max-height: 480px), screen and (max-width: 450px) {
-  #rollback-dialog .notification-dialog {
+  .glsr-rollback .notification-dialog {
     height: 100%;
     left: 0;
     margin: 0;

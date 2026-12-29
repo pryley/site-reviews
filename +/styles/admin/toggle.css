@@ -6,7 +6,7 @@
   width: calc(var(--size) * 2);
 }
 
-.glsr-toggle .glsr-toggle__track {
+.glsr-toggle__track {
   background-color: #fff;
   border: 1px solid #1e1e1e;
   border-radius: var(--size);
@@ -17,7 +17,7 @@
   width: 100%;
 }
 
-.glsr-toggle .glsr-toggle__thumb {
+.glsr-toggle__thumb {
   background-color: #1e1e1e;
   border-radius: var(--size);
   box-sizing: border-box;

@@ -131,7 +131,7 @@
     }
   }
   .column-is_pinned {
-    i.glsr-list-table__pin {
+    .glsr-list-table__pin {
       align-items: center;
       cursor: pointer;
       display: flex;
@@ -148,7 +148,7 @@
     i:not(.is-pinned) {
       color: rgba(85,85,85,0.2);
     }
-    i.spinner::before {
+    .spinner::before {
       display: none;
     }
   }
@@ -170,7 +170,7 @@
     i:not(.is-verified) {
       color: rgba(85,85,85,0.2);
     }
-    i.spinner::before {
+    .spinner::before {
       display: none;
     }
   }
