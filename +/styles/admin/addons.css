@@ -136,36 +136,3 @@
 .glsr-premium__table td .glsr-tooltip__button {
   color: #000;
 }
-
-.glsr-addons {
-  box-sizing: border-box;
-  display: grid;
-  gap: 12px;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  margin-top: 12px;
-  max-width: 1000px;
-  width: 100%;
-}
-
-@media only screen and (min-width: 783px) {
-  .glsr-addons {
-    gap: 20px;
-    grid-auto-rows: 1fr;
-  }
-}
-
-.glsr-addon {
-  background-color: #fff;
-  border-radius: 2px;
-  box-shadow: 0 0 0 1px hsl(0 0% 0% / 100%);
-  display: grid;
-  grid-template-columns: 150px auto;
-  grid-template-rows: auto max-content;
-  position: relative;
-}
-
-.glsr-addon__link {
-  align-items: center;
-  display: inline-flex;
-  margin: 3px !important;
-}

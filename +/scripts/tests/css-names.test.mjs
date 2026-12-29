@@ -21,8 +21,6 @@ const FOREIGN = [
 
 // the partials that hold a component of another name
 const PARTIALS = {
-    'addon': 'addons',
-    'addons': 'addons',
     'columns': 'welcome',
     'dashboard': 'dashboard-widget',
     'error-message': 'notices',
