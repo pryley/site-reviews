@@ -41,8 +41,18 @@
   gap: 4px;
 }
 
+.glsr-setting-field th[scope="row"] label {
+  align-self: baseline; /* the baseline of the cell is the label's text */
+}
+
 .glsr-setting-field .glsr-tooltip__button {
+  margin-left: -3px; /* the glyph is 3px inside its box */
   transform: translateY(-1px);
+}
+
+.glsr-setting-field td input:not([type="checkbox"], [type="radio"]),
+.glsr-setting-field td select {
+  margin-left: 0; /* override wp-admin's side margin */
 }
 
 .glsr-setting-field td .inline br {
@@ -54,8 +64,14 @@
   margin-right: 1em;
 }
 
-.glsr-setting-field a.button {
-  margin-top: 6px;
+.glsr-setting-field > th,
+.glsr-setting-field > td {
+  vertical-align: baseline; /* align the label with the control's text */
+}
+
+.glsr-setting-field .button,
+.glsr-setting-field select {
+  vertical-align: baseline; /* override wp-admin's top and middle alignment */
 }
 
 .glsr-setting-field {
@@ -131,6 +147,10 @@
 
 .glsr-setting-field .wp-pwd input {
   padding-right: 2.5rem;
+}
+
+.glsr-setting-field td .notice {
+  margin: 15px 0 0; /* override wp-admin's notice margins */
 }
 
 .glsr-setting-field .wp-pwd:has(.dashicons-visibility) input {

@@ -32,10 +32,6 @@
   gap: 0.5rem;
 }
 
-.glsr-premium-license td .notice.inline {
-  margin: 0.75rem 0 0;
-}
-
 .glsr-premium-license__connecting {
   align-items: center;
   background: rgba(0, 0, 0, 0.5);
