@@ -116,6 +116,7 @@ site-reviews/elementor/upsale_data                               (array $data, \
 site-reviews/email/compose                                       (array $email, Modules\Email $mailer): array
 site-reviews/email/headers                                       (array $headers, Modules\Email $mailer): array
 site-reviews/email/message                                       (string $message, string $type, Modules\Email $mailer): string
+site-reviews/email/test                                          (array $email, string $name, Review $review): array
 site-reviews/enqueue/admin/dependencies                          (array $dependencies): array
 site-reviews/enqueue/admin/inline-script                         (string $optimizedScript, string $script, array $config): string
 site-reviews/enqueue/admin/inline-script/after                   (string $javascript): string

@@ -204,7 +204,9 @@ class RestPluginController extends AbstractRestController
                 'permission_callback' => [$this, 'checkConsolePermission'],
             ],
         ]);
-        register_rest_route($this->restNamespace(), '/plugin/emails/(?P<email>notification|verification)/test', [
+        $emails = array_column(glsr()->settings(), 'test_email'); // the settings with a Send a test email button
+        sort($emails);
+        register_rest_route($this->restNamespace(), '/plugin/emails/(?P<email>'.implode('|', $emails).')/test', [
             [
                 'args' => [
                     'message' => [

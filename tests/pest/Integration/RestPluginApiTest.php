@@ -281,6 +281,38 @@ test('a test verification email links to the home page, which verifies nothing',
     expect($mail['message'])->toContain('Howdy Emma Carter, <a href="'.esc_url(home_url('/')).'">Verify Review</a>');
 });
 
+test('a setting with a test email gets the route, and the filter gives its subject and tags', function () {
+    wp_set_current_user(createUser(['role' => 'administrator']));
+    emptyMailbox();
+    $settings = new ReflectionProperty(glsr(), 'settings');
+    $settings->setAccessible(true);
+    $original = $settings->getValue(glsr());
+    $settings->setValue(glsr(), $original + [
+        'settings.general.reminder_message' => ['default' => '', 'sanitizer' => 'text', 'test_email' => 'reminder'],
+    ]);
+    $GLOBALS['wp_rest_server'] = null; // register the routes again
+    add_filter('site-reviews/email/test', function (array $email, string $name, $review) {
+        if ('reminder' === $name) {
+            $email['subject'] = 'A reminder';
+            $email['template-tags'] = ['author' => $review->author, 'length' => strlen($email['message'])];
+        }
+        return $email;
+    }, 10, 3);
+
+    $response = restRequest('POST', PLUGIN_NS.'/emails/reminder/test', [
+        'message' => '<em>Howdy</em> {author} ({length})',
+        'to' => 'someone@example.org',
+    ]);
+    $settings->setValue(glsr(), $original);
+    $GLOBALS['wp_rest_server'] = null;
+
+    expect($response->get_status())->toBe(200);
+    $mail = sentMail()[0];
+    expect($mail['subject'])->toBe('[Test] A reminder');
+    expect($mail['message'])->toContain('Howdy Emma Carter (25)'); // the filter gets the sanitized template
+    expect($mail['message'])->not->toContain('<em>');
+});
+
 test('a test email that cannot be sent answers with the link to the console', function () {
     wp_set_current_user(createUser(['role' => 'administrator']));
     add_filter('pre_wp_mail', '__return_false', 20); // fail the send after the mailbox has answered

@@ -10,7 +10,7 @@ use GeminiLabs\SiteReviews\Review;
 use GeminiLabs\SiteReviews\Sample;
 
 /**
- * Send the notification or verification email of the sample review to an address.
+ * Send the email of a template setting to an address, filled with the sample review.
  */
 class SendTestEmail extends AbstractCommand
 {
@@ -21,7 +21,7 @@ class SendTestEmail extends AbstractCommand
     protected string $notice = '';
 
     /**
-     * @param string $email   notification or verification
+     * @param string $email   the test_email of the template setting
      * @param string $message the template as it is in the editor
      */
     public function __construct(string $email, string $message, string $to)
@@ -58,15 +58,21 @@ class SendTestEmail extends AbstractCommand
 
     protected function buildEmail(Review $review): array
     {
-        $email = 'verification' === $this->email
-            ? (new SendVerificationEmail($review, home_url('/')))->buildEmail($this->to)
-            : (new SendNotification($review))->buildEmail();
-        return [
-            'message' => $this->sanitizedMessage(),
-            'subject' => sprintf('[%s] %s', _x('Test', 'admin-text', 'site-reviews'), $email['subject']),
-            'template-tags' => $this->sampleTags($email['template-tags']),
-            'to' => $this->to,
+        $email = [
+            'subject' => '',
+            'template-tags' => [],
         ];
+        if ('notification' === $this->email) {
+            $email = (new SendNotification($review))->buildEmail();
+        } elseif ('verification' === $this->email) {
+            $email = (new SendVerificationEmail($review, home_url('/')))->buildEmail($this->to);
+        }
+        $email['message'] = $this->sanitizedMessage();
+        $email['to'] = $this->to;
+        $email = glsr()->filterArray('email/test', $email, $this->email, $review);
+        $email['subject'] = sprintf('[%s] %s', _x('Test', 'admin-text', 'site-reviews'), $email['subject']);
+        $email['template-tags'] = $this->sampleTags($email['template-tags']);
+        return $email;
     }
 
     /**
@@ -94,11 +100,8 @@ class SendTestEmail extends AbstractCommand
 
     protected function sanitizedMessage(): string
     {
-        $setting = 'verification' === $this->email
-            ? 'request_verification_message'
-            : 'notification_message';
-        $sanitizer = glsr()->settings("settings.general.{$setting}")['sanitizer'];
-        $values = (new Sanitizer(['message' => $this->message], ['message' => $sanitizer]))->run();
+        $sanitizers = array_column(glsr()->settings(), 'sanitizer', 'test_email');
+        $values = (new Sanitizer(['message' => $this->message], ['message' => $sanitizers[$this->email]]))->run();
         return trim($values['message']);
     }
 }
