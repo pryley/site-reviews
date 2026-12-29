@@ -58,7 +58,6 @@
             <li>Fixed the Blacklist and whitelists not matching some entries</li>
             <li>Fixed the block styles of the submit and load more buttons</li>
             <li>Fixed the category of a review being saved as another category on some older or imported sites</li>
-            <li>Fixed the Hide option and sliders of the Site Reviews elements in Avada Builder</li>
             <li>Fixed the next page of reviews and the submission response using the default language on Polylang pages</li>
             <li>Fixed the request to review the plugin returning a month after it was answered</li>
         </ul>

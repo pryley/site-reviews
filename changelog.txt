@@ -14,6 +14,7 @@
 - Changed the minimum required WordPress version to 7.1
 - Changed the template tags to use single braces, for example `{title}` instead of `{{ title }}`
 - Fixed a PHP warning in the review form
+- Fixed a security issue in the verification link
 - Fixed an addon's default settings not applying until its settings were saved
 - Fixed accented letters being removed from imported reviews
 - Fixed an apostrophe being added to imported reviews
@@ -30,14 +31,12 @@
 - Fixed missing field classes in the Contact Form 7 style
 - Fixed missing length limits in the review form, CSV import and REST API
 - Fixed plugins in a renamed folder not being found by the plugin requirement notice
-- Fixed product ratings being reset by WooCommerce 11.4 when a comment on the product changes
 - Fixed relative `src` addresses getting an `http://` prefix
 - Fixed reviews being able to change the formatting, links or mentions in Discord and Slack notifications
 - Fixed reviews being given an empty rating and name when a restore leaves out the review tables
 - Fixed reviews not being fully approved or unapproved when updated with the REST API or the `glsr_update_review` function
 - Fixed rgb, rgba and hsl colors being removed from shortcode styles
-- Fixed security issues in the CSV import, review editor, review form and verification link
-- Fixed security issues in the page builder, MultilingualPress, SureCart and WooCommerce integrations
+- Fixed security issues in the page builder, MultilingualPress and SureCart integrations
 - Fixed settings being copied to every site of a network with MultilingualPress instead of the related sites
 - Fixed shortcodes and smilies typed in a review not showing as typed
 - Fixed shortcodes running in widget titles
@@ -53,9 +52,7 @@
 - Fixed the encoding of review values in the REST API and helper functions
 - Fixed the escaping of admin notices, emails, custom review templates and form validation messages
 - Fixed the Export Reviews tool showing no message when there are no reviews to export
-- Fixed the Hide option and sliders of the Site Reviews elements in Avada Builder
 - Fixed the next page of reviews and the submission response using the default language on Polylang pages
-- Fixed the permission checks for the reviewer email, IP address and the `debug` shortcode option
 - Fixed the request to review the plugin returning a month after it was answered
 - Fixed the search fields in blocks ignoring some searches and opening their results when focused
 - Fixed the settings of blocks saved before version 8.0 being ignored
