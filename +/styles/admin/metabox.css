@@ -183,6 +183,9 @@
   .glsr-metabox__field .glsr-input {
     gap: 12px;
   }
+  .glsr-metabox__field .components-form-toggle {
+    zoom: 1.5; /* as tall as wp-admin's mobile checkboxes */
+  }
   .glsr-metabox__field.glsr-field-choice .glsr-input label {
     font-size: 14px;
   }
