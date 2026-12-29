@@ -209,21 +209,21 @@
 }
 
 .glsr-metabox__field [data-star-rating] > select {
-  clip-path: circle(1px at 0 0) !important;
-  height: 1px !important;
-  margin: 0 !important;
-  overflow: hidden !important;
-  padding: 0 !important;
-  position: absolute !important;
-  top: 0 !important;
-  visibility: visible !important;
-  white-space: nowrap !important;
-  width: 1px !important;
+  clip-path: circle(1px at 0 0);
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  visibility: visible;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .glsr-metabox__field [data-star-rating] > select::before,
 .glsr-metabox__field [data-star-rating] > select::after {
-  display: none !important;
+  display: none;
 }
 
 .glsr-metabox__field .glsr-star-rating:not([data-star-rating]) .glsr-star-rating--stars {

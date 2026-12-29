@@ -13,7 +13,7 @@
 }
 
 .glsr-search--box.is-active .glsr-search__input::-webkit-search-cancel-button {
-  display: none !important;
+  display: none;
 }
 
 .glsr-search--box .glsr-search__remove {
@@ -162,7 +162,7 @@
 }
 
 .glsr-search--multibox.is-active .glsr-search__input::-webkit-search-cancel-button {
-  display: none !important;
+  display: none;
 }
 
 .glsr-search--multibox .glsr-search__remove {

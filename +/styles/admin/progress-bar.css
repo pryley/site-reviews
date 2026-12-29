@@ -19,16 +19,16 @@
   flex: 1 0 fit-content;
   height: 24px;
   justify-content: center;
-  min-height: 24px !important;
+  min-height: 24px !important; /* override wp-admin's button height */
   overflow: hidden;
-  pointer-events: none !important;
+  pointer-events: none;
   transition: background-color .2s, border-radius .2s, flex-grow .2s, min-height .2s;
   width: 100%;
 }
 
 @media screen and (max-width: 782px) {
   .wp-core-ui .glsr-progress {
-    min-height: 30px !important;
+    min-height: 30px !important; /* override wp-admin's button height */
   }
 }
 

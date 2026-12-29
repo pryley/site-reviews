@@ -88,7 +88,7 @@
 .glsr-table td .notice,
 .glsr-responsive-table td .notice {
   display: block;
-  margin: 0.5em 0 0 !important;
+  margin: 0.5em 0 0;
   padding-block: 2px;
 }
 
@@ -180,7 +180,7 @@
   }
   tbody tr.status-pending .check-column {
     border-left: 3px solid #d54e21;
-    box-shadow: -1px 0 0 0 #d54e21 !important;
+    box-shadow: -1px 0 0 0 #d54e21 !important; /* override wp-admin's last row */
   }
   tbody tr.status-pending .check-column input {
     margin-left: 6px;
@@ -193,7 +193,7 @@
 @media screen and (max-width: 782px) {
   .post-type-site-review .wp-list-table tbody tr.status-pending td {
     border-left: 3px solid #d54e21;
-    box-shadow: -1px 0 0 0 #d54e21 !important;
+    box-shadow: -1px 0 0 0 #d54e21 !important; /* override wp-admin's last row */
   }
 }
 

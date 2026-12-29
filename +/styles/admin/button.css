@@ -13,6 +13,7 @@
 .wp-admin .glsr-button.button.is-busy,
 .wp-admin .glsr-button.button.is-busy[disabled] {
   position: sticky;
+  /* override the !important of wp-admin's disabled buttons */
   background-color: transparent !important;
   border-color: #8f98a1 !important;
   color: #6c7781 !important;

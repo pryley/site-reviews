@@ -1,7 +1,7 @@
 [class*="post-type-site-review"] #show-settings-link,
 [class*="post-type-site-review"] .wrap .wp-heading-inline,
 [class*="post-type-site-review"] .wrap .page-title-action {
-  display: none !important;
+  display: none;
 }
 
 .glsr-page-header {
@@ -71,7 +71,7 @@
   line-height: 1;
   flex: 1;
   font-size: 22px;
-  margin: 0 !important;
+  margin: 0;
 }
 
 .glsr-page-header__content .has-icon {

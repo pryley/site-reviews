@@ -73,7 +73,7 @@
   line-height: 2;
   margin: 0;
   /*max-width: 25rem;*/
-  padding: var(--filter-padding-y) 24px var(--filter-padding-y) var(--filter-padding-x) !important;
+  padding: var(--filter-padding-y) 24px var(--filter-padding-y) var(--filter-padding-x) !important; /* override wp-admin's search input padding */
   position: relative;
   vertical-align: middle;
   width: 100%;
@@ -139,7 +139,7 @@
 }
 
 .glsr-filter__search::placeholder {
-  color: #2c3338 !important;
+  color: #2c3338;
 }
 
 .glsr-filter.is-active .glsr-filter__search {

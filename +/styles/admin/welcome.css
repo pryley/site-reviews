@@ -7,7 +7,7 @@
 }
 
 .glsr-welcome .about__section .column {
-  padding: 0 !important;
+  padding: 0 !important; /* override wp-admin's About page column padding */
   margin-left: 0;
   margin-right: 0;
 }

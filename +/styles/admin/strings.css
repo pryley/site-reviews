@@ -148,7 +148,7 @@ td.glsr-strings__original .row-actions.visible {
   }
   .glsr-strings__custom {
     max-width: none;
-    padding: 13px 15px !important;
+    padding: 13px 15px !important; /* override wp-admin's mobile list table padding */
   }
 }
 

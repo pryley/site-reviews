@@ -39,8 +39,8 @@
 }
 
 ::placeholder {
-  color: #72777c !important;
-  font-size: inherit !important;
-  line-height: inherit !important;
+  color: #72777c;
+  font-size: inherit;
+  line-height: inherit;
   opacity: 1;
 }

@@ -6,7 +6,7 @@
   font-family: "Fira Code", Consolas, Monaco, monospace;
   font-weight: 300;
   white-space: pre;
-  -webkit-font-smoothing: antialiased !important;
+  -webkit-font-smoothing: antialiased;
 }
 
 .glsr-code--large {

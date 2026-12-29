@@ -61,7 +61,7 @@
 .glsr-flyout__label {
   align-items: center;
   display: flex;
-  height: auto !important;
+  height: auto;
   position: absolute;
   right: 100%;
   padding-right: 10px;
@@ -154,5 +154,5 @@
 }
 
 body:has(.glsr-notice--popup) .glsr-flyout__mascot .glsr-flyout__label {
-  display: none !important;
+  display: none;
 }

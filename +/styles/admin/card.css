@@ -192,7 +192,7 @@
 }
 
 .glsr-card.postbox .inside > *:last-child {
-  margin-bottom: .5em !important;
+  margin-bottom: .5em !important; /* override wp-admin's postbox paragraph margin */
 }
 
 .glsr-card p.submit {

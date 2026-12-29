@@ -146,9 +146,9 @@
   cursor: pointer;
   transition: transform .2s cubic-bezier(0,0,0.2,1);
   z-index: 5;
-  background: none !important;
-  border: none !important;
-  box-shadow: none !important;
+  background: none;
+  border: none;
+  box-shadow: none;
   &:hover {
     transform: scale(1.25);
   }
