@@ -24,6 +24,7 @@ export default class Metabox {
     // put the values back when Edit Details is unticked
     static onToggle (ev) {
         const editing = ev.currentTarget.checked;
+        ev.currentTarget.parentElement.classList.toggle('is-checked', editing) // WordPress styles the switch by this class
         document.querySelectorAll('.glsr-metabox__value').forEach(field => {
             if (editing) {
                 field.dataset.value = field.value;

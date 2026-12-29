@@ -67,6 +67,10 @@
   margin: 0;
 }
 
+.glsr-metabox__field .components-form-toggle {
+  align-self: start; /* don't stretch across the row */
+}
+
 .glsr-metabox__field .glsr-label label {
   font-weight: 600;
   margin: 0;
@@ -102,7 +106,7 @@
   .glsr-metabox__field .glsr-input:has(> #site-reviews-form) {
     padding-bottom: 12px;
   }
-  .glsr-metabox__field .glsr-toggle,
+  .glsr-metabox__field .components-form-toggle,
   .glsr-metabox__field .glsr-star-rating,
   .glsr-metabox__field .glsr-input:has(> :only-child) label {
     margin: auto 0;

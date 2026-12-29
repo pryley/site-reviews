@@ -89,10 +89,13 @@ try {
     const toggle = page.locator('input[data-edit-review]');
     const field = page.locator('.glsr-metabox__value').first();
     assert(await field.isDisabled(), 'the detail fields start disabled');
+    const isOn = () => toggle.evaluate(el => el.parentElement.classList.contains('is-checked'));
     await toggle.check();
     assert(await field.isEnabled(), 'ticking Edit Details enables them');
+    assert(await isOn(), 'and draws the switch as on');
     await toggle.uncheck();
     assert(await field.isDisabled(), 'unticking disables them again');
+    assert(!await isOn(), 'and draws the switch as off');
 
     // the verification request button, where the setting shows it
     if (await page.locator('#glsr-request-verification').count()) {
