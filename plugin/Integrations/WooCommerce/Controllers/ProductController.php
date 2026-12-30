@@ -519,7 +519,7 @@ class ProductController implements ControllerContract
             return '';
         }
         if ($override = $product->get_meta($shortcodes[$key])) {
-            return $override;
+            return wp_kses_post($override); // WooCommerce's REST API stores any HTML
         }
         return glsr_get_option("integrations.woocommerce.{$key}");
     }

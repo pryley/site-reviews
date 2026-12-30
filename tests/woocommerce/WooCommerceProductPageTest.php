@@ -67,6 +67,24 @@ test('the tab renders the plugin\'s summary, reviews and form', function () {
         ->toContain('<form');
 });
 
+test('a product keeps its shortcodes and the HTML allowed in a post', function () {
+    $product = wooProduct();
+    createReview(['assigned_posts' => $product->get_id(), 'content' => 'Boils fast.']);
+    $product->update_meta_data('site_reviews', '[site_reviews assigned_posts="post_id" class="my-class" hide="title,rating"]');
+    $product->update_meta_data('site_reviews_summary', '<p class="intro">Hello</p><img src="x" onerror="alert(1)"><script>alert(2)</script>');
+    $product->save();
+    wooSetupProductData($product);
+
+    $html = wooRenderedReviewsTab();
+
+    expect($html)
+        ->toContain('Boils fast.')
+        ->toContain('my-class')
+        ->toContain('<p class="intro">Hello</p>')
+        ->not->toContain('onerror');
+    expect($html)->not->toContain('<script>alert(2)');
+});
+
 test('a visitor who has not bought the product sees the verification notice, not the form', function () {
     update_option('woocommerce_review_rating_verification_required', 'yes');
     $product = wooProduct();
