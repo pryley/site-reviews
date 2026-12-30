@@ -7,6 +7,7 @@ use GeminiLabs\SiteReviews\Premium\Host\Application as HostAddon;
 use GeminiLabs\SiteReviews\Premium\HostedThing\Application as HostedAddon;
 use GeminiLabs\SiteReviews\TestAddon\Application as TestAddon;
 use GeminiLabs\SiteReviews\TestAddon\Controller as TestAddonController;
+use GeminiLabs\SiteReviews\TestAddon\Hooks as TestAddonHooks;
 
 use function GeminiLabs\SiteReviews\Tests\resetPluginState;
 use function GeminiLabs\SiteReviews\Tests\unregisterAddons;
@@ -64,6 +65,17 @@ function seedLegacy(string $value): void
     update_option(glsr(OptionManager::class)->optionKey(), $core, true);
     glsr(OptionManager::class)->forget(); // drop the composed cache so the next read recomposes
 }
+
+test('an addon reads its saved settings while it registers its hooks', function () {
+    unregisterAddons(TestAddon::ID);
+    update_option('site_reviews_test_addon', ['settings' => ['enabled' => 'saved'], 'version' => '2.3.4'], true);
+    glsr(OptionManager::class)->forget();
+    glsr(OptionManager::class)->all(); // core reads a setting before an addon registers
+
+    glsr()->register(TestAddon::class);
+
+    expect(TestAddonHooks::$enabledAtRun)->toBe('saved');
+});
 
 test('an addon option key is the snake_cased addon id', function () {
     expect(glsr(AddonSettings::class)->optionKey(TestAddon::ID))->toBe('site_reviews_test_addon')

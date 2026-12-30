@@ -265,6 +265,7 @@ class Registry
         // instances built with parameters are not auto-cached
         glsr()->alias($addon, $instance);
         glsr()->alias($entry['id'], $instance);
+        glsr(OptionManager::class)->forget(); // do this before the addon reads its settings
         $instance->init();
         glsr()->append('addons', $instance->version, $instance->id);
         glsr(OptionManager::class)->forget(); // reload the settings view
