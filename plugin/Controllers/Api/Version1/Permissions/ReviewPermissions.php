@@ -4,6 +4,7 @@ namespace GeminiLabs\SiteReviews\Controllers\Api\Version1\Permissions;
 
 use GeminiLabs\SiteReviews\Defaults\UpdateReviewDefaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
+use GeminiLabs\SiteReviews\Modules\Sanitizer;
 use GeminiLabs\SiteReviews\Review;
 
 trait ReviewPermissions
@@ -167,16 +168,14 @@ trait ReviewPermissions
 
     protected function has_edit_others_permission(\WP_REST_Request $request): bool
     {
-        if (empty($request['author'])) {
+        $authorIds = array_filter([
+            glsr(Sanitizer::class)->sanitizeUserId($request['author']),
+            glsr(Sanitizer::class)->sanitizeUserId($request['author_id']), // not in the schema
+        ]);
+        if (empty(array_diff($authorIds, [get_current_user_id()]))) {
             return true;
         }
-        if (get_current_user_id() === $request['author']) {
-            return true;
-        }
-        if (glsr()->can('edit_others_posts')) {
-            return true;
-        }
-        return false;
+        return glsr()->can('edit_others_posts');
     }
 
     protected function has_read_permission(Review $review): bool

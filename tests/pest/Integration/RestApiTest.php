@@ -433,6 +433,29 @@ test('a review cannot be created under somebody else\'s name', function () {
         ->and($response->get_data()['code'])->toBe('rest_cannot_edit_others');
 });
 
+test('author_id needs the same capability as author', function () {
+    $victim = createUser(['role' => 'administrator']);
+    $userId = actAs('author');
+    $own = createReview();
+    $authors = [
+        ['author_id' => $victim],
+        ['author_id' => get_userdata($victim)->user_login],
+        ['author' => $userId, 'author_id' => $victim],
+    ];
+
+    foreach ([['POST', ''], ['PUT', '/'.$own->ID]] as [$method, $path]) {
+        foreach ($authors as $author) {
+            $response = restRequest($method, '/'.REST_NS.'/reviews'.$path, $author + [
+                'content' => 'Words put in their mouth',
+                'rating' => 5,
+                'title' => 'Not mine',
+            ]);
+            expect($response->get_status())->toBe(403)
+                ->and($response->get_data()['code'])->toBe('rest_cannot_edit_others');
+        }
+    }
+});
+
 test('a review can be created under your own name', function () {
     // The other side of the same check — it must not lock somebody out of authoring their own.
     $userId = actAs('administrator');
