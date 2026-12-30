@@ -224,16 +224,28 @@ class Controller extends AbstractController
         if (!is_null($search)) {
             $params['search'] = $search;
             $items = glsr(ShortcodeOptionManager::class)->get($option, $params);
-            $callback = fn ($id, $text) => compact('id', 'text');
-            $data['results'] = array_map($callback, array_keys($items), array_values($items));
+            $data['results'] = $this->searchResults($items);
         } elseif (!is_null($labels)) {
             $params['include'] = $labels;
             $items = glsr(ShortcodeOptionManager::class)->get($option, $params);
             $items = array_filter($items, fn ($id) => in_array($id, $labels), \ARRAY_FILTER_USE_KEY);
-            $callback = fn ($id, $text) => compact('id', 'text');
-            $data['labels'] = array_map($callback, array_keys($items), array_values($items));
+            $data['labels'] = $this->searchResults($items);
         }
         echo wp_json_encode($data);
         wp_die();
+    }
+
+    /**
+     * The options as the rows of Avada's ajax select field.
+     *
+     * @return array<int, array{id: int|string, text: string}>
+     */
+    protected function searchResults(array $options): array
+    {
+        return array_map(
+            fn ($id, $text) => ['id' => $id, 'text' => esc_html($text)], // Avada Live prints it as HTML
+            array_keys($options),
+            array_values($options)
+        );
     }
 }

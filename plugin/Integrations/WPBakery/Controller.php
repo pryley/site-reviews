@@ -59,7 +59,7 @@ class Controller extends AbstractController
         ]));
         return array_map(
             fn ($value, $label) => [
-                'label' => is_numeric($value) ? sprintf('ID: %s - %s', $value, $label) : $label,
+                'label' => $this->label(is_numeric($value) ? sprintf('ID: %s - %s', $value, $label) : $label),
                 'value' => $value,
             ],
             array_keys($options),
@@ -89,7 +89,7 @@ class Controller extends AbstractController
             return $query;
         }
         return [
-            'label' => is_numeric($value) ? sprintf('ID: %s - %s', $value, $options[$value]) : $options[$value],
+            'label' => $this->label(is_numeric($value) ? sprintf('ID: %s - %s', $value, $options[$value]) : $options[$value]),
             'value' => $value,
         ];
     }
@@ -109,7 +109,7 @@ class Controller extends AbstractController
         ]);
         return array_map(
             fn ($value, $label) => [
-                'label' => sprintf('ID: %s - %s', $value, $label),
+                'label' => $this->label(sprintf('ID: %s - %s', $value, $label)),
                 'value' => $value,
             ],
             array_keys($options),
@@ -139,7 +139,7 @@ class Controller extends AbstractController
             return $query;
         }
         return [
-            'label' => sprintf('ID: %s - %s', $value, $options[$value]),
+            'label' => $this->label(sprintf('ID: %s - %s', $value, $options[$value])),
             'value' => $value,
         ];
     }
@@ -157,7 +157,7 @@ class Controller extends AbstractController
         ]);
         return array_map(
             fn ($value, $label) => [
-                'label' => is_numeric($value) ? sprintf('ID: %s - %s', $value, $label) : $label,
+                'label' => $this->label(is_numeric($value) ? sprintf('ID: %s - %s', $value, $label) : $label),
                 'value' => $value,
             ],
             array_keys($options),
@@ -187,7 +187,7 @@ class Controller extends AbstractController
             return $query;
         }
         return [
-            'label' => is_numeric($value) ? sprintf('ID: %s - %s', $value, $options[$value]) : $options[$value],
+            'label' => $this->label(is_numeric($value) ? sprintf('ID: %s - %s', $value, $options[$value]) : $options[$value]),
             'value' => $value,
         ];
     }
@@ -205,7 +205,7 @@ class Controller extends AbstractController
         ]);
         return array_map(
             fn ($value, $label) => [
-                'label' => is_numeric($value) ? sprintf('ID: %s - %s', $value, $label) : $label,
+                'label' => $this->label(is_numeric($value) ? sprintf('ID: %s - %s', $value, $label) : $label),
                 'value' => $value,
             ],
             array_keys($options),
@@ -235,7 +235,7 @@ class Controller extends AbstractController
             return $query;
         }
         return [
-            'label' => is_numeric($value) ? sprintf('ID: %s - %s', $value, $options[$value]) : $options[$value],
+            'label' => $this->label(is_numeric($value) ? sprintf('ID: %s - %s', $value, $options[$value]) : $options[$value]),
             'value' => $value,
         ];
     }
@@ -260,7 +260,7 @@ class Controller extends AbstractController
         ]));
         return array_map(
             fn ($value, $label) => [
-                'label' => sprintf('ID: %s - %s', $value, $label),
+                'label' => $this->label(sprintf('ID: %s - %s', $value, $label)),
                 'value' => $value,
             ],
             array_keys($options),
@@ -286,7 +286,7 @@ class Controller extends AbstractController
             return $query;
         }
         return [
-            'label' => sprintf('ID: %s - %s', $value, $options[$value]),
+            'label' => $this->label(sprintf('ID: %s - %s', $value, $options[$value])),
             'value' => $value,
         ];
     }
@@ -416,5 +416,14 @@ class Controller extends AbstractController
             'class' => "{$settings['type']}-wrapper",
             'text' => $info.$input,
         ]);
+    }
+
+    /**
+     * The label of an autocomplete value, escaped for WPBakery before 9.0 which prints it as HTML.
+     */
+    protected function label(string $label): string
+    {
+        $version = defined('WPB_VC_VERSION') ? (string) \WPB_VC_VERSION : '';
+        return version_compare($version, '9.0', '<') ? esc_html($label) : $label;
     }
 }
