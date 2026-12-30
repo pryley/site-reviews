@@ -89,6 +89,9 @@ class Controller extends AbstractController
         $option = Str::removePrefix($option, glsr()->prefix);
         $postId = (string) filter_input(\INPUT_GET, 'id');
         check_ajax_referer("ux-builder-{$postId}", 'security');
+        if (!glsr()->can('edit_posts')) {
+            wp_send_json_error();
+        }
         $values = filter_input(\INPUT_GET, 'values', \FILTER_DEFAULT, \FILTER_REQUIRE_ARRAY);
         if (!is_array($values)) {
             $values = [filter_input(\INPUT_GET, 'values')];
@@ -114,6 +117,9 @@ class Controller extends AbstractController
         $option = Str::removePrefix($option, glsr()->prefix);
         $postId = (string) filter_input(\INPUT_GET, 'id');
         check_ajax_referer("ux-builder-{$postId}", 'security');
+        if (!glsr()->can('edit_posts')) {
+            wp_send_json_error();
+        }
         $query = filter_input(\INPUT_GET, 'query');
         $items = glsr(ShortcodeOptionManager::class)->get($option, [
             'search' => $query,

@@ -213,6 +213,10 @@ class Controller extends AbstractController
             check_ajax_referer('fusion-page-options-nonce', 'fusion_po_nonce');
         }
         $data = array_fill_keys(['labels', 'results'], []);
+        if (!glsr()->can('edit_posts')) {
+            echo wp_json_encode($data);
+            wp_die();
+        }
         $params = filter_input($reqMethod, 'params', \FILTER_DEFAULT, \FILTER_REQUIRE_ARRAY);
         $labels = filter_input($reqMethod, 'labels', \FILTER_DEFAULT, \FILTER_REQUIRE_ARRAY);
         $search = filter_input($reqMethod, 'search');
