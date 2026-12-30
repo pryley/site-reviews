@@ -28,6 +28,9 @@ class SettingsCopier
             'site__not_in' => [$this->sourceSiteId],
         ]);
         foreach ($sites as $remoteSiteId) {
+            if (!current_user_can_for_site($remoteSiteId, 'manage_options')) {
+                continue;
+            }
             $originalSiteId = $this->maybeSwitchSite($remoteSiteId);
             $settings = $this->mergeWithRemote($sanitizedSettings);
             $serialized = maybe_serialize($settings);

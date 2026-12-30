@@ -3,9 +3,11 @@
 use GeminiLabs\SiteReviews\Controllers\Api\Version1\RestReviewController;
 use GeminiLabs\SiteReviews\Controllers\MainController;
 use GeminiLabs\SiteReviews\Controllers\NetworkController;
+use GeminiLabs\SiteReviews\Database\OptionManager;
 use GeminiLabs\SiteReviews\Database\Tables;
 use GeminiLabs\SiteReviews\Database\Tables\TableRatings;
 use GeminiLabs\SiteReviews\Install;
+use GeminiLabs\SiteReviews\Integrations\MultilingualPress\SettingsCopier;
 
 /*
  * The is_multisite() branches, exercised on a real network (see bootstrap.php).
@@ -292,5 +294,36 @@ test('an addon network deactivation cleans every site', function () {
         switch_to_blog($siteId);
         expect(get_option($option))->toBeFalse();
         restore_current_blog();
+    }
+});
+
+test('a settings save is copied only to the sites the user manages', function () {
+    if (!trait_exists(\Inpsyde\MultilingualPress\Framework\SwitchSiteTrait::class)) {
+        require_once __DIR__.'/fixtures/SwitchSiteTrait.php';
+    }
+    $key = OptionManager::databaseKey();
+    $remoteSiteId = secondSiteId();
+    $original = get_blog_option($remoteSiteId, $key);
+    $marker = fn () => get_blog_option($remoteSiteId, $key)['settings']['general']['probe'] ?? '';
+    $settings = ['settings' => ['general' => ['probe' => 'copied']]];
+    $userId = wp_insert_user(['user_login' => 'settings-admin-'.wp_rand(), 'user_pass' => wp_generate_password(), 'role' => 'administrator']);
+    update_blog_option($remoteSiteId, $key, ['settings' => ['general' => ['probe' => '']]]);
+    try {
+        wp_set_current_user($userId); // an administrator of the first site only
+        (new SettingsCopier(1))->sync($settings);
+        expect($marker())->toBe('');
+
+        grant_super_admin($userId);
+        (new SettingsCopier(1))->sync($settings);
+        expect($marker())->toBe('copied');
+    } finally {
+        revoke_super_admin($userId);
+        wp_set_current_user(0);
+        wpmu_delete_user($userId);
+        if (false === $original) {
+            delete_blog_option($remoteSiteId, $key);
+        } else {
+            update_blog_option($remoteSiteId, $key, $original);
+        }
     }
 });
