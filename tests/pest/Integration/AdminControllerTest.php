@@ -126,6 +126,19 @@ test('an author can be searched for, and comes back with a display name', functi
     expect($names)->toContain('Jane Author');
 });
 
+test('a user found by a filter is only an ID and a name', function () {
+    $this->setUpAjax();
+    $userId = createUser(['display_name' => 'Reviewed Person']);
+    createReview(['assigned_users' => $userId]);
+
+    foreach (['searchAssignedUsersAjax', 'searchAuthorsAjax'] as $method) {
+        $response = $this->jsonSentBy(fn () => glsr(AdminController::class)->$method(
+            new Request(['search' => 'Reviewed Person'])
+        ));
+        expect($response['data']['items'])->toBe([['id' => (string) $userId, 'name' => 'Reviewed Person']]);
+    }
+});
+
 test('a user can be searched for from the review editor', function () {
     $this->setUpAjax();
     createUser(['display_name' => 'Jane Author']);

@@ -277,11 +277,8 @@ class AdminController extends AbstractController
         $this->checkSearchPermission();
         $search = glsr(Sanitizer::class)->sanitizeText($request->search);
         $results = glsr(Database::class)->searchAssignedUsers($search)->results();
-        array_walk($results, function ($user) {
-            $user->name = glsr(Sanitizer::class)->sanitizeUserName($user->name, $user->nickname);
-        });
         wp_send_json_success([
-            'items' => $results,
+            'items' => $this->userItems($results),
         ]);
     }
 
@@ -293,11 +290,8 @@ class AdminController extends AbstractController
         $this->checkSearchPermission();
         $search = glsr(Sanitizer::class)->sanitizeText($request->search);
         $results = glsr(Database::class)->searchUsers($search)->results();
-        array_walk($results, function ($user) {
-            $user->name = glsr(Sanitizer::class)->sanitizeUserName($user->name, $user->nickname);
-        });
         wp_send_json_success([
-            'items' => $results,
+            'items' => $this->userItems($results),
         ]);
     }
 
@@ -392,5 +386,16 @@ class AdminController extends AbstractController
         wp_send_json_error([
             'notices' => glsr(Notice::class)->get(),
         ]);
+    }
+
+    /**
+     * The ID and name of each user found by a search.
+     */
+    protected function userItems(array $users): array
+    {
+        return array_map(fn ($user) => [
+            'id' => $user->id,
+            'name' => glsr(Sanitizer::class)->sanitizeUserName($user->name, $user->nickname),
+        ], $users);
     }
 }
