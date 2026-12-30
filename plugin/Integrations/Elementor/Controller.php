@@ -89,6 +89,9 @@ class Controller extends AbstractController
      */
     public function queryAjaxControlOptions($data): array
     {
+        if (!glsr()->can('edit_posts')) {
+            return [];
+        }
         $args = glsr(QueryAjaxDefaults::class)->restrict($data);
         $options = glsr(ShortcodeOptionManager::class)->get($args['option'], $args);
         if (!is_array($options)) {
@@ -104,6 +107,9 @@ class Controller extends AbstractController
      */
     public function queryAjaxControlSelected($data): array
     {
+        if (!glsr()->can('edit_posts')) {
+            return [];
+        }
         $args = glsr(QueryAjaxDefaults::class)->restrict($data);
         $options = glsr(ShortcodeOptionManager::class)->get($args['option'], $args);
         if (!is_array($options)) {
