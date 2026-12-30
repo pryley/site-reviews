@@ -370,19 +370,40 @@ test('a review assigned to several things is found by any of them, or by all of 
     expect($operator())->toBe('AND');
 });
 
-test('a rendered review carries what it is, so the javascript can find it again', function () {
-    // The pin and verify buttons in the admin, and the "read more" toggles on the
-    // front end, all find their review by these attributes.
-    $template = '<div id="review-123" class="glsr-review">…</div>';
+test('a rendered review is wrapped in a div that says which review it is', function () {
+    $review = createReview(['is_pinned' => true]);
 
-    $filtered = glsr(ReviewController::class)->filterReviewTemplate($template, [
-        'review' => ['ID' => 123, 'type' => 'local', 'is_pinned' => 1, 'is_verified' => 0],
-    ]);
+    $html = (string) $review->build();
 
-    expect($filtered)->toContain('data-id="123"')
-        ->toContain('data-type="local"')
+    expect($html)->toStartWith('<div class="glsr-review"')
+        ->toEndWith('</div>')
+        ->toContain('data-id="'.$review->ID.'"')
         ->toContain('data-pinned="1"')
+        ->toContain('data-type="local"')
+        ->toContain('id="review-'.$review->ID.'"')
         ->not->toContain('data-verified'); // array_filter drops the falsy ones
+    expect(substr_count($html, 'glsr-review"'))->toBe(1);
+});
+
+test('a plugin adds attributes to the div of a review, and cannot replace the ones core sets', function () {
+    $review = createReview();
+    $filter = fn (array $attributes): array => ['class' => 'is-probe', 'data-probe' => 'yes', 'id' => 'probe'];
+    add_filter('site-reviews/review/attributes', $filter);
+
+    $html = (string) $review->build();
+
+    remove_filter('site-reviews/review/attributes', $filter);
+    expect($html)->toStartWith('<div class="glsr-review is-probe"')
+        ->toContain('data-probe="yes"')
+        ->toContain('id="review-'.$review->ID.'"')
+        ->not->toContain('id="probe"');
+});
+
+test('the review template is left without the div when it is built without a review', function () {
+    $template = glsr(GeminiLabs\SiteReviews\Modules\Html\Template::class)->build('templates/review');
+
+    expect($template)->toStartWith('{title}')
+        ->not->toContain('glsr-review');
 });
 
 test('the posts on a page are handed back exactly as they came', function () {

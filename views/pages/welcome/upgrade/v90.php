@@ -62,12 +62,22 @@ echo '&lt;/div&gt;';</code></pre>
             </li>
         </ol>
 
-        <h2>Changes to template tags</h2>
+        <h2>Changes to templates</h2>
         <p><em>Likelihood Of Impact: <span class="glsr-impact glsr-impact--low">Low</span></em></p>
         <ol>
             <li>
+                <p><strong>The <code>review.php</code> template no longer has its outer <code>&lt;div&gt;</code>.</strong></p>
+                <p>Site Reviews now adds the div of each review, with its class, ID and data attributes.</p>
+                <p>If you copied this template to your theme, remove the outer div from your copy. While <strong>Compatibility Mode</strong> is on, a copy that still has the div works as before, and a class or attribute that you added to the div is kept.</p>
+                <p>To add a class or attribute to the div of a review, use this filter hook:</p>
+                <pre><code class="language-php">add_filter('site-reviews/review/attributes', function ($attributes, $review, $args) {
+    $attributes['class'] = 'my-class';
+    return $attributes;
+}, 10, 3);</code></pre>
+            </li>
+            <li>
                 <p><strong>Template tags are now written with single braces, for example <code>{title}</code> instead of <code>&#123;&#123; title }}</code>.</strong></p>
-                <p>If you copied a template file to your theme, you do not need to change it. The previous tags still work.</p>
+                <p>If you copied a template file to your theme, you do not need to change its tags. The previous tags still work.</p>
                 <p>If you use a code snippet that searches a template for a tag, it needs to search for the new tag:</p>
                 <pre><code class="language-php">/* version 8.3 */
 add_filter('site-reviews/build/template/review', function ($template) {

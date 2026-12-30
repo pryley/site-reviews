@@ -195,6 +195,7 @@ site-reviews/rest-api/summary/parameters                         (array $paramet
 site-reviews/rest-api/summary/schema/properties                  (array $properties): array
 site-reviews/review-form/referer                                 (string $referer): string
 site-reviews/review-table/clauses                                (array $clauses, array $postClauses, \WP_Query $query): array
+site-reviews/review/attributes                                   (array $attributes, Review $review, array $args): array
 site-reviews/review/build/after                                  (array $templateTags, Review $review, Modules\Html\ReviewHtml $reviewHtml): array
 site-reviews/review/build/context                                (array $context, Review $review, Modules\Html\ReviewHtml $reviewHtml): array
 site-reviews/review/build/tag/<tag_or_field_key>                 (string $field, string $value, Review $review, Modules\Html\ReviewHtml $reviewHtml): string

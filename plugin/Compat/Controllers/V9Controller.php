@@ -8,6 +8,7 @@ use GeminiLabs\SiteReviews\Commands\Review\UpdateReview;
 use GeminiLabs\SiteReviews\Controllers\AbstractController;
 use GeminiLabs\SiteReviews\Modules\Encryption;
 use GeminiLabs\SiteReviews\Request;
+use GeminiLabs\SiteReviews\Review;
 
 class V9Controller extends AbstractController
 {
@@ -60,6 +61,47 @@ class V9Controller extends AbstractController
                 'Site Reviews no longer combines assets into one file.'
             );
         }
+    }
+
+    /**
+     * Replace the div of a template written before 9.0.0 with the review's div.
+     *
+     * @filter site-reviews/rendered/template/review:11
+     */
+    public function filterRenderedReviewTemplate(string $template, array $data): string
+    {
+        if (!($data['review'] ?? null) instanceof Review) {
+            return $template;
+        }
+        $html = new \WP_HTML_Tag_Processor($template);
+        $html->next_tag(); // the review's div
+        $html->set_bookmark('review');
+        $attributes = $html->get_attribute_names_with_prefix('') ?? [];
+        $classes = iterator_to_array($html->class_list());
+        if (!$html->next_tag() || 'DIV' !== $html->get_tag() || !$html->has_class('glsr-review')) {
+            return $template;
+        }
+        $names = $html->get_attribute_names_with_prefix('') ?? [];
+        $moved = [];
+        foreach (array_diff($names, $attributes) as $name) {
+            // @phpstan-ignore siteReviews.decodedText (an attribute, written with set_attribute())
+            $moved[$name] = $html->get_attribute($name);
+        }
+        $movedClasses = array_diff(iterator_to_array($html->class_list()), $classes);
+        foreach ($names as $name) {
+            $html->remove_attribute($name);
+        }
+        $html->set_attribute('data-glsr-compat', true); // find the template's div with this
+        $html->seek('review');
+        foreach ($moved as $name => $value) {
+            $html->set_attribute($name, $value ?? '');
+        }
+        foreach ($movedClasses as $class) {
+            $html->add_class($class);
+        }
+        // remove the template's <div> and the last </div>
+        $patterns = ['~<div data-glsr-compat\s*>~', '~</div>$~'];
+        return preg_replace($patterns, '', $html->get_updated_html(), 1) ?? $template;
     }
 
     /**

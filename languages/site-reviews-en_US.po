@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Gemini Labs <support@geminilabs.io>\n"
 "Last-Translator: Paul Ryley <paul@geminilabs.io>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-29T18:52:52+00:00\n"
+"PO-Revision-Date: 2026-12-30T21:12:51+00:00\n"
 "POT-Creation-Date: 2026-07-23T12:16:39+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: undefined\n"
@@ -3431,12 +3431,12 @@ msgstr "Resend Verification Request"
 msgid "Anonymous"
 msgstr "Anonymous"
 
-#: plugin/Compat/Controllers/V9Controller.php:89
+#: plugin/Compat/Controllers/V9Controller.php:131
 #: plugin/Controllers/Api/Version1/RestRenderController.php:109
 msgid "Thank you, your review has been verified."
 msgstr "Thank you, your review has been verified."
 
-#: plugin/Compat/Controllers/V9Controller.php:90
+#: plugin/Compat/Controllers/V9Controller.php:132
 #: plugin/Controllers/Api/Version1/RestRenderController.php:110
 msgid "Thank you, your review has been verified and is awaiting approval."
 msgstr "Thank you, your review has been verified and is awaiting approval."

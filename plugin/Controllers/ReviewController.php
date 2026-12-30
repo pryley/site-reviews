@@ -22,7 +22,7 @@ use GeminiLabs\SiteReviews\Defaults\ReviewDefaults;
 use GeminiLabs\SiteReviews\Helpers\Arr;
 use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Helpers\Text;
-use GeminiLabs\SiteReviews\Modules\Html\Attributes;
+use GeminiLabs\SiteReviews\Modules\Html\Builder;
 use GeminiLabs\SiteReviews\Modules\Html\HtmlParser;
 use GeminiLabs\SiteReviews\Modules\Html\ReviewHtml;
 use GeminiLabs\SiteReviews\Modules\Queue;
@@ -135,19 +135,29 @@ class ReviewController extends AbstractController
     }
 
     /**
+     * Wrap the rendered template of a review in its div.
+     *
      * @filter site-reviews/rendered/template/review
      */
     public function filterReviewTemplate(string $template, array $data): string
     {
-        $attributes = array_filter([
-            'data-id' => $data['review']['ID'] ?? 0,
-            'data-type' => $data['review']['type'] ?? 'local',
-            'data-pinned' => $data['review']['is_pinned'] ?? 0,
-            'data-verified' => $data['review']['is_verified'] ?? 0,
-        ]);
-        $attributes = glsr(Attributes::class)->div($attributes)->toString();
-        $search = 'id="review-';
-        return str_replace($search, "{$attributes} {$search}", $template);
+        $review = $data['review'] ?? null;
+        if (!$review instanceof Review) {
+            return $template; // skip the template an editor builds
+        }
+        $args = Arr::consolidate($data['args'] ?? []);
+        $attributes = glsr()->filterArray('review/attributes', [], $review, $args);
+        $attributes = array_filter(array_merge($attributes, [
+            'class' => trim('glsr-review '.Cast::toString($attributes['class'] ?? '')),
+            'data-assigned' => Cast::toString($data['context']['assigned_data'] ?? ''),
+            'data-id' => $review->ID,
+            'data-pinned' => (int) $review->is_pinned,
+            'data-type' => $review->type,
+            'data-verified' => (int) $review->is_verified,
+            'id' => "review-{$review->ID}",
+            'text' => $template,
+        ]));
+        return glsr(Builder::class)->div($attributes);
     }
 
     /**

@@ -58,6 +58,7 @@ class Hooks extends AbstractHooks
                 ['approvedReviewAjax', 'site-reviews/route/ajax/approved-review'],
                 ['fetchPagedReviewsAjax', 'site-reviews/route/ajax/fetch-paged-reviews'],
                 ['filterOptimizeAsset', 'wp_enqueue_scripts'],
+                ['filterRenderedReviewTemplate', 'site-reviews/rendered/template/review', 11, 2], // after the review's div
                 ['submitReviewAjax', 'site-reviews/route/ajax/submit-review'],
                 ['verifiedReviewAjax', 'site-reviews/route/ajax/verified-review'],
                 ['wrapReviewUpdatedCallbacks', 'site-reviews/review/updated', -10],

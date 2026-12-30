@@ -3427,12 +3427,12 @@ msgstr ""
 msgid "Anonymous"
 msgstr ""
 
-#: plugin/Compat/Controllers/V9Controller.php:89
+#: plugin/Compat/Controllers/V9Controller.php:131
 #: plugin/Controllers/Api/Version1/RestRenderController.php:109
 msgid "Thank you, your review has been verified."
 msgstr ""
 
-#: plugin/Compat/Controllers/V9Controller.php:90
+#: plugin/Compat/Controllers/V9Controller.php:132
 #: plugin/Controllers/Api/Version1/RestRenderController.php:110
 msgid "Thank you, your review has been verified and is awaiting approval."
 msgstr ""

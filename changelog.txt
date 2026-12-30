@@ -13,6 +13,7 @@
 - Changed scripts and styles to only load on pages that use them
 - Changed the Licenses tab to only show when a standalone addon is active
 - Changed the minimum required WordPress version to 7.1
+- Changed the review.php template: if you have customized it in your theme please update it
 - Changed the template tags to use single braces, for example `{title}` instead of `{{ title }}`
 - Fixed a PHP warning in the review form
 - Fixed a security issue in the verification link

@@ -373,6 +373,62 @@ test('the compat script of the blocks is hooked with the old hooks of version 8 
     expect(hookedAt('enqueue_block_editor_assets', 10))->toBe($hooked + 1);
 });
 
+test('the div of a review template written before 9.0 becomes the div of the review, with its own class and attribute', function () {
+    registerOldHooks([9]);
+    $template = fn (): string => '<div class="glsr-review is-card" id="review-{{ review_id }}" data-assigned=\'{{ assigned_data }}\' data-card="a &amp; b">{{ title }}</div>';
+    add_filter('site-reviews/build/template/review', $template);
+    $review = createReview();
+
+    $html = (string) $review->build();
+
+    remove_filter('site-reviews/build/template/review', $template);
+    expect($html)->toStartWith('<div data-card="a &amp; b" class="glsr-review is-card"')
+        ->toMatch('/^<div [^>]*><div class="glsr-review-title">/')
+        ->toEndWith('</h4></div></div>')
+        ->toContain('id="review-'.$review->ID.'"')
+        ->toContain('data-id="'.$review->ID.'"')
+        ->not->toContain('data-glsr-compat');
+    expect(substr_count($html, '<div'))->toBe(substr_count($html, '</div>'));
+    expect(substr_count($html, 'id="review-'))->toBe(1);
+    expect(substr_count($html, 'data-assigned='))->toBe(1);
+    expect(substr_count($html, 'is-card'))->toBe(1);
+});
+
+test('what follows the div of a review template written before 9.0 stays after the div of the review', function () {
+    registerOldHooks([9]);
+    $template = fn (): string => '<div class="glsr-review">{{ title }}</div><hr>';
+    add_filter('site-reviews/build/template/review', $template);
+
+    $html = (string) createReview()->build();
+
+    remove_filter('site-reviews/build/template/review', $template);
+    expect($html)->toStartWith('<div class="glsr-review"')
+        ->toEndWith('</h4></div></div><hr>');
+    expect(substr_count($html, 'glsr-review"'))->toBe(1);
+});
+
+test('a review template written before 9.0 keeps its div as it is with the old hooks of version 9 off', function () {
+    registerOldHooks([]);
+    $template = fn (): string => '<div class="glsr-review is-card" id="review-{{ review_id }}">{{ title }}</div>';
+    add_filter('site-reviews/build/template/review', $template);
+
+    $html = (string) createReview()->build();
+
+    remove_filter('site-reviews/build/template/review', $template);
+    expect($html)->toContain('<div class="glsr-review is-card" id="review-');
+});
+
+test('a review template written for 9.0 is left as it is with the old hooks of version 9', function () {
+    registerOldHooks([9]);
+    $template = fn (): string => '<div class="is-card" id="card">{title}</div>';
+    add_filter('site-reviews/build/template/review', $template);
+
+    $html = (string) createReview()->build();
+
+    remove_filter('site-reviews/build/template/review', $template);
+    expect($html)->toContain('<div class="is-card" id="card">');
+});
+
 test('the 9.0.0 asset optimiser filters are declared with the old hooks of version 9 only', function () {
     $hooked = hookedAt('wp_enqueue_scripts', 10);
 
