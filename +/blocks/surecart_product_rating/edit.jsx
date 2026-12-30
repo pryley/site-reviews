@@ -118,7 +118,7 @@ const Edit = (props) => {
                 )}
                 {attributes.has_text && (
                     attributes.is_link ? (
-                        <a href={attributes.link_url}>{text}</a>
+                        <a href="#rating-pseudo-link" onClick={(event) => event.preventDefault()}>{text}</a>
                     ) : (
                         <span>{text}</span>
                     )
