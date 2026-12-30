@@ -3,7 +3,7 @@ Contributors: geminilabs, pryley
 Donate link: https://ko-fi.com/pryley
 Tags: reviews, ratings, testimonials, product reviews, business reviews
 Tested up to: 7.1
-Stable tag: 8.3.10
+Stable tag: 8.3.11
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -210,6 +210,21 @@ You can report any security bugs found in the source code of this plugin through
 This update requires a minimum of PHP 8.1.2 and WordPress 6.8. There are a few potentially breaking changes, so please make sure to read the plugin's changelog and Upgrade Guide after updating.
 
 == Changelog ==
+
+= 8.3.11 (2026-12-29) =
+
+- Fixed a security issue in reviews shown with Bricks
+- Fixed a security issue in the Product Rating block of the SureCart integration
+- Fixed a security issue in the text shown when there are no reviews
+- Fixed a security issue in the WooCommerce integration
+- Fixed the blacklist and spam checks of submitted reviews
+- Fixed the loading text of buttons
+- Fixed the option labels in Avada Builder and WPBakery
+- Fixed the permission check for copying settings with MultilingualPress
+- Fixed the permission check of the review author in the REST API
+- Fixed the permission checks of the search fields in Avada Builder, Elementor and Flatsome
+- Fixed the permission checks of the WooCommerce tools
+- Fixed the user search in the filters of the All Reviews table
 
 = 8.3.10 (2026-12-28) =
 

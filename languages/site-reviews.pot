@@ -2,7 +2,7 @@
 # This file is distributed under the GPL3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Site Reviews 8.3.10\n"
+"Project-Id-Version: Site Reviews 8.3.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/site-reviews\n"
 "Last-Translator: Paul Ryley <paul@geminilabs.io>\n"
 "Language-Team: Gemini Labs <support@geminilabs.io>\n"
@@ -3357,14 +3357,14 @@ msgctxt "admin-text"
 msgid "Import"
 msgstr ""
 
-#: plugin/Controllers/AdminController.php:313
-#: plugin/Controllers/AdminController.php:332
-#: plugin/Controllers/AdminController.php:346
+#: plugin/Controllers/AdminController.php:307
+#: plugin/Controllers/AdminController.php:326
+#: plugin/Controllers/AdminController.php:340
 msgctxt "admin-text"
 msgid "Nothing found."
 msgstr ""
 
-#: plugin/Controllers/AdminController.php:390
+#: plugin/Controllers/AdminController.php:384
 msgctxt "admin-text"
 msgid "You do not have permission to search."
 msgstr ""
@@ -3498,66 +3498,66 @@ msgctxt "admin-text"
 msgid "Limit result set to verified status."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:19
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:20
 msgctxt "admin-text"
 msgid "Cannot create existing review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:23
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:24
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to create reviews as this user."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:27
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:28
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to create reviews as this review author."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:31
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:146
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:32
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:147
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to assign the provided terms."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:46
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:69
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:122
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:47
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:70
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:123
 msgctxt "admin-text"
 msgid "Invalid review ID."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:52
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:53
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to delete this review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:75
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:76
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to view this review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:82
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:128
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:83
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:129
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to edit this review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:98
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:99
 msgctxt "admin-text"
 msgid "Sorry, you do not have permission to access reviews."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:105
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:106
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to edit reviews."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:134
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:135
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to approve this review."
 msgstr ""
 
-#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:140
+#: plugin/Controllers/Api/Version1/Permissions/ReviewPermissions.php:141
 msgctxt "admin-text"
 msgid "Sorry, you are not allowed to update the review as this user."
 msgstr ""
@@ -4339,6 +4339,7 @@ msgid "You do not have permission to geolocate reviews."
 msgstr ""
 
 #: plugin/Controllers/ToolsController.php:271
+#: plugin/Integrations/WooCommerce/Controllers/ImportController.php:72
 msgctxt "admin-text"
 msgid "You do not have permission to import reviews."
 msgstr ""
@@ -5253,11 +5254,11 @@ msgstr ""
 msgid "and"
 msgstr ""
 
-#: plugin/Helpers/Text.php:222
+#: plugin/Helpers/Text.php:224
 msgid "Show less"
 msgstr ""
 
-#: plugin/Helpers/Text.php:223
+#: plugin/Helpers/Text.php:225
 msgid "Show more"
 msgstr ""
 
@@ -6487,20 +6488,20 @@ msgstr ""
 msgid "Submitting, please wait..."
 msgstr ""
 
-#: plugin/Modules/Html/Partials/Pagination.php:35
+#: plugin/Modules/Html/Partials/Pagination.php:36
 msgid "Loading, please wait..."
 msgstr ""
 
-#: plugin/Modules/Html/Partials/Pagination.php:37
+#: plugin/Modules/Html/Partials/Pagination.php:38
 msgctxt "screen reader text"
 msgid "Load more reviews"
 msgstr ""
 
-#: plugin/Modules/Html/Partials/Pagination.php:38
+#: plugin/Modules/Html/Partials/Pagination.php:39
 msgid "Load more"
 msgstr ""
 
-#: plugin/Modules/Html/Partials/Pagination.php:48
+#: plugin/Modules/Html/Partials/Pagination.php:49
 msgctxt "screen reader text"
 msgid "Site Reviews navigation"
 msgstr ""

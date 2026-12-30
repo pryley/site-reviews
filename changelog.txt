@@ -1,5 +1,20 @@
 == Changelog ==
 
+= 8.3.11 (2026-12-29) =
+
+- Fixed a security issue in reviews shown with Bricks
+- Fixed a security issue in the Product Rating block of the SureCart integration
+- Fixed a security issue in the text shown when there are no reviews
+- Fixed a security issue in the WooCommerce integration
+- Fixed the blacklist and spam checks of submitted reviews
+- Fixed the loading text of buttons
+- Fixed the option labels in Avada Builder and WPBakery
+- Fixed the permission check for copying settings with MultilingualPress
+- Fixed the permission check of the review author in the REST API
+- Fixed the permission checks of the search fields in Avada Builder, Elementor and Flatsome
+- Fixed the permission checks of the WooCommerce tools
+- Fixed the user search in the filters of the All Reviews table
+
 = 8.3.10 (2026-12-28) =
 
 - Fixed a security issue in the assigned pages, categories and users options
