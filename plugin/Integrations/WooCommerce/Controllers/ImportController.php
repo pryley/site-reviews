@@ -10,6 +10,7 @@ use GeminiLabs\SiteReviews\Integrations\WooCommerce\Commands\ImportProductReview
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Commands\ImportProductReviewsAttachments;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Commands\ImportProductReviewsCleanup;
 use GeminiLabs\SiteReviews\Integrations\WooCommerce\Commands\MigrateProductRatings;
+use GeminiLabs\SiteReviews\Modules\Notice;
 use GeminiLabs\SiteReviews\Request;
 
 class ImportController extends AbstractController
@@ -34,6 +35,7 @@ class ImportController extends AbstractController
      */
     public function importProductReviewsAjax(Request $request): void
     {
+        $this->checkToolPermission();
         $stages = [
             1 => CountProductReviews::class,
             2 => ImportProductReviews::class,
@@ -53,7 +55,24 @@ class ImportController extends AbstractController
      */
     public function migrateProductRatingsAjax(Request $request): void
     {
+        $this->checkToolPermission();
         $command = $this->execute(new MigrateProductRatings($request));
         wp_send_json_success($command->response());
+    }
+
+    /**
+     * Refuse the request with an error notice unless the user can use the Tools page.
+     */
+    protected function checkToolPermission(): void
+    {
+        if (glsr()->hasPermission('tools', 'general')) {
+            return;
+        }
+        glsr(Notice::class)->addError(
+            _x('You do not have permission to import reviews.', 'admin-text', 'site-reviews')
+        );
+        wp_send_json_error([
+            'notices' => glsr(Notice::class)->get(),
+        ]);
     }
 }
