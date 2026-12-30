@@ -2294,16 +2294,16 @@
         },
         {
             "name": "pryley/wp-plugin-tooling",
-            "version": "v1.2.0",
+            "version": "v1.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/pryley/wp-plugin-tooling.git",
-                "reference": "4bc7d36d1af08b7b07107738dbafccb1e3a9fa59"
+                "reference": "615d070807d106aa078e48ec9eedcaa66494bbe7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pryley/wp-plugin-tooling/zipball/4bc7d36d1af08b7b07107738dbafccb1e3a9fa59",
-                "reference": "4bc7d36d1af08b7b07107738dbafccb1e3a9fa59",
+                "url": "https://api.github.com/repos/pryley/wp-plugin-tooling/zipball/615d070807d106aa078e48ec9eedcaa66494bbe7",
+                "reference": "615d070807d106aa078e48ec9eedcaa66494bbe7",
                 "shasum": ""
             },
             "require": {
@@ -2354,10 +2354,10 @@
             ],
             "description": "Development tooling for WordPress plugins: Makefile targets for wp-env, a Pest isolation harness, a third-party stub generator, phpstan and phpcs bases, and release checks.",
             "support": {
-                "source": "https://github.com/pryley/wp-plugin-tooling/tree/v1.2.0",
+                "source": "https://github.com/pryley/wp-plugin-tooling/tree/v1.2.1",
                 "issues": "https://github.com/pryley/wp-plugin-tooling/issues"
             },
-            "time": "2026-12-29T00:20:39+00:00"
+            "time": "2026-12-30T02:56:38+00:00"
         },
         {
             "name": "psr/container",
@@ -3657,16 +3657,16 @@
         },
         {
             "name": "symfony/filesystem",
-            "version": "v7.4.18",
+            "version": "v7.4.27",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/filesystem.git",
-                "reference": "90d412aa5277c6819db39e7605aa46b1019e3232"
+                "reference": "f9a55e92503cecd7d269ad172f504843ea3e754c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/filesystem/zipball/90d412aa5277c6819db39e7605aa46b1019e3232",
-                "reference": "90d412aa5277c6819db39e7605aa46b1019e3232",
+                "url": "https://api.github.com/repos/symfony/filesystem/zipball/f9a55e92503cecd7d269ad172f504843ea3e754c",
+                "reference": "f9a55e92503cecd7d269ad172f504843ea3e754c",
                 "shasum": ""
             },
             "require": {
@@ -3703,7 +3703,7 @@
             "description": "Provides basic utilities for the filesystem",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/filesystem/tree/v7.4.18"
+                "source": "https://github.com/symfony/filesystem/tree/v7.4.27"
             },
             "funding": [
                 {
@@ -3723,7 +3723,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-23T10:03:40+00:00"
+            "time": "2026-12-15T12:29:56+00:00",
+            "published-time": "2026-12-16T08:29:27+00:00"
         },
         {
             "name": "symfony/finder",
