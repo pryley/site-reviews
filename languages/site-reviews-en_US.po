@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Gemini Labs <support@geminilabs.io>\n"
 "Last-Translator: Paul Ryley <paul@geminilabs.io>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-30T21:12:51+00:00\n"
+"PO-Revision-Date: 2026-12-31T06:27:04+00:00\n"
 "POT-Creation-Date: 2026-07-23T12:16:39+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: undefined\n"
@@ -1277,13 +1277,13 @@ msgstr "Choose how the initial is displayed."
 
 #: config/settings.php:318
 msgctxt "admin-text"
-msgid "Loose Assignment: display reviews assigned to the values of this option <code>OR</code> that option."
-msgstr "Loose Assignment: display reviews assigned to the values of this option <code>OR</code> that option."
+msgid "Display reviews assigned to this <code>OR</code> that."
+msgstr ""
 
 #: config/settings.php:319
 msgctxt "admin-text"
-msgid "Strict Assignment: display reviews assigned to the values of this option <code>AND</code> that option."
-msgstr "Strict Assignment: display reviews assigned to the values of this option <code>AND</code> that option."
+msgid "Display reviews assigned to this <code>AND</code> that."
+msgstr ""
 
 #: config/settings.php:321
 msgctxt "admin-text"

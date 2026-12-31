@@ -1273,12 +1273,12 @@ msgstr ""
 
 #: config/settings.php:318
 msgctxt "admin-text"
-msgid "Loose Assignment: display reviews assigned to the values of this option <code>OR</code> that option."
+msgid "Display reviews assigned to this <code>OR</code> that."
 msgstr ""
 
 #: config/settings.php:319
 msgctxt "admin-text"
-msgid "Strict Assignment: display reviews assigned to the values of this option <code>AND</code> that option."
+msgid "Display reviews assigned to this <code>AND</code> that."
 msgstr ""
 
 #: config/settings.php:321

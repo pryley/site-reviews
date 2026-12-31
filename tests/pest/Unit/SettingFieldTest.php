@@ -570,7 +570,8 @@ test('build reviews assignment', function () {
                     '<option value="loose">Loose Assignment (slower database queries)</option>'.
                     '<option value="strict">Strict Assignment (faster database queries)</option>'.
                 '</select>'.
-                '<p class="description">Description</p>'.
+                '<p class="description hidden" data-value="loose">Display reviews assigned to this <code>OR</code> that.</p>'.
+                '<p class="description hidden" data-value="strict">Display reviews assigned to this <code>AND</code> that.</p>'.
             '</td>'.
         '</tr>');
 });

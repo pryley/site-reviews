@@ -314,10 +314,10 @@ return [ // order is intentional
     'settings.reviews.assignment' => [
         'class' => 'regular-text',
         'default' => 'strict',
-        'description' => sprintf('%s<br>%s',
-            _x('Loose Assignment: display reviews assigned to the values of this option <code>OR</code> that option.', 'admin-text', 'site-reviews'),
-            _x('Strict Assignment: display reviews assigned to the values of this option <code>AND</code> that option.', 'admin-text', 'site-reviews'),
-        ),
+        'description' => [
+            'loose' => _x('Display reviews assigned to this <code>OR</code> that.', 'admin-text', 'site-reviews'),
+            'strict' => _x('Display reviews assigned to this <code>AND</code> that.', 'admin-text', 'site-reviews'),
+        ],
         'label' => _x('Review Assignment', 'admin-text', 'site-reviews'),
         'options' => [
             'loose' => _x('Loose Assignment (slower database queries)', 'admin-text', 'site-reviews'),
