@@ -29,6 +29,9 @@
   --glsr-admin-slate-800: #3c434a;
   --glsr-admin-slate-900: #2c3338;
   --glsr-admin-slate-950: #1d2327;
+  /* relative to assets/styles/admin */
+  --glsr-admin-star-empty: url(../../images/stars/black/star-empty.svg);
+  --glsr-admin-star-full: url(../../images/stars/black/star-full.svg);
   --glsr-admin-white: #ffffff;
   --glsr-admin-yellow-400: #f0c33c;
   --glsr-admin-yellow-500: #dba617;

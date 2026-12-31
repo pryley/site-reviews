@@ -253,6 +253,7 @@
   cursor: pointer;
   display: flex;
   float: left;
+  gap: 1px;
   position: relative;
   white-space: nowrap;
 }
@@ -263,28 +264,36 @@
 }
 
 .glsr-metabox__field .glsr-star-rating--stars > span {
-  -webkit-font-smoothing: antialiased;
-  font-family: dashicons;
-  font-size: 30px;
-  letter-spacing: 1px;
-  line-height: 1;
-  text-align: center;
+  height: 30px;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
   transition: color .1s ease-in;
+  width: 30px;
 }
 
 @media screen and (min-width: 783px) {
   .glsr-metabox__field .glsr-star-rating--stars > span {
-    font-size: 24px;
+    height: 24px;
+    width: 24px;
   }
 }
 
-.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > span::before {
-  content: "\f154";
+.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > span {
+  background-color: currentColor;
+  mask-image: var(--glsr-admin-star-empty);
 }
 
-.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > .gl-active::before,
-.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > .gl-active.gl-selected::before {
-  content: "\f155";
+.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > .gl-active,
+.glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > .gl-active.gl-selected {
+  mask-image: var(--glsr-admin-star-full);
+}
+
+@media (forced-colors: active) {
+  /* keep the stars visible in forced colors */
+  .glsr-metabox__field .glsr-star-rating--stars[class*=" s"] > span {
+    background-color: CanvasText;
+  }
 }
 
 .glsr-metabox__field [data-star-rating] > select:focus + .glsr-star-rating--stars::before {
@@ -294,15 +303,14 @@
   box-sizing: border-box;
   content: '';
   display: block;
-  height: 40px;
+  inset: -5px;
   pointer-events: none;
   position: absolute;
-  width: 100%;
 }
 
 @media screen and (min-width: 783px) {
   .glsr-metabox__field [data-star-rating] > select:focus + .glsr-star-rating--stars::before {
-    height: 30px;
+    inset: -3px;
   }
 }
 

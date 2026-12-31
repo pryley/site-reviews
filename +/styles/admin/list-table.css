@@ -93,14 +93,35 @@
 }
 
 .post-type-site-review .star-rating .star {
-  width: 16px;
-  font-size: 16px;
-  line-height: 20px;
+  background-color: currentColor;
   color: var(--glsr-admin-slate-700);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  width: 16px;
 }
 
 .post-type-site-review .star-rating .star {
   margin-top: -2px;
+}
+
+.post-type-site-review .star-rating .star::before {
+  content: none; /* remove wp-admin's dashicons star */
+}
+
+.post-type-site-review .star-rating .star-empty {
+  mask-image: var(--glsr-admin-star-empty);
+}
+
+.post-type-site-review .star-rating .star-full {
+  mask-image: var(--glsr-admin-star-full);
+}
+
+@media (forced-colors: active) {
+  /* keep the stars visible in forced colors */
+  .post-type-site-review .star-rating .star {
+    background-color: CanvasText;
+  }
 }
 
 .post-type-site-review .hide-column-tog + .glsr-list-table__icon--pinned + svg,

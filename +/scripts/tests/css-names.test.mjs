@@ -15,8 +15,8 @@ const FOREIGN = [
     'edit-php', 'folded', 'fs-notice', 'gl-active', 'gl-selected', 'hidden', 'hide-column-tog', 'id', 'inline',
     'inside', 'metabox-holder', 'mobile', 'nav-tab-active', 'no-js', 'notification-dialog', 'page-title-action',
     'postbox', 'respond', 'row-actions', 'screen-reader-text', 'settings-error', 'small-text', 'sorting-indicator',
-    'spam', 'spinner', 'star', 'star-rating', 'status-pending', 'submit', 'subsubsub', 'tablenav', 'trash',
-    'unapprove', 'update-message', 'visible', 'widget-title', 'wrap',
+    'spam', 'spinner', 'star', 'star-empty', 'star-full', 'star-rating', 'status-pending', 'submit', 'subsubsub',
+    'tablenav', 'trash', 'unapprove', 'update-message', 'visible', 'widget-title', 'wrap',
 ];
 
 // the partials that hold a component of another name
