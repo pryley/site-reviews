@@ -39,6 +39,7 @@ import ToggleFlag from '@/admin/reviews/toggle-flag.js';
 import Tooltip from '@/admin/shared/tooltip.js';
 import TrackSelect from '@/admin/settings/track-select.js';
 import UploadForm from '@/admin/shared/upload-form.js';
+import ValueDescription from '@/admin/settings/value-description.js';
 import Verification from '@/admin/review/verification.js';
 import Videos from '@/admin/documentation/videos.js';
 
@@ -61,7 +62,7 @@ const SCREENS = [
     { classes: ['post-new-php', 'post-type-site-review'], modules: [Assigned, Filter, Metabox, PublishAction, Verification] },
     { classes: ['post-php', 'post-type-site-review'], modules: [Assigned, Filter, Metabox, PublishAction, Verification] },
     { classes: ['site-review_page_glsr-documentation'], modules: [Copy, Videos] },
-    { classes: ['site-review_page_glsr-settings'], modules: [ColorPicker, Depends, Strings, TestEmail, TextareaEditor, TrackSelect] },
+    { classes: ['site-review_page_glsr-settings'], modules: [ColorPicker, Depends, Strings, TestEmail, TextareaEditor, TrackSelect, ValueDescription] },
     { classes: ['site-review_page_glsr-tools'], modules: [Console, Import, IpDetection, Rollback, SystemInfo] },
 ];
 

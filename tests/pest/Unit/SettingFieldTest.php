@@ -575,6 +575,34 @@ test('build reviews assignment', function () {
         '</tr>');
 });
 
+test('build a secret setting with a description for its saved value and for no value', function () {
+    $html = buildSettingField([
+        'description' => ['' => 'Enter your key.', 'abc' => 'This key works.'],
+        'name' => 'settings.general.example',
+        'type' => 'secret',
+        'value' => 'abc',
+    ]);
+    expect($html)->toContain('</span>'.
+        '<p class="description hidden" data-value="">Enter your key.</p>'.
+        '<p class="description" data-value="abc">This key works.</p>'.
+    '</td>');
+});
+
+test('build a setting with a description for each option', function () {
+    $html = buildSettingField([
+        'description' => ['*' => 'About the setting.', 'a' => 'About A.', 'b' => '', 'c' => 'About <code>C</code>.<script>x</script>'],
+        'name' => 'settings.general.example',
+        'options' => ['a' => 'A', 'b' => 'B', 'c' => 'C'],
+        'type' => 'select',
+        'value' => 'c',
+    ]);
+    expect($html)->toContain('</select>'.
+        '<p class="description">Description</p>'.
+        '<p class="description hidden" data-value="a">About A.</p>'.
+        '<p class="description" data-value="c">About <code>C</code>.</p>'.
+    '</td>');
+});
+
 test('build reviews assigned links', function () {
     expect(buildSetting('settings.reviews.assigned_links'))->toEqual('<tr class="glsr-setting-field" data-field="settings.reviews.assigned_links">'.
             '<th scope="row">'.

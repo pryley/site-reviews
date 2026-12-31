@@ -4,6 +4,8 @@ namespace GeminiLabs\SiteReviews\Modules\Html;
 
 use GeminiLabs\SiteReviews\Contracts\BuilderContract;
 use GeminiLabs\SiteReviews\Database\OptionManager;
+use GeminiLabs\SiteReviews\Defaults\FieldDefaults;
+use GeminiLabs\SiteReviews\Helpers\Cast;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 /**
@@ -14,6 +16,7 @@ use GeminiLabs\SiteReviews\Modules\Sanitizer;
  * @property array  $tags
  * @property string $test_email the email that the Send a test email button sends
  * @property string $tooltip
+ * @property array  $value_descriptions the descriptions that show while the field holds their key
  */
 class SettingField extends Field
 {
@@ -26,7 +29,15 @@ class SettingField extends Field
             'tags' => [],
             'test_email' => '',
             'tooltip' => '',
+            'value_descriptions' => [],
         ]);
+        if (is_array($field['description'] ?? '')) {
+            $descriptions = $field['description'];
+            $field['description'] = $descriptions['*'] ?? ''; // shown with every value
+            unset($descriptions['*']);
+            $rules = array_fill_keys(array_keys($descriptions), glsr(FieldDefaults::class)->sanitize['description']);
+            $field['value_descriptions'] = (new Sanitizer($descriptions, $rules))->run();
+        }
         parent::__construct($field);
     }
 
@@ -62,13 +73,22 @@ class SettingField extends Field
 
     public function buildFieldDescription(): string
     {
-        if (empty($this->description)) {
-            return '';
+        $descriptions = [];
+        if (!empty($this->description)) {
+            $descriptions[] = $this->builder()->p([
+                'class' => 'description',
+                'text' => $this->description,
+            ]);
         }
-        return $this->builder()->p([
-            'class' => 'description',
-            'text' => $this->description,
-        ]);
+        foreach (array_filter($this->value_descriptions) as $value => $text) {
+            $isHeld = Cast::toString($this->value) === (string) $value;
+            $descriptions[] = $this->builder()->p([
+                'class' => $isHeld ? 'description' : 'description hidden',
+                'data-value' => (string) $value,
+                'text' => $text,
+            ]);
+        }
+        return implode('', $descriptions);
     }
 
     public function buildFieldElement(): string
