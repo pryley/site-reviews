@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Gemini Labs <support@geminilabs.io>\n"
 "Last-Translator: Paul Ryley <paul@geminilabs.io>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T06:27:04+00:00\n"
+"PO-Revision-Date: 2026-12-31T06:27:24+00:00\n"
 "POT-Creation-Date: 2026-07-23T12:16:39+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: undefined\n"
@@ -1056,8 +1056,8 @@ msgstr "Site Reviews uses the %s function to get the registration URL. If you wo
 #: config/settings.php:159
 #: config/settings.php:165
 msgctxt "admin-text"
-msgid "If you are assigning reviews to your pages, this integration will tell Site Reviews to assign reviews to all languages of the assigned page instead of only the page the review was submitted on."
-msgstr "If you are assigning reviews to your pages, this integration will tell Site Reviews to assign reviews to all languages of the assigned page instead of only the page the review was submitted on."
+msgid "The integration tells Site Reviews to assign reviews to all languages of an assigned page instead of only the page the review was assigned to."
+msgstr ""
 
 #: config/settings.php:160
 msgctxt "admin-text"

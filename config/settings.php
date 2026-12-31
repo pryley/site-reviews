@@ -156,13 +156,13 @@ return [ // order is intentional
     'settings.general.multilingual' => [
         'class' => 'regular-text',
         'default' => '',
-        'description' => _x('If you are assigning reviews to your pages, this integration will tell Site Reviews to assign reviews to all languages of the assigned page instead of only the page the review was submitted on.', 'admin-text', 'site-reviews'),
+        'description' => _x('The integration tells Site Reviews to assign reviews to all languages of an assigned page instead of only the page the review was assigned to.', 'admin-text', 'site-reviews'),
         'label' => _x('Multilingual', 'admin-text', 'site-reviews'),
         'options' => [
             '' => _x('No Integration', 'admin-text', 'site-reviews'),
         ],
         'sanitizer' => 'text',
-        'tooltip' => _x('If you are assigning reviews to your pages, this integration will tell Site Reviews to assign reviews to all languages of the assigned page instead of only the page the review was submitted on.', 'admin-text', 'site-reviews'),
+        'tooltip' => _x('The integration tells Site Reviews to assign reviews to all languages of an assigned page instead of only the page the review was assigned to.', 'admin-text', 'site-reviews'),
         'type' => 'select',
     ],
     'settings.general.notifications' => [
