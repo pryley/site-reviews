@@ -19,7 +19,7 @@ class Secret extends Text
     protected function buildSettingField(Arguments $args): string
     {
         $input = $this->field->builder()->build($this->tag(), $args->toArray());
-        if (empty($this->field->value)) {
+        if (empty($this->field->value) || !empty($this->field->unmasked)) {
             return $input;
         }
         $tooltipId = "{$this->field->id}-secret-tooltip";

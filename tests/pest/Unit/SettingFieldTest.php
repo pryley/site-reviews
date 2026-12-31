@@ -588,6 +588,14 @@ test('build a secret setting with a description for its saved value and for no v
     '</td>');
 });
 
+test('build a secret setting that shows its value', function () {
+    $args = ['name' => 'settings.general.example', 'type' => 'secret', 'value' => 'abc'];
+    expect(buildSettingField($args))->toContain('<span class="wp-pwd"><input')
+        ->and(buildSettingField($args + ['unmasked' => true]))->not->toContain('wp-pwd')
+        ->and(buildSettingField($args + ['unmasked' => true]))->toContain('value="abc"')
+        ->and(buildSettingField($args + ['unmasked' => true]))->not->toContain('unmasked');
+});
+
 test('build a setting with a description for each option', function () {
     $html = buildSettingField([
         'description' => ['*' => 'About the setting.', 'a' => 'About A.', 'b' => '', 'c' => 'About <code>C</code>.<script>x</script>'],

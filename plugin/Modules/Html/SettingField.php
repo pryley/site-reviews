@@ -16,6 +16,7 @@ use GeminiLabs\SiteReviews\Modules\Sanitizer;
  * @property array  $tags
  * @property string $test_email the email that the Send a test email button sends
  * @property string $tooltip
+ * @property bool   $unmasked if a secret shows its value
  * @property array  $value_descriptions the descriptions that show while the field holds their key
  */
 class SettingField extends Field
@@ -29,6 +30,7 @@ class SettingField extends Field
             'tags' => [],
             'test_email' => '',
             'tooltip' => '',
+            'unmasked' => false,
             'value_descriptions' => [],
         ]);
         if (is_array($field['description'] ?? '')) {
