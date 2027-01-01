@@ -82,6 +82,19 @@ class EnqueueAdminAssets extends AbstractCommand
         wp_add_inline_style(glsr()->id.'/admin', $this->inlineStyles());
     }
 
+    /**
+     * Enqueue the text controls on a screen that doesn't load the admin script and stylesheet.
+     */
+    public function enqueueTextControls(): void
+    {
+        $handle = glsr()->id.'/text-controls';
+        wp_enqueue_script($handle, glsr()->url('assets/scripts/admin/text-controls.js'), [], glsr()->version, [
+            'in_footer' => true,
+            'strategy' => 'defer',
+        ]);
+        wp_enqueue_style($handle, glsr()->url('assets/styles/admin/text-controls.css'), [], glsr()->version);
+    }
+
     public function enqueueWidgetStyles(): void
     {
         wp_enqueue_style(glsr()->id.'/widgets', glsr()->url('assets/styles/admin/widgets.css'), [], glsr()->version);

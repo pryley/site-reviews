@@ -678,6 +678,28 @@ test('the dashboard gets the widget\'s stylesheet and the widget screens the ico
     set_current_screen('front');
 });
 
+test('a screen without the admin assets loads the text controls only when asked', function () {
+    set_current_screen('dashboard');
+    $handle = glsr()->id.'/text-controls';
+    (new EnqueueAdminAssets())->handle();
+    expect(wp_script_is($handle, 'registered'))->toBeFalse()
+        ->and(wp_style_is($handle, 'registered'))->toBeFalse();
+
+    (new EnqueueAdminAssets())->enqueueTextControls();
+
+    expect(wp_script_is($handle, 'enqueued'))->toBeTrue()
+        ->and(wp_style_is($handle, 'enqueued'))->toBeTrue()
+        ->and(wp_scripts()->get_data($handle, 'strategy'))->toBe('defer')
+        ->and(wp_script_is(glsr()->id.'/admin', 'enqueued'))->toBeFalse();
+    foreach ([wp_scripts(), wp_styles()] as $assets) {
+        $path = str_replace(glsr()->url(), '', $assets->registered[$handle]->src);
+        expect(file_exists(glsr()->path($path)))->toBeTrue($path);
+    }
+    wp_deregister_script($handle);
+    wp_deregister_style($handle);
+    set_current_screen('front');
+});
+
 test('the admin assets load on the review import screen', function () {
     // The importer runs on a bare admin.php page (base "admin"), identified only by ?import=<type>.
     set_current_screen('admin');

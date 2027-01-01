@@ -131,6 +131,12 @@ const loadAdmin = ({ added, before = '', compat = true, config = {}, debug = fal
 // the notices bundle of a screen without the admin bundle
 const loadNotices = ({ html } = {}) => load('admin/notices.js', `window.GLSR = window.GLSR || {}; window.GLSR.config = window.GLSR.config || ${JSON.stringify({ nameprefix: 'site-reviews', request: adminConfig().request })};`, { before: ANIMATE, html });
 
+// the text controls of a screen without the admin bundle
+const loadTextControls = ({ html } = {}) => load('admin/text-controls.js', '', { before: EXEC_COMMAND + POPOVER, html });
+
+// the text controls write with setRangeText because jsdom doesn't have execCommand
+const EXEC_COMMAND = 'document.execCommand = function () { return false; };';
+
 // a fade finishes at once because jsdom doesn't have Web Animations
 const ANIMATE = 'Element.prototype.animate = function () { var animation = { finished: Promise.resolve(), onfinish: null }; setTimeout(function () { animation.onfinish && animation.onfinish(); }, 0); return animation; };';
 
@@ -185,4 +191,4 @@ const loadBoth = ({ debug = false, html = '', order = ['public', 'admin'] } = {}
     return { errors, infos, warnings, window };
 };
 
-module.exports = { DIALOG, POPOVER, adminConfig, inlineScript, loadAdmin, loadBoth, loadNotices, loadPublic, loadRollback, publicConfig, read };
+module.exports = { DIALOG, POPOVER, adminConfig, inlineScript, loadAdmin, loadBoth, loadNotices, loadPublic, loadRollback, loadTextControls, publicConfig, read };

@@ -40,6 +40,7 @@ const jsBundles = [
     js('integrations/wpbakery/wpbakery-inline', 'assets/scripts/integrations'),
     js('scripts/admin/notices', 'assets/scripts/admin', 'notices'),
     js('scripts/admin/plugins/deactivate', 'assets/scripts/admin', 'deactivate'),
+    js('scripts/admin/text-controls', 'assets/scripts/admin', 'text-controls'),
     js('scripts/inline-script'),
     js('scripts/site-reviews', 'assets/scripts', '', { budget: 4096 }), // the bootstrap is on every page
     js('scripts/site-reviews-admin-compat', 'assets/scripts/admin', 'admin-compat'),
@@ -59,6 +60,7 @@ const cssBundles = [
     css('styles/admin/widgets', 'assets/styles/admin'),
     css('styles/deactivate-plugin'),
     css('styles/inline-styles'),
+    css('styles/text-controls', 'assets/styles/admin'),
     // Integrations
     css('integrations/bricks/bricks-inline', 'assets/styles/integrations'),
     css('integrations/divi/divi-woo-inline', 'assets/styles/integrations'),
