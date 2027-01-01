@@ -10,7 +10,7 @@ export default class TestEmail {
     static init (root = document) {
         const template = root.querySelector('#glsr-test-email-dialog');
         if (!template) return;
-        root.querySelectorAll('button.glsr-textarea-editor__test').forEach(button => new TestEmail(button, template))
+        root.querySelectorAll('button.glsr-text-control__test').forEach(button => new TestEmail(button, template))
     }
 
     constructor (button, template) {
@@ -60,7 +60,7 @@ export default class TestEmail {
         state.loading()
         const { data, success } = await Request.send({
             body: {
-                message: this.button.closest('.glsr-textarea-editor').querySelector('textarea').value,
+                message: this.button.closest('.glsr-text-control').querySelector('textarea').value,
                 to: input.value.trim(),
             },
             method: 'POST',

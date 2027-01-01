@@ -33,7 +33,7 @@ import Strings from '@/admin/settings/strings.js';
 import SystemInfo from '@/admin/tools/system-info.js';
 import Tabs from '@/admin/shared/tabs.js';
 import TestEmail from '@/admin/settings/test-email.js';
-import TextareaEditor from '@/admin/settings/textarea-editor.js';
+import TextControls from '@/admin/settings/text-controls.js';
 import ToolButton from '@/admin/tools/tool-button.js';
 import ToggleFlag from '@/admin/reviews/toggle-flag.js';
 import Tooltip from '@/admin/shared/tooltip.js';
@@ -62,7 +62,7 @@ const SCREENS = [
     { classes: ['post-new-php', 'post-type-site-review'], modules: [Assigned, Filter, Metabox, PublishAction, Verification] },
     { classes: ['post-php', 'post-type-site-review'], modules: [Assigned, Filter, Metabox, PublishAction, Verification] },
     { classes: ['site-review_page_glsr-documentation'], modules: [Copy, Videos] },
-    { classes: ['site-review_page_glsr-settings'], modules: [ColorPicker, Depends, Strings, TestEmail, TextareaEditor, TrackSelect, ValueDescription] },
+    { classes: ['site-review_page_glsr-settings'], modules: [ColorPicker, Depends, Strings, TestEmail, TextControls, TrackSelect, ValueDescription] },
     { classes: ['site-review_page_glsr-tools'], modules: [Console, Import, IpDetection, Rollback, SystemInfo] },
 ];
 

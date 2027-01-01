@@ -41,9 +41,9 @@ try {
     assert(!await message.evaluate(el => el.classList.contains('hidden')), 'and shows when it is Yes');
 
     // the tag select
-    const editor = message.locator('.glsr-textarea-editor');
+    const editor = message.locator('.glsr-text-control');
     const textarea = editor.locator('textarea');
-    const inserter = editor.locator('.glsr-textarea-editor__toolbar select');
+    const inserter = editor.locator('.glsr-text-control__toolbar select');
     const tag = await inserter.locator('option').nth(1).getAttribute('value');
     const before = await textarea.inputValue();
     await textarea.click();
@@ -59,7 +59,7 @@ try {
     // the test email dialog
     const from = page.locator('input[name$="[notification_from]"]');
     const fromBefore = await from.inputValue();
-    const send = editor.locator('button.glsr-textarea-editor__test');
+    const send = editor.locator('button.glsr-text-control__test');
     const dialog = page.locator('dialog.glsr-test-email');
     const to = dialog.locator('input[type="email"]');
     const submit = dialog.locator('button[type="submit"]');
@@ -99,9 +99,9 @@ try {
     await from.fill(fromBefore);
 
     // a reset button
-    const reset = page.locator('#general .glsr-setting-field:not(.hidden) button.glsr-textarea-editor__reset').first();
+    const reset = page.locator('#general .glsr-setting-field:not(.hidden) button.glsr-text-control__reset').first();
     if (await reset.count()) {
-        const target = reset.locator('xpath=ancestor::div[contains(concat(" ", @class, " "), " glsr-textarea-editor ")]').locator('textarea');
+        const target = reset.locator('xpath=ancestor::div[contains(concat(" ", @class, " "), " glsr-text-control ")]').locator('textarea');
         await target.fill('changed by the browser suite');
         await reset.click();
         equal(await target.inputValue(), await reset.getAttribute('data-default'), 'a reset button restores the textarea\'s default');

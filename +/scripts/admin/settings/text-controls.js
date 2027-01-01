@@ -1,34 +1,34 @@
 /**
  * The tag select and the reset button of a textarea setting.
  */
-export default class TextareaEditor {
+export default class TextControls {
     static init (root = document) {
-        root.querySelectorAll('.glsr-textarea-editor select').forEach(select => select.addEventListener('change', TextareaEditor.onChange))
-        root.querySelectorAll('.glsr-textarea-editor button.glsr-textarea-editor__reset').forEach(button => button.addEventListener('click', TextareaEditor.onClick))
+        root.querySelectorAll('.glsr-text-control select').forEach(select => select.addEventListener('change', TextControls.onChange))
+        root.querySelectorAll('.glsr-text-control button.glsr-text-control__reset').forEach(button => button.addEventListener('click', TextControls.onClick))
     }
 
     static onChange (ev) {
         const select = ev.currentTarget;
         const tag = select.value;
-        const textarea = TextareaEditor.textarea(select);
+        const textarea = TextControls.textarea(select);
         select.value = ''; // show "Insert a tag" again
         if (tag && textarea) {
             const { scrollTop, selectionEnd, selectionStart } = textarea;
-            TextareaEditor.write(textarea, `{${tag}}`, selectionStart, selectionEnd)
+            TextControls.write(textarea, `{${tag}}`, selectionStart, selectionEnd)
             textarea.scrollTop = scrollTop;
         }
     }
 
     static onClick (ev) {
         const button = ev.currentTarget;
-        const textarea = TextareaEditor.textarea(button);
+        const textarea = TextControls.textarea(button);
         if (textarea && textarea.value !== button.dataset.default) {
-            TextareaEditor.write(textarea, button.dataset.default)
+            TextControls.write(textarea, button.dataset.default)
         }
     }
 
     static textarea (control) {
-        return control.closest('.glsr-textarea-editor')?.querySelector('textarea');
+        return control.closest('.glsr-text-control')?.querySelector('textarea');
     }
 
     /**

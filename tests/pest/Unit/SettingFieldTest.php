@@ -95,7 +95,7 @@ test('build general request verification message', function () {
                 '</div>'.
             '</th>'.
             '<td>'.
-                '<div class="glsr-textarea-editor">'.
+                '<div class="glsr-text-control">'.
                     '<textarea '.
                         'class="glsr-setting-field__autosize large-text" '.
                         'id="site_reviews-settings-general-request_verification_message" '.
@@ -103,7 +103,7 @@ test('build general request verification message', function () {
                         'name="site_reviews[settings][general][request_verification_message]" '.
                         'rows="3"'.
                     '></textarea>'.
-                    '<div class="glsr-textarea-editor__toolbar">'.
+                    '<div class="glsr-text-control__toolbar">'.
                         '<select class="hide-if-no-js" aria-label="Insert a tag">'.
                             '<option value="">Insert a tag</option>'.
                             '<option value="review_assigned_links">review_assigned_links</option>'.
@@ -121,7 +121,7 @@ test('build general request verification message', function () {
                             '<option value="verify_url">verify_url</option>'.
                         '</select>'.
                         '<button '.
-                            'class="button glsr-textarea-editor__test dashicons dashicons-email hide-if-no-js" '.
+                            'class="button glsr-text-control__test dashicons dashicons-email hide-if-no-js" '.
                             'aria-label="Send a test email" '.
                             'data-email="verification" '.
                             'data-tooltip="site_reviews-settings-general-request_verification_message-test-tooltip" '.
@@ -129,7 +129,7 @@ test('build general request verification message', function () {
                         '></button>'.
                         '<span class="glsr-tooltip" id="site_reviews-settings-general-request_verification_message-test-tooltip" popover="manual" role="tooltip">Send a test email</span>'.
                         '<button '.
-                            'class="button glsr-textarea-editor__reset dashicons dashicons-undo hide-if-no-js" '.
+                            'class="button glsr-text-control__reset dashicons dashicons-undo hide-if-no-js" '.
                             'aria-label="Reset value to default" '.
                             'data-default="Howdy,You recently submitted a review on &lt;a href=&quot;{site_url}&quot;&gt;{site_title}&lt;/a&gt;.To verify your review, please click the link below. If you believe this is an error, ignore this message and nothing more will happen.&lt;a href=&quot;{verify_url}&quot;&gt;Verify Review&lt;/a&gt;" '.
                             'data-tooltip="site_reviews-settings-general-request_verification_message-reset-tooltip" '.
@@ -442,7 +442,7 @@ test('build general notification message', function () {
                 '</div>'.
             '</th>'.
             '<td>'.
-                '<div class="glsr-textarea-editor">'.
+                '<div class="glsr-text-control">'.
                     '<textarea '.
                         'class="glsr-setting-field__autosize large-text" '.
                         'id="site_reviews-settings-general-notification_message" '.
@@ -450,7 +450,7 @@ test('build general notification message', function () {
                         'name="site_reviews[settings][general][notification_message]" '.
                         'rows="3">'.
                     '</textarea>'.
-                    '<div class="glsr-textarea-editor__toolbar">'.
+                    '<div class="glsr-text-control__toolbar">'.
                         '<select class="hide-if-no-js" aria-label="Insert a tag">'.
                             '<option value="">Insert a tag</option>'.
                             '<option value="approve_url">approve_url</option>'.
@@ -471,7 +471,7 @@ test('build general notification message', function () {
                             '<option value="site_url">site_url</option>'.
                         '</select>'.
                         '<button '.
-                            'class="button glsr-textarea-editor__test dashicons dashicons-email hide-if-no-js" '.
+                            'class="button glsr-text-control__test dashicons dashicons-email hide-if-no-js" '.
                             'aria-label="Send a test email" '.
                             'data-email="notification" '.
                             'data-tooltip="site_reviews-settings-general-notification_message-test-tooltip" '.
@@ -479,7 +479,7 @@ test('build general notification message', function () {
                         '></button>'.
                         '<span class="glsr-tooltip" id="site_reviews-settings-general-notification_message-test-tooltip" popover="manual" role="tooltip">Send a test email</span>'.
                         '<button '.
-                            'class="button glsr-textarea-editor__reset dashicons dashicons-undo hide-if-no-js" '.
+                            'class="button glsr-text-control__reset dashicons dashicons-undo hide-if-no-js" '.
                             'aria-label="Reset value to default" '.
                             'data-default="&lt;strong&gt;A new {review_rating}-star review has been submitted:&lt;/strong&gt;{review_title}{review_content}{review_author} ({review_email}) - {review_ip}&lt;a href=&quot;{edit_url}&quot;&gt;Edit Review&lt;/a&gt;" '.
                             'data-tooltip="site_reviews-settings-general-notification_message-reset-tooltip" '.

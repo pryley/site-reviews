@@ -369,7 +369,7 @@ test('a settings textarea without a default or tags is a plain textarea', functi
     ]);
 
     expect($field->buildFieldElement())->toContain('<textarea')
-        ->and($field->buildFieldElement())->not->toContain('glsr-textarea-editor');
+        ->and($field->buildFieldElement())->not->toContain('glsr-text-control');
 });
 
 test('a multi-file field keeps its list value under the base normalizer', function () {

@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Paul Ryley
+# Copyright (C) 2027 Paul Ryley
 # This file is distributed under the GPL3.
 msgid ""
 msgstr ""

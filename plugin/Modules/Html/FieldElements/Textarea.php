@@ -48,16 +48,16 @@ class Textarea extends AbstractFieldElement
     protected function buildSettingField(Arguments $args): string
     {
         $textarea = $this->field->builder()->build($this->tag(), $args->toArray());
-        if (!$this->hasEditorControls($args)) {
+        if (!$this->hasTextControls($args)) {
             return $textarea;
         }
         return $this->field->builder()->div([
-            'class' => 'glsr-textarea-editor',
+            'class' => 'glsr-text-control',
             'text' => $textarea.$this->toolbar($args),
         ]);
     }
 
-    protected function hasEditorControls(Arguments $args): bool
+    protected function hasTextControls(Arguments $args): bool
     {
         return !empty($args->default) || !empty($args->tags);
     }
@@ -70,7 +70,7 @@ class Textarea extends AbstractFieldElement
         $tooltipId = "{$this->field->id}-reset-tooltip";
         $button = $this->field->builder()->button([
             'aria-label' => esc_attr_x('Reset value to default', 'admin-text', 'site-reviews'),
-            'class' => 'button glsr-textarea-editor__reset dashicons dashicons-undo hide-if-no-js',
+            'class' => 'button glsr-text-control__reset dashicons dashicons-undo hide-if-no-js',
             'data-default' => esc_attr($args->default),
             'data-tooltip' => $tooltipId,
             'type' => 'button',
@@ -100,7 +100,7 @@ class Textarea extends AbstractFieldElement
         $tooltipId = "{$this->field->id}-test-tooltip";
         $button = $this->field->builder()->button([
             'aria-label' => esc_attr_x('Send a test email', 'admin-text', 'site-reviews'),
-            'class' => 'button glsr-textarea-editor__test dashicons dashicons-email hide-if-no-js',
+            'class' => 'button glsr-text-control__test dashicons dashicons-email hide-if-no-js',
             'data-email' => esc_attr($args->test_email),
             'data-tooltip' => $tooltipId,
             'type' => 'button',
@@ -114,7 +114,7 @@ class Textarea extends AbstractFieldElement
             return $this->resetButton($args);
         }
         return $this->field->builder()->div([
-            'class' => 'glsr-textarea-editor__toolbar',
+            'class' => 'glsr-text-control__toolbar',
             'text' => $this->tagInserter($args).$this->testButton($args).$this->resetButton($args),
         ]);
     }
