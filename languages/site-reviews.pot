@@ -6941,6 +6941,25 @@ msgstr ""
 msgid "Show more"
 msgstr ""
 
+#: plugin/Modules/Html/FieldElements/Concerns/BuildsTextControl.php:46
+#: plugin/Modules/Html/FieldElements/Concerns/BuildsTextControl.php:52
+msgctxt "admin-text"
+msgid "Reset value to default"
+msgstr ""
+
+#: plugin/Modules/Html/FieldElements/Concerns/BuildsTextControl.php:63
+#: plugin/Modules/Html/FieldElements/Concerns/BuildsTextControl.php:65
+msgctxt "admin-text"
+msgid "Insert a tag"
+msgstr ""
+
+#: plugin/Modules/Html/FieldElements/Concerns/BuildsTextControl.php:76
+#: plugin/Modules/Html/FieldElements/Concerns/BuildsTextControl.php:82
+#: views/partials/settings/test-email.php:8
+msgctxt "admin-text"
+msgid "Send a test email"
+msgstr ""
+
 #: plugin/Modules/Html/FieldElements/Range.php:18
 msgid "Please select"
 msgstr ""
@@ -6955,25 +6974,6 @@ msgstr ""
 #: plugin/Modules/Html/FieldElements/Secret.php:29
 msgctxt "admin-text"
 msgid "Hide value"
-msgstr ""
-
-#: plugin/Modules/Html/FieldElements/Textarea.php:72
-#: plugin/Modules/Html/FieldElements/Textarea.php:78
-msgctxt "admin-text"
-msgid "Reset value to default"
-msgstr ""
-
-#: plugin/Modules/Html/FieldElements/Textarea.php:89
-#: plugin/Modules/Html/FieldElements/Textarea.php:91
-msgctxt "admin-text"
-msgid "Insert a tag"
-msgstr ""
-
-#: plugin/Modules/Html/FieldElements/Textarea.php:102
-#: plugin/Modules/Html/FieldElements/Textarea.php:108
-#: views/partials/settings/test-email.php:8
-msgctxt "admin-text"
-msgid "Send a test email"
 msgstr ""
 
 #: plugin/Modules/Html/FieldElements/YesNo.php:22

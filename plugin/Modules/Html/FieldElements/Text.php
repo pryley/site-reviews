@@ -2,11 +2,15 @@
 
 namespace GeminiLabs\SiteReviews\Modules\Html\FieldElements;
 
+use GeminiLabs\SiteReviews\Arguments;
 use GeminiLabs\SiteReviews\Helpers\Cast;
+use GeminiLabs\SiteReviews\Modules\Html\FieldElements\Concerns\BuildsTextControl;
 use GeminiLabs\SiteReviews\Modules\Sanitizer;
 
 class Text extends AbstractFieldElement
 {
+    use BuildsTextControl;
+
     public function defaults(): array
     {
         $settingInputSizeClass = 1 !== preg_match('/(tiny|small|regular|large)-text/', $this->field->class)
@@ -24,6 +28,15 @@ class Text extends AbstractFieldElement
     public function tag(): string
     {
         return 'input';
+    }
+
+    /**
+     * The classes of the control, with the width class of its field.
+     */
+    protected function controlClass(Arguments $args): string
+    {
+        preg_match('/(tiny|small|regular|large)-text/', Cast::toString($args->class), $width);
+        return trim('glsr-text-control '.($width[0] ?? ''));
     }
 
     protected function normalizeValue(): void

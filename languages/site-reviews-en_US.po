@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Gemini Labs <support@geminilabs.io>\n"
 "Last-Translator: Paul Ryley <paul@geminilabs.io>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T06:27:24+00:00\n"
+"PO-Revision-Date: 2027-01-01T05:15:58+00:00\n"
 "POT-Creation-Date: 2026-07-23T12:16:39+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: undefined\n"
@@ -6945,6 +6945,25 @@ msgstr "Show less"
 msgid "Show more"
 msgstr "Show more"
 
+#: plugin/Modules/Html/FieldElements/Concerns/BuildsTextControl.php:46
+#: plugin/Modules/Html/FieldElements/Concerns/BuildsTextControl.php:52
+msgctxt "admin-text"
+msgid "Reset value to default"
+msgstr "Reset value to default"
+
+#: plugin/Modules/Html/FieldElements/Concerns/BuildsTextControl.php:63
+#: plugin/Modules/Html/FieldElements/Concerns/BuildsTextControl.php:65
+msgctxt "admin-text"
+msgid "Insert a tag"
+msgstr ""
+
+#: plugin/Modules/Html/FieldElements/Concerns/BuildsTextControl.php:76
+#: plugin/Modules/Html/FieldElements/Concerns/BuildsTextControl.php:82
+#: views/partials/settings/test-email.php:8
+msgctxt "admin-text"
+msgid "Send a test email"
+msgstr ""
+
 #: plugin/Modules/Html/FieldElements/Range.php:18
 msgid "Please select"
 msgstr "Please select"
@@ -6960,25 +6979,6 @@ msgstr "Show value"
 msgctxt "admin-text"
 msgid "Hide value"
 msgstr "Hide value"
-
-#: plugin/Modules/Html/FieldElements/Textarea.php:72
-#: plugin/Modules/Html/FieldElements/Textarea.php:78
-msgctxt "admin-text"
-msgid "Reset value to default"
-msgstr "Reset value to default"
-
-#: plugin/Modules/Html/FieldElements/Textarea.php:89
-#: plugin/Modules/Html/FieldElements/Textarea.php:91
-msgctxt "admin-text"
-msgid "Insert a tag"
-msgstr ""
-
-#: plugin/Modules/Html/FieldElements/Textarea.php:102
-#: plugin/Modules/Html/FieldElements/Textarea.php:108
-#: views/partials/settings/test-email.php:8
-msgctxt "admin-text"
-msgid "Send a test email"
-msgstr ""
 
 #: plugin/Modules/Html/FieldElements/YesNo.php:22
 msgid "No"

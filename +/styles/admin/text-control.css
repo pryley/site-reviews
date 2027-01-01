@@ -4,6 +4,7 @@
   position: relative;
 }
 
+.glsr-text-control input,
 .glsr-text-control textarea {
   margin: 0;
   position: relative;
@@ -11,12 +12,14 @@
   z-index: 1;
 }
 
+.glsr-text-control:has(.glsr-text-control__toolbar) input,
 .glsr-text-control:has(.glsr-text-control__toolbar) textarea {
   border-top: 0;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
 }
 
+.glsr-text-control input + .glsr-text-control__toolbar,
 .glsr-text-control textarea + .glsr-text-control__toolbar {
   border: 1px solid var(--glsr-admin-gray-600);
   border-radius: 4px 4px 0 0;
@@ -26,6 +29,7 @@
   padding: 4px;
 }
 
+.glsr-text-control input:focus + .glsr-text-control__toolbar,
 .glsr-text-control textarea:focus + .glsr-text-control__toolbar {
   border-color: var(--wp-admin-theme-color);
   box-shadow: 0 0 0 var(--wp-admin-border-width-focus,1.5px) var(--wp-admin-theme-color);
@@ -67,6 +71,7 @@
   }
 }
 
+.glsr-text-control:not(:has(.glsr-text-control__toolbar)) input,
 .glsr-text-control:not(:has(.glsr-text-control__toolbar)) .glsr-setting-field__autosize {
   padding-right: 40px;
 }
@@ -78,4 +83,27 @@
   right: 4px;
   top: 4px;
   z-index: 1;
+}
+
+/* grow a textarea that is saved as one line as its text wraps */
+.glsr-text-control--single-line textarea {
+  field-sizing: content;
+  line-height: 20px;
+  min-height: 40px; /* the height of a text input */
+  padding: 9px 12px;
+  resize: none;
+}
+
+@media screen and (max-width: 782px) {
+  .glsr-text-control:has(input) {
+    width: 100%; /* as wp-admin widens a text input */
+  }
+  .glsr-text-control--single-line textarea {
+    line-height: 24px;
+    padding: 7px 12px;
+  }
+  .glsr-text-control input + .glsr-text-control__reset {
+    min-height: 32px; /* leave 4px below the button */
+    min-width: 32px;
+  }
 }

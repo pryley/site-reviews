@@ -4,11 +4,13 @@ namespace GeminiLabs\SiteReviews\Modules\Html\FieldElements;
 
 use GeminiLabs\SiteReviews\Arguments;
 use GeminiLabs\SiteReviews\Limits;
+use GeminiLabs\SiteReviews\Modules\Html\FieldElements\Concerns\BuildsTextControl;
 use GeminiLabs\SiteReviews\Modules\Html\SettingField;
-use GeminiLabs\SiteReviews\Modules\Html\Tooltip;
 
 class Textarea extends AbstractFieldElement
 {
+    use BuildsTextControl;
+
     public const MAX_LENGTH = Limits::FIELD_TEXTAREA;
 
     public function defaults(): array
@@ -45,77 +47,22 @@ class Textarea extends AbstractFieldElement
         return "min-height:{$rows}lh";
     }
 
-    protected function buildSettingField(Arguments $args): string
+    protected function controlClass(Arguments $args): string
     {
-        $textarea = $this->field->builder()->build($this->tag(), $args->toArray());
-        if (!$this->hasTextControls($args)) {
-            return $textarea;
+        if ($this->isSingleLine($args)) {
+            return 'glsr-text-control glsr-text-control--single-line';
         }
-        return $this->field->builder()->div([
-            'class' => 'glsr-text-control',
-            'text' => $textarea.$this->toolbar($args),
-        ]);
+        return 'glsr-text-control';
     }
 
-    protected function hasTextControls(Arguments $args): bool
+    protected function controlField(Arguments $args): string
     {
-        return !empty($args->default) || !empty($args->tags);
+        $rows = $this->isSingleLine($args) ? ['rows' => 1] : [];
+        return $this->field->builder()->textarea(wp_parse_args($rows, $args->toArray()));
     }
 
-    protected function resetButton(Arguments $args): string
+    protected function isSingleLine(Arguments $args): bool
     {
-        if (empty($args->default)) {
-            return '';
-        }
-        $tooltipId = "{$this->field->id}-reset-tooltip";
-        $button = $this->field->builder()->button([
-            'aria-label' => esc_attr_x('Reset value to default', 'admin-text', 'site-reviews'),
-            'class' => 'button glsr-text-control__reset dashicons dashicons-undo hide-if-no-js',
-            'data-default' => esc_attr($args->default),
-            'data-tooltip' => $tooltipId,
-            'type' => 'button',
-        ]);
-        return $button.glsr(Tooltip::class)->tooltip($tooltipId, _x('Reset value to default', 'admin-text', 'site-reviews'));
-    }
-
-    protected function tagInserter(Arguments $args): string
-    {
-        if (empty($args->tags)) {
-            return '';
-        }
-        $tags = array_keys($args->tags);
-        $options = array_combine($tags, $tags);
-        return $this->field->builder()->select([
-            'aria-label' => esc_attr_x('Insert a tag', 'admin-text', 'site-reviews'),
-            'class' => 'hide-if-no-js',
-            'options' => ['' => _x('Insert a tag', 'admin-text', 'site-reviews')] + $options,
-        ]);
-    }
-
-    protected function testButton(Arguments $args): string
-    {
-        if (empty($args->test_email)) {
-            return '';
-        }
-        $tooltipId = "{$this->field->id}-test-tooltip";
-        $button = $this->field->builder()->button([
-            'aria-label' => esc_attr_x('Send a test email', 'admin-text', 'site-reviews'),
-            'class' => 'button glsr-text-control__test dashicons dashicons-email hide-if-no-js',
-            'data-email' => esc_attr($args->test_email),
-            'data-tooltip' => $tooltipId,
-            'type' => 'button',
-        ]);
-        return $button.glsr(Tooltip::class)->tooltip($tooltipId, _x('Send a test email', 'admin-text', 'site-reviews'));
-    }
-
-    protected function toolbar(Arguments $args): string
-    {
-        if (empty($args->tags)) {
-            return $this->resetButton($args);
-        }
-        return $this->field->builder()->div([
-            'class' => 'glsr-text-control__toolbar',
-            'text' => $this->tagInserter($args).$this->testButton($args).$this->resetButton($args),
-        ]);
+        return 'text' === $args->sanitizer; // saved as one line
     }
 }

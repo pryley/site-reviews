@@ -517,7 +517,17 @@ test('build reviews date custom', function () {
                 '</div>'.
             '</th>'.
             '<td>'.
-                '<input type="text" class="regular-text" id="site_reviews-settings-reviews-date-custom" name="site_reviews[settings][reviews][date][custom]" value="" />'.
+                '<div class="glsr-text-control regular-text">'.
+                    '<input type="text" class="regular-text" id="site_reviews-settings-reviews-date-custom" name="site_reviews[settings][reviews][date][custom]" value="" />'.
+                    '<button '.
+                        'class="button glsr-text-control__reset dashicons dashicons-undo hide-if-no-js" '.
+                        'aria-label="Reset value to default" '.
+                        'data-default="'.esc_attr(get_option('date_format')).'" '.
+                        'data-tooltip="site_reviews-settings-reviews-date-custom-reset-tooltip" '.
+                        'type="button"'.
+                    '></button>'.
+                    '<span class="glsr-tooltip" id="site_reviews-settings-reviews-date-custom-reset-tooltip" popover="manual" role="tooltip">Reset value to default</span>'.
+                '</div>'.
             '</td>'.
         '</tr>');
 });
@@ -595,6 +605,49 @@ test('build a secret setting that shows its value', function () {
         ->and(buildSettingField($args + ['unmasked' => true]))->not->toContain('wp-pwd')
         ->and(buildSettingField($args + ['unmasked' => true]))->toContain('value="abc"')
         ->and(buildSettingField($args + ['unmasked' => true]))->not->toContain('unmasked');
+});
+
+test('build a text setting with a tag select and a reset button as an input under a toolbar', function () {
+    $args = ['default' => 'Hello {site_title}', 'name' => 'settings.general.example', 'type' => 'text', 'value' => 'x'];
+    $html = buildSettingField($args + ['tags' => ['site_title' => '', 'site_url' => '']]);
+    expect($html)->toContain('<div class="glsr-text-control regular-text"><input type="text" class="regular-text" ')
+        ->and($html)->toContain(' value="x" /><div class="glsr-text-control__toolbar">')
+        ->and($html)->toContain('<option value="">Insert a tag</option><option value="site_title">site_title</option><option value="site_url">site_url</option></select>')
+        ->and($html)->toContain('glsr-text-control__reset')
+        ->and($html)->toContain('data-default="Hello {site_title}"')
+        ->and($html)->not->toContain('glsr-text-control__test');
+});
+
+test('build a textarea setting of one row when its sanitizer is text', function (string $sanitizer, bool $singleLine) {
+    $args = ['default' => 'Hello', 'name' => 'settings.general.example', 'rows' => 8, 'tags' => ['site_title' => ''], 'type' => 'textarea', 'value' => 'x'];
+    $html = buildSettingField($args + array_filter(compact('sanitizer')));
+    if ($singleLine) {
+        expect($html)->toContain('<div class="glsr-text-control glsr-text-control--single-line"><textarea class="large-text" ')
+            ->and($html)->toContain(' rows="1">x</textarea><div class="glsr-text-control__toolbar">')
+            ->and($html)->not->toContain('sanitizer');
+    } else {
+        expect($html)->toContain('<div class="glsr-text-control"><textarea class="large-text" ')
+            ->and($html)->toContain(' rows="8">x</textarea><div class="glsr-text-control__toolbar">')
+            ->and($html)->not->toContain('sanitizer');
+    }
+})->with([
+    'text' => ['text', true],
+    'text-html' => ['text-html:a', false],
+    'text-post' => ['text-post', false],
+    'text:multiline' => ['text:multiline', false],
+    'without a sanitizer' => ['', false],
+]);
+
+test('build a text setting with only a reset button as an input without a toolbar', function () {
+    $args = ['default' => 'Y-m-d', 'name' => 'settings.general.example', 'type' => 'text', 'value' => 'x'];
+    $html = buildSettingField($args);
+    expect($html)->toContain('<div class="glsr-text-control regular-text"><input type="text" class="regular-text" ')
+        ->and($html)->toContain(' value="x" /><button class="button glsr-text-control__reset ')
+        ->and($html)->toContain('data-default="Y-m-d"')
+        ->and($html)->not->toContain('glsr-text-control__toolbar')
+        ->and(buildSettingField(['class' => 'large-text code'] + $args))
+            ->toContain('<div class="glsr-text-control large-text"><input type="text" class="code large-text" ')
+        ->and(buildSettingField(['default' => ''] + $args))->toContain('<td><input type="text" class="regular-text" ');
 });
 
 test('build a setting with a description for each option', function () {
